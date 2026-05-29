@@ -10,6 +10,8 @@ Automatización de carga diaria de órdenes en SAP para el área de arbolado del
 4. `docs/proximos-pasos.md` — pasos concretos para dejar el proyecto operativo
 5. `docs/roadmap.md` — fases del proyecto
 6. `docs/transcripcion-videollamada-guido.md` — transcripción de la videollamada de relevamiento con Guido. Fuente de verdad del proceso de negocio: consultar acá ante dudas del flujo. Si algo no está, preguntarle a Guido.
+7. `docs/sesiones/` — bitácora por sesión (una nueva por cada sesión de trabajo). **Leer el archivo más reciente al iniciar**, para saber qué se hizo, qué se descubrió y en qué estado quedó SAP. Al cerrar cada sesión, crear/actualizar el archivo de esa sesión.
+8. `docs/ids-sap-calibrados.md` — referencia técnica de los IDs reales de la SAP Scripting API ya calibrados.
 
 ## Stack técnico
 
