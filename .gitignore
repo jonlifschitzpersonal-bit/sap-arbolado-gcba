@@ -1,0 +1,13 @@
+# Credenciales y secretos — NUNCA subir
+.env
+credentials.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Volcados temporales de calibración SAP
+_*.txt

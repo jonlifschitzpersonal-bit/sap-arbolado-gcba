@@ -9,6 +9,7 @@ Automatización de carga diaria de órdenes en SAP para el área de arbolado del
 3. `docs/progreso.md` — estado actual del proyecto y tareas pendientes
 4. `docs/proximos-pasos.md` — pasos concretos para dejar el proyecto operativo
 5. `docs/roadmap.md` — fases del proyecto
+6. `docs/transcripcion-videollamada-guido.md` — transcripción de la videollamada de relevamiento con Guido. Fuente de verdad del proceso de negocio: consultar acá ante dudas del flujo. Si algo no está, preguntarle a Guido.
 
 ## Stack técnico
 

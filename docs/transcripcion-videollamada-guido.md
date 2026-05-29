@@ -1,0 +1,68 @@
+# Transcripción — Videollamada de relevamiento con el cliente
+
+> Fuente de verdad sobre el proceso de negocio de arbolado, explicado por el equipo del GCBA (Guido y otro integrante).
+> Consultar acá ante cualquier duda del flujo. Si lo que se necesita NO está acá, preguntarle a Guido.
+
+**Título:** Tree maintenance service — work orders, SAP system, and punctual claims process
+**Fecha:** 28 de mayo
+**Participantes:** Jonathan
+
+---
+
+## Transcripción
+
+**Them:** ¿No se escuchás? Ah, escuchaba. Un poco. Bueno, escuchá, lo que vamos a ver hoy es sobre la empresa de mantenimiento que se ocupa del arbulado público en la comuna. Esa empresa está encargada de todos los trabajos relacionados a árboles acá en Comuna, y nosotros, como teoría de aplicación, le órdenes de servicio a que la empresa ejecute y aceptamos los trabajos una vez que la empresa todo lo que nosotros le pedimos. Enarbolado hay distintas prestaciones. Una son los puntuales. Los puntuales vendrían a ser los reclamos de poda de vecinos que se quejan por porque tienen una rama que se le hace a la ventana, porque el viento les choca una con el balcón, etcétera. A eso denominamos puntuales. Reclamos de poda de vecinos. Después tenemos la prestación de cortes de que es cuando las raíces de un aval levantan la vereda, y ahí somos nosotros los responsables de ejecutar ese corte de raíces y el arreglo de la Después tenemos la prestación de excepciones. Según una ley, tenemos como cuatro motivos para extraer un árbol. Es cuando está enfermo, corre peligro y refiere en un una obra pública, etcétera. Entonces, por ese motivo también hacemos excepciones de adverts. Las extracciones de árboles llevan los cortes de raíz llevan también el arreglo de la vereda. Porque muchas veces cuando se extrae un árbol se rompe un poco más de la madera, entonces también se el armado nuevamente de la plantera o el cierre de la plantera y se con vereda. Después tenemos la prestación de plantaciones, que es cuando tenemos plantas los vecinos piden plantar árboles, se plantan árboles. Después tenemos la prestación de poda. Nosotros le llamamos poda lineal, que vendría a ser las podas planificadas. Las podas que son por corredores, Es decir, vamos a podar desde Santa Fe al dos mil quinientos hasta Santa Fe al tres mil, listo. Todos esos ejemplares se pueden. Y después tenemos una prestación más, que son las emergencias. Que son casos públicos que suceden a cualquier hora del día y que se tratan como una emergencia. No tanta planificación de eso, sino que sucede va a la mesa y luego nosotros verificamos realizado. Ahí, a grandes rasgos, te conté lo que hace la presión de arbolada. Para comunicarnos con la empresa, nosotros utilizamos el sistema SAP cargarle las órdenes también para certificar los trabajos realizados. A la vez utilizamos un drive compartido que tiene diferentes solapas en la parte del drive, donde trabajamos en cada solapa una prestación distinta. Ahora te voy a compartir pantalla y te voy a cómo es el drive, y después Guido te pasará a explicar cómo es el sistema SaaS. En esta reunión solo nos vamos a enfocar en los puntuales. En esa sola que dice puntuales.
+
+**Me:** Okay.
+
+**Them:** Y esto Bueno. Entramos al tray de arbolado, que vos ya lo tenés compartido, ¿o no?
+
+**Me:** Creo que no.
+
+**Them:** Ahí sí. Que te escucha mal, amor,
+
+**Me:** Esperá que me voy al comedor, porque no sé va bien el WiFi acá.
+
+**Them:** No parece. Pues, le digo, perfil de
+
+**Me:** Ya está bien.
+
+**Them:** Chatás?
+
+**Me:** Sí.
+
+**Them:** Ahora le vamos a explicar cómo encarar las órdenes qué se hacen y, después, pues, nosotros Bueno, ahí te ahí te compartí el también. Se llama, en el que trabajamos con la empresa Roblox, se llama seguimiento argulado veinte veintiséis. Vas a ver que tiene diferentes solapas en la parte inferior, Ahora vamos a trabajar puntualmente en la solapa que se llama puntuales. Ahí lo que ha seguido, o Ale, todos los días es del sistema SAP todos los reclamos que se ingresaron de vecinos. Entonces, coloca la dirección, el número de reclamo, el estado que está en Init, como ingresa, la fecha en que el vecino hizo el aviso, Acá se nos cargan los días que tenemos para ejecutar la tarea, son cuatro días hábiles, Acá tenemos los datos del vecino, Y luego, a partir de la columna o, en adelante, están los datos del relevamiento hicieron nuestros inspectores de arbolita. Entra un lo inspeccionan los el equipo de ingenieros agrónomos, carga acá las tareas que hay que realizar. Ejemplo aceptado, es un plátano, tiene altura de veintiséis, etcétera. Y hay que cargar el SAP una orden por renglón del drive. Con la información que está desde la columna o hasta la s, Como lo debería hacer diariamente a las ocho y media de la mañana? Debería Claude fijarse en la columna e, del Drive seguimiento arbolados o el APA puntuales, lo que diga init, y lo que diga Init, ese renglón debe generar una orden de SAP. Una vez que crea la orden de SAP, le va a salir el arme, el r y el arme, y tiene que cambiar el modificar el estado en la columna e, y poner que... Oper. Pro. Pro. Si todavía no están los el medio de liquidación, pero Ok, pro. Eso vendría a ser por el dryer. En resumen, tiene que entrar a la solapa de puntuales todos los días o y media, filtrar la columna e, cuando diga Inic, con los datos que tienen ese renglón, que entrar a SAP, generarle una orden de trabajo, y ahí les va a saltar la un número que es el r para completar en la columna c del driver, Después le va salir un arre para completar en la columna d del driver. Y después en la columna d tienen que modificar el init, el estado de init, a ¿Me dijiste recién? Sí, A Ese vendría a ser el trabajo de carga de órdenes. Ahí te explica Guido cómo se hace carga de una orden. Vamos, si querés, al al más antiguo. Vamos ahora para mostrarte a a la fila veinte, y cargar esa ahora. Dale. Ah, también hay que explicarles lo de la columna por cosa? Que si está aceptado, lo puede cargar. Claro. Es como una condición, si no es aceptado. Si dice segunda posición, también lo encargaron, lo que no tiene que cargar es cuando dice No, tenía dos. Otra cosa importante del drive es que Claude debería cargar las órdenes de los renglones, en donde en la letra o aceptado, o segunda posición, o tercera posición. Si en la columna o dice denegado o cancelado, no debería cargar esa orden. Ya que lleva a otro sistema.
+
+**Me:** Okay.
+
+**Them:** Hasta ahí va bien.
+
+**Me:** Sí.
+
+**Them:** Bueno, ahí sigue ido con la parte de SAP.
+
+**Me:** Vale.
+
+**Them:** Te vamos ver cómo es la carga de una un renglón, ejemplo, Bueno, por ejemplo, vamos a hacer este en la fila veinte, Lo que tiene que hacer es copiar el número de aviso ir a ir a este, al I doble v veintidós. Doble clic, copia el número de aviso, enter, y ahí ya entra la orden. Lo primero que tiene que hacer es cambiarle el nombre a la orden y ponerle ppu. Después, lo que tiene que hacer es cambiar el estado pasarlo a plan, y a ver Volvé para atrás. Y acá en orden, crear Bueno, primero va a tener que guardar. Y ahí volver a Y ahí volver a entrar otra vez al número de aviso. Y ahora sí, en la orden crear, va a tener que poner arre en clase de orden, y en el puesto de trabajo responsable va a poner c catorce guion cero cero cero uno. Y ahí le da continuar. Acá enter. Enter otra vez. Y ahí ya entra la orden. Y cuando entra la orden, lo que va a tener que hacer es, en clave at pm, va a tener que poner m t u, perdón, PPU y en la fecha de inicio, la fecha de inicio de mes, y la fecha de fin, la del fin de mes. Después Después en upper, que va a hacer, va a tener que que que cargar las claves que están en el drive, que ahora te digo que cuál no están, Va a tener que cargar las claves que están en la columna u, y en la columna de corta. Y las va a pegar acá en Oper. En clave modelo, va ir. La clave, y en duración, va a ir uno. De ahí lo mismo. Y ahí lo mismo. La clave de retiro de poda, que es la columna b corta. La copia y también en duración va uno. Enter. Y lo último que va a ser, en la primera en la primera clave que copia, que sería la de la columna u va a seleccionar la fila, con el botón de acá, y una vez que está seleccionado, que aparece en naranja, va a ir a ampliación. En ampliación le va a aparecer, esto va a rellenar. En clave de campo, va a poner a r b guion d g. Enter. Y acá va a poner los datos que tiene el árbol. En especie, va a copiar de la columna q, la especie que es, bueno, en este caso es un finos, Entonces, en especie, voy a poner ficus. Y lo último que va a copiar de la columna r, va a ser la altura del árbol. Y lo va a pegar en altura de popa. Y ahí vuelve para atrás, con el botoncito verde. Y una vez que sale, se selecciona la fila y se va a en place. En Emplás, bueno, como es un aviso de vecino, esta viene cargado. Ya el emplazamiento, cero cero veintidós área de empresas c catorce, lo único que hay que agregar en el campo de clasificación es el mes y el año en el que se está ejecutando la la orden. Cero cinco del veinte veintiséis. Y antes de salir de la orden, cambia el estado. De Init, ella viene así, lo pasa a Berry, y de Berry a pro. Vuelve para atrás y guarda la orden. Y acá ya generada la que sería la orden. Acá la copia, hace doble clic acá abajo, la copia, la pega en la columna c. Y ahora, hay que hacer el arm de esta orden. Para hacer el arm, se vuelve para atrás y se va al IW treinta y seis. En clase de orden, va a ir arme En orden superior, el número de orden. Y en orden, también el número de orden. Ahí le da enter, y acá va a ser el título, va a copiar el mismo título, En la clave add, va a poner PPU otra vez, y el grupo plan. Lo va a cambiar, va a ser a r c y el responsable puesto de trabajo, a ser argion, catorce. Y después cambia el estado. De Indy que está el estado, lo pasa al GEC, Vuelve para atrás. Toca liberar la banderita. Y por último, se guarda la orden, se graba. Y abajo ya nos aparece el número de armas generadas. Doble clic, el número se coke,
+
+**Me:** Yep.
+
+**Them:** y se pega en la columna d. Y esto se cambia el estado a En la columna e del drive. En la columna e del drive. Y ahí ya queda, mira... Bueno, ahí terminamos.
+
+**Me:** Bueno, perfecto.
+
+**Them:** Solte. Vos nos mandás el el mismo informe que nos mandaste ayer y lo revisamos, ¿no?, para ver si algo no se entendió.
+
+**Me:** Sí, sí, sí, ahora te lo mando un rato.
+
+**Them:** Ay, la ya la tenés. Sí, está ahí, ya está separada. Bueno, vos alguna duda, no, no, después nos mandas por el grupo.
+
+**Me:** Después te mando. Sí, sí.
+
+**Them:** Dale, gracias. Gracias, Juní. Chau,
+
+---
+
+## Aclaraciones posteriores de Guido (fuera de la videollamada)
+
+- **29/05/2026** — Antes de crear la orden, el estado del aviso debe avanzar **INIC → PLAN → VERI**. Recién con el aviso en VERI, SAP habilita la creación de la orden (con el ícono al lado del campo "Orden", no con el menú).
