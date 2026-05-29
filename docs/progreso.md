@@ -25,7 +25,10 @@
 - Creado `docs/transcripcion-videollamada-guido.md` (transcripción + aclaraciones posteriores). Agregado a CLAUDE.md como fuente de verdad del proceso.
 - **Orden de prueba CREADA en producción** sobre S00449390/26 (con OK del cliente). Calibrados en vivo: popup clase de orden (ARRE/C14-0001), pantalla de orden (Cl.actv PM, fechas), pestaña Oper + tabla de operaciones (KTSCH=clave, ARBEI=duración).
 - **Hallazgo**: el nodo `ssubSUB_LEVEL` cambia de número según la pestaña activa (1100 en Datos cab., 1107 en Oper). Para saltar entre pestañas hay que localizar el tabstrip dinámicamente (pendiente en sap_client.py).
-- **Pendiente de calibrar**: pestaña Ampliación (especie/altura), Emplazamiento (MM/AAAA), estados VERI/PROG de la orden, lectura del nº de orden, e IW36 completo.
+- **Ampliación calibrada (campos)**: es una pantalla "Datos de usuario" por operación (botón "Ampliación" inferior, NO la pestaña de cabecera). Especie=`AFVGD-USR00`, Altura Copa/poda=`AFVGD-USR05`, clave campo=`AFVGD-SLWID` (ARB-DG precargado). Código actualizado.
+- **Validado en vivo**: la clave U va en la operación 0010 precargada, la V en 0020. Al cargar clave en 0010 aparece popup "Tomar texto estándar" (se eligió "No"; confirmar con Guido la opción correcta).
+- **Pendiente de calibrar**: ID del botón "Ampliación" inferior + selección de fila de operación (para abrir Ampliación por script); Emplazamiento (MM/AAAA); estados VERI/PROG de la orden; lectura del nº de orden; IW36 completo.
+- La orden de prueba quedó SIN guardar (no se persistió). Para que Guido verifique una orden completa falta terminar emplazamiento + estados + guardar + IW36.
 
 ### Sesión 2 — 29/05/2026
 **Setup del entorno + código completo + dry-run exitoso + mapeo de IDs SAP**

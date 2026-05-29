@@ -30,6 +30,31 @@ def dump(obj, n=0):
         pass
 
 
+def find_by_type(obj, tipo):
+    """Busca recursivamente el primer control de un tipo dado bajo obj."""
+    try:
+        if obj.Type == tipo:
+            return obj
+        for i in range(obj.Children.Count):
+            r = find_by_type(obj.Children(i), tipo)
+            if r:
+                return r
+    except Exception:
+        pass
+    return None
+
+
+def select_tab(s, suffix):
+    """Selecciona la pestaña del tabstrip cuyo id termina en suffix (ej: 'tabpVGUE')."""
+    ts = find_by_type(s.findById("wnd[0]/usr"), "GuiTabStrip")
+    for i in range(ts.Children.Count):
+        tab = ts.Children(i)
+        if tab.Id.endswith(suffix):
+            tab.Select()
+            return tab.Id
+    return None
+
+
 def dump_inputs(obj, n=0):
     """Vuelca solo campos editables (no labels, no tablas gigantes), para dumps chicos."""
     try:
@@ -79,32 +104,79 @@ def main():
             print("No hay wnd[1]; volcando wnd[0]:")
             dump(s.findById("wnd[0]"))
 
-    elif checkpoint == "ampliacion":
-        # Sobre la orden YA abierta: carga claves U/V en Oper, selecciona fila U,
-        # activa pestaña Ampliación y vuelca campos editables.
+    elif checkpoint == "amp_actual":
+        # Opera sobre la orden YA abierta en pestaña Oper. (sin reiniciar).
+        # Carga claves U/V, selecciona fila U y abre Ampliación.
         clave_u = sys.argv[2] if len(sys.argv) > 2 else "AR-PP01"
         clave_v = sys.argv[3] if len(sys.argv) > 3 else "AR-RP02"
-        b1100 = "wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1100/tabsTS_1100"
-        # ir a Oper
-        s.findById(f"{b1100}/tabpVGUE").Select()
-        time.sleep(1.0)
-        tabla = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1107"
-                 "/tabsTS_1100/tabpVGUE/ssubSUB_AUFTRAG:SAPLCOVG:3010/tblSAPLCOVGTCTRL_3010")
-        s.findById(f"{tabla}/ctxtAFVGD-KTSCH[5,0]").Text = clave_u
-        s.findById(f"{tabla}/txtAFVGD-ARBEI[10,0]").Text = "1"
-        s.findById(f"{tabla}/ctxtAFVGD-KTSCH[5,1]").Text = clave_v
-        s.findById(f"{tabla}/txtAFVGD-ARBEI[10,1]").Text = "1"
+        tabla = find_by_type(s.findById("wnd[0]/usr"), "GuiTableControl")
+        tid = tabla.Id
+        print("Tabla:", tid)
+        s.findById(f"{tid}/ctxtAFVGD-KTSCH[5,0]").Text = clave_u
+        s.findById(f"{tid}/txtAFVGD-ARBEI[10,0]").Text = "1"
+        s.findById(f"{tid}/ctxtAFVGD-KTSCH[5,1]").Text = clave_v
+        s.findById(f"{tid}/txtAFVGD-ARBEI[10,1]").Text = "1"
         s.findById("wnd[0]").sendVKey(0)
         time.sleep(1.0)
-        # seleccionar fila U (fila 0) y activar Ampliación
+        print("=== tras cargar claves: filas de la tabla ===")
+        tabla2 = find_by_type(s.findById("wnd[0]/usr"), "GuiTableControl")
+        for r in range(3):
+            try:
+                k = s.findById(f"{tabla2.Id}/ctxtAFVGD-KTSCH[5,{r}]").Text
+                t = s.findById(f"{tabla2.Id}/txtAFVGD-LTXA1[7,{r}]").Text
+                print(f"  fila {r}: clave={k!r} texto={t!r}")
+            except Exception as e:
+                print(f"  fila {r}: <error {e}>")
+        # seleccionar operación U (fila 0) y abrir Ampliación con la pestaña
         try:
-            s.findById(f"{tabla}/txtAFVGD-VORNR[0,0]").setFocus()
+            s.findById(f"{tabla2.Id}/ctxtAFVGD-KTSCH[5,0]").setFocus()
         except Exception:
             pass
         time.sleep(0.3)
-        s.findById(f"{b1100}/tabp+CUK").Select()
+        sel = select_tab(s, "tabp+CUK")
+        print("Pestaña Ampliación:", sel)
         time.sleep(1.0)
-        print("=== pestaña Ampliación (campos editables) ===")
+        print("=== campos editables tras activar Ampliación ===")
+        dump_inputs(s.findById("wnd[0]/usr"))
+
+    elif checkpoint == "ampliacion":
+        # Recrea la orden de cero (no se guarda), carga claves U/V en Oper,
+        # selecciona fila U, activa Ampliación y vuelca campos editables.
+        clave_u = sys.argv[2] if len(sys.argv) > 2 else "AR-PP01"
+        clave_v = sys.argv[3] if len(sys.argv) > 3 else "AR-RP02"
+        navegar_hasta_orden(s)
+        # completar popup clase de orden
+        s.findById("wnd[1]/usr/ctxtRIWO00-AUART").Text = "ARRE"
+        s.findById("wnd[1]/usr/ctxtRIWO00-GEWRK").Text = "C14-0001"
+        s.findById("wnd[1]").sendVKey(0)
+        time.sleep(1.0)
+        try:
+            s.findById("wnd[0]").sendVKey(0)
+            time.sleep(1.0)
+        except Exception:
+            pass
+        # ir a Oper (tabstrip dinámico, sin hardcodear nivel)
+        select_tab(s, "tabpVGUE")
+        time.sleep(1.0)
+        tabla = find_by_type(s.findById("wnd[0]/usr"), "GuiTableControl")
+        tid = tabla.Id
+        s.findById(f"{tid}/ctxtAFVGD-KTSCH[5,0]").Text = clave_u
+        s.findById(f"{tid}/txtAFVGD-ARBEI[10,0]").Text = "1"
+        s.findById(f"{tid}/ctxtAFVGD-KTSCH[5,1]").Text = clave_v
+        s.findById(f"{tid}/txtAFVGD-ARBEI[10,1]").Text = "1"
+        s.findById("wnd[0]").sendVKey(0)
+        time.sleep(1.0)
+        # seleccionar fila U (operación 0) y activar Ampliación
+        try:
+            s.findById(f"{tid}/txtAFVGD-VORNR[0,0]").setFocus()
+        except Exception:
+            pass
+        time.sleep(0.3)
+        print("Tabla operaciones:", tid)
+        sel = select_tab(s, "tabp+CUK")
+        print("Pestaña Ampliación seleccionada:", sel)
+        time.sleep(1.0)
+        print("=== campos editables tras activar Ampliación ===")
         dump_inputs(s.findById("wnd[0]/usr"))
 
     elif checkpoint == "tab":

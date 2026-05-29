@@ -63,6 +63,28 @@ Base pestaña Datos cab.: `wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAP
 
 **PENDIENTE confirmar:** la fila 0 (operación 0010) viene precargada con el texto del título. Hay que ver en la corrida real si se usa esa fila para la primera clave U o si se empieza en una fila nueva.
 
+## Ampliación de la operación (pantalla "Datos de usuario")
+
+Se abre seleccionando la operación U en la pestaña Oper. y haciendo clic en el botón **"Ampliación"** de la barra inferior (NO la pestaña Ampliación de arriba, que es de cabecera y está vacía). La clave de campo `ARB-DG` viene precargada.
+
+Base: `wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1200/subSUB_AVO_TABSTRIP:SAPLCOIH:1205/tabsTS_1205/tabpVGD5/ssubSUB_AVO_DETAIL:SAPLCOIH:1250`
+
+| Campo | ID (relativo a base) | Valor |
+|---|---|---|
+| Clave de campo | `ctxtAFVGD-SLWID` | `ARB-DG` (precargado) |
+| **Especie (Comun)** | `ctxtAFVGD-USR00` | col Q del drive |
+| Especie (Cient) | `ctxtAFVGD-USR01` | — |
+| Estado Plantera | `ctxtAFVGD-USR02` | — |
+| Tipo Valdosa | `ctxtAFVGD-USR03` | — |
+| DAP(cm) | `ctxtAFVGD-USR04` | — |
+| **Altura Copa(m)** (altura de poda) | `ctxtAFVGD-USR05` | col R del drive |
+| Inclinacion | `ctxtAFVGD-USR06` | — |
+| Ancho Vereda | `ctxtAFVGD-USR07` | — |
+
+**PENDIENTE:** capturar el ID del botón "Ampliación" de la barra inferior y la mecánica de selección de fila de operación (para abrir la ampliación de cada operación U por script).
+
+**Hallazgo de negocio (confirmar con Guido):** al cargar la clave U en la operación 0010 (que trae el texto del título), SAP muestra el popup "Tomar texto estándar: Sí reemplazar / No insertar". Se eligió "No" en la prueba. Falta confirmar la opción correcta y si las claves van en la 0010 o en operaciones nuevas.
+
 ## ⚠️ Hallazgo: el nivel `ssubSUB_LEVEL` es variable
 El número del nodo `ssubSUB_LEVEL:SAPLCOIH:XXXX` cambia según la pestaña activa:
 - En "Datos cab." → `:1100`

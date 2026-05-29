@@ -410,20 +410,23 @@ def _abrir_ampliacion(session) -> None:
 
 
 def _completar_ampliacion(session, especie: str, altura: str) -> None:
+    """Completa la pantalla 'Datos de usuario' de la ampliación de una operación."""
+    base = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1200"
+            "/subSUB_AVO_TABSTRIP:SAPLCOIH:1205/tabsTS_1205/tabpVGD5/ssubSUB_AVO_DETAIL:SAPLCOIH:1250")
     try:
-        # Clave de campo
-        session.findById("wnd[1]/usr/txtMERKMAL").Text = CLAVE_AMPLIACION
+        # Clave de campo (suele venir precargada con ARB-DG)
+        clave_actual = session.findById(f"{base}/ctxtAFVGD-SLWID").Text
+        if clave_actual.strip().upper() != CLAVE_AMPLIACION:
+            session.findById(f"{base}/ctxtAFVGD-SLWID").Text = CLAVE_AMPLIACION
+            session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+            _pausa(PAUSA_L)
+        # Especie (Comun) = USR00, Altura Copa (poda) = USR05
+        session.findById(f"{base}/ctxtAFVGD-USR00").Text = especie
         _pausa(0.2)
-        session.findById("wnd[1]").sendVKey(VKEY_ENTER)
-        _pausa(PAUSA_L)
-        # Especie y altura (IDs a calibrar en testing)
-        session.findById("wnd[1]/usr/subSCREEN:SAPLCTMS:0210/ctxtBAPIAUSPRA-ATWRT[0,0]").Text = especie
-        _pausa(0.2)
-        session.findById("wnd[1]/usr/subSCREEN:SAPLCTMS:0210/ctxtBAPIAUSPRA-ATWRT[1,0]").Text = altura
+        session.findById(f"{base}/ctxtAFVGD-USR05").Text = altura
         _pausa(0.2)
     except Exception as e:
         logger.warning(f"Error completando Ampliación: {e}")
-        _listar_popup(session)
 
 
 def _abrir_emplazamiento(session) -> None:
