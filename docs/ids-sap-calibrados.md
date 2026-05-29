@@ -89,12 +89,124 @@ Base: `wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1200/subSUB_AV
 El número del nodo `ssubSUB_LEVEL:SAPLCOIH:XXXX` cambia según la pestaña activa:
 - En "Datos cab." → `:1100`
 - En "Oper." → `:1107`
+- En "Ampliación de operación" → `:1200`
 
-Esto significa que el ID de una pestaña para hacer `.Select()` depende de dónde estés parado. Para navegar de forma robusta entre pestañas conviene **localizar el GuiTabStrip recursivamente** (es hijo de `subSUB_ALL:SAPLCOIH:3001`) en vez de hardcodear el nivel. Pendiente implementar esa búsqueda en `sap_client.py` para el salto Oper → Ampliación → Emplaz.
+---
 
-## PENDIENTE de calibrar (sesión siguiente)
-- Pestaña Ampliación (`tabp+CUK`): clave de campo ARB-DG, especie, altura — por cada operación U
-- Pestaña Emplaz. (`tabpILOA`): campo de clasificación MM/AAAA — por cada operación U
-- Estados de la orden: VERI, PROG (botón status en pantalla de orden)
-- Lectura del número de orden generado tras guardar
-- IW36 completo (ARME)
+## Botón Ampliación en pestaña Oper. — calibrado 29/05/2026
+
+`btnBTN_VGD5` en la barra de la pestaña Oper.:
+```
+wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1107/tabsTS_1100/tabpVGUE/ssubSUB_AUFTRAG:SAPLCOVG:3010/btnBTN_VGD5
+```
+Otros botones: VGD0=General, VGD1=Pr., VGD2=Ext., VGD3=Fechas, VGD8=Dat.real.
+
+**No hay botón de Emplazamiento en la pestaña Oper.** Emplaz. es pestaña de la orden (`tabpILOA`), se hace UNA vez por orden.
+
+## Botón Status en la ORDEN — calibrado 29/05/2026
+
+`btnBUTTON_STATUS` (NO `btnANWENDERSTATUS` que es del aviso):
+- Nivel 1100 (Datos cab.): `.../ssubSUB_LEVEL:SAPLCOIH:1100/subSUB_KOPF:SAPLCOIH:1102/btnBUTTON_STATUS`
+- Nivel 1107 (Oper.): `.../ssubSUB_LEVEL:SAPLCOIH:1107/subSUB_KOPF:SAPLCOIH:1108/btnBUTTON_STATUS`
+
+## Número de orden — calibrado 29/05/2026
+
+`txtCAUFVD-AUFNR` (nivel 1100): `.../subSUB_KOPF:SAPLCOIH:1102/txtCAUFVD-AUFNR`
+Valor temporal antes de guardar: `%00000000001`. Leer ANTES de `_guardar()`.
+
+## Pestaña Emplaz. de la orden — CALIBRADO 29/05/2026 (sesión 5)
+
+Tab: `tabpILOA`. Campo de clasificación MM/AAAA = **`ILOA-EQFNR`** ("Campo clasif."):
+```
+.../ssubSUB_LEVEL:SAPLCOIH:{1100|1107}/tabsTS_1100/tabpILOA/ssubSUB_AUFTRAG:SAPLCOIH:1150/subILOA:SAPMILA0:7000/txtILOA-EQFNR
+```
+Se completa con el período `MM/AAAA` (ej. `05/2026`). El nivel puede ser 1100 o 1107: el código prueba ambos.
+
+---
+
+## Warning "Fecha de inicio se encuentra en el pasado" — sesión 5
+
+NO es popup modal: es un **warning de barra de estado** (`wnd[0]/sbar`). El primer Enter solo lo muestra;
+hay que mandar **otro Enter para confirmarlo y avanzar**. SAP lo re-dispara en cada round-trip mientras la
+fecha de inicio (1er día del mes) sea pasada. Helper: `_confirmar_advertencias`. Sin esto, la pestaña Oper.
+nunca se activa (el `.Select()` se aborta).
+
+## Navegación de pestañas agnóstica al nivel — sesión 5
+
+El nodo `ssubSUB_LEVEL:SAPLCOIH:XXXX` cambia (1100 Datos cab. / 1107 Oper.). Para seleccionar cualquier
+pestaña hay que probar ambos niveles. Helper: `_seleccionar_tab(session, tab_id)` (prueba 1100 y 1107).
+
+## Selección de fila de operación para Ampliación — sesión 5
+
+Para que `btnBTN_VGD5` (Ampliación) actúe sobre una operación hay que **marcar la fila**:
+`tabla.getAbsoluteRow(idx).Selected = True` + `setFocus()` en `ctxtAFVGD-KTSCH[5,idx]`. Solo el foco no alcanza.
+
+## Popup "Tomar texto estándar" (al cargar clave modelo KTSCH) — sesión 5
+
+`wnd[1]` modal 'Tomar texto estándar' con botones:
+- `usr/btnSPOP-OPTION1` = 'Sí' (reemplazar texto)
+- `usr/btnSPOP-OPTION2` = 'No' (insertar en txt.expl.) ← **se elige "No"** (PENDIENTE confirmar con Guido)
+- `usr/btnSPOP-OPTION_CAN` = 'Cancelar'
+
+Con "No": la op 0010 conserva el título y la 0020 toma el texto estándar de la clave.
+
+## Estado del AVISO (INIC→PLAN→VERI) — popup "Fijar status de usuario" — CALIBRADO sesión 5
+
+`btnANWENDERSTATUS` abre un **popup wnd[1]** (NO pantalla full como la orden). Tabla `wnd[1]/usr/tblSAPLBSVATC_E`:
+- radio: `radJ_STMAINT-ANWS[0,fila]`
+- código: `txtJEST_BUF_E-ETX04[2,fila]` → INIC[0], PLAN[1], VERI[2], CANC[3], IM01[4]
+Mecánica: presionar botón → seleccionar radio de la fila del código → Enter en wnd[1] (aplica y cierra).
+Helper: `_fijar_status`. **OJO:** esto estaba roto y nunca se había notado (el aviso de prueba ya venía en VERI).
+
+## Activación de pestaña Oper. con warning de fecha — sesión 5
+Cada `.Select()` de la pestaña re-dispara "fecha en pasado" y aborta el cambio. NO re-seleccionar en loop.
+Patrón correcto: `.Select()` UNA vez, luego solo confirmar el warning con Enter hasta que `TABLA_OPER` exista.
+
+## Estados de la ORDEN (y del ARME) — pantalla "Modificar status" — CALIBRADO sesión 5
+
+`btnBUTTON_STATUS` NO abre popup: abre una **pantalla completa en wnd[0]** ("Modificar status").
+Tabla `tblSAPLBSVATC_E` con radio buttons:
+```
+wnd[0]/usr/tabsTABSTRIP_0300/tabpANWS/ssubSUBSCREEN:SAPLBSVA:0302/tblSAPLBSVATC_E
+  radJ_STMAINT-ANWS[0,fila]   ← radio de selección
+  txtJEST_BUF_E-ETX04[1,fila] ← código del status
+```
+Códigos (orden ARRE): INIC[fila 0], VERI[1], CANC[2], PROG[3], EJEC[4], TFIN[5].
+Mecánica: presionar `btnBUTTON_STATUS` → seleccionar radio de la fila cuyo ETX04 coincide → Enter (aplica y
+vuelve a la orden). Helper: `_fijar_status_orden`. **Ojo:** Enter ya vuelve; un F3 extra SACA de la orden.
+
+## IW36 — Crear Suborden ARME — CALIBRADO sesión 5
+
+### Pantalla "Crear Suborden: Acceso"
+| Campo | ID | Valor |
+|---|---|---|
+| Clase de orden | `wnd[0]/usr/ctxtAUFPAR-PM_AUFART` | `ARME` |
+| Orden superior | `wnd[0]/usr/ctxtCAUFVD-MAUFNR` | nº orden ARRE |
+| Modelo > Orden | `wnd[0]/usr/ctxtRC62C-REFNR` | mismo nº orden |
+| (Prioridad / Centro planif. / División: no se completan) | — | — |
+
+Enter → pantalla de detalle del ARME ("Orden de Medición").
+
+### Detalle del ARME — MISMA estructura SAPLCOIH que la orden ARRE
+Base KOPF = `.../ssubSUB_LEVEL:SAPLCOIH:1100/subSUB_KOPF:SAPLCOIH:1102`
+Base HEADER = `.../ssubSUB_LEVEL:SAPLCOIH:1100/tabsTS_1100/tabpIHKZ/ssubSUB_AUFTRAG:SAPLCOIH:1120/subHEADER:SAPLCOIH:0154`
+| Campo | ID (relativo) | Valor |
+|---|---|---|
+| Título | `{KOPF}/txtCAUFVD-KTEXT` | título con PPU |
+| Campo clave add (Cl.actv.PM) | `{HEADER}/ctxtCAUFVD-ILART` | `PPU` |
+| Grupo plan | `{HEADER}/ctxtCAUFVD-INGPR` | `ARC` |
+| Responsable pto.trab. | `{HEADER}/ctxtCAUFVD-VAPLZ` | `AR-MA-14` |
+| Status (INIC/EJEC) | `btnBUTTON_STATUS` → pantalla Modificar status | reusa `_fijar_status_orden` |
+
+Luego: liberar (F8 / banderita) + guardar. Nº de ARME en la barra de estado.
+
+---
+
+## PENDIENTE (próxima sesión)
+- **Validación end-to-end limpia**: IW22 corrió completo (orden 408327222) pero el aviso de prueba quedó
+  "usado" (vinculado a esa orden) → re-correr IW22 es flaky. Se necesita un **aviso INIC fresco** (y que
+  Guido limpie/desvincule la orden 408327222 y los ARME de prueba).
+- **Confirmar con Guido**: opción del popup "Tomar texto estándar" (Sí/No); que EQFNR sea el campo correcto del
+  período y su formato (MM/AAAA).
+- Probar IW36 con guardado real (crea un ARME en producción) — pendiente de OK para no ensuciar más.
+- Liberar ARME (F8): verificar que la banderita sea F8 o un botón de toolbar.

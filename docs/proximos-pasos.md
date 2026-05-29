@@ -46,24 +46,22 @@ Completado el 29/05/2026.
 
 ---
 
-## 6. Testing end-to-end ← PRÓXIMO PASO
+## 6. Testing end-to-end ✅ (IW22) / ⚠️ (IW36)
 **Responsable: Jonathan + Cliente**
 
-Aviso de prueba: **fila 19 — `S00449390/26`** (platano, altura 20, una sola posición, U=AR-PP01, V=AR-RP02)
+- [x] **IW22 completo funciona** en avisos frescos: aviso→PLAN→VERI→crear orden→fechas→Oper(claves U/V)→Ampliación→Emplazamiento→VERI/PROG→guardar→Drive. Validado: S00460626 (orden 408327407/ARME 408327408), S00462133 (408327409/408327411).
+- [x] Verificado en Drive: cols C/D/E se actualizan.
+- [ ] **IW36/ARME flaky** — a veces "Complete campos obligatorios": el título queda vacío y Cl.actv.PM (`ILART`) queda en `'?'` porque SAP rechaza `PPU` para el ARME. **Bloqueado: confirmar con Guido qué Cl.actv.PM va en el ARME.**
 
-### Antes de correr el test
-- [ ] Esperar respuesta de Guido sobre avisos con múltiples números en col B
-  (no bloquea este test, que tiene un solo número)
+### ⏳ Preguntas YA ENVIADAS a Guido (29/05/2026) — esperando respuesta
+> La próxima sesión probablemente arranca con estas respuestas. Al recibirlas, aplicar y tildar.
+- [ ] **Cl.actv.PM del ARME** (PPU es rechazado, queda en `?`) → setear `ILART` del ARME con el valor correcto
+- [ ] **Popup "Tomar texto estándar"**: ¿Sí o No? (hoy "No") → ajustar `_manejar_popup_texto_estandar` si dice Sí
+- [ ] **Emplazamiento**: confirmar campo `ILOA-EQFNR` y formato `MM/AAAA` → ajustar `_completar_emplazamiento` si cambia
+- [ ] **Limpiar** órdenes/ARMEs de prueba en producción [Guido] — ver lista en `docs/sesiones/sesion-05_2026-05-29.md`
+- [ ] **¿Entorno de prueba/QA?** Cada corrida crea orden real [Guido]
 
-### Correr el test paso a paso
-- [ ] Abrir SAP con VPN conectada, en el menú principal
-- [ ] Correr: `python main.py --aviso S00449390/26`
-- [ ] El script loguea cada paso; cuando aparezca un warning "calibrar ID", pausar y mapear ese campo
-- [ ] Verificar en SAP (IW22): todos los campos de la orden correctos
-- [ ] Verificar en SAP (IW36): ARME bien vinculado y liberado
-- [ ] Verificar en Drive: cols C, D, E actualizadas correctamente
-
-### Después del test unitario
+### Después de cerrar IW36
 - [ ] Test con aviso de múltiples posiciones
 - [ ] Test día completo (todos los INIC)
 

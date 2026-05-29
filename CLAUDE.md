@@ -2,16 +2,28 @@
 
 Automatización de carga diaria de órdenes en SAP para el área de arbolado del Gobierno de la Ciudad de Buenos Aires.
 
-## Leer al inicio de cada sesión
+## Leer al inicio de cada sesión — OBLIGATORIO
+
+> **Antes de hacer cualquier cosa, leer TODO lo que sigue, completo, sin saltear nada.**
+> El objetivo es que arranques cada sesión siendo un **experto del proyecto**: que conozcas el
+> negocio, el flujo técnico, el estado actual del código, los IDs de SAP ya calibrados y **todo
+> lo que pasó en cada sesión anterior** (qué se hizo, qué falló, qué se descubrió, en qué estado
+> quedó SAP). No asumas ni adivines: si la respuesta está en estos docs, ya la tenés. Si no está,
+> preguntarle a Guido.
 
 1. `Flujo_Completo_Arbolado_Puntuales.md` — flujo técnico completo: acceso a sistemas, columnas del Drive, reglas de negocio, pasos exactos de IW22 e IW36
 2. `docs/contexto.md` — contexto del cliente, qué automatiza el agente, sistemas involucrados
-3. `docs/progreso.md` — estado actual del proyecto y tareas pendientes
+3. `docs/progreso.md` — estado actual del proyecto, historial de sesiones y tareas pendientes
 4. `docs/proximos-pasos.md` — pasos concretos para dejar el proyecto operativo
 5. `docs/roadmap.md` — fases del proyecto
 6. `docs/transcripcion-videollamada-guido.md` — transcripción de la videollamada de relevamiento con Guido. Fuente de verdad del proceso de negocio: consultar acá ante dudas del flujo. Si algo no está, preguntarle a Guido.
-7. `docs/sesiones/` — bitácora por sesión (una nueva por cada sesión de trabajo). **Leer el archivo más reciente al iniciar**, para saber qué se hizo, qué se descubrió y en qué estado quedó SAP. Al cerrar cada sesión, crear/actualizar el archivo de esa sesión.
+7. `docs/sesiones/` — bitácora por sesión. **Leer TODOS los archivos de esta carpeta, del más antiguo al más reciente, completos.** Cada uno cuenta qué se hizo, qué se descubrió y en qué estado quedó SAP. No leas solo el último: el contexto se construye con toda la historia. Al cerrar cada sesión, crear/actualizar el archivo de esa sesión.
 8. `docs/ids-sap-calibrados.md` — referencia técnica de los IDs reales de la SAP Scripting API ya calibrados.
+9. **El código fuente**: `main.py`, `drive_client.py`, `sap_client.py` (y los helpers `sap_inspector.py`, `sap_calibrar.py`). Leerlos para saber exactamente qué hace el script hoy, no solo lo que dicen los docs.
+
+**Importante:** ejecutar Python con `py` (no `python`, que en la compu del cliente abre la Microsoft Store).
+
+**Ejecución de comandos:** Claude corre en la compu del cliente (la que tiene SAP + VPN). Por pedido de Guido, **Claude ejecuta SIEMPRE los scripts por sí mismo** (tests, inspector, dry-runs) — no se los dicta a Guido para que los tipee a mano.
 
 ## Stack técnico
 

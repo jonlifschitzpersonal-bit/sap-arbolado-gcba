@@ -2,6 +2,30 @@
 
 ## Historial de sesiones
 
+### Sesión 5 — 29/05/2026
+**IW22 completo de punta a punta + IW36 calibrado**
+- **Hito:** IW22 corrió COMPLETO sin cortarse (orden `408327222`): aviso→estados→orden→fechas→Oper(claves U/V)→Ampliación→Emplazamiento→VERI/PROG→guardar.
+- Causa raíz del bloqueo de Oper.: "Fecha en el pasado" es warning de barra de estado (consume 1 Enter; reconfirmar con otro). Fix `_confirmar_advertencias` + reintento del Select de Oper.
+- Popup "Tomar texto estándar": botones `btnSPOP-OPTION1/2/CAN`; se elige "No" (confirmar con Guido).
+- Ampliación: hay que MARCAR la fila (`getAbsoluteRow(idx).Selected=True`), no solo foco; luego `btnBTN_VGD5`.
+- Emplazamiento: campo MM/AAAA = `ILOA-EQFNR` ("Campo clasif.").
+- Estados de la orden: `btnBUTTON_STATUS` abre pantalla completa "Modificar status" con radios `radJ_STMAINT-ANWS[0,fila]` (NO popup). Reescrito `_fijar_status_orden`.
+- Navegación de pestañas agnóstica al nivel (`_seleccionar_tab` prueba 1100/1107).
+- IW36 calibrado: acceso (`ctxtAUFPAR-PM_AUFART`, `ctxtCAUFVD-MAUFNR`, `ctxtRC62C-REFNR`) + detalle (misma estructura SAPLCOIH que la orden; reusa KTEXT/ILART/INGPR/VAPLZ y `_fijar_status_orden`).
+- **Pendiente:** aviso INIC fresco para validación limpia (el de prueba quedó usado/flaky); probar IW36 con guardado real (crea ARME en producción); confirmar con Guido los defaults. Ver `docs/sesiones/sesion-05_2026-05-29.md`.
+
+### Sesión 4 — 29/05/2026
+**Calibración Ampliación/Emplazamiento/estados orden + primer test end-to-end IW22**
+- Extraídos IDs reales de los dumps (`_amp_dump.txt`, `_oper_dump.txt`, `_orden_dump.txt`) y aplicados a `sap_client.py`:
+  - Botón Status de la ORDEN = `btnBUTTON_STATUS` (NO `btnANWENDERSTATUS`, que es el del aviso). Niveles 1100 (`subSUB_KOPF:SAPLCOIH:1102`) y 1107 (`...:1108`).
+  - Botón Ampliación de la pestaña Oper. = `btnBTN_VGD5`.
+  - Emplazamiento NO es por operación: es la pestaña `tabpILOA` de la orden, se hace UNA vez por orden.
+  - Nº de orden = campo `txtCAUFVD-AUFNR` (leer ANTES de guardar; temporal `%00000000001`).
+- Cambios de código: `_fijar_status_orden`, `_seleccionar_fila_oper`, `_abrir_ampliacion`, `_abrir_emplazamiento`, `_procesar_ampliacion_emplazamiento`, lectura del nº de orden, Enter+descarte de popup en `_completar_campos_orden`, `_descartar_popup_cambios` en `_ir_a_transaccion`.
+- `sap_inspector.py` ahora **escribe el dump a archivo** (la consola se cerraba sin poder copiar). Uso: `py sap_inspector.py _salida.txt`.
+- **Primer test `py main.py --aviso S00449390/26`**: Datos cab. quedó OK (título PPU, Cl.actv PM, fechas 01–31.05.2026, aviso vinculado). **Falló al escribir en tabla Oper.** (`control could not be found by id`): la pestaña Oper. no estaba activa porque faltaba validar Datos cab. con Enter → corregido (sin reprobar). Cayeron en cascada Ampliación/Emplaz/estados/lectura nº orden.
+- **IW36 sin calibrar**: `StartTransaction("IW36")` abre "Crear Suborden: Acceso" con campos distintos a los del código (`ctxtCOIAB-*` no existen). Pendiente correr `py sap_inspector.py _iw36_dump.txt` en esa pantalla y reescribir `procesar_iw36`.
+
 ### Sesión 1 — 28/05/2026
 **Relevamiento completo del proceso + documentación**
 - Videollamada de relevamiento con el cliente (Guido), transcripción completa analizada
@@ -50,7 +74,7 @@
   - Título: `wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/subNOTIF_TYPE:SAPLIQS0:1051/txtVIQMEL-QMTXT`
   - Botón status usuario: `wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/btnANWENDERSTATUS`
   - Campo orden generada: `wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/txtVIQMEL-AUFNR`
-- Pendiente respuesta de Guido sobre avisos con múltiples números en col B
+- ~~Pendiente respuesta de Guido sobre avisos con múltiples números en col B~~ **RESUELTO (29/05/2026)**: Guido vincula los avisos en SAP antes de cargar, así siempre llega un solo número por celda. No hay nada que manejar en el código.
 - Pendiente: test con aviso real para calibrar IDs de popups (Crear orden, Oper, Ampliación, Emplazamiento, IW36)
 
 ---
@@ -70,10 +94,10 @@
 | `main.py` | ✅ Escrito |
 | `sap_client.py` | ✅ Reescrito con SAP Scripting API |
 | IDs SAP — pantalla principal IW22 | ✅ Mapeados |
-| IDs SAP — popups y orden (Oper, Ampliación, etc.) | ⏳ Calibrar en testing |
-| IDs SAP — IW36 | ⏳ Calibrar en testing |
-| Testing con aviso real | ⏳ Pendiente |
-| Clarificar avisos con múltiples números en col B | ⏳ Esperando respuesta de Guido |
+| IDs SAP — orden (Oper, Ampliación, Emplaz, estados, nº orden) | ✅ Calibrados completos (Emplaz=ILOA-EQFNR; estados=pantalla Modificar status con radios) |
+| IDs SAP — IW36 | ✅ Calibrados (acceso + detalle; reusa estructura de orden) |
+| Testing con aviso real | ✅ IW22 corrió completo (orden 408327222); IW36 listo, falta correr con guardado |
+| Clarificar avisos con múltiples números en col B | ✅ Resuelto — Guido los vincula en SAP, siempre llega un número por celda |
 | Scheduler 8:30 AM | ⏳ Pendiente |
 | Validación en producción | ⏳ Pendiente |
 
@@ -84,7 +108,13 @@
 | Tarea | Responsable | Estado |
 |---|---|---|
 | Confirmar acuerdos económicos (setup + mensual) | Jonathan + Cliente | ⏳ Pendiente |
-| Respuesta de Guido sobre avisos con múltiples números en col B | Guido | ⏳ Esperando |
-| Test con aviso real (fila 19: S00449390/26) — calibrar IDs de popups | Jonathan + Cliente | ⏳ Pendiente |
+| Avisos con múltiples números en col B | Guido | ✅ Resuelto |
+| IW22 completo end-to-end (aviso→orden→Oper→Ampl→Emplaz→estados→guardar→Drive) | Jonathan | ✅ Funciona en avisos frescos |
+| Calibrar campo MM/AAAA en pestaña Emplaz. (= `ILOA-EQFNR`) | Jonathan | ✅ Calibrado |
+| Calibrar IW36 acceso + detalle | Jonathan | ✅ Calibrado (ARME se creó OK en 2 corridas) |
+| IW36/ARME flaky: "Complete campos obligatorios" (Cl.actv.PM `PPU` → `'?'`) | Guido | ⏳ Pregunta enviada 29/05 — esperando |
+| Confirmar popup "Tomar texto estándar" (Sí/No) y formato MM/AAAA | Guido | ⏳ Pregunta enviada 29/05 — esperando |
+| Limpiar órdenes/ARMEs de prueba en producción (ver sesión 5) | Guido | ⏳ Pedido enviado 29/05 — esperando |
+| Definir entorno de prueba/QA (cada corrida crea orden real) | Guido | ⏳ Pregunta enviada 29/05 — esperando |
 | Configurar scheduler 8:30 AM | Jonathan | ⏳ Pendiente |
 | Validación final en producción | Jonathan + Cliente | ⏳ Pendiente |

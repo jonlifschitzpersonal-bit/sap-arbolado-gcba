@@ -15,19 +15,19 @@
 - [x] Configurar Google Drive API (service account + credentials.json)
 - [x] Dry-run exitoso: 141 avisos INIC detectados
 
-## Fase 3 — Desarrollo del script ✅ (pendiente calibración)
+## Fase 3 — Desarrollo del script ✅
 - [x] `drive_client.py`: leer PUNTUALES, filtrar INIC, agrupar por aviso, escribir C/D/E
 - [x] `main.py`: orquestador con logging, dry-run y flag --aviso
 - [x] `sap_client.py`: reescrito con SAP Scripting API (win32com)
-- [x] IDs SAP mapeados para pantalla principal IW22
-- [ ] Calibrar IDs de popups: Crear orden, Oper, Ampliación, Emplazamiento
-- [ ] Calibrar IDs de IW36
-- [ ] Clarificar y manejar avisos con múltiples números en col B (esperando respuesta de Guido)
+- [x] IDs SAP mapeados para IW22 completo (aviso, orden, Oper, Ampliación, Emplazamiento, estados)
+- [x] IDs de IW36 (acceso + detalle)
+- [x] Clarificar avisos con múltiples números en col B — Guido los vincula en SAP, siempre llega un número por celda
 
 ## Fase 4 — Testing ← EN CURSO
-- [ ] Test con aviso único (fila 19: S00449390/26) — calibra todos los IDs faltantes
-- [ ] Verificar orden en SAP (todos los campos correctos)
-- [ ] Verificar Drive (cols C, D, E actualizadas)
+- [x] **IW22 end-to-end** validado en avisos frescos (S00460626, S00462133): orden + Drive OK
+- [x] Verificar Drive (cols C, D, E actualizadas) ✅
+- [ ] **IW36/ARME**: flaky por Cl.actv.PM rechazada (`PPU`→`'?'`) — bloqueado por duda a Guido
+- [ ] Confirmar con Guido: Cl.actv del ARME, popup "Tomar texto estándar", limpieza de órdenes de prueba, entorno QA
 - [ ] Test con aviso de múltiples posiciones
 - [ ] Test completo con todas las filas INIC del día
 
