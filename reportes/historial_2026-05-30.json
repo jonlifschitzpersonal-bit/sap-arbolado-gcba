@@ -1,0 +1,1000 @@
+[
+  {
+    "inicio": "2026-05-30T14:18:56.996006",
+    "fin": "2026-05-30T14:20:20.351067",
+    "total_pendientes": 121,
+    "exitosos": [
+      {
+        "aviso": "S00467539/26",
+        "orden": "408312817",
+        "arme": "408327362",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S00449390/26",
+        "error": "ARME no se pudo leer (orden=408327222)"
+      },
+      {
+        "aviso": "S00471024/26",
+        "error": "ARME no se pudo leer (orden=408322185)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-05-30T14:25:40.066479",
+    "fin": "2026-05-30T18:27:02.506977",
+    "total_pendientes": 118,
+    "exitosos": [
+      {
+        "aviso": "S00483092/26",
+        "orden": "408327363",
+        "arme": "408327364",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00481783/26",
+        "orden": "408327365",
+        "arme": "408327366",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00482325/26",
+        "orden": "408326922",
+        "arme": "408327367",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00482257/26",
+        "orden": "408327368",
+        "arme": "408327369",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00482292/26",
+        "orden": "408327370",
+        "arme": "408327371",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00481924/26",
+        "orden": "408327372",
+        "arme": "408327373",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00483167/26",
+        "orden": "408327374",
+        "arme": "408327375",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00483017/26",
+        "orden": "",
+        "arme": "",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00484092/26",
+        "orden": "",
+        "arme": "",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00482455/26",
+        "orden": "408327376",
+        "arme": "408327377",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00487177/26",
+        "orden": "408327378",
+        "arme": "408327379",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00487782/26",
+        "orden": "408328200",
+        "arme": "408328201",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00489800/26",
+        "orden": "408328202",
+        "arme": "408328203",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00487719/26",
+        "orden": "408328204",
+        "arme": "408328205",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00488286/26",
+        "orden": "408328206",
+        "arme": "408328207",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00492933/26",
+        "orden": "408328208",
+        "arme": "408328209",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00494906/26",
+        "orden": "408328210",
+        "arme": "408328211",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00497329/26",
+        "orden": "408328212",
+        "arme": "408328213",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00502422/26",
+        "orden": "408328214",
+        "arme": "408328215",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00502457/26",
+        "orden": "408328216",
+        "arme": "408328217",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00507072/26",
+        "orden": "408328218",
+        "arme": "408328219",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00504485/26",
+        "orden": "408328220",
+        "arme": "408328221",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00507150/26",
+        "orden": "408328222",
+        "arme": "408328223",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00505102/26",
+        "orden": "408328224",
+        "arme": "408328225",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00503974/26",
+        "orden": "408328226",
+        "arme": "408328227",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00504253/26",
+        "orden": "408328228",
+        "arme": "408328229",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00504114/26",
+        "orden": "",
+        "arme": "",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00508442/26",
+        "orden": "408326923",
+        "arme": "408328230",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00512447/26",
+        "orden": "408328231",
+        "arme": "408328232",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00510824/26",
+        "orden": "408328233",
+        "arme": "408328234",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00511542/26",
+        "orden": "408328235",
+        "arme": "408328236",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00512188/26",
+        "orden": "408328237",
+        "arme": "408328238",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00511964/26",
+        "orden": "408328239",
+        "arme": "408328240",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00511522/26",
+        "orden": "408328241",
+        "arme": "408328242",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00515130/26",
+        "orden": "408328243",
+        "arme": "408328244",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00515470/26",
+        "orden": "408328245",
+        "arme": "408328246",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00516384/26",
+        "orden": "408328247",
+        "arme": "408328248",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00515125/26",
+        "orden": "408328249",
+        "arme": "408328250",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00517684/26",
+        "orden": "408328251",
+        "arme": "408328252",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00517807/26",
+        "orden": "408328253",
+        "arme": "408328254",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00518086/26",
+        "orden": "",
+        "arme": "",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00522198/26",
+        "orden": "408328255",
+        "arme": "408328256",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00523282/26",
+        "orden": "408328257",
+        "arme": "408328258",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00522659/26",
+        "orden": "408328259",
+        "arme": "408328260",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00522986/26",
+        "orden": "408328261",
+        "arme": "408328262",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00521628/26",
+        "orden": "408328263",
+        "arme": "408328264",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00525839/26",
+        "orden": "408328265",
+        "arme": "408328266",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00532730/26",
+        "orden": "408328267",
+        "arme": "408328268",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00532757/26",
+        "orden": "408328269",
+        "arme": "408328270",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00532044/26",
+        "orden": "408328271",
+        "arme": "408328272",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00532036/26",
+        "orden": "408328273",
+        "arme": "408328274",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00534192/26",
+        "orden": "408328275",
+        "arme": "408328276",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00534068/26",
+        "orden": "408328277",
+        "arme": "408328278",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00534363/26",
+        "orden": "408328279",
+        "arme": "408328280",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00536083/26",
+        "orden": "408328281",
+        "arme": "408328282",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00537387/26",
+        "orden": "408328283",
+        "arme": "408328284",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00535254/26",
+        "orden": "408328285",
+        "arme": "408328286",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00539115/26",
+        "orden": "408328287",
+        "arme": "408328288",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00539855/26",
+        "orden": "408328289",
+        "arme": "408328290",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00544454/26",
+        "orden": "408328291",
+        "arme": "408328292",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00539067/26",
+        "orden": "408328293",
+        "arme": "408328294",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00545345/26",
+        "orden": "408328295",
+        "arme": "408328296",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00552331/26",
+        "orden": "408328297",
+        "arme": "408328298",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00552340/26",
+        "orden": "408328299",
+        "arme": "408328300",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00557072/26",
+        "orden": "408328301",
+        "arme": "408328302",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00560129/26",
+        "orden": "408328303",
+        "arme": "408328304",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00560239/26",
+        "orden": "408328305",
+        "arme": "408328306",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00564905/26",
+        "orden": "408328307",
+        "arme": "408328308",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00564188/26",
+        "orden": "408328309",
+        "arme": "408328310",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00564178/26",
+        "orden": "408328311",
+        "arme": "408328312",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00563029/26",
+        "orden": "408328313",
+        "arme": "408328314",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00562350/26",
+        "orden": "408328315",
+        "arme": "408328316",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00565922/26",
+        "orden": "408328317",
+        "arme": "408328318",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00563033/26",
+        "orden": "408328319",
+        "arme": "408328320",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00567847/26",
+        "orden": "408328321",
+        "arme": "408328322",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00567654/26",
+        "orden": "408328323",
+        "arme": "408328324",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00569871/26",
+        "orden": "408328325",
+        "arme": "408328326",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00566998/26",
+        "orden": "408328327",
+        "arme": "408328328",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00573812/26",
+        "orden": "408328329",
+        "arme": "408328330",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00572655/26",
+        "orden": "408328331",
+        "arme": "408328332",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00579439/26",
+        "orden": "408328333",
+        "arme": "408328334",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00583731/26",
+        "orden": "408328335",
+        "arme": "408328336",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00580988/26",
+        "orden": "408328337",
+        "arme": "408328338",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00580981/26",
+        "orden": "408328339",
+        "arme": "408328340",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00582217/26",
+        "orden": "408328341",
+        "arme": "408328342",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00582812/26",
+        "orden": "408328343",
+        "arme": "408328344",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00585929/26",
+        "orden": "408328345",
+        "arme": "408328346",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00591032/26",
+        "orden": "408328347",
+        "arme": "408328348",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00594946/26",
+        "orden": "408328349",
+        "arme": "408328350",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00595952/26",
+        "orden": "408328351",
+        "arme": "408328352",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00597233/26",
+        "orden": "408328353",
+        "arme": "408328354",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00597888/26",
+        "orden": "408328355",
+        "arme": "408328356",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00597930/26",
+        "orden": "408328357",
+        "arme": "408328358",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00607361/26",
+        "orden": "408328359",
+        "arme": "408328360",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00606506/26",
+        "orden": "408328361",
+        "arme": "408328362",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00606321/26",
+        "orden": "408328363",
+        "arme": "408328364",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00604986/26",
+        "orden": "408328365",
+        "arme": "408328366",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00609677/26",
+        "orden": "408328367",
+        "arme": "408328368",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00608735/26",
+        "orden": "408328369",
+        "arme": "408328370",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00608660/26",
+        "orden": "408328371",
+        "arme": "408328372",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00612547/26",
+        "orden": "408328373",
+        "arme": "408328374",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00619467/26",
+        "orden": "408328375",
+        "arme": "408328376",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00619115/26",
+        "orden": "408328377",
+        "arme": "408328378",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00622715/26",
+        "orden": "408328379",
+        "arme": "408328380",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00621572/26",
+        "orden": "408328381",
+        "arme": "408328382",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00621824/26",
+        "orden": "408328383",
+        "arme": "408328384",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00627042/26",
+        "orden": "408328385",
+        "arme": "408328386",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00631175/26",
+        "orden": "408328387",
+        "arme": "408328388",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00629083/26",
+        "orden": "408328389",
+        "arme": "408328390",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00631096/26",
+        "orden": "408328391",
+        "arme": "408328392",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00630292/26",
+        "orden": "408328393",
+        "arme": "408328394",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00641267/26",
+        "orden": "408328395",
+        "arme": "408328396",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00642895/26",
+        "orden": "408328397",
+        "arme": "408328398",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00641887/26",
+        "orden": "408328399",
+        "arme": "408328400",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00647509/26",
+        "orden": "408328401",
+        "arme": "408328402",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00647549/26",
+        "orden": "408328403",
+        "arme": "408328404",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S00527619/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S00599038/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-05-30T18:42:02.477594",
+    "fin": "2026-05-30T18:43:21.842553",
+    "total_pendientes": 2,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S00527619/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S00599038/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-05-30T18:44:51.069989",
+    "fin": "2026-05-30T18:45:16.364132",
+    "total_pendientes": 4,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S00527619/26",
+        "error": "ARME no se pudo leer (orden=408326926)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-05-30T18:53:45.604578",
+    "fin": "2026-05-30T18:54:09.237294",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "aviso": "S00462133/26",
+        "orden": "408327409",
+        "arme": "408327411",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-05-30T19:01:54.759634",
+    "fin": "2026-05-30T19:02:19.829666",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "aviso": "S00479282/26",
+        "orden": "408327580",
+        "arme": "408327584",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-05-30T19:07:56.728282",
+    "fin": "2026-05-30T19:21:28.132114",
+    "total_pendientes": 33,
+    "exitosos": [
+      {
+        "aviso": "S00477184/26",
+        "orden": "408327459",
+        "arme": "408327640",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00478535/26",
+        "orden": "408327641",
+        "arme": "408327642",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00482511/26",
+        "orden": "408327645",
+        "arme": "408327646",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S00483092/26",
+        "orden": "408327363",
+        "arme": "408327364",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00483167/26",
+        "orden": "408327374",
+        "arme": "408327375",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00489800/26",
+        "orden": "408328202",
+        "arme": "408328203",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S00488286/26",
+        "orden": "408328206",
+        "arme": "408328207",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S00504485/26",
+        "orden": "408328220",
+        "arme": "408328221",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00507150/26",
+        "orden": "408328222",
+        "arme": "408328223",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00508442/26",
+        "orden": "408326923",
+        "arme": "408328230",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00512447/26",
+        "orden": "408328231",
+        "arme": "408328232",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00511522/26",
+        "orden": "408328241",
+        "arme": "408328242",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S00516384/26",
+        "orden": "408328247",
+        "arme": "408328248",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00515125/26",
+        "orden": "408328249",
+        "arme": "408328250",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S00522198/26",
+        "orden": "408328255",
+        "arme": "408328256",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00525839/26",
+        "orden": "408328265",
+        "arme": "408328266",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S00532044/26",
+        "orden": "408328271",
+        "arme": "408328272",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00534363/26",
+        "orden": "408328279",
+        "arme": "408328280",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00537387/26",
+        "orden": "408328283",
+        "arme": "408328284",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00535254/26",
+        "orden": "408328285",
+        "arme": "408328286",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00539115/26",
+        "orden": "408328287",
+        "arme": "408328288",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00539067/26",
+        "orden": "408328293",
+        "arme": "408328294",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S00564905/26",
+        "orden": "408328307",
+        "arme": "408328308",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S00564188/26",
+        "orden": "408328309",
+        "arme": "408328310",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00562350/26",
+        "orden": "408328315",
+        "arme": "408328316",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00567654/26",
+        "orden": "408328323",
+        "arme": "408328324",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00580988/26",
+        "orden": "408328337",
+        "arme": "408328338",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S00597930/26",
+        "orden": "408328357",
+        "arme": "408328358",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00609677/26",
+        "orden": "408328367",
+        "arme": "408328368",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00612547/26",
+        "orden": "408328373",
+        "arme": "408328374",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00627042/26",
+        "orden": "408328385",
+        "arme": "408328386",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00629083/26",
+        "orden": "408328389",
+        "arme": "408328390",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00630292/26",
+        "orden": "408328393",
+        "arme": "408328394",
+        "posiciones": 2
+      }
+    ],
+    "errores": []
+  }
+]

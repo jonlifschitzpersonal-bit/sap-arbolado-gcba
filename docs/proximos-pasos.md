@@ -46,24 +46,76 @@ Completado el 29/05/2026.
 
 ---
 
-## 6. Testing end-to-end ✅ (IW22) / ⚠️ (IW36)
+## 6. Testing end-to-end ✅
 **Responsable: Jonathan + Cliente**
 
-- [x] **IW22 completo funciona** en avisos frescos: aviso→PLAN→VERI→crear orden→fechas→Oper(claves U/V)→Ampliación→Emplazamiento→VERI/PROG→guardar→Drive. Validado: S00460626 (orden 408327407/ARME 408327408), S00462133 (408327409/408327411).
+- [x] **IW22 + IW36 + Drive completos** en avisos frescos. Última corrida buena: S00617678 → orden **408327425** + ARME **408327426** (con `LIB`). Validado por Guido en SAP.
 - [x] Verificado en Drive: cols C/D/E se actualizan.
-- [ ] **IW36/ARME flaky** — a veces "Complete campos obligatorios": el título queda vacío y Cl.actv.PM (`ILART`) queda en `'?'` porque SAP rechaza `PPU` para el ARME. **Bloqueado: confirmar con Guido qué Cl.actv.PM va en el ARME.**
+- [x] **Cl.actv.PM ARME = PPU** (Guido confirmó). El problema previo era el popup "Tomar texto estándar" mal manejado.
+- [x] **Popup "Tomar texto estándar" = Sí** (Guido). Aplicado en `_manejar_popup_texto_estandar`.
+- [x] **Emplazamiento** `ILOA-EQFNR` + `MM/AAAA` confirmados.
+- [x] **Duración** va en columna "Duración" (`DAUNO[13]`), no en "Trabajo" (`ARBEI[10]`). Aplicado y verificado por Guido.
+- [x] **Liberación ARME** ahora usa menú `Orden > Liberar` (`mbar/menu[0]/menu[9]/menu[1]`) — F8 daba "virtual key not enabled".
 
-### ⏳ Preguntas YA ENVIADAS a Guido (29/05/2026) — esperando respuesta
-> La próxima sesión probablemente arranca con estas respuestas. Al recibirlas, aplicar y tildar.
-- [ ] **Cl.actv.PM del ARME** (PPU es rechazado, queda en `?`) → setear `ILART` del ARME con el valor correcto
-- [ ] **Popup "Tomar texto estándar"**: ¿Sí o No? (hoy "No") → ajustar `_manejar_popup_texto_estandar` si dice Sí
-- [ ] **Emplazamiento**: confirmar campo `ILOA-EQFNR` y formato `MM/AAAA` → ajustar `_completar_emplazamiento` si cambia
-- [ ] **Limpiar** órdenes/ARMEs de prueba en producción [Guido] — ver lista en `docs/sesiones/sesion-05_2026-05-29.md`
-- [ ] **¿Entorno de prueba/QA?** Cada corrida crea orden real [Guido]
+### Pendiente del cliente
+- [ ] **Limpiar** órdenes/ARMEs/avisos de prueba en producción [Guido] — ver listas en sesiones 5, 6, 7 y 8.
+- [ ] **Crear ARME a mano** para 3 avisos cuyas órdenes ARRE existen pero el script no pudo completar [Guido]:
+  - S00449390/26 → orden 408327222
+  - S00471024/26 → orden 408322185
+  - S00527619/26 → orden 408326926
+- [ ] **Mover S00599038/26** de la solapa "puntuales" a la solapa correcta del Drive (es un CDR, no un puntual) [Guido].
+- [ ] **Cosmético**: en orden 408327580 borrar la fila fantasma 0040 (sin clave; viene de V vacía en el Drive) [Guido].
 
-### Después de cerrar IW36
-- [ ] Test con aviso de múltiples posiciones
-- [ ] Test día completo (todos los INIC)
+### Siguientes pruebas
+- [x] **Primeras corridas masivas (29/05)**: 2 lotes de 10. 14 órdenes nuevas.
+- [x] **Corrida masiva completa (30/05)**: 116/118 OK en 4h. 117 órdenes totales del día.
+- [x] **Reparación de 35 órdenes multi-posición** que quedaron incompletas por bug de tildes — todas arregladas con `_completar_ordenes.py`.
+- [ ] Corrida del primer día completo después del scheduler (validación real)
+
+---
+
+## 6b. Comportamiento ante errores ✅
+
+- Si un aviso falla (cualquier excepción en SAP o Drive), el script **lo saltea y sigue con el siguiente**.
+- Al final imprime un **resumen** con cuántos procesó correctamente y la lista de los que fallaron con el motivo.
+- Los avisos fallidos quedan con estado `INIC` en el Drive (no se modifican) → se pueden reintentar.
+- El log completo queda en `arbolado.log`.
+
+## 6c. Negrita en Drive ✅
+
+- Al escribir los resultados, los números de orden (col C) y ARME (col D) se marcan en **negrita** automáticamente para distinguirlos visualmente del resto de la planilla.
+
+## 6d. Reporte PDF por día ✅
+
+- Al final de cada corrida, `main.py` actualiza un **único PDF por día** en `reportes/reporte_YYYY-MM-DD.pdf`.
+- Si en un mismo día se hacen varias corridas, todas se acumulan dentro del mismo PDF (cada una como una sección con su hora de inicio/fin, sus OK y sus errores). Mañana arranca un PDF nuevo.
+- Persistencia en `reportes/historial_YYYY-MM-DD.json` — si el PDF se borra o se rompe, se regenera entero desde el JSON la próxima corrida.
+- Implementado en `report_pdf.py` con `fpdf2`. Para el scheduler diario sirve como informe que se le puede mandar al equipo.
+
+## 6e. Skip list de avisos ✅
+
+- Archivo `skip_avisos.txt` en la raíz del proyecto. Un número de aviso por línea (soporta `#` para comentarios).
+- `main.py` lo lee al inicio y filtra esos avisos antes de procesar.
+- Útil cuando un aviso está en un estado raro en SAP (ej. `INIC` en el Drive pero ya `VERI`/`CANC`/colgado en SAP). Mientras Guido no lo arregle, va al skip.
+- Para sacar un aviso del skip: borrar la línea o comentarla con `#`.
+
+## 6f. Filtro robusto de condición (sin tildes) ✅
+
+- En `drive_client.py`, `ESTADOS_VALIDOS` se compara contra la condición del Drive **normalizada** (sin tildes, lower, espacios colapsados).
+- Esto evita que filas con `"segunda posicion"` sin tilde (como vienen en el Drive) sean silenciosamente ignoradas.
+- Bug detectado en sesión 8; daño colateral: 35 órdenes ARRE habían quedado con menos posiciones de las que correspondía. Reparadas con `_completar_ordenes.py`.
+
+## 6g. Scripts auxiliares de mantenimiento
+
+Todos arrancan con `_` para distinguirse del flujo principal. NO se usan en la corrida diaria del scheduler.
+
+- `_inspect_avisos.py` — read-only: abre IW22 con una lista de avisos y reporta estado + orden vinculada + título.
+- `_inspect_ordenes.py` — intento de listar ARMEs hijos vía IW39 (no anda por permisos del usuario).
+- `_inspect_oper_iw32.py` — dump de la tabla Oper en IW32 (útil para calibrar IDs).
+- `_audit_incompletas.py` — recorre el Drive y reporta órdenes ARRE con filas INIC del mismo aviso que no se cargaron (incompletas).
+- `_reparar_avisos.py` — para avisos con orden ARRE ya creada pero sin ARME: crea solo el ARME y escribe al Drive. CASOS hardcodeados en el script.
+- `_completar_ordenes.py` — para órdenes ARRE incompletas (detectadas con `_audit_incompletas.py`): abre IW32, agrega filas U/V faltantes + Ampliación, guarda. Flags: `--avisos N` para probar con pocos.
+- `_reparar_408327409.py` — reparación puntual única (orden dañada por el bug del contador en sesión 8).
 
 ---
 

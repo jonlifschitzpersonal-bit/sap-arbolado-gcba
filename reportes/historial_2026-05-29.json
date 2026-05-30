@@ -1,0 +1,128 @@
+[
+  {
+    "inicio": "2026-05-29T22:05:03",
+    "fin": "2026-05-29T22:36:12",
+    "total_pendientes": 135,
+    "exitosos": [
+      {
+        "aviso": "S00453589/26",
+        "orden": "408327520",
+        "arme": "408327521",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00455742/26",
+        "orden": "408327527",
+        "arme": "408327529",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00465361/26",
+        "orden": "408327535",
+        "arme": "408327537",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00474182/26",
+        "orden": "408327546",
+        "arme": "408327549",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00471477/26",
+        "orden": "408327556",
+        "arme": "408327560",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00470420/26",
+        "orden": "408327573",
+        "arme": "408327576",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00479282/26",
+        "orden": "408327580",
+        "arme": "408327584",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S00449390/26",
+        "error": "El popup de status del aviso no tiene PLAN ni VERI disponibles. Probablemente el aviso ya fue tocado en una prueba previa o esta en un estado intermedio que el script no maneja."
+      },
+      {
+        "aviso": "S00467539/26",
+        "error": "Popup de status sin PLAN/VERI. Aviso en estado distinto a INIC limpio."
+      },
+      {
+        "aviso": "S00471024/26",
+        "error": "Popup de status sin PLAN/VERI. Aviso en estado distinto a INIC limpio."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-05-29T23:13:03.992320",
+    "fin": "2026-05-29T23:37:12.805144",
+    "total_pendientes": 10,
+    "exitosos": [
+      {
+        "aviso": "S00477184/26",
+        "orden": "408327459",
+        "arme": "408327640",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00478535/26",
+        "orden": "408327641",
+        "arme": "408327642",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00475992/26",
+        "orden": "408327643",
+        "arme": "408327644",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00482511/26",
+        "orden": "408327645",
+        "arme": "408327646",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00482991/26",
+        "orden": "408327647",
+        "arme": "408327648",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00484244/26",
+        "orden": "408327649",
+        "arme": "408327650",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00481690/26",
+        "orden": "408327651",
+        "arme": "408327652",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S00449390/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S00467539/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S00471024/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  }
+]

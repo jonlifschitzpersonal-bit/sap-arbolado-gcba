@@ -19,7 +19,10 @@ Automatización de carga diaria de órdenes en SAP para el área de arbolado del
 6. `docs/transcripcion-videollamada-guido.md` — transcripción de la videollamada de relevamiento con Guido. Fuente de verdad del proceso de negocio: consultar acá ante dudas del flujo. Si algo no está, preguntarle a Guido.
 7. `docs/sesiones/` — bitácora por sesión. **Leer TODOS los archivos de esta carpeta, del más antiguo al más reciente, completos.** Cada uno cuenta qué se hizo, qué se descubrió y en qué estado quedó SAP. No leas solo el último: el contexto se construye con toda la historia. Al cerrar cada sesión, crear/actualizar el archivo de esa sesión.
 8. `docs/ids-sap-calibrados.md` — referencia técnica de los IDs reales de la SAP Scripting API ya calibrados.
-9. **El código fuente**: `main.py`, `drive_client.py`, `sap_client.py` (y los helpers `sap_inspector.py`, `sap_calibrar.py`). Leerlos para saber exactamente qué hace el script hoy, no solo lo que dicen los docs.
+9. **El código fuente del flujo principal**: `main.py`, `drive_client.py`, `sap_client.py`, `report_pdf.py` (PDF diario) y los helpers `sap_inspector.py`, `sap_calibrar.py`. Leerlos para saber exactamente qué hace el script hoy, no solo lo que dicen los docs.
+10. `skip_avisos.txt` — lista de números de aviso que `main.py` saltea en cada corrida (avisos en estado raro en SAP). Uno por línea, soporta comentarios con `#`. Cuando Guido los repare, removerlos.
+11. `reportes/` — PDFs diarios autogenerados (`reporte_YYYY-MM-DD.pdf`) + `historial_YYYY-MM-DD.json` con las corridas del día. Se acumulan corridas del mismo día en el mismo PDF.
+12. **Scripts auxiliares** (prefijo `_`, NO se usan en la corrida diaria): `_inspect_avisos.py`, `_inspect_ordenes.py`, `_inspect_oper_iw32.py` (diagnóstico read-only), `_audit_incompletas.py` (audita Drive), `_reparar_avisos.py` (crea ARME para orden ARRE existente — casos hardcodeados), `_completar_ordenes.py` (agrega posiciones a órdenes incompletas), `_reparar_408327409.py` (reparación puntual sesión 8). Ver `docs/proximos-pasos.md` sección 6g para cuándo usar cada uno.
 
 **Importante:** ejecutar Python con `py` (no `python`, que en la compu del cliente abre la Microsoft Store).
 

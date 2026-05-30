@@ -23,13 +23,16 @@
 - [x] IDs de IW36 (acceso + detalle)
 - [x] Clarificar avisos con múltiples números en col B — Guido los vincula en SAP, siempre llega un número por celda
 
-## Fase 4 — Testing ← EN CURSO
-- [x] **IW22 end-to-end** validado en avisos frescos (S00460626, S00462133): orden + Drive OK
-- [x] Verificar Drive (cols C, D, E actualizadas) ✅
-- [ ] **IW36/ARME**: flaky por Cl.actv.PM rechazada (`PPU`→`'?'`) — bloqueado por duda a Guido
-- [ ] Confirmar con Guido: Cl.actv del ARME, popup "Tomar texto estándar", limpieza de órdenes de prueba, entorno QA
-- [ ] Test con aviso de múltiples posiciones
-- [ ] Test completo con todas las filas INIC del día
+## Fase 4 — Testing ✅
+- [x] **IW22 + IW36 + Drive end-to-end** completos.
+- [x] Drive (cols C, D, E) actualizándose ✅
+- [x] Fix Duración (`DAUNO[13]`), popup texto estándar = Sí, liberación ARME por menú.
+- [x] Respuestas de Guido aplicadas (Cl.actv.PM=PPU, Gpo.plan=ARC, Resp.pto.tr=AR-MA-14, emplazamiento OK, NO hay QA).
+- [x] **Primeras corridas masivas (29/05, sesión 7)**: 2 lotes de 10.
+- [x] **Corrida masiva completa (30/05, sesión 8)**: 116/118 OK en 4h. 117 órdenes totales del día.
+- [x] **Fix bug filtro sin tildes** (sesión 8) + reparación automática de 35 órdenes que habían quedado incompletas.
+- [x] Test con aviso de múltiples posiciones (muchos en la corrida masiva).
+- [x] Reporte PDF por día + skip list + scripts auxiliares de mantenimiento.
 
 ## Fase 5 — Puesta en producción
 - [ ] Configurar scheduler (Windows Task Scheduler) para 8:30 AM diarios

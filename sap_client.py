@@ -479,7 +479,8 @@ TABLA_OPER = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1107"
               "/tabsTS_1100/tabpVGUE/ssubSUB_AUFTRAG:SAPLCOVG:3010/tblSAPLCOVGTCTRL_3010")
 # Columnas: KTSCH = clave modelo (clave U/V), ARBEI = duración
 COL_CLAVE = "ctxtAFVGD-KTSCH[5,{fila}]"
-COL_DURACION = "txtAFVGD-ARBEI[10,{fila}]"
+# Duración (Guido 29/05): va en columna "Duración" = DAUNO[13], NO en "Trabajo" = ARBEI[10]
+COL_DURACION = "txtAFVGD-DAUNO[13,{fila}]"
 
 # El nodo ssubSUB_LEVEL cambia de número según la pestaña activa (1100 Datos cab., 1107 Oper.).
 # Para seleccionar pestañas hay que probar ambos niveles.
@@ -598,7 +599,7 @@ def _manejar_popup_texto_estandar(session, max_popups: int = 6) -> None:
     Maneja el/los popup(s) 'Tomar texto estándar' que SAP abre al validar una clave
     modelo (KTSCH). El popup tiene botones: btnSPOP-OPTION1='Sí' (reemplazar texto),
     btnSPOP-OPTION2='No' (insertar en txt.expl.), btnSPOP-OPTION_CAN='Cancelar'.
-    Se elige 'No' para NO pisar el texto del título — CONFIRMAR con Guido.
+    Guido (29/05): va "Sí" (reemplazar con el texto estándar de la clave).
     """
     for i in range(max_popups):
         try:
@@ -609,7 +610,7 @@ def _manejar_popup_texto_estandar(session, max_popups: int = 6) -> None:
         if "texto est" not in titulo:
             return  # no es el popup esperado; lo maneja otro handler
         try:
-            wnd1.findById("usr/btnSPOP-OPTION2").Press()   # "No"
+            wnd1.findById("usr/btnSPOP-OPTION1").Press()   # "Sí"
         except Exception:
             try:
                 wnd1.sendVKey(VKEY_ENTER)
@@ -637,14 +638,11 @@ def _procesar_ampliacion_emplazamiento(session, aviso: Aviso, periodo: str) -> N
         _ir_a_pestana_oper(session)          # asegurar que estamos en Oper. antes de seleccionar
         _seleccionar_fila_oper(session, idx)
         _abrir_ampliacion(session)
-        if idx == 0:
-            _dump_arbol(session, "_ampliacion_dump.txt")  # calibrar pantalla Ampliación
         _completar_ampliacion(session, pos.especie, pos.altura)
         _volver(session)   # F3 desde Ampliación vuelve a la pestaña Oper.
 
     # Emplazamiento: navegar a la pestaña Emplaz. de la orden (una sola vez)
     _abrir_emplazamiento(session)
-    _dump_arbol(session, "_emplazamiento_dump.txt")  # calibrar campo MM/AAAA
     _completar_emplazamiento(session, periodo)
     # NO usar F3 acá (saca de la orden): volver a Datos cab. seleccionando la pestaña
     _seleccionar_tab(session, "tabpIHKZ")
@@ -825,12 +823,13 @@ def procesar_iw36(numero_orden: str, titulo_con_ppu: str) -> str:
     _fijar_status_orden(session, "INIC")
     _fijar_status_orden(session, "EJEC")
 
-    # Liberar (banderita = F8)
+    # Liberar via menú Orden > Liberar (F8 da "virtual key not enabled" en esta pantalla)
     try:
-        session.findById("wnd[0]").sendVKey(VKEY_RELEASE)
-        _pausa(PAUSA)
+        session.findById("wnd[0]/mbar/menu[0]/menu[9]/menu[1]").Select()
+        _pausa(PAUSA_L)
+        logger.info("ARME: liberación disparada por menú Orden > Liberar")
     except Exception as e:
-        logger.warning(f"No se pudo liberar (F8) el ARME: {e}")
+        logger.warning(f"No se pudo liberar el ARME via menú: {e}")
     # Confirmar popup si aparece
     try:
         session.findById("wnd[1]").sendVKey(VKEY_ENTER)
@@ -847,38 +846,3 @@ def procesar_iw36(numero_orden: str, titulo_con_ppu: str) -> str:
     numero_arme = _extraer_numero_orden(barra)
     logger.info(f"IW36: ARME creado = {numero_arme}")
     return numero_arme
-
-
-def _fijar_status_arme(session, codigo_status: str) -> None:
-    """Fija un estado de usuario en la pantalla de la orden/ARME."""
-    try:
-        # El botón de status en la orden está en la cabecera
-        btn = session.findById("wnd[0]/usr/subSCREEN_1000:SAPLCOIH:1010/subSCREEN_1100:SAPLCOIH:1105/btnSTATUS_I")
-        btn.Press()
-    except Exception:
-        try:
-            btn = session.findById("wnd[0]/usr/subSCREEN_1000:SAPLCOIH:1010/subSCREEN_1100:SAPLCOIH:1100/btnSTATUS_I")
-            btn.Press()
-        except Exception as e:
-            logger.warning(f"No se encontró botón de status en orden: {e}")
-            return
-    _pausa(PAUSA_L)
-
-    try:
-        tabla = session.findById("wnd[1]/usr/cntlSTATUS_CONTAINER/shellcont/shell")
-        filas = tabla.RowCount
-        for i in range(filas):
-            val = tabla.GetCellValue(i, "STATUS")
-            if val.strip().upper() == codigo_status.upper():
-                tabla.SelectedRows = str(i)
-                tabla.DoubleClickCurrentCell()
-                _pausa(PAUSA)
-                break
-    except Exception as e:
-        logger.error(f"Error en popup de status ARME: {e}")
-        _listar_popup(session)
-    try:
-        session.findById("wnd[1]").sendVKey(VKEY_ENTER)
-    except Exception:
-        pass
-    _pausa(PAUSA)

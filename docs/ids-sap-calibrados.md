@@ -59,7 +59,8 @@ Base pestaña Datos cab.: `wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAP
 | Nº operación | `txtAFVGD-VORNR[0,fila]` | auto (0010, 0020...) |
 | **Clave modelo** | `ctxtAFVGD-KTSCH[5,fila]` | clave U/V (ej: AR-PP01) |
 | Texto | `txtAFVGD-LTXA1[7,fila]` | autocompleta con la clave |
-| **Duración/Trabajo** | `txtAFVGD-ARBEI[10,fila]` | `1` |
+| Trabajo | `txtAFVGD-ARBEI[10,fila]` | NO usar (Guido 29/05) |
+| **Duración** | `txtAFVGD-DAUNO[13,fila]` | `1` ← acá va el `1` (Guido sesión 6) |
 
 **PENDIENTE confirmar:** la fila 0 (operación 0010) viene precargada con el texto del título. Hay que ver en la corrida real si se usa esa fila para la primera clave U o si se empieza en una fila nueva.
 
@@ -198,15 +199,14 @@ Base HEADER = `.../ssubSUB_LEVEL:SAPLCOIH:1100/tabsTS_1100/tabpIHKZ/ssubSUB_AUFT
 | Responsable pto.trab. | `{HEADER}/ctxtCAUFVD-VAPLZ` | `AR-MA-14` |
 | Status (INIC/EJEC) | `btnBUTTON_STATUS` → pantalla Modificar status | reusa `_fijar_status_orden` |
 
-Luego: liberar (F8 / banderita) + guardar. Nº de ARME en la barra de estado.
+Luego: liberar (menú Orden > Liberar) + guardar. Nº de ARME en la barra de estado.
 
----
+### Liberación del ARME — CALIBRADO sesión 6 (29/05/2026)
 
-## PENDIENTE (próxima sesión)
-- **Validación end-to-end limpia**: IW22 corrió completo (orden 408327222) pero el aviso de prueba quedó
-  "usado" (vinculado a esa orden) → re-correr IW22 es flaky. Se necesita un **aviso INIC fresco** (y que
-  Guido limpie/desvincule la orden 408327222 y los ARME de prueba).
-- **Confirmar con Guido**: opción del popup "Tomar texto estándar" (Sí/No); que EQFNR sea el campo correcto del
-  período y su formato (MM/AAAA).
-- Probar IW36 con guardado real (crea un ARME en producción) — pendiente de OK para no ensuciar más.
-- Liberar ARME (F8): verificar que la banderita sea F8 o un botón de toolbar.
+`F8` (`VKEY_RELEASE`) da **"virtual key not enabled"** en la pantalla del ARME. La opción correcta es
+el **menú Orden > Liberar**:
+```
+wnd[0]/mbar/menu[0]/menu[9]/menu[1]
+```
+Se acciona con `.Select()`. Después de liberar y guardar, el Stat.sist del ARME pasa a `LIB. KKMP PREC`.
+Verificado en orden 408327425 / ARME 408327426 (sesión 6).

@@ -2,6 +2,35 @@
 
 ## Historial de sesiones
 
+### Sesión 8 — 30/05/2026
+**Corrida masiva 118 avisos + bug filtro tildes + reparación de 35 órdenes incompletas**
+- **Corrida masiva**: 116/118 OK (4h 02min, ~3:30 min/aviso). Los 2 fallidos = mismo caso de "aviso ya tiene orden ARRE creada" (al skip).
+- **Bug crítico descubierto**: `ESTADOS_VALIDOS` tenía `"segunda posición"`/`"tercera posición"` con tilde pero el Drive las tiene sin tilde. Las filas multi-posición se descartaban silenciosamente. Fix con `_normalizar()` (quita tildes + lower + colapsa espacios).
+- **Daño colateral**: 35 órdenes ARRE quedaron con menos posiciones de las que el aviso tenía (porque el "aceptado" sí se cargaba pero la "segunda/tercera posicion" se descartaba). Auditadas con `_audit_incompletas.py`.
+- **Script `_completar_ordenes.py`** (separado del flujo principal): abre cada orden en IW32, agrega las filas U/V faltantes + Ampliación, guarda. Bug del contador (timing en IW32) detectado y arreglado tras dañar 408327409 en la primera prueba. Esa orden se reparó después con `_reparar_408327409.py`. Las 33 restantes completadas OK en 13 min.
+- **Reparación de avisos con orden previa**: 3 avisos del skip tenían orden ARRE pero sin ARME. `_reparar_avisos.py` los proceso. Solo 1 de 3 (S00467539→408312817+408327362) anduvo; los otros 2 SAP no permite guardar el ARME por algún campo obligatorio.
+- **Total del día**: 117 órdenes ARRE+ARME cargadas en producción, 35 órdenes multi-posición completadas, 4 avisos al skip para Guido.
+- Popup "Un script está intentando acceder a SAP GUI" desactivado en SAP > Opciones > Accesibilidad e Scripting > Scripting.
+
+### Sesión 7 — 29/05/2026
+**Primeras corridas masivas (2 × 10) + reporte PDF diario + skip list**
+- **Limpieza**: removidos `_dump_arbol` de Ampliación/Emplazamiento y función muerta `_fijar_status_arme` en `sap_client.py`.
+- **Nuevo flag `--limit N`** en `main.py` para lotes acotados.
+- **Reporte PDF por día** (`report_pdf.py` con `fpdf2`): genera/actualiza `reportes/reporte_YYYY-MM-DD.pdf`. Cada corrida del mismo día se agrega como sección al mismo PDF. Persistencia en `reportes/historial_YYYY-MM-DD.json` para poder regenerar.
+- **Skip list** (`skip_avisos.txt`): archivo persistente con avisos a saltear (uno por línea, soporta `#` para comentarios). `main.py` lo lee al inicio.
+- **Corrida #1 (lote 10)** — 22:05–22:36: 7 OK / 3 error. Órdenes: 408327520/527/535/546/556/573/580 con sus ARMEs.
+- **Corrida #2 (lote 10)** — 23:13–23:37: 7 OK / 3 error (los mismos 3 — confirmó el problema). Órdenes: 408327459/641/643/645/647/649/651 con sus ARMEs.
+- Los 3 fallidos (S00449390, S00467539, S00471024) van a `skip_avisos.txt` hasta que Guido los repare en SAP.
+- **Pregunta abierta para Guido**: la transcripción dice que los avisos siempre vienen INIC, pero estos 3 están en otro estado en SAP. ¿Es desincronización Drive↔SAP? ¿Querés que el script los maneje (skip / forzar)?
+- Estado actual del Drive: **121 avisos INIC restantes** (128 menos 7 cargados en corrida #2 y descontando los 3 del skip; corrida #1 ya estaba descontada).
+
+### Sesión 6 — 29/05/2026
+**Flujo end-to-end 100% completo + liberación del ARME calibrada**
+- Aplicadas respuestas de Guido: Duración va en `DAUNO[13]` (no Trabajo `ARBEI[10]`); popup "Tomar texto estándar" = **Sí** (`btnSPOP-OPTION1`); valores del ARME (PPU/ARC/AR-MA-14) confirmados; emplazamiento `ILOA-EQFNR`+`MM/AAAA` OK; **sin entorno QA** (todo en producción).
+- **Liberación del ARME calibrada:** F8 daba "virtual key not enabled". Encontrado el menú `mbar/menu[0]/menu[9]/menu[1]` (Orden > Liberar). `procesar_iw36` ahora usa el menú.
+- 3 corridas end-to-end exitosas: 408327421/408327422 (S00613650), 408327423/408327424 (S00615569), **408327425/408327426 (S00617678) → ARME con `LIB` confirmado por Guido**.
+- Estado: **listo para scheduler**. Ver `docs/sesiones/sesion-06_2026-05-29.md`.
+
 ### Sesión 5 — 29/05/2026
 **IW22 completo de punta a punta + IW36 calibrado**
 - **Hito:** IW22 corrió COMPLETO sin cortarse (orden `408327222`): aviso→estados→orden→fechas→Oper(claves U/V)→Ampliación→Emplazamiento→VERI/PROG→guardar.
@@ -95,9 +124,17 @@
 | `sap_client.py` | ✅ Reescrito con SAP Scripting API |
 | IDs SAP — pantalla principal IW22 | ✅ Mapeados |
 | IDs SAP — orden (Oper, Ampliación, Emplaz, estados, nº orden) | ✅ Calibrados completos (Emplaz=ILOA-EQFNR; estados=pantalla Modificar status con radios) |
-| IDs SAP — IW36 | ✅ Calibrados (acceso + detalle; reusa estructura de orden) |
-| Testing con aviso real | ✅ IW22 corrió completo (orden 408327222); IW36 listo, falta correr con guardado |
+| IDs SAP — IW36 | ✅ Calibrados (acceso + detalle + liberación por menú Orden>Liberar) |
+| Testing con aviso real | ✅ End-to-end completo: orden 408327425 + ARME 408327426 con `LIB` |
+| Primeras corridas masivas (lotes de 10) | ✅ 2 lotes corridos (14 OK reales, 3 problemáticos al skip) |
+| Corrida masiva completa (118 avisos) | ✅ 116/118 OK en 4h (sesión 8) |
+| Reporte PDF por día (acumula corridas del mismo día) | ✅ `reportes/reporte_YYYY-MM-DD.pdf` |
+| Skip list para avisos con problemas conocidos | ✅ `skip_avisos.txt` |
+| Fix bug filtro sin tildes en `drive_client.py` | ✅ `_normalizar()` aplicado |
+| Reparación de 35 órdenes multi-posición incompletas | ✅ `_completar_ordenes.py` (33/33 OK + 2 reparadas a parte) |
 | Clarificar avisos con múltiples números en col B | ✅ Resuelto — Guido los vincula en SAP, siempre llega un número por celda |
+| Negrita en cols C y D del Drive (números de orden/ARME) | ✅ Implementado |
+| Error handling: saltear aviso con error y continuar, reportar al final | ✅ Implementado |
 | Scheduler 8:30 AM | ⏳ Pendiente |
 | Validación en producción | ⏳ Pendiente |
 
@@ -111,10 +148,15 @@
 | Avisos con múltiples números en col B | Guido | ✅ Resuelto |
 | IW22 completo end-to-end (aviso→orden→Oper→Ampl→Emplaz→estados→guardar→Drive) | Jonathan | ✅ Funciona en avisos frescos |
 | Calibrar campo MM/AAAA en pestaña Emplaz. (= `ILOA-EQFNR`) | Jonathan | ✅ Calibrado |
-| Calibrar IW36 acceso + detalle | Jonathan | ✅ Calibrado (ARME se creó OK en 2 corridas) |
-| IW36/ARME flaky: "Complete campos obligatorios" (Cl.actv.PM `PPU` → `'?'`) | Guido | ⏳ Pregunta enviada 29/05 — esperando |
-| Confirmar popup "Tomar texto estándar" (Sí/No) y formato MM/AAAA | Guido | ⏳ Pregunta enviada 29/05 — esperando |
-| Limpiar órdenes/ARMEs de prueba en producción (ver sesión 5) | Guido | ⏳ Pedido enviado 29/05 — esperando |
-| Definir entorno de prueba/QA (cada corrida crea orden real) | Guido | ⏳ Pregunta enviada 29/05 — esperando |
+| Calibrar IW36 acceso + detalle | Jonathan | ✅ Calibrado |
+| Duración va en `DAUNO[13]` (no Trabajo `ARBEI[10]`) | Jonathan | ✅ Aplicado y verificado por Guido (orden 408327421) |
+| Popup "Tomar texto estándar" = Sí | Jonathan | ✅ Aplicado |
+| Cl.actv.PM ARME / Gpo.plan / Resp.pto.tr (PPU/ARC/AR-MA-14) | Guido | ✅ Confirmados |
+| Liberación ARME (banderita) — F8 no anda, usar menú Orden>Liberar | Jonathan | ✅ Calibrado (ARME 408327426 con `LIB`) |
+| Limpiar órdenes/ARMEs de prueba en producción | Guido | ⏳ Pendiente — ver lista en sesiones 5, 6, 7 y 8 |
+| Entorno de prueba/QA | Guido | ✅ Respondido: NO hay, todo en producción |
+| Revisar avisos en skip — crear ARME a mano (S00449390→408327222, S00471024→408322185, S00527619→408326926) | Guido | ⏳ Sesión 8 |
+| Mover S00599038/26 a la solapa CDR del Drive (no es puntual) | Guido | ⏳ Sesión 8 |
+| Borrar fila fantasma 0040 de orden 408327580 (V vacía en Drive) | Guido | ⏳ Sesión 8 (cosmético) |
 | Configurar scheduler 8:30 AM | Jonathan | ⏳ Pendiente |
 | Validación final en producción | Jonathan + Cliente | ⏳ Pendiente |

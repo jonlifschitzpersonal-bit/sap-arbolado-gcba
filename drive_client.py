@@ -4,6 +4,7 @@ Lee la planilla de Drive, filtra filas a procesar y escribe resultados.
 
 import os
 import logging
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Optional
 import gspread
@@ -24,7 +25,18 @@ COL_R = 17  # Altura
 COL_U = 20  # Clave operación poda
 COL_V = 21  # Clave retiro de poda
 
-ESTADOS_VALIDOS = {"aceptado", "segunda posición", "tercera posición"}
+ESTADOS_VALIDOS = {"aceptado", "segunda posicion", "tercera posicion"}
+
+
+def _normalizar(texto: str) -> str:
+    """Quita tildes, pasa a minúsculas y colapsa espacios — para comparar contra
+    los valores 'oficiales' del filtro sin que tildes/mayúsculas/espacios molesten."""
+    if not texto:
+        return ""
+    # Quitar tildes/diacríticos
+    nfkd = unicodedata.normalize("NFKD", texto)
+    sin_tildes = "".join(c for c in nfkd if not unicodedata.combining(c))
+    return " ".join(sin_tildes.lower().split())
 
 
 @dataclass
@@ -80,14 +92,15 @@ def leer_avisos_pendientes(dry_run: bool = False) -> list[Aviso]:
 
         aviso_num = get_col(COL_B)
         estado = get_col(COL_E)
-        condicion = get_col(COL_O).lower()
+        condicion_raw = get_col(COL_O)
+        condicion = _normalizar(condicion_raw)
 
         if not aviso_num:
             continue
         if estado != "INIC":
             continue
         if condicion not in ESTADOS_VALIDOS:
-            logger.debug(f"Fila {row_index}: aviso {aviso_num} omitido (condición '{condicion}')")
+            logger.debug(f"Fila {row_index}: aviso {aviso_num} omitido (condición '{condicion_raw}')")
             continue
 
         posicion = Posicion(
@@ -134,14 +147,21 @@ def escribir_resultados(
         sheet = _get_sheet()
 
     updates = []
+    bold_ranges = []
     for p in posiciones:
-        # gspread batch_update usa notación A1
         row = p.row_index
         updates.append({"range": f"C{row}", "values": [[numero_orden]]})
         updates.append({"range": f"D{row}", "values": [[numero_arme]]})
         updates.append({"range": f"E{row}", "values": [["PROG"]]})
+        bold_ranges.append(f"C{row}:D{row}")
 
     sheet.batch_update(updates)
+
+    # Aplicar negrita en cols C y D para que los números destaquen
+    fmt_bold = {"textFormat": {"bold": True}}
+    for rng in bold_ranges:
+        sheet.format(rng, fmt_bold)
+
     logger.info(f"Drive actualizado: orden={numero_orden} ARME={numero_arme} en {len(posiciones)} fila/s")
 
 

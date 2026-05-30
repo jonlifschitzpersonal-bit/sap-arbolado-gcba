@@ -1,0 +1,22 @@
+# Avisos que el script debe saltear en cada corrida (uno por línea).
+# Las líneas vacías y las que empiezan con # se ignoran.
+# Útil cuando un aviso está en estado raro en SAP y el flujo no lo puede procesar
+# (ej.: aviso ya cancelado / con orden colgada de pruebas previas).
+# Si Guido los repara en SAP, removerlos de acá para que vuelvan al lote.
+
+# S00467539/26 → reparado el 30/05 (orden 408312817 + ARME 408327362). Removido del skip.
+# Los 2 siguientes quedaron para revisión manual de Guido — la orden ARRE existe pero al
+# crear el ARME por script SAP devuelve "Complete todos los campos obligatorios" o no
+# persiste el guardado. Hay que crear el ARME a mano en SAP y cargar los números al Drive.
+S00449390/26
+S00471024/26
+
+# S00527619/26 (30/05) — orden ARRE 408326926 ya existe, falta ARME.
+#   Intento de reparación automática falló (mismo síntoma que las otras 2: ARME no
+#   se guarda). Queda para Guido: crear ARME a mano sobre 408326926.
+S00527619/26
+
+# S00599038/26 (30/05) — NO es un puntual: el título termina en CDR (Cortes de Raíz).
+#   Está en la solapa "puntuales" del Drive por error. Avisar a Guido para que lo
+#   mueva a la solapa correcta o lo elimine de puntuales.
+S00599038/26
