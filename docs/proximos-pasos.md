@@ -99,6 +99,21 @@ Completado el 29/05/2026.
 - Útil cuando un aviso está en un estado raro en SAP (ej. `INIC` en el Drive pero ya `VERI`/`CANC`/colgado en SAP). Mientras Guido no lo arregle, va al skip.
 - Para sacar un aviso del skip: borrar la línea o comentarla con `#`.
 
+## 6f-ter. Reset defensivo de SAP entre avisos ✅
+
+- **Problema histórico** (sesión 10 + primera corrida de sesión 11): cuando un aviso fallaba a mitad de flujo dejaba SAP en estado residual (sub-pantallas incompletas, popups colgados, status sin commitear). El siguiente aviso fallaba en cascada con mensajes raros tipo `'Antes de crear la orden debe guardar el aviso'` aunque el aviso en sí estuviera perfecto.
+- **Defensa implementada** en `sap_client.py`: nuevo helper `_reset_a_menu_principal(session)` que manda `/n` + descarta popup `'Datos no grabados'`. Se invoca al inicio de `procesar_iw22`, antes de abrir IW22. Así **cada aviso arranca desde el menú principal limpio**, sin importar en qué estado quedó SAP por el aviso anterior.
+- Costo: ~1 segundo por aviso. Beneficio: elimina toda la clase de bugs "aviso N falla por culpa de aviso N-1". Crítico para corridas masivas vía scheduler.
+- Defensa secundaria que sigue activa: logging permanente de `sbar`/`wnd[1]` alrededor del click en `btnXICON_ORDER`. Si algo se cuela, el log muestra el mensaje real de SAP en lugar de la cascada de "control not found".
+
+## 6f-bis. Auto-rellenado de claves U/V vacías ✅
+
+- Si una fila del Drive llega con cols U (`clave_poda`) o V (`clave_retiro`) vacías, `drive_client.py` las completa **en memoria** según la regla confirmada por Guido (03/06/2026):
+  - U siempre = `AR-PP01`.
+  - V según condición: `aceptado` → `AR-RP01`, `segunda posicion` → `AR-RP02`, `tercera posicion` → `AR-RP03`, `denegado/otras` → `AR-RP01`.
+- NO se modifica el Drive — solo se rellena el valor que se usa para cargar en SAP. Cada auto-rellenado se loguea con `[INFO]` para trazabilidad.
+- Implementado con `DEFAULT_U` y `DEFAULT_V_POR_CONDICION` en `drive_client.py`.
+
 ## 6f. Filtro robusto de condición (sin tildes) ✅
 
 - En `drive_client.py`, `ESTADOS_VALIDOS` se compara contra la condición del Drive **normalizada** (sin tildes, lower, espacios colapsados).
@@ -116,6 +131,21 @@ Todos arrancan con `_` para distinguirse del flujo principal. NO se usan en la c
 - `_reparar_avisos.py` — para avisos con orden ARRE ya creada pero sin ARME: crea solo el ARME y escribe al Drive. CASOS hardcodeados en el script.
 - `_completar_ordenes.py` — para órdenes ARRE incompletas (detectadas con `_audit_incompletas.py`): abre IW32, agrega filas U/V faltantes + Ampliación, guarda. Flags: `--avisos N` para probar con pocos.
 - `_reparar_408327409.py` — reparación puntual única (orden dañada por el bug del contador en sesión 8).
+- `_cancelar_denegados.py` — cancela avisos con col O=denegado/cancelado en SAP (texto largo + INIC→PLAN→CANC) y marca col E=CANC en Drive. Flags: `--dry-run`, `--limit N`, `--aviso X`.
+
+---
+
+## 6h. Cancelación de avisos denegados ✅
+
+- `_cancelar_denegados.py` gestiona las filas que `main.py` ignora (col O = "denegado…" o "cancelado…").
+- **Calibrado y corrido en producción (sesión 9)**: 33/33 avisos cancelados sin errores.
+- Flujo: IW22 → botón texto largo → escribir "el ejemplar no requiere intervención" → INIC→PLAN→CANC → grabar → Drive col E = CANC.
+- **Trampa**: SAP abre el texto largo en editor Word por defecto. El script alterna automáticamente al editor de líneas vía `Pasar a > Cambiar editor` cada vez (el cambio no es persistente).
+- **Uso**:
+  - `py _cancelar_denegados.py --dry-run` para ver qué procesaría.
+  - `py _cancelar_denegados.py --aviso S00XXXXX/26` para uno.
+  - `py _cancelar_denegados.py` para todos los pendientes.
+- Se corre **manualmente** (no forma parte del scheduler diario): el ritmo de denegados es bajo y conviene revisarlos antes de cancelarlos.
 
 ---
 

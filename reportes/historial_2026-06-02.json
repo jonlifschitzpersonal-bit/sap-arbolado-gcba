@@ -1,0 +1,88 @@
+[
+  {
+    "inicio": "2026-06-02T13:06:42.968649",
+    "fin": "2026-06-02T13:09:41.023898",
+    "total_pendientes": 3,
+    "exitosos": [
+      {
+        "aviso": "S00658277/26",
+        "orden": "",
+        "arme": "",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00661104/26",
+        "orden": "",
+        "arme": "",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00658224/26",
+        "orden": "",
+        "arme": "",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-06-02T13:19:49.119199",
+    "fin": "2026-06-02T13:22:54.207496",
+    "total_pendientes": 3,
+    "exitosos": [
+      {
+        "aviso": "S00658277/26",
+        "orden": "",
+        "arme": "",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00661104/26",
+        "orden": "",
+        "arme": "",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00658224/26",
+        "orden": "",
+        "arme": "",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-06-02T13:25:35.908423",
+    "fin": "2026-06-02T13:28:12.986364",
+    "total_pendientes": 3,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S00658277/26",
+        "error": "orden no creada en SAP (valor='')"
+      },
+      {
+        "aviso": "S00661104/26",
+        "error": "orden no creada en SAP (valor='')"
+      },
+      {
+        "aviso": "S00658224/26",
+        "error": "orden no creada en SAP (valor='')"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-02T18:02:46.523922",
+    "fin": "2026-06-02T18:03:01.779903",
+    "total_pendientes": 0,
+    "exitosos": [],
+    "errores": []
+  },
+  {
+    "inicio": "2026-06-02T18:07:07.381577",
+    "fin": "2026-06-02T18:07:23.205124",
+    "total_pendientes": 0,
+    "exitosos": [],
+    "errores": []
+  }
+]

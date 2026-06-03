@@ -13,6 +13,38 @@
 | Botón status usuario | `wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/btnANWENDERSTATUS` |
 | **Ícono crear orden** | `wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/btnXICON_ORDER` |
 | Guardar (menú Aviso PM > Grabar) | `wnd[0]/mbar/menu[0]/menu[7]` |
+| **Botón "Texto largo del aviso" (LTMELD)** | `wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/subNOTIF_TYPE:SAPLIQS0:1051/btnQMICON-LTMELD` |
+
+### Editor de texto largo del aviso (transacción interna SAPLSTXX)
+
+Calibrado sesión 9 (01/06/2026) para `_cancelar_denegados.py`.
+
+⚠️ **Crítico:** SAP abre este editor en modo **Word por defecto**, que la SAP Scripting
+API NO puede manipular. Hay que alternar al editor clásico de líneas cada vez que se
+entra, vía menú **`wnd[0]/mbar/menu[2]/menu[2]`** (Pasar a > Cambiar editor). El cambio
+no es persistente entre aperturas distintas del editor.
+
+| Elemento | ID |
+|---|---|
+| Tabla del editor de líneas | `wnd[0]/usr/tblSAPLSTXXEDITAREA` |
+| Columna texto (fila N, base 0) | `tblSAPLSTXXEDITAREA/txtRSTXT-TXLINE[2,N]` |
+| Menú "Pasar a > Cambiar editor" | `wnd[0]/mbar/menu[2]/menu[2]` |
+| Volver al aviso | F3 (`sendVKey 3`) |
+
+Para escribir: buscar la primera fila con `txtRSTXT-TXLINE[2,N].Text == ""` y asignar
+ahí el texto. Cualquier escritura previa del CRM ocupa filas iniciales.
+
+### Estados de cancelación del aviso (popup btnANWENDERSTATUS)
+
+| Estado | Fila en popup |
+|---|---|
+| INIC | 0 |
+| PLAN | 1 |
+| (otro) | 2 |
+| **CANC** | **3** |
+| VERI | (variable, ver `_fijar_status`) |
+
+`_cancelar_denegados.py` usa `_fijar_status(session, "PLAN")` y luego `_fijar_status(session, "CANC")`.
 
 **Flujo de estados del aviso antes de crear orden:** INIC → PLAN → VERI (avanzar con doble clic en el popup de status). Recién en VERI se habilita el ícono de crear orden.
 

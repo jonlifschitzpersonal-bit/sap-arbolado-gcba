@@ -20,3 +20,8 @@ S00527619/26
 #   Está en la solapa "puntuales" del Drive por error. Avisar a Guido para que lo
 #   mueva a la solapa correcta o lo elimine de puntuales.
 S00599038/26
+
+# Los 3 avisos del 02/06 (S00658277, S00661104, S00658224) fueron sacados del
+# skip para reintentar con SAP limpio y el parche defensivo activo en main.py.
+# Si vuelven a fallar sistemáticamente con Drive intacto, queda como dato útil
+# para depurar la causa real (no es SUACI ni MEAB — confirmado).

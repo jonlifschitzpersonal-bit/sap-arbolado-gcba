@@ -27,6 +27,15 @@ COL_V = 21  # Clave retiro de poda
 
 ESTADOS_VALIDOS = {"aceptado", "segunda posicion", "tercera posicion"}
 
+# Regla confirmada por Guido (03/06/2026): si U/V vienen vacíos en el Drive,
+# rellenar según condición. U siempre AR-PP01; V según posición.
+DEFAULT_U = "AR-PP01"
+DEFAULT_V_POR_CONDICION = {
+    "aceptado": "AR-RP01",
+    "segunda posicion": "AR-RP02",
+    "tercera posicion": "AR-RP03",
+}
+
 
 def _normalizar(texto: str) -> str:
     """Quita tildes, pasa a minúsculas y colapsa espacios — para comparar contra
@@ -103,13 +112,23 @@ def leer_avisos_pendientes(dry_run: bool = False) -> list[Aviso]:
             logger.debug(f"Fila {row_index}: aviso {aviso_num} omitido (condición '{condicion_raw}')")
             continue
 
+        clave_poda = get_col(COL_U)
+        clave_retiro = get_col(COL_V)
+        if not clave_poda:
+            clave_poda = DEFAULT_U
+            logger.info(f"Fila {row_index} ({aviso_num}): U vacia -> auto-rellenada con {DEFAULT_U}")
+        if not clave_retiro:
+            default_v = DEFAULT_V_POR_CONDICION.get(condicion, "AR-RP01")
+            clave_retiro = default_v
+            logger.info(f"Fila {row_index} ({aviso_num}): V vacia -> auto-rellenada con {default_v} (condicion='{condicion}')")
+
         posicion = Posicion(
             row_index=row_index,
             aviso=aviso_num,
             especie=get_col(COL_Q),
             altura=get_col(COL_R),
-            clave_poda=get_col(COL_U),
-            clave_retiro=get_col(COL_V),
+            clave_poda=clave_poda,
+            clave_retiro=clave_retiro,
             condicion=get_col(COL_O),
             estado=estado,
         )

@@ -67,6 +67,25 @@ def _ir_a_transaccion(session, tcode: str) -> None:
     _descartar_popup_cambios(session)
 
 
+def _reset_a_menu_principal(session) -> None:
+    """Manda /n para volver al menú principal y descarta el popup 'Datos no
+    grabados' si aparece. Es defensa contra estado residual que pueda haber
+    dejado un aviso anterior fallido a mitad de flujo (ej. sub-pantallas
+    incompletas que hacen que el siguiente intento falle con mensajes raros).
+
+    Ver sesión 11 (03/06/2026): la primera corrida del día falló porque SAP
+    quedaba con residuo de pruebas; al reintentar con SAP limpio anduvo. Para
+    que el scheduler diario no dependa de la suerte, aislamos cada aviso.
+    """
+    try:
+        session.findById("wnd[0]/tbar[0]/okcd").Text = "/n"
+        session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+        _pausa(PAUSA)
+        _descartar_popup_cambios(session)
+    except Exception as e:
+        logger.warning(f"Reset a menú principal falló (sigo igual): {e}")
+
+
 def _descartar_popup_cambios(session) -> None:
     """Descarta el popup 'Modificaciones no grabadas / ¿Desea continuar?' si aparece."""
     try:
@@ -332,6 +351,9 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
     periodo = _mes_anio_actual()
 
     logger.info(f"IW22: abriendo aviso {numero_aviso}")
+    # Defensa contra estado residual de avisos anteriores fallidos: arrancar
+    # cada aviso desde el menú principal limpio. Ver sesión 11.
+    _reset_a_menu_principal(session)
     _ir_a_transaccion(session, "IW22")
 
     # Campo aviso (pantalla de acceso inicial) — un solo Enter alcanza para entrar al detalle
@@ -370,8 +392,23 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
 
     # Crear orden con el ícono al lado del campo "Orden" (NO el menú, que dispara "Asignar orden")
     logger.info("IW22: creando orden con el icono btnXICON_ORDER")
+    try:
+        sbar_pre = session.findById("wnd[0]/sbar")
+        logger.info(f"  sbar ANTES del click: type='{sbar_pre.MessageType}' text='{sbar_pre.Text}'")
+    except Exception:
+        pass
     _presionar_boton(session, "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/btnXICON_ORDER")
     _pausa(PAUSA_L)
+    try:
+        sbar_post = session.findById("wnd[0]/sbar")
+        logger.info(f"  sbar DESPUES del click: type='{sbar_post.MessageType}' text='{sbar_post.Text}'")
+        try:
+            w1 = session.findById("wnd[1]")
+            logger.info(f"  wnd[1] DESPUES del click: '{w1.Text}'")
+        except Exception:
+            logger.info(f"  wnd[1] DESPUES del click: NO HAY POPUP")
+    except Exception:
+        pass
 
     # Completar popup de clase de orden
     _pausa(PAUSA_L)

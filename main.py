@@ -140,25 +140,23 @@ def main() -> None:
             # IW22: crear orden ARRE
             numero_orden, titulo_con_ppu = procesar_iw22(aviso)
 
-            if numero_orden == "MANUAL":
-                logger.warning(
-                    f"Aviso {aviso.numero}: no se pudo leer el número de orden automáticamente. "
-                    "Ingresarlo manualmente en el Drive (col C)."
+            if numero_orden == "MANUAL" or not numero_orden.strip():
+                logger.error(
+                    f"Aviso {aviso.numero}: número de orden vacío o no leído ('{numero_orden}'). "
+                    "ABORTANDO sin tocar Drive — SAP probablemente no creó la orden."
                 )
-                errores.append({"aviso": aviso.numero, "error": "número de orden no leído automáticamente"})
+                errores.append({"aviso": aviso.numero, "error": f"orden no creada en SAP (valor='{numero_orden}')"})
                 continue
 
             # IW36: crear ARME
             numero_arme = procesar_iw36(numero_orden, titulo_con_ppu)
 
-            if numero_arme == "MANUAL":
-                logger.warning(
-                    f"Aviso {aviso.numero}: orden={numero_orden} creada. "
-                    "No se pudo leer el número de ARME automáticamente. Ingresarlo en col D."
+            if numero_arme == "MANUAL" or not numero_arme.strip():
+                logger.error(
+                    f"Aviso {aviso.numero}: orden={numero_orden} creada en SAP pero ARME vacío "
+                    f"('{numero_arme}'). NO se toca Drive — chequear ARME manualmente."
                 )
-                errores.append({"aviso": aviso.numero, "error": "número de ARME no leído automáticamente"})
-                # Igual actualizamos col C con la orden
-                escribir_resultados(sheet, aviso.posiciones, numero_orden, "", dry_run=False)
+                errores.append({"aviso": aviso.numero, "error": f"ARME no creado (orden={numero_orden}, arme='{numero_arme}')"})
                 continue
 
             # Actualizar Drive

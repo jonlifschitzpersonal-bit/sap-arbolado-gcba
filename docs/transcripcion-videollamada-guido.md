@@ -66,3 +66,51 @@
 ## Aclaraciones posteriores de Guido (fuera de la videollamada)
 
 - **29/05/2026** — Antes de crear la orden, el estado del aviso debe avanzar **INIC → PLAN → VERI**. Recién con el aviso en VERI, SAP habilita la creación de la orden (con el ícono al lado del campo "Orden", no con el menú).
+
+---
+
+## Videollamada 2 — 01/06/2026 — Flujo de cancelación de avisos denegados
+
+**Tema:** Cómo cancelar en SAP los avisos que vienen como "denegado" o "cancelado" en
+la col O del Drive (los que el flujo principal ignora).
+
+### Transcripción resumida
+
+Guido: cuando la empresa pone un aviso como **denegado** (generalmente; raramente **cancelado**)
+en el Drive, justifican el motivo en col O en pocas palabras: "denegado no hay árbol",
+"denegado no hay invasión", "denegado pide semáforo", etc. Si dice denegado/cancelado,
+**se cancela el aviso en SAP**.
+
+**Pasos en SAP:**
+
+1. Copiar el número de aviso de col B del Drive.
+2. **IW22** → pegar el aviso → entrar al detalle.
+3. Hacer clic en el botón **"Texto"** al lado del título → abre el editor de texto largo.
+4. Escribir: **`el ejemplar no requiere intervención`**.
+5. Volver al detalle del aviso con la flecha verde (F3).
+6. Cambiar el estado del aviso: **INIC → PLAN → CANC** (con el botón de status).
+7. Volver atrás y **grabar** (botón de guardar).
+8. SAP confirma "aviso grabado" y el aviso queda cancelado.
+
+**En el Drive:** cambiar col E de `INIC` a `CANC`. La fila debería cambiar de color al rojo.
+
+### Aclaraciones / decisiones
+
+- **Filtro técnico de col O para el script**: condición normalizada (sin tildes, lower)
+  que **empiece con "denegado"** o **"cancelado"**. Cubre todas las variantes
+  ("denegado", "denegado no hay árbol", "Denegado. No se requiere poda", etc.).
+- Los avisos con col O = denegado/cancelado **nunca se mezclan** con los aceptados:
+  Guido confirmó que un aviso tiene una única condición de relevamiento aplicable a
+  todas sus posiciones.
+- El cliente quiere este flujo **separado** del de cargar órdenes nuevas (`main.py`).
+  Por eso se hizo `_cancelar_denegados.py` como script auxiliar manual, no como parte
+  de la corrida diaria del scheduler.
+
+### Implementación
+
+Ver `_cancelar_denegados.py` y `docs/sesiones/sesion-09_2026-06-01.md`.
+
+Trampa crítica detectada en sesión 9: SAP abre el editor de texto largo en modo **Word**
+por defecto, que la SAP Scripting API NO puede manipular. El script alterna al editor
+clásico de líneas vía el menú **Pasar a > Cambiar editor** (`mbar/menu[2]/menu[2]`)
+cada vez que entra al texto. El cambio no es persistente entre aperturas.

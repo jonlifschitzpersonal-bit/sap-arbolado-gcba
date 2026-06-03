@@ -2,6 +2,51 @@
 
 ## Historial de sesiones
 
+### Sesión 11 — 03/06/2026
+**Regla U/V por defecto + 3 órdenes nuevas + diagnóstico del bug del XICON_ORDER (era residuo de pruebas)**
+- **Regla U/V por defecto** confirmada por Guido por WhatsApp e implementada en `drive_client.py` (constantes `DEFAULT_U` y `DEFAULT_V_POR_CONDICION`):
+  - U siempre = `AR-PP01`.
+  - V según condición: `aceptado` → `AR-RP01`, `segunda posicion` → `AR-RP02`, `tercera posicion` → `AR-RP03`, `denegado/otras` → `AR-RP01`.
+  - Auto-rellenado en memoria al leer cada fila; NO toca el Drive; loguea con `[INFO]` por trazabilidad.
+- **Primera corrida del día (15:50)**: 0/2 OK. Mismo síntoma que la sesión 10 (popup AUART no aparece tras `btnXICON_ORDER`). Drive intacto.
+- **Diagnóstico**: agregado logging de `sbar` (mensaje SAP) y `wnd[1]` antes/después del click en `btnXICON_ORDER`. Con `_repro_fallo.py` se vio que cuando el aviso no quedó guardado, SAP responde `'Antes de crear la orden debe guardar el aviso'` en la barra de estado y no abre el popup.
+- **Segunda corrida (18:11–18:19)**: **3/3 OK** sobre los mismos avisos + uno nuevo que llegó mientras tanto:
+  - S00661869/26 → orden **408331581** + ARME **408331582**.
+  - S00664996/26 → orden **408331583** + ARME **408331584**.
+  - S00663344/26 (nuevo, llegó con U/V vacíos → auto-rellenado disparado OK) → orden **408331585** + ARME **408331586**.
+- **Hipótesis del fallo histórico (sesión 10 + primera de hoy)**: los avisos quedaban en estado residual por pruebas/intentos previos del mismo día (status u otra cosa no commiteada), y eso bloqueaba la siguiente creación de orden. Al reintentar más tarde, con el estado limpio, anduvo.
+- Bug encoding cp1252 en logger (`→`) → reemplazado por `->` en `drive_client.py`.
+- 0 cancelados pendientes.
+- Scripts auxiliares nuevos del día: `_diff_aviso.py` (dumpea estructura del aviso en IW23 a archivo, sirve para diffear), `_repro_fallo.py` (reproduce flujo IW22 y dumpea estado tras cada paso).
+- **Defensa preventiva en `sap_client.py`**: nuevo helper `_reset_a_menu_principal()` que se invoca al inicio de `procesar_iw22`. Manda `/n` + descarta popup `'Datos no grabados'`. Cada aviso arranca con SAP limpio sin importar el estado residual del aviso anterior. Elimina la clase de bugs "aviso N falla por culpa del N-1" que ya pasó en sesión 10 y en la primera corrida de hoy.
+- **Corrida de cancelados al cierre del día**: 7/7 OK en 3 min (S00663280, S00663818, S00663155, S00664087, S00663236, S00663931, S00664003). Llegaron durante el día — a la mañana eran 0 pendientes.
+- **Total del día**: 3 órdenes nuevas (408331581/582, 408331583/584, 408331585/586) + 7 avisos cancelados.
+
+### Sesión 10 — 02/06/2026
+**Tarea programada Lun-Vie 13:00 + incidente Drive + parche defensivo + 3 avisos pendientes**
+- Creada tarea programada `ArboladoGCBA_Diaria` (Lun-Vie 13:00 ART) con `Register-ScheduledTask` (`StartWhenAvailable`, batería permitida, etc.).
+- **Incidente**: a las 13:06 la tarea corrió, SAP no estaba en estado limpio (3 avisos fallaron en "crear orden ARRE"). El script tenía un **bug**: interpretaba string vacío como OK y **escribió `C='' D='' E=PROG`** al Drive en 3 filas. Revertido a mano.
+- **Parche** en `main.py`: ahora si `numero_orden` o `numero_arme` vienen vacíos, **aborta sin tocar Drive** y lo loguea como error. Verificado: segundo reintento falló igual en SAP pero el Drive quedó intacto.
+- **Lecciones aprendidas — NO ASUMIR**:
+  - "SUACI" no diferencia nada: TODOS los avisos puntuales vienen vía SUACI (confirmado por Guido).
+  - Status sistema `MEAB MEAB` es normal en todos los avisos — no es un bloqueo.
+  - Antes de proponer un diagnóstico: comparar contra un aviso que cargó OK antes.
+- **3 avisos pendientes de investigar** (en skip, causa real desconocida): S00658277/26, S00661104/26, S00658224/26. Falla puntual: popup `wnd[1]` con `ctxtRIWO00-AUART` no aparece al clickear `btnXICON_ORDER`.
+- Tarea programada **deshabilitada** al cierre del día hasta destrabar.
+- Ver `docs/sesiones/sesion-10_2026-06-02.md`.
+
+### Sesión 9 — 01/06/2026
+**Nuevo script `_cancelar_denegados.py` — flujo de avisos denegados completo y corrido en producción**
+- Videollamada con Guido: explicó el flujo para avisos denegados. Es diferente al flujo principal: no se crea orden ARRE ni ARME. En cambio, se cancela el aviso en IW22 (texto largo + estados PLAN→CANC) y se marca col E = CANC en el Drive.
+- Creado `_cancelar_denegados.py`: script auxiliar con `--dry-run`, `--limit`, `--aviso`. Filtra col E=INIC y col O que empiece con "denegado" o "cancelado". Reutiliza helpers de `sap_client.py` y `drive_client.py`.
+- **Calibraciones nuevas**:
+  - Botón "Texto largo" en IW22: `btnQMICON-LTMELD` (al lado del campo título).
+  - Editor clásico de líneas: `tblSAPLSTXXEDITAREA`, columna texto = `txtRSTXT-TXLINE[2,N]`.
+  - Menú "Pasar a > Cambiar editor": `mbar/menu[2]/menu[2]`.
+- **Trampa crítica**: SAP abre el editor de texto largo en modo **Word** por defecto, que la SAP Scripting API NO puede manipular. El script **alterna automáticamente** al editor de líneas vía menú cada vez que entra (el cambio no es persistente entre aperturas).
+- **Resultado**: **33/33 avisos denegados cancelados OK** (1 prueba + 32 en corrida masiva de 16 min, ~32s/aviso). 0 errores.
+- Actualizados: `docs/proximos-pasos.md` (6h), `docs/ids-sap-calibrados.md`, `docs/transcripcion-videollamada-guido.md`, `docs/sesiones/sesion-09_2026-06-01.md`, `CLAUDE.md`.
+
 ### Sesión 8 — 30/05/2026
 **Corrida masiva 118 avisos + bug filtro tildes + reparación de 35 órdenes incompletas**
 - **Corrida masiva**: 116/118 OK (4h 02min, ~3:30 min/aviso). Los 2 fallidos = mismo caso de "aviso ya tiene orden ARRE creada" (al skip).
@@ -137,6 +182,7 @@
 | Error handling: saltear aviso con error y continuar, reportar al final | ✅ Implementado |
 | Scheduler 8:30 AM | ⏳ Pendiente |
 | Validación en producción | ⏳ Pendiente |
+| Flujo de cancelación de avisos denegados (`_cancelar_denegados.py`) | ✅ Corrido en producción (33/33 OK, sesión 9) |
 
 ---
 
