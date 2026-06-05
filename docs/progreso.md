@@ -2,6 +2,38 @@
 
 ## Historial de sesiones
 
+### Sesión 14 — 05/06/2026
+**Flujo PLANTACIONES end-to-end: 3 sub-casos + corrida masiva 30 órdenes + clustering**
+- Construcción completa del **flujo de plantaciones** (apertura/cierre de plantera) en archivos separados de puntuales: `plantaciones_client.py`, `sap_plantaciones.py`, `main_plantaciones.py`, `report_plantaciones_pdf.py`, `skip_plantaciones.txt`, `docs/flujo-plantaciones.md`, `_inspect_orden_plantaciones.py`.
+- Constantes calibradas (Cl.actv.PM=MT1, Grupo plan ARRE=AR1, ARME=ARC, Ubic. téc.=B-VP, sin Ampliación, estado final=OPER) y validadas contra la orden 408332999 que Guido había cargado a mano.
+- 3 sub-casos cubiertos: A (IW31 sin aviso), B (IW22 con aviso, sin parche INGRP defensivo — no apareció), C (solo IW36 sobre orden existente).
+- **Bug 1**: IDs de IW31 errados → `ctxtAUFPAR-PM_AUFART` para clase orden, `subOBJECT:SAPLCOIH:7100/ctxtCAUFVD-TPLNR` para ubic. técnica.
+- **Bug 2**: Drive bloqueado por protección de rango sobre cols D/E/F → Guido habilitó la service account en la regla.
+- **Bug 3**: filas que comparten orden (manzana CABRERA filas 461–465) — el script las procesó independientes y SAP rechazó 4 como falso positivo de IW36. **Fix**: agrupación por clusters en `main_plantaciones.py` (Caso A = fila aislada, Caso B = por aviso, Caso C = por orden ARRE).
+- **Resultado**: 30/30 filas procesadas (3 pruebas + 27 corrida masiva — las 4 de CABRERA rellenadas a mano post-fix). 0 errores reales.
+- Fila 486 (`11 DE SEPTIEMBRE 1888 1399`, aviso `S00465020/26`) queda pendiente porque col L y claves Oper. vienen vacías — Guido decide si carga a mano o completa el Drive.
+- Ver `docs/sesiones/sesion-14_2026-06-05.md`.
+
+### Sesión 13 — 05/06/2026
+**Anomalía nueva: SUACI envía avisos con `INGRP=ARS` (no ARP) + parche defensivo + 5 órdenes + 3 cancelados**
+- Primera corrida del día (`main.py`): 0/5 OK. Síntoma de sesión 11 (sbar `'Antes de crear la orden debe guardar el aviso'`) pero el `_reset_a_menu_principal` ya estaba activo → no era residuo.
+- `_repro_fallo.py` editado (saltea status si ya está en VERI + dumpea `wnd[1]`): el popup real aparece **después del guardado del aviso**, no después del XICON_ORDER. Texto: `'Las Prestaciones no corresponden al Grp. Planif seleccionado'` + tabla con prestación `6.06 = ARBOL: PODA DE RAMAS INTEGRAL Y DESPEJES`.
+- `_check_grp_planif.py` (nuevo, read-only sobre IW23): los 5 nuevos vienen con `INGRP=ARS`; 13/14 históricos OK son `ARP`, 1/14 es `AR1` (residuo viejo), 0/14 son `ARS`. Conclusión: anomalía pura del lado de SUACI.
+- Verificado con `git diff`: `sap_client.py` no cambió desde el último commit estable → no es mezcla con `_campana_a_poda.py`.
+- **Parche** en `sap_client.py`: `_forzar_grupo_planif_puntual(session)` lee `VIQMEL-INGRP` y si != `ARP` lo reescribe; se invoca en `procesar_iw22` antes de avanzar status. Defensivo (solo actúa cuando hay anomalía).
+- **Test con un aviso** (S00673518/26): parche disparó (`'ARS' -> 'ARP'`), flujo completo OK → orden **408333000** + ARME **408333001**.
+- **Corrida con los 4 restantes**: 4/4 OK. Órdenes nuevas del día: 408333000/001, 408333003/005, 408333009/010, 408333014/016, 408333018/019.
+- **Cancelados**: 3/3 OK en <1 min (S00673617, S00673519, S00673094).
+- **Pendiente Guido**: confirmar que `ARP` es siempre correcto para puntuales y entender por qué los 5 nuevos vinieron con ARS desde SUACI. Mensaje preparado.
+- Ver `docs/sesiones/sesion-13_2026-06-05.md`.
+
+### Sesión 12 — 04/06/2026
+**Corrida diaria + bug nuevo: ARME falso positivo cuando IW36 no abre**
+- `main.py`: 3 INIC procesados; 2 OK reales (S00667081→408332213/215, S00668501→408332216/217) y 1 **falso positivo** (S00668849→408332218 + "ARME" 408332218 — IW36 falló entero pero `procesar_iw36` devolvió el nº de la orden y `main.py` lo aceptó).
+- Recuperación: Drive fila 244 revertida a mano; `_reparar_avisos.py` editado con el caso (S00668849, 408332218) → ARME real **408332280** creado y Drive escrito OK.
+- Cancelados: 1/1 OK (S00666638).
+- **Bug pendiente**: reforzar validación en `main.py` o `procesar_iw36` para detectar `numero_arme == numero_orden` (el parche de sesión 10 solo cubre string vacío). Ver `docs/sesiones/sesion-12_2026-06-04.md`.
+
 ### Sesión 11 — 03/06/2026
 **Regla U/V por defecto + 3 órdenes nuevas + diagnóstico del bug del XICON_ORDER (era residuo de pruebas)**
 - **Regla U/V por defecto** confirmada por Guido por WhatsApp e implementada en `drive_client.py` (constantes `DEFAULT_U` y `DEFAULT_V_POR_CONDICION`):

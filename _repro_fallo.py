@@ -55,28 +55,42 @@ time.sleep(2)
 
 dump_estado("01 - Recien abierto IW22")
 
-# Status usuario: INIC -> PLAN -> VERI
+# Leer estado actual y avanzar solo lo necesario (igual que main.py)
+estado_actual = ""
 try:
+    estado_actual = session.findById("wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/txtRIWO00-ASTXT").Text
+except Exception:
+    pass
+print(f"\nEstado actual del aviso: '{estado_actual}'")
+
+def _fijar(codigo):
     session.findById("wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/btnANWENDERSTATUS").press()
     time.sleep(1)
-    # Probablemente popup wnd[1]
+    TBL = "wnd[1]/usr/tblSAPLBSVATC_E"
     try:
-        session.findById("wnd[1]/usr/radJ_STMAINT-ANWS[0,1]").Select()  # PLAN
-        session.findById("wnd[1]").sendVKey(0)
-        time.sleep(0.5)
+        tabla = session.findById(TBL)
+        for row in range(tabla.RowCount):
+            try:
+                code = session.findById(f"{TBL}/txtJEST_BUF_E-ETX04[2,{row}]").Text.strip().upper()
+            except Exception:
+                continue
+            if code == codigo:
+                session.findById(f"{TBL}/radJ_STMAINT-ANWS[0,{row}]").Select()
+                break
     except Exception as e:
-        print(f"  (status PLAN fallo: {e})")
-    # VERI
-    session.findById("wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/btnANWENDERSTATUS").press()
-    time.sleep(1)
+        print(f"  (status {codigo} popup: {e})")
     try:
-        session.findById("wnd[1]/usr/radJ_STMAINT-ANWS[0,2]").Select()  # VERI
         session.findById("wnd[1]").sendVKey(0)
-        time.sleep(0.5)
-    except Exception as e:
-        print(f"  (status VERI fallo: {e})")
-except Exception as e:
-    print(f"Status error: {e}")
+    except Exception:
+        pass
+    time.sleep(0.5)
+
+if "VERI" not in estado_actual:
+    if "PLAN" not in estado_actual:
+        _fijar("PLAN")
+    _fijar("VERI")
+else:
+    print("  (ya esta en VERI, no se toca status)")
 
 dump_estado("02 - Despues de cambiar status PLAN/VERI")
 
@@ -138,3 +152,25 @@ except Exception as e:
     print(f"\nClick XICON_ORDER error: {e}")
 
 dump_estado("05 - Despues de click en btnXICON_ORDER")
+
+# Dump completo del popup wnd[1] a archivo (para ver TODOS los hijos anidados)
+def _dump_arbol(obj, lineas, n=0):
+    try:
+        try:
+            t = obj.Text
+        except Exception:
+            t = ""
+        lineas.append("  " * n + f"[{obj.Type}] {obj.Id!r} text={t!r}")
+        for i in range(obj.Children.Count):
+            _dump_arbol(obj.Children(i), lineas, n + 1)
+    except Exception:
+        pass
+
+try:
+    lineas = []
+    _dump_arbol(session.findById("wnd[1]"), lineas)
+    with open("_popup_prestaciones_dump.txt", "w", encoding="utf-8") as f:
+        f.write("\n".join(lineas))
+    print(f"\nDump wnd[1] -> _popup_prestaciones_dump.txt ({len(lineas)} lineas)")
+except Exception as e:
+    print(f"No hay wnd[1] que dumpear: {e}")

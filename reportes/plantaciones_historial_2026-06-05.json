@@ -1,0 +1,292 @@
+[
+  {
+    "inicio": "2026-06-05T15:46:18.733283",
+    "fin": "2026-06-05T15:46:28.618755",
+    "fecha_referencia": "2026-06-05",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 551,
+        "caso": "A",
+        "direccion": "Armenia\t1744\tExacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-05T15:47:02.717382",
+    "fin": "2026-06-05T15:47:57.142496",
+    "fecha_referencia": "2026-06-05",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 551,
+        "caso": "A",
+        "direccion": "Armenia\t1744\tExacta",
+        "aviso": "",
+        "error": "APIError: [400]: Invalid data[0]: You are trying to edit a protected cell or object. Please contact the spreadsheet owner to remove protection if you need to edit."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-05T15:51:22.926493",
+    "fin": "2026-06-05T15:53:24.846738",
+    "fecha_referencia": "2026-06-05",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 494,
+        "caso": "B",
+        "direccion": "SOLDADO DE LA INDEPENDENCIA 1009",
+        "aviso": "S00534790/26",
+        "error": "APIError: [400]: Invalid data[0]: You are trying to edit a protected cell or object. Please contact the spreadsheet owner to remove protection if you need to edit."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-05T15:53:38.119359",
+    "fin": "2026-06-05T15:54:17.138122",
+    "fecha_referencia": "2026-06-05",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 466,
+        "caso": "C",
+        "direccion": "CHARCAS 3908",
+        "aviso": "S00242141/26",
+        "error": "APIError: [400]: Invalid data[0]: You are trying to edit a protected cell or object. Please contact the spreadsheet owner to remove protection if you need to edit."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-05T16:17:30.700139",
+    "fin": "2026-06-05T16:39:17.571951",
+    "fecha_referencia": "2026-06-05",
+    "total_pendientes": 27,
+    "exitosos": [
+      {
+        "fila": 457,
+        "caso": "C",
+        "direccion": "SOLER 4691",
+        "aviso": "S00235674/26",
+        "orden": "408293248",
+        "arme": "408333145"
+      },
+      {
+        "fila": 459,
+        "caso": "C",
+        "direccion": "REPUBLICA DE LA INDIA Y LAS HERAS GENERA",
+        "aviso": "S01002589/25",
+        "orden": "408293249",
+        "arme": "408333146"
+      },
+      {
+        "fila": 461,
+        "caso": "C",
+        "direccion": "CABRERA, JOSE A. 3660",
+        "aviso": "S00205376/26",
+        "orden": "408293247",
+        "arme": "408333147"
+      },
+      {
+        "fila": 470,
+        "caso": "C",
+        "direccion": "REPUBLICA DE LA INDIA 3175",
+        "aviso": "S00274524/26",
+        "orden": "408297401",
+        "arme": "408333148"
+      },
+      {
+        "fila": 472,
+        "caso": "C",
+        "direccion": "RAVIGNANI, EMILIO, DR.1456",
+        "aviso": "S00295095/26",
+        "orden": "408297552",
+        "arme": "408333149"
+      },
+      {
+        "fila": 476,
+        "caso": "C",
+        "direccion": "SOLER 4860",
+        "aviso": "S00326747/26",
+        "orden": "408299269",
+        "arme": "408333150"
+      },
+      {
+        "fila": 508,
+        "caso": "B",
+        "direccion": "GUATEMALA 4531",
+        "aviso": "S00604290/26",
+        "orden": "408333152",
+        "arme": "408333153"
+      },
+      {
+        "fila": 509,
+        "caso": "B",
+        "direccion": "GUATEMALA 4511",
+        "aviso": "S00604297/26",
+        "orden": "408333154",
+        "arme": "408333155"
+      },
+      {
+        "fila": 552,
+        "caso": "A",
+        "direccion": "Alvarez Julián\t1644\tExacta",
+        "aviso": "",
+        "orden": "408333156",
+        "arme": "408333157"
+      },
+      {
+        "fila": 554,
+        "caso": "A",
+        "direccion": "Vidt\t1690\tExacta",
+        "aviso": "",
+        "orden": "408333158",
+        "arme": "408333159"
+      },
+      {
+        "fila": 555,
+        "caso": "A",
+        "direccion": "Las Heras Gral. Av.\t4095\tExacta",
+        "aviso": "",
+        "orden": "408333180",
+        "arme": "408333181"
+      },
+      {
+        "fila": 556,
+        "caso": "A",
+        "direccion": "República de la India\t3155\tExacta",
+        "aviso": "",
+        "orden": "408333182",
+        "arme": "408333183"
+      },
+      {
+        "fila": 557,
+        "caso": "A",
+        "direccion": "República de la India\t3155\tExacta",
+        "aviso": "",
+        "orden": "408333184",
+        "arme": "408333185"
+      },
+      {
+        "fila": 560,
+        "caso": "A",
+        "direccion": "Soler\t5399\tLD1",
+        "aviso": "",
+        "orden": "408333186",
+        "arme": "408333187"
+      },
+      {
+        "fila": 561,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio\t3636\tLA2",
+        "aviso": "",
+        "orden": "408333188",
+        "arme": "408333189"
+      },
+      {
+        "fila": 562,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio\t3636\tExacta",
+        "aviso": "",
+        "orden": "408333190",
+        "arme": "408333191"
+      },
+      {
+        "fila": 564,
+        "caso": "A",
+        "direccion": "Santa Fe Av.\t5165\tExacta",
+        "aviso": "",
+        "orden": "408333192",
+        "arme": "408333193"
+      },
+      {
+        "fila": 565,
+        "caso": "A",
+        "direccion": "Thames\t1935\tExacta",
+        "aviso": "",
+        "orden": "408333194",
+        "arme": "408333195"
+      },
+      {
+        "fila": 567,
+        "caso": "A",
+        "direccion": "Vidt\t1908\tExacta",
+        "aviso": "",
+        "orden": "408333196",
+        "arme": "408333197"
+      },
+      {
+        "fila": 572,
+        "caso": "A",
+        "direccion": "Scalabrini Ortíz Raúl, Av        1650        LD1",
+        "aviso": "",
+        "orden": "408333198",
+        "arme": "408333199"
+      },
+      {
+        "fila": 574,
+        "caso": "A",
+        "direccion": "Uriarte\t1241\tExacta",
+        "aviso": "",
+        "orden": "408333200",
+        "arme": "408333201"
+      },
+      {
+        "fila": 575,
+        "caso": "A",
+        "direccion": "Soler\t4860\tExacta",
+        "aviso": "",
+        "orden": "408333202",
+        "arme": "408333203"
+      },
+      {
+        "fila": 576,
+        "caso": "A",
+        "direccion": "Soler\t4691\tLD1",
+        "aviso": "",
+        "orden": "408333204",
+        "arme": "408333205"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 462,
+        "caso": "C",
+        "direccion": "CABRERA, JOSE A. 3626 LA1",
+        "aviso": "S00205376/26",
+        "orden": "408293247",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      },
+      {
+        "fila": 463,
+        "caso": "C",
+        "direccion": "CABRERA, JOSE A. 3626 LA2",
+        "aviso": "S00205376/26",
+        "orden": "408293247",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      },
+      {
+        "fila": 464,
+        "caso": "C",
+        "direccion": "CABRERA, JOSE A. 3626 LA3",
+        "aviso": "S00205376/26",
+        "orden": "408293247",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      },
+      {
+        "fila": 465,
+        "caso": "C",
+        "direccion": "CABRERA, JOSE A. 3626 LA4",
+        "aviso": "S00205376/26",
+        "orden": "408293247",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  }
+]

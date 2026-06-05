@@ -78,6 +78,14 @@ def _get_sheet() -> gspread.Worksheet:
     return spreadsheet.worksheet(sheet_name)
 
 
+def _get_spreadsheet():
+    """Devuelve el objeto Spreadsheet completo (para acceder a varias solapas)."""
+    creds_file = os.getenv("GOOGLE_CREDENTIALS_FILE", "credentials.json")
+    spreadsheet_name = os.getenv("SPREADSHEET_NAME", "seguimiento arbolado 2026")
+    client = gspread.service_account(filename=creds_file)
+    return client.open(spreadsheet_name)
+
+
 def leer_avisos_pendientes(dry_run: bool = False) -> list[Aviso]:
     """
     Lee la planilla y devuelve una lista de Aviso con sus posiciones,

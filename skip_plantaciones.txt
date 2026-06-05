@@ -1,0 +1,19 @@
+# =============================================================================
+# Skip list — flujo PLANTACIONES (NO mezclar con skip_avisos.txt de puntuales)
+# =============================================================================
+#
+# Filas que main_plantaciones.py debe saltear en cada corrida.
+# Formatos soportados (uno por línea):
+#
+#   row:N           saltea la fila N del Sheet (1-based, como aparece en Drive)
+#   S00XXXXXX/YY    saltea cualquier fila cuyo col C (aviso) sea ese número
+#
+# Líneas vacías y las que empiezan con `#` se ignoran.
+#
+# Usar cuando una fila esté en un estado raro en SAP (ej. ubicación técnica
+# inválida, aviso ya cancelado, orden colgada de pruebas). Mientras Guido no
+# lo arregle, va al skip. Para sacarla: borrar la línea o comentarla.
+
+# -----------------------------------------------------------------------------
+# (05/06/2026) Las pruebas iniciales (filas 551, 494, 466) quedaron escritas
+# en el Drive después de habilitar permisos a la service account. Skip limpio.

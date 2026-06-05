@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 # (aviso_num, orden_arre_existente)
 CASOS = [
-    ("S00527619/26", "408326926"),
+    ("S00668849/26", "408332218"),
 ]
 
 

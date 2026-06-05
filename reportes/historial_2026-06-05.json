@@ -1,0 +1,76 @@
+[
+  {
+    "inicio": "2026-06-05T14:06:08.065402",
+    "fin": "2026-06-05T14:06:33.656682",
+    "total_pendientes": 5,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S00673518/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S00673291/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S00671827/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S00671811/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S00675208/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-05T14:24:59.903394",
+    "fin": "2026-06-05T14:27:10.940713",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "aviso": "S00673518/26",
+        "orden": "408333000",
+        "arme": "408333001",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-06-05T14:27:26.434011",
+    "fin": "2026-06-05T14:35:56.088699",
+    "total_pendientes": 4,
+    "exitosos": [
+      {
+        "aviso": "S00673291/26",
+        "orden": "408333003",
+        "arme": "408333005",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00671827/26",
+        "orden": "408333009",
+        "arme": "408333010",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00671811/26",
+        "orden": "408333014",
+        "arme": "408333016",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00675208/26",
+        "orden": "408333018",
+        "arme": "408333019",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  }
+]

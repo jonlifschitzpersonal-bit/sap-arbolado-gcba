@@ -201,6 +201,41 @@ def _extraer_numero_orden(texto: str) -> str:
     return ""
 
 
+GRUPO_PLANIF_PUNTUAL = "ARP"
+
+# Path calibrado al campo "Grupo planif." (VIQMEL-INGRP) en la pantalla de detalle
+# del aviso. Mismo campo que escribe _campana_a_poda.py.
+_ID_INGRP_PRIMARY = (
+    "wnd[0]/usr/tabsTAB_GROUP_10/tabp10\\TAB01"
+    "/ssubSUB_GROUP_10:SAPLIQS0:7235/subCUSTOM_SCREEN:SAPLIQS0:7212"
+    "/subSUBSCREEN_2:SAPLIQS0:7326/ctxtVIQMEL-INGRP"
+)
+_ID_INGRP_FALLBACK = "wnd[0]/usr/ctxtVIQMEL-INGRP"
+
+
+def _forzar_grupo_planif_puntual(session) -> None:
+    """
+    Si el aviso viene con Grupo planif. distinto de ARP, lo reescribe a ARP.
+    Necesario para puntuales: la prestación 6.06 (poda) solo es válida con ARP;
+    si el aviso viene con ARS u otro, SAP dispara el popup "Las Prestaciones no
+    corresponden al Grp. Planif seleccionado" al guardar y bloquea todo el flujo.
+    Anomalía detectada el 05/06/2026 en avisos nuevos desde SUACI.
+    """
+    for path in (_ID_INGRP_PRIMARY, _ID_INGRP_FALLBACK):
+        try:
+            campo = session.findById(path)
+            actual = campo.Text.strip()
+            if actual == GRUPO_PLANIF_PUNTUAL:
+                return
+            campo.Text = GRUPO_PLANIF_PUNTUAL
+            _pausa(0.3)
+            logger.info(f"Grupo planif. reescrito: '{actual}' -> '{GRUPO_PLANIF_PUNTUAL}'")
+            return
+        except Exception:
+            continue
+    logger.warning("No se encontro el campo Grupo planif. (VIQMEL-INGRP) — sigo igual")
+
+
 def _fijar_status(session, codigo_status: str) -> None:
     """
     Fija un estado de usuario del AVISO (INIC/PLAN/VERI). El botón btnANWENDERSTATUS abre
@@ -372,6 +407,11 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
     else:
         titulo_con_ppu = titulo_original.strip() + " PPU"
         _escribir_campo(session, ID_TITULO, titulo_con_ppu)
+
+    # Forzar Grupo planif. = ARP si viene distinto. Defensivo: solo actúa cuando
+    # hay anomalía. Ver sesión 13 (05/06/2026): avisos con INGRP=ARS hacen que
+    # SAP rechace el guardado por mismatch con la prestación 6.06.
+    _forzar_grupo_planif_puntual(session)
 
     # El aviso debe avanzar INIC -> PLAN -> VERI antes de habilitar la creación de la orden
     # (confirmado por Guido). Se avanza solo lo que falta según el estado actual.
