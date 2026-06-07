@@ -1,0 +1,46 @@
+@echo off
+REM ============================================================================
+REM FLUJO PLANTACIONES — NO mezclar con puntuales ni con campaña.
+REM Wrapper para Windows Task Scheduler — corrida diaria Lun-Vie 16:00 ART.
+REM Secuencia: preflight -> reset SAP -> main_plantaciones.py -> alerta.
+REM Cada paso loguea a scheduler_plantaciones.log. Si preflight falla, aborta.
+REM ============================================================================
+
+cd /d "C:\Users\GCBA\Desktop\claude\arbolado"
+
+echo. >> scheduler_plantaciones.log
+echo ============================================================ >> scheduler_plantaciones.log
+echo [%date% %time%] Inicio corrida programada PLANTACIONES >> scheduler_plantaciones.log
+echo ============================================================ >> scheduler_plantaciones.log
+
+REM --- Paso 1: pre-flight check ---
+echo. >> scheduler_plantaciones.log
+echo [%date% %time%] PASO 1/3 - preflight check >> scheduler_plantaciones.log
+"C:\Windows\py.exe" _preflight.py >> scheduler_plantaciones.log 2>&1
+if %ERRORLEVEL% NEQ 0 (
+    echo [%date% %time%] ABORTADO - preflight fallo con codigo %ERRORLEVEL% >> scheduler_plantaciones.log
+    echo [%date% %time%] SAP no esta listo. Verificar VPN, SAP GUI y login. >> scheduler_plantaciones.log
+    "C:\Windows\py.exe" _alertar.py >> scheduler_plantaciones.log 2>&1
+    echo ============================================================ >> scheduler_plantaciones.log
+    exit /b %ERRORLEVEL%
+)
+
+REM --- Paso 2: reset SAP a menu principal ---
+echo. >> scheduler_plantaciones.log
+echo [%date% %time%] PASO 2/3 - reset SAP a menu principal >> scheduler_plantaciones.log
+"C:\Windows\py.exe" _reset_sap.py >> scheduler_plantaciones.log 2>&1
+
+REM --- Paso 3: main_plantaciones.py ---
+echo. >> scheduler_plantaciones.log
+echo [%date% %time%] PASO 3/3 - main_plantaciones.py >> scheduler_plantaciones.log
+"C:\Windows\py.exe" main_plantaciones.py >> scheduler_plantaciones.log 2>&1
+set MAIN_EXIT=%ERRORLEVEL%
+echo [%date% %time%] main_plantaciones.py exit=%MAIN_EXIT% >> scheduler_plantaciones.log
+
+echo. >> scheduler_plantaciones.log
+echo [%date% %time%] Fin corrida programada PLANTACIONES (exit=%MAIN_EXIT%) >> scheduler_plantaciones.log
+
+REM --- Alerta final: deja archivo en Escritorio + popup si hubo errores ---
+"C:\Windows\py.exe" _alertar.py >> scheduler_plantaciones.log 2>&1
+
+echo ============================================================ >> scheduler_plantaciones.log
