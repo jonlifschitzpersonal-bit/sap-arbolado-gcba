@@ -16,10 +16,10 @@ OUT = "cronograma_corridas.xlsx"
 CORRIDAS = [
     ("09:30", "CorteRaizGCBA_Diaria",             "corte-raiz",      "run_main.bat",           "Cortes de raiz (1ra corrida del dia)"),
     ("11:00", "EspaciosVerdesGCBA_Diaria",        "espacios verdes", "run_pipeline.bat",       "Pipeline diario espacios verdes"),
+    ("11:30", "ArboladoGCBA_Plantaciones_Diaria", "arbolado",        "run_plantaciones.bat",   "Plantaciones (preflight + main_plantaciones.py)"),
     ("12:00", "CorteRaizGCBA_Diaria",             "corte-raiz",      "run_main.bat",           "Cortes de raiz (2da corrida del dia)"),
     ("13:00", "ArboladoGCBA_Diaria",              "arbolado",        "run_main.bat",           "Puntuales (preflight + main.py + cancelar denegados)"),
     ("14:30", "ArboladoGCBA_EEVV_Diaria",         "arbolado",        "run_eevv.bat",           "EEVV (preflight + main_eevv.py --continue-on-error)"),
-    ("16:00", "ArboladoGCBA_Plantaciones_Diaria", "arbolado",        "run_plantaciones.bat",   "Plantaciones (preflight + main_plantaciones.py)"),
 ]
 
 # Slots horarios — cada 30 min de 06:00 a 22:00
