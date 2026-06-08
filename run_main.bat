@@ -1,5 +1,5 @@
 @echo off
-REM Wrapper para Windows Task Scheduler — corrida diaria Lun-Vie 13:00 ART
+REM Wrapper para Windows Task Scheduler ï¿½ corrida diaria Lun-Vie 13:00 ART
 REM Secuencia: preflight -> reset SAP -> main.py (puntuales) -> cancelar denegados
 REM Cada paso loguea a scheduler.log. Si preflight falla, aborta sin tocar nada.
 
@@ -12,10 +12,10 @@ echo ============================================================ >> scheduler.l
 
 REM --- Paso 1: pre-flight check ---
 echo. >> scheduler.log
-echo [%date% %time%] PASO 1/4 — preflight check >> scheduler.log
+echo [%date% %time%] PASO 1/4 ï¿½ preflight check >> scheduler.log
 "C:\Windows\py.exe" _preflight.py >> scheduler.log 2>&1
 if %ERRORLEVEL% NEQ 0 (
-    echo [%date% %time%] ABORTADO — preflight fallo con codigo %ERRORLEVEL% >> scheduler.log
+    echo [%date% %time%] ABORTADO ï¿½ preflight fallo con codigo %ERRORLEVEL% >> scheduler.log
     echo [%date% %time%] SAP no esta listo. Verificar VPN, SAP GUI y login. >> scheduler.log
     "C:\Windows\py.exe" _alertar.py --log scheduler.log --flujo puntuales >> scheduler.log 2>&1
     echo ============================================================ >> scheduler.log
@@ -24,19 +24,19 @@ if %ERRORLEVEL% NEQ 0 (
 
 REM --- Paso 2: reset SAP a menu principal ---
 echo. >> scheduler.log
-echo [%date% %time%] PASO 2/4 — reset SAP a menu principal >> scheduler.log
+echo [%date% %time%] PASO 2/4 ï¿½ reset SAP a menu principal >> scheduler.log
 "C:\Windows\py.exe" _reset_sap.py >> scheduler.log 2>&1
 
 REM --- Paso 3: main.py (puntuales INIC -> ARRE + ARME) ---
 echo. >> scheduler.log
-echo [%date% %time%] PASO 3/4 — main.py (puntuales) >> scheduler.log
+echo [%date% %time%] PASO 3/4 ï¿½ main.py (puntuales) >> scheduler.log
 "C:\Windows\py.exe" main.py >> scheduler.log 2>&1
 set MAIN_EXIT=%ERRORLEVEL%
 echo [%date% %time%] main.py exit=%MAIN_EXIT% >> scheduler.log
 
 REM --- Paso 4: reset SAP otra vez + cancelar denegados ---
 echo. >> scheduler.log
-echo [%date% %time%] PASO 4/4 — reset SAP + _cancelar_denegados.py >> scheduler.log
+echo [%date% %time%] PASO 4/4 ï¿½ reset SAP + _cancelar_denegados.py >> scheduler.log
 "C:\Windows\py.exe" _reset_sap.py >> scheduler.log 2>&1
 "C:\Windows\py.exe" _cancelar_denegados.py >> scheduler.log 2>&1
 set CANC_EXIT=%ERRORLEVEL%
@@ -44,6 +44,11 @@ echo [%date% %time%] _cancelar_denegados.py exit=%CANC_EXIT% >> scheduler.log
 
 echo. >> scheduler.log
 echo [%date% %time%] Fin corrida programada (main=%MAIN_EXIT% cancelados=%CANC_EXIT%) >> scheduler.log
+
+REM --- Reset final: garantiza que SAP queda en Easy Access para que el keepalive lo mantenga vivo ---
+echo. >> scheduler.log
+echo [%date% %time%] Reset final SAP a menu principal >> scheduler.log
+"C:\Windows\py.exe" _reset_sap.py >> scheduler.log 2>&1
 
 REM --- Alerta final: deja archivo en Escritorio + popup si hubo errores ---
 "C:\Windows\py.exe" _alertar.py --log scheduler.log --flujo puntuales >> scheduler.log 2>&1

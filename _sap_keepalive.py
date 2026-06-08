@@ -70,13 +70,19 @@ def _get_session():
         return None
 
 
+# Transacciones donde Enter es inofensivo (probado manualmente).
+# Útil para usuarios que tienen una transacción de inicio distinta a Easy Access
+# (ej. ZAVISOSFULL como pantalla de selección).
+TX_SAFE_PARA_PING = {"ZAVISOSFULL"}
+
+
 def _en_menu_principal(session) -> tuple[bool, str]:
     """
-    Devuelve (esta_en_menu, descripcion) sin tocar SAP.
-    Detecta el menú principal por:
-      - Título de wnd[0] que contiene 'easy access' (insensible)
-      - O por el ID interno del wnd[0] que en el menú principal suele ser
-        `/app/con[0]/ses[0]/wnd[0]` con un programa `SAPLSMTR_NAVIGATION`.
+    Devuelve (esta_safe_para_ping, descripcion) sin tocar SAP.
+    Se considera "safe" si:
+      - Está en SAP Easy Access (título o programa SAPLSMTR_NAVIGATION), o
+      - Está en una transacción explícitamente whitelisteada (TX_SAFE_PARA_PING)
+        donde sabemos que Enter no dispara nada.
     Si por cualquier motivo no se puede leer, devuelve False (= no tocar nada).
     """
     try:
@@ -95,6 +101,8 @@ def _en_menu_principal(session) -> tuple[bool, str]:
         transaccion = (info.Transaction or "").upper()
         if "SAPLSMTR_NAVIGATION" in programa or transaccion in ("", "SESSION_MANAGER"):
             return True, f"programa='{programa}' tx='{transaccion}'"
+        if transaccion in TX_SAFE_PARA_PING:
+            return True, f"tx whitelisteada='{transaccion}' programa='{programa}'"
         return False, f"transaccion activa='{transaccion}' programa='{programa}'"
     except Exception:
         return False, f"titulo='{titulo}' info=fallo"

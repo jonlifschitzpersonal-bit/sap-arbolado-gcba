@@ -1,7 +1,7 @@
 @echo off
 REM ============================================================================
-REM FLUJO PLANTACIONES — NO mezclar con puntuales ni con campaña.
-REM Wrapper para Windows Task Scheduler — corrida diaria Lun-Vie 16:00 ART.
+REM FLUJO PLANTACIONES ï¿½ NO mezclar con puntuales ni con campaï¿½a.
+REM Wrapper para Windows Task Scheduler ï¿½ corrida diaria Lun-Vie 16:00 ART.
 REM Secuencia: preflight -> reset SAP -> main_plantaciones.py -> alerta.
 REM Cada paso loguea a scheduler_plantaciones.log. Si preflight falla, aborta.
 REM ============================================================================
@@ -39,6 +39,11 @@ echo [%date% %time%] main_plantaciones.py exit=%MAIN_EXIT% >> scheduler_plantaci
 
 echo. >> scheduler_plantaciones.log
 echo [%date% %time%] Fin corrida programada PLANTACIONES (exit=%MAIN_EXIT%) >> scheduler_plantaciones.log
+
+REM --- Reset final: garantiza que SAP queda en Easy Access para que el keepalive lo mantenga vivo ---
+echo. >> scheduler_plantaciones.log
+echo [%date% %time%] Reset final SAP a menu principal >> scheduler_plantaciones.log
+"C:\Windows\py.exe" _reset_sap.py >> scheduler_plantaciones.log 2>&1
 
 REM --- Alerta final: deja archivo en Escritorio + popup si hubo errores ---
 "C:\Windows\py.exe" _alertar.py --log scheduler_plantaciones.log --flujo plantaciones >> scheduler_plantaciones.log 2>&1
