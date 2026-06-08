@@ -1,22 +1,34 @@
-"""Post-corrida: revisa scheduler.log del último ciclo y deja una alerta visible
-en el Escritorio si algo falló. Si todo OK, escribe un STATUS con resumen verde.
+"""Post-corrida: revisa el log del último ciclo de un flujo (puntuales,
+plantaciones, eevv) y deja una alerta visible en el Escritorio si algo falló.
+Si todo OK, escribe un STATUS verde por flujo.
 
-Se llama al final de run_main.bat. Sin parámetros.
+Uso:
+    py _alertar.py                                              # default flujo "arbolado" / scheduler.log (puntuales, legacy)
+    py _alertar.py --log scheduler_plantaciones.log --flujo plantaciones
+    py _alertar.py --log scheduler_eevv.log --flujo eevv
+    py _alertar.py --log scheduler.log --flujo puntuales
+
+Output:
+    ALERTA_<flujo>_<fecha-hora>.txt    en Escritorio (si hubo error)
+    ESTADO_<flujo>.txt                  en Escritorio (si todo OK)
+
+Cada flujo escribe en su propio archivo — no se pisan entre sí.
 """
+import argparse
 import os
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 
-SCHEDULER_LOG = Path("scheduler.log")
 DESKTOP = Path(os.path.expanduser("~/Desktop"))
 
 
-def leer_ultimo_bloque() -> str:
+def leer_ultimo_bloque(scheduler_log: Path) -> str:
     """Devuelve el texto desde el último 'Inicio corrida programada' hasta el final."""
-    if not SCHEDULER_LOG.exists():
+    if not scheduler_log.exists():
         return ""
-    contenido = SCHEDULER_LOG.read_text(encoding="utf-8", errors="replace")
+    contenido = scheduler_log.read_text(encoding="utf-8", errors="replace")
     marker = "Inicio corrida programada"
     idx = contenido.rfind(marker)
     if idx < 0:
@@ -31,15 +43,11 @@ def analizar(bloque: str) -> tuple[bool, list[str]]:
         motivos.append("preflight falló: SAP no estaba listo (revisar VPN/SAP GUI/login)")
     if "ABORTADO" in bloque:
         motivos.append("corrida abortada antes de procesar")
-    # main.py logea "Errores (N):" cuando N>0
     m = re.search(r"Errores \((\d+)\):", bloque)
     if m and int(m.group(1)) > 0:
-        motivos.append(f"main.py reportó {m.group(1)} errores")
-    # _cancelar_denegados.py también acumula errores — buscar resumen
-    m2 = re.search(r"Resumen.*(\d+)/(\d+).*", bloque)
-    # ERROR genérico en logs Python
+        motivos.append(f"main reportó {m.group(1)} errores")
     if re.search(r"\[ERROR\]", bloque):
-        if "main.py reportó" not in " ".join(motivos):
+        if not any("reportó" in mo for mo in motivos):
             motivos.append("hubo entradas [ERROR] en el log")
     return (len(motivos) > 0, motivos)
 
@@ -50,23 +58,47 @@ def extraer_resumenes(bloque: str) -> dict:
     m = re.search(r"main\.py exit=(-?\d+)", bloque)
     if m:
         r["main_exit"] = m.group(1)
+    m = re.search(r"main_plantaciones\.py exit=(-?\d+)", bloque)
+    if m:
+        r["main_exit"] = m.group(1)
+    m = re.search(r"main_eevv\.py exit=(-?\d+)", bloque)
+    if m:
+        r["main_exit"] = m.group(1)
     m = re.search(r"_cancelar_denegados\.py exit=(-?\d+)", bloque)
     if m:
         r["canc_exit"] = m.group(1)
-    # Avisos a procesar y resultados
     m = re.search(r"Avisos a procesar: (\d+)", bloque)
+    if m:
+        r["main_total"] = m.group(1)
+    m = re.search(r"Filas a procesar: (\d+)", bloque)
     if m:
         r["main_total"] = m.group(1)
     m = re.search(r"Resumen: (\d+)/(\d+) avisos procesados correctamente", bloque)
     if m:
-        r["main_resumen"] = f"{m.group(1)}/{m.group(2)}"
+        r["main_resumen"] = f"{m.group(1)}/{m.group(2)} avisos"
+    m = re.search(r"Resumen PLANTACIONES: (\d+)/(\d+) filas OK", bloque)
+    if m:
+        r["main_resumen"] = f"{m.group(1)}/{m.group(2)} filas"
+    m = re.search(r"Resumen EEVV: (\d+) OK, (\d+) con error", bloque)
+    if m:
+        r["main_resumen"] = f"{m.group(1)} OK / {m.group(2)} error"
     return r
 
 
 def main():
-    bloque = leer_ultimo_bloque()
+    p = argparse.ArgumentParser(description="Alerta/STATUS post-corrida")
+    p.add_argument("--log", default="scheduler.log",
+                   help="archivo de log a analizar (default: scheduler.log)")
+    p.add_argument("--flujo", default="arbolado",
+                   help="nombre del flujo para los archivos de salida (default: arbolado)")
+    args = p.parse_args()
+
+    scheduler_log = Path(args.log)
+    flujo = args.flujo
+
+    bloque = leer_ultimo_bloque(scheduler_log)
     if not bloque:
-        print("ALERTAR: no se encontró scheduler.log")
+        print(f"ALERTAR: no se encontró {scheduler_log}")
         return
 
     hubo_error, motivos = analizar(bloque)
@@ -74,10 +106,10 @@ def main():
     fecha = datetime.now().strftime("%Y-%m-%d_%H-%M")
 
     if hubo_error:
-        archivo = DESKTOP / f"ALERTA_arbolado_{fecha}.txt"
+        archivo = DESKTOP / f"ALERTA_{flujo}_{fecha}.txt"
         contenido = [
             "=" * 60,
-            "ALERTA — La corrida automática de Arbolado tuvo problemas.",
+            f"ALERTA — La corrida automática de '{flujo}' tuvo problemas.",
             "=" * 60,
             f"Hora: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
             "",
@@ -88,16 +120,19 @@ def main():
         contenido.extend([
             "",
             "Resúmenes:",
-            f"  - main.py exit: {info.get('main_exit', '?')}",
-            f"  - main.py resumen: {info.get('main_resumen', 'no encontrado')}",
-            f"  - _cancelar_denegados.py exit: {info.get('canc_exit', '?')}",
+            f"  - main exit: {info.get('main_exit', '?')}",
+            f"  - main resumen: {info.get('main_resumen', 'no encontrado')}",
+        ])
+        if "canc_exit" in info:
+            contenido.append(f"  - _cancelar_denegados.py exit: {info['canc_exit']}")
+        contenido.extend([
             "",
             "Ver detalle completo en:",
-            f"  {SCHEDULER_LOG.resolve()}",
+            f"  {scheduler_log.resolve()}",
             f"  {Path('arbolado.log').resolve()}",
             "",
-            "Si la falla fue preflight: verificar VPN + SAP GUI + login antes de las 13:00 del próximo día hábil.",
-            "Si fue otro motivo: revisar el log y ejecutar manualmente 'py main.py' tras corregir.",
+            "Si la falla fue preflight: verificar VPN + SAP GUI + login antes de la próxima corrida.",
+            "Si fue otro motivo: revisar el log y ejecutar manualmente el script tras corregir.",
             "=" * 60,
         ])
         archivo.write_text("\n".join(contenido), encoding="utf-8")
@@ -106,28 +141,26 @@ def main():
         # Intentar popup con PowerShell (no bloqueante)
         try:
             import subprocess
-            mensaje = "Corrida Arbolado GCBA con errores. Ver Escritorio."
+            mensaje = f"Corrida '{flujo}' con errores. Ver Escritorio."
             cmd = [
                 "powershell", "-NoProfile", "-Command",
                 f"Add-Type -AssemblyName PresentationFramework; "
-                f"[System.Windows.MessageBox]::Show('{mensaje}','Arbolado GCBA - ALERTA','OK','Warning') | Out-Null"
+                f"[System.Windows.MessageBox]::Show('{mensaje}','GCBA {flujo} - ALERTA','OK','Warning') | Out-Null"
             ]
-            subprocess.Popen(cmd, creationflags=0x00000008)  # DETACHED_PROCESS
+            subprocess.Popen(cmd, creationflags=0x00000008)
         except Exception as e:
             print(f"(no se pudo popup: {e})")
     else:
-        # Todo OK: dejamos un STATUS minimalista (sobreescribiendo el del día anterior)
-        archivo = DESKTOP / "ESTADO_arbolado.txt"
+        archivo = DESKTOP / f"ESTADO_{flujo}.txt"
         contenido = [
-            f"OK — última corrida: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
-            f"  main.py: {info.get('main_resumen', 'sin avisos')}",
-            f"  cancelados exit: {info.get('canc_exit', '?')}",
-            f"  log: {SCHEDULER_LOG.resolve()}",
+            f"OK — última corrida {flujo}: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+            f"  main: {info.get('main_resumen', 'sin pendientes')}",
         ]
+        if "canc_exit" in info:
+            contenido.append(f"  cancelados exit: {info['canc_exit']}")
+        contenido.append(f"  log: {scheduler_log.resolve()}")
         archivo.write_text("\n".join(contenido), encoding="utf-8")
         print(f"ESTADO OK actualizado: {archivo}")
-
-        # Si había alertas de días anteriores, las dejamos donde están — el usuario decide cuándo borrarlas
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 @echo off
 REM ============================================================================
-REM FLUJO PLANTACIONES â€” NO mezclar con puntuales ni con campaÃ±a.
-REM Wrapper para Windows Task Scheduler â€” corrida diaria Lun-Vie 16:00 ART.
+REM FLUJO PLANTACIONES — NO mezclar con puntuales ni con campaña.
+REM Wrapper para Windows Task Scheduler — corrida diaria Lun-Vie 16:00 ART.
 REM Secuencia: preflight -> reset SAP -> main_plantaciones.py -> alerta.
 REM Cada paso loguea a scheduler_plantaciones.log. Si preflight falla, aborta.
 REM ============================================================================
@@ -20,7 +20,7 @@ echo [%date% %time%] PASO 1/3 - preflight check >> scheduler_plantaciones.log
 if %ERRORLEVEL% NEQ 0 (
     echo [%date% %time%] ABORTADO - preflight fallo con codigo %ERRORLEVEL% >> scheduler_plantaciones.log
     echo [%date% %time%] SAP no esta listo. Verificar VPN, SAP GUI y login. >> scheduler_plantaciones.log
-    "C:\Windows\py.exe" _alertar.py >> scheduler_plantaciones.log 2>&1
+    "C:\Windows\py.exe" _alertar.py --log scheduler_plantaciones.log --flujo plantaciones >> scheduler_plantaciones.log 2>&1
     echo ============================================================ >> scheduler_plantaciones.log
     exit /b %ERRORLEVEL%
 )
@@ -41,6 +41,6 @@ echo. >> scheduler_plantaciones.log
 echo [%date% %time%] Fin corrida programada PLANTACIONES (exit=%MAIN_EXIT%) >> scheduler_plantaciones.log
 
 REM --- Alerta final: deja archivo en Escritorio + popup si hubo errores ---
-"C:\Windows\py.exe" _alertar.py >> scheduler_plantaciones.log 2>&1
+"C:\Windows\py.exe" _alertar.py --log scheduler_plantaciones.log --flujo plantaciones >> scheduler_plantaciones.log 2>&1
 
 echo ============================================================ >> scheduler_plantaciones.log

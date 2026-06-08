@@ -20,7 +20,7 @@ echo [%date% %time%] PASO 1/3 - preflight check >> scheduler_eevv.log
 if %ERRORLEVEL% NEQ 0 (
     echo [%date% %time%] ABORTADO - preflight fallo con codigo %ERRORLEVEL% >> scheduler_eevv.log
     echo [%date% %time%] SAP no esta listo. Verificar VPN, SAP GUI y login. >> scheduler_eevv.log
-    "C:\Windows\py.exe" _alertar.py >> scheduler_eevv.log 2>&1
+    "C:\Windows\py.exe" _alertar.py --log scheduler_eevv.log --flujo eevv >> scheduler_eevv.log 2>&1
     echo ============================================================ >> scheduler_eevv.log
     exit /b %ERRORLEVEL%
 )
@@ -43,6 +43,6 @@ echo. >> scheduler_eevv.log
 echo [%date% %time%] Fin corrida programada EEVV (exit=%MAIN_EXIT%) >> scheduler_eevv.log
 
 REM --- Alerta final: deja archivo en Escritorio + popup si hubo errores ---
-"C:\Windows\py.exe" _alertar.py >> scheduler_eevv.log 2>&1
+"C:\Windows\py.exe" _alertar.py --log scheduler_eevv.log --flujo eevv >> scheduler_eevv.log 2>&1
 
 echo ============================================================ >> scheduler_eevv.log
