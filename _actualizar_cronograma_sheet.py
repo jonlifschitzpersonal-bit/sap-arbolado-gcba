@@ -21,6 +21,7 @@ CORRIDAS = [
     ("09:30", "cortes de raiz",                                       "arbolado"),
     ("10:00", "extracciones carga de ordenes",                        ""),
     ("11:00", "rubro b carga de presupuestos",                        "espacios verdes"),
+    ("12:00", "cortes de raiz (segunda corrida)",                     "arbolado"),
     ("13:00", "puntuales carga de ordenes",                           "arbolado puntuales"),
     ("14:30", "arbolado carga de presupuestos de espacios verdes",    "arbolado solapa eevv"),
     ("15:00", "puntuales carga de ordenes",                           "arbolado puntuales"),
