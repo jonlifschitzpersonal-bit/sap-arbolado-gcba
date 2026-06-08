@@ -110,12 +110,19 @@ def _ping(session) -> bool:
         return False
 
 
-def _ciclo() -> None:
-    """Un intento de mantener viva la sesión. Loguea siempre el resultado."""
+def _ciclo() -> bool:
+    """
+    Un intento de mantener viva la sesión. Loguea siempre el resultado.
+
+    Devuelve True si la sesión SAP estaba disponible (haya hecho ping o no),
+    False si SAP no estaba abierto. El caller usa esa info para decidir el
+    tiempo de espera al próximo ciclo: corto si aún no hay SAP (detectar
+    apertura rápido), largo si ya hay sesión (intervalo normal de keep-alive).
+    """
     session = _get_session()
     if session is None:
         logger.info("CICLO: SAP no abierto / sin sesión — me quedo esperando")
-        return
+        return False
 
     en_menu, motivo = _en_menu_principal(session)
     if en_menu:
@@ -127,24 +134,33 @@ def _ciclo() -> None:
     else:
         # SAP en transacción → NO interferir. Solo loguear.
         logger.info(f"CICLO: SAP ocupado, NO toco nada ({motivo})")
+    return True
 
 
 def main() -> None:
     _config_logging()
     logger.info("=" * 60)
-    logger.info(f"Keep-alive SAP iniciado — intervalo: {INTERVALO_SEG//60} min")
+    logger.info(
+        f"Keep-alive SAP iniciado — intervalo normal: {INTERVALO_SEG//60} min, "
+        f"poll mientras SAP no esté abierto: {PAUSA_TRAS_ERROR_SEG} s"
+    )
     logger.info(f"PID Python: {sys.executable}")
     logger.info("=" * 60)
 
     try:
         while True:
+            sesion_ok = False
             try:
-                _ciclo()
+                sesion_ok = _ciclo()
             except Exception as e:
                 # Última red de seguridad: cualquier excepción no contemplada
                 # NO debe matar el loop. Solo loguear y seguir.
                 logger.error(f"Ciclo lanzó excepción inesperada: {e}", exc_info=True)
-            time.sleep(INTERVALO_SEG)
+            # Si aún no hay SAP, polleamos rápido (PAUSA_TRAS_ERROR_SEG) para
+            # detectar la apertura apenas el usuario abra SAP por primera vez
+            # en el día. Cuando ya hay sesión, vamos al intervalo normal.
+            espera = INTERVALO_SEG if sesion_ok else PAUSA_TRAS_ERROR_SEG
+            time.sleep(espera)
     except KeyboardInterrupt:
         logger.info("Keep-alive detenido por usuario (Ctrl+C). Chau.")
 
