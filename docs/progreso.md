@@ -2,6 +2,23 @@
 
 ## Historial de sesiones
 
+### Sesión 15 — 08/06/2026
+**Flujo EEVV end-to-end + 8 órdenes cargadas + tarea programada 14:30**
+- Construcción completa del **flujo EEVV** (solapa `EEVV` del Drive, presupuestos Mantelectric sobre arbolado dentro de espacios verdes). Archivos dedicados: `eevv_drive.py`, `main_eevv.py`, `cargar_caso_eevv.vbs`, `_iw36_solo_eevv.py`, `run_eevv.bat`, `skip_eevv.txt`, `docs/flujo-eevv.md`.
+- Guido dijo "todo idéntico a espacios verdes" pero **NO** lo era: en EEVV SAP rechaza el Save de IW31 hasta que el PDF esté anexo. Popup informativo "Es obligatorio adjuntar archivo" embebe el adjunto dentro de IW31, NO usa IW32 separado. Por eso terminó siendo un VBS dedicado (no se pudo reusar `cargar_caso.vbs` del proyecto vecino).
+- 8 bugs descubiertos y arreglados en producción (ver sesión 15 doc):
+  - Popup informativo bloqueante post-Save.
+  - Loop infinito por match sin tildes ("información" vs "informacion") cerrando el diálogo equivocado.
+  - `wnd[1].Text` devolvía título del padre, no del popup — fix con `WndConCampo()`.
+  - Popup nativo Windows "Permitir" colgaba 10 min — fix: bajar PDF a `espacios verdes\` que ya tiene regla SAP.
+  - Popup "¿Está seguro asignar archivo?" no responde a `.press` cuando SAP no tiene foco SO — fix: 6 estrategias con SENDKEYS primero + `AppActivate` con reintentos.
+  - Post-Save deja SAP en pantalla rara sin `okcd` — fix: `session.StartTransaction` en `Ir(tcode)`.
+  - `extraer_claves` no parsea claves de algunos PDFs (datos en una sola celda) — fix: fallback con regex sobre texto plano.
+  - PDFs sin permiso para service account → nueva excepción `PDFNoAccesible` que saltea sin abortar.
+- **Resultado**: 8/8 filas cargadas (24, 25, 26, 27, 28, 29, 30, 45). 0 errores reales. Órdenes IW36: 4699269, 4699651, 4699653, 4699655, 4699657, 4699659, 4699721, 4699723.
+- **Scheduler**: tarea `ArboladoGCBA_EEVV_Diaria` registrada Lun-Vie 14:30 ART. Wrapper `run_eevv.bat` con preflight + reset + main_eevv + alertar (mismo patrón que plantaciones).
+- Ver `docs/sesiones/sesion-15_2026-06-08.md`.
+
 ### Sesión 14 — 05/06/2026
 **Flujo PLANTACIONES end-to-end: 3 sub-casos + corrida masiva 30 órdenes + clustering**
 - Construcción completa del **flujo de plantaciones** (apertura/cierre de plantera) en archivos separados de puntuales: `plantaciones_client.py`, `sap_plantaciones.py`, `main_plantaciones.py`, `report_plantaciones_pdf.py`, `skip_plantaciones.txt`, `docs/flujo-plantaciones.md`, `_inspect_orden_plantaciones.py`.

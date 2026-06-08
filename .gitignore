@@ -11,3 +11,8 @@ __pycache__/
 
 # Volcados temporales de calibración SAP
 _*.txt
+
+# Flujo EEVV: archivos de IO con el VBS + PDFs descargados (temporales por corrida)
+caso_eevv_input.txt
+caso_eevv_output.txt
+preciario_eevv_*.pdf

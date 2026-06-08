@@ -1,0 +1,7 @@
+# Filas de la solapa EEVV que `main_eevv.py` debe saltear (uno por línea).
+# Formato: row:<N>   ej. row:24
+# Líneas vacías y las que empiezan con # se ignoran.
+#
+# Útil cuando un PDF no se puede parsear, una fila está en estado raro o el
+# caso requiere intervención manual de Guido en SAP. Cuando lo resuelva,
+# borrar/comentar la línea para que vuelva al lote.
