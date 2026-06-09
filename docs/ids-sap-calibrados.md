@@ -242,3 +242,45 @@ wnd[0]/mbar/menu[0]/menu[9]/menu[1]
 ```
 Se acciona con `.Select()`. Después de liberar y guardar, el Stat.sist del ARME pasa a `LIB. KKMP PREC`.
 Verificado en orden 408327425 / ARME 408327426 (sesión 6).
+
+---
+
+## IW22 — Pestaña Prestaciones del aviso — CALIBRADO sesión 16 (09/06/2026)
+
+Pestañas del aviso PM bajo el tabstrip principal `wnd[0]/usr/tabsTAB_GROUP_10/tabp10\TAB##`:
+
+| TAB id | Texto |
+|---|---|
+| TAB01 | `Aviso` |
+| TAB02 | `Fechas-Prioridades` |
+| TAB03 | ` Observaciones` |
+| TAB05 | `Avería, parada` |
+| TAB06 | ` Zonificación` |
+| TAB09 | `Criticidad` |
+| **TAB11** | **` Prestaciones`** ← acá vive el flujo de cambiar prestación |
+
+### Tabla de prestaciones (dentro de TAB11)
+
+Path:
+```
+wnd[0]/usr/tabsTAB_GROUP_10/tabp10\TAB11/ssubSUB_GROUP_10:SAPLIQS0:7120/tblSAPLIQS0MASSNAHMEN_VIEWER
+```
+
+Columnas (patrón `[col, fila]`, fila 0-based; SAP renderiza ~22 filas, las
+no usadas vienen vacías):
+
+| Columna | Patrón | Contenido | Ejemplo (fila 0 del aviso S00662271/26) |
+|---|---|---|---|
+| Posición | `txtVIQMSM-QSMNUM[0, fila]` | número auto (1, 2, ...) | `1` |
+| Grupo | `ctxtVIQMSM-MNGRP[1, fila]` | dígito del grupo (siempre `6` para puntuales) | `6` |
+| **Código** | `ctxtVIQMSM-MNCOD[2, fila]` | código de prestación (ej. `6.06` poda, `6.11` extracción) | `6.06` |
+| Texto | `ctxtRIWO00-TXTCDSM[3, fila]` | descripción auto-resuelta por el código | `ARBOL: PODA DE RAMAS INTEGRAL Y DESPEJES` |
+
+Para cambiar prestación: borrar el valor de `ctxtVIQMSM-MNCOD[2,0]` y
+escribir el código nuevo (`6.11`), Enter, manejar el popup de opciones
+si aparece, y grabar con menú Aviso PM > Grabar.
+
+> **Pendiente de calibrar:** el popup que SAP abre al validar el código
+> nuevo ("aparecen las opciones de prestaciones que tenemos" según el
+> usuario). IDs y mecánica de selección hay que dumpearlos contra un aviso
+> real cuando aparezca el primer caso. Ver sesión 16.

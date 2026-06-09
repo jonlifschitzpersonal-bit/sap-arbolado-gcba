@@ -2,6 +2,15 @@
 
 ## Historial de sesiones
 
+### Sesión 16 — 09/06/2026
+**Infra (scheduler 16:00 + keep-alive + cronograma Sheet) + flujo "cambiar prestación a extracciones" calibrado parcialmente**
+- 3/3 cancelados de denegados con `_cancelar_denegados.py` (~1:37 min): S00675558, S00679103, S00679309.
+- **Scheduler de plantaciones**: tarea `ArboladoGCBA_Plantaciones_Diaria` Lun-Vie 16:00 ART registrada con `Register-ScheduledTask`. Wrapper nuevo `run_plantaciones.bat` (preflight + reset SAP + main_plantaciones.py + alerta).
+- **Keep-alive SAP** (`_sap_keepalive.py`): loop infinito que cada 7 min hace `sendVKey 0` (Enter inofensivo) si SAP está en menú principal o en transacción whitelisteada (`ZAVISOSFULL`). Si está en cualquier otra pantalla NO toca nada — defensa para no pisar corridas. Resuelve el problema de `WSAECONNRESET` por inactividad. Arranque automático via shortcut en carpeta Startup de Windows (`Register-ScheduledTask -AtLogon` falló por permisos elevados; el shortcut hace lo mismo sin requerir admin). Poll rápido de 60s mientras SAP no está abierto.
+- **Cronograma en Google Sheet** (`demo`, solapa `SAP`, ID `1uJpFrkMZOtKkhruo-HidNpOfEoDOYxiN4xQcyt1eXwk`): slots cada 15 min con código de colores (rojo=ocupado, amarillo=buffer, verde=libre). Script `_actualizar_cronograma_sheet.py` con lista editable de corridas. Es la fuente de verdad compartida del scheduler.
+- **Flujo "cambiar prestación a extracciones" — calibración parcial**: el usuario pidió un script que reemplaza el código de prestación `6.06 → 6.11` en la pestaña Prestaciones del aviso (distinto al flujo de campaña, que solo cambia el INGRP de la cabecera). `_dump_prestaciones.py` (nuevo) hizo dump read-only del tab Prestaciones del aviso S00662271/26 (fila 239). IDs calibrados: tab `TAB11 = ' Prestaciones'`, tabla `tblSAPLIQS0MASSNAHMEN_VIEWER`, columnas Grupo/Código/Texto. Se postergó el codeo porque la condición de col O del aviso 239 cambió a "Aceptado" mientras armábamos — el caso se procesa como puntual normal. Cuando aparezca el primer caso real con col O = "cambiar prestacion a extracciones", codear `_cambiar_prestacion_a_extracciones.py` clonando `_campana_a_poda.py`.
+- Ver `docs/sesiones/sesion-16_2026-06-09.md`.
+
 ### Sesión 15 — 08/06/2026
 **Flujo EEVV end-to-end + 8 órdenes cargadas + tarea programada 14:30**
 - Construcción completa del **flujo EEVV** (solapa `EEVV` del Drive, presupuestos Mantelectric sobre arbolado dentro de espacios verdes). Archivos dedicados: `eevv_drive.py`, `main_eevv.py`, `cargar_caso_eevv.vbs`, `_iw36_solo_eevv.py`, `run_eevv.bat`, `skip_eevv.txt`, `docs/flujo-eevv.md`.
