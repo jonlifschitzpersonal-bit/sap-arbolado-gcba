@@ -1,29 +1,34 @@
 """
-_backup_sheet.py — copia de seguridad diaria del Google Sheet.
+_backup_sheet.py — copia de seguridad diaria de los Google Sheets del proyecto.
 
-Dos salidas (ver sesión 18, 10/06/2026):
+Cubre los DOS spreadsheets en juego (sesión 18, 10/06/2026):
 
-  1. LOCAL (completa, fidelidad total): un .xlsx con TODAS las solapas en
-     `backups/Seguimiento_Arbolado_2026_YYYY-MM-DD.xlsx`. Se queda en la compu
-     (gitignored). Retención: borra los .xlsx más viejos que RETENCION_DIAS.
+  1. "Seguimiento Arbolado 2026" — usado por arbolado (puntuales/plantaciones/
+     eevv/extracciones) Y por corte-raíz (solapa CORTE DE RAIZ, mismo sheet).
+  2. El sheet de espacios verdes (por clave) — solapa INSPECCIÓN GENERAL.
 
-  2. GIT (operativa, SIN datos personales): CSVs de las solapas que el agente
-     toca (PUNTUALES/PLANTACIONES/EEVV/EXTRACCIONES), recortados a las columnas
-     operativas (whitelist) — NO se exporta nombre/DNI/teléfono/email/comentario
-     del vecino. Se escriben con nombre fijo en `backup_operativo/<solapa>.csv`
-     y se commitean+pushean. El historial de git = una versión por día, con diff
-     legible, para poder volver hacia atrás. Repo privado.
+Dos salidas por cada spreadsheet:
+
+  - LOCAL (completa, fidelidad total): un .xlsx con TODAS las solapas en
+    `backups/<label>_YYYY-MM-DD.xlsx`. Se queda en la compu (gitignored, puede
+    tener PII). Retención: borra los .xlsx más viejos que RETENCION_DIAS.
+
+  - GIT (operativa, SIN datos personales): CSVs de las solapas que tocan los
+    agentes, recortados por whitelist de columnas (no blocklist → nunca se
+    filtra una columna de PII no reconocida), en
+    `backup_operativo/<label>/<solapa>.csv`. Se commitean + pushean al repo
+    PRIVADO. El historial de git = una versión por día → rollback con diff.
 
 El rollback TOTAL siempre está en la copia local; a GitHub sólo va lo operativo.
 
 Uso:
     py _backup_sheet.py              # local (xlsx) + git (csv operativo) + push
-    py _backup_sheet.py --no-git     # sólo copia local
+    py _backup_sheet.py --no-git     # sólo copias locales
     py _backup_sheet.py --no-local   # sólo csv operativo + push
     py _backup_sheet.py --no-push    # genera todo pero no pushea (commit local sí)
 
-Pensado para correr como PRIMER paso del scheduler (antes de que el agente toque
-el Sheet). Nunca debe abortar la corrida: si algo falla, loguea y sale 0.
+Corre como PRIMER paso del scheduler de puntuales (run_main.bat), una vez al día,
+ANTES de tocar nada. Nunca debe abortar la corrida: si algo falla, loguea y sale 0.
 """
 
 import argparse
@@ -31,40 +36,63 @@ import csv
 import logging
 import subprocess
 import sys
+import time
+import unicodedata
 from datetime import datetime, date
 from pathlib import Path
 
+import gspread
 from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
-
-from drive_client import _get_spreadsheet
 
 logger = logging.getLogger("backup_sheet")
 
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
+CREDS = "credentials.json"
 DIR_LOCAL = Path("backups")               # xlsx completos (gitignored)
 DIR_GIT = Path("backup_operativo")        # csv operativo sin PII (versionado en git)
-RETENCION_DIAS = 30                       # cuántos xlsx locales conservar
+RETENCION_DIAS = 30                       # cuántos días de xlsx locales conservar
 
-# Solapas que el agente escribe + columnas operativas a conservar en git (0-based).
-# Whitelist (no blocklist): así NUNCA se filtra una columna de PII no reconocida.
-# A=0 B=1 C=2 D=3 E=4 F=5 ... L=11 ... N=13 O=14 P=15 Q=16 R=17 ... T=19 U=20 V=21
-# ... X=23 Y=24 ... AA=26 AB=27 ... Z=25 ... AF=31
-TABS_OPERATIVAS: dict[str, list[int]] = {
-    # PUNTUALES: A dir, B aviso, C orden, D arme, E estado, O cond, Q especie,
-    #            R altura, U clave poda, V clave retiro
-    "PUNTUALES":    [0, 1, 2, 3, 4, 14, 16, 17, 20, 21],
-    # PLANTACIONES: A n, B dir, C aviso, D arre, E arme, F estado, L fecha lib,
-    #               X cant, Y clave, AA cant, AB clave
-    "PLANTACIONES": [0, 1, 2, 3, 4, 5, 11, 23, 24, 26, 27],
-    # EEVV: B espacio, C referencia, L link, P estado, T orden (sin PII)
-    "EEVV":         [1, 2, 11, 15, 19],
-    # EXTRACCIONES: A dir, B aviso, C arre, D arme, E estado, L marca, N especie,
-    #               O DAP, P altura, Q criticidad, Z mes, AF clave
-    "EXTRACCIONES": [0, 1, 2, 3, 4, 11, 13, 14, 15, 16, 25, 31],
-}
+# Spreadsheets a respaldar. Para cada solapa operativa, lista de columnas (0-based)
+# a CONSERVAR en el CSV de git (whitelist → nunca filtra PII no reconocida).
+# A=0 B=1 C=2 D=3 E=4 F=5 G=6 ... L=11 N=13 O=14 P=15 Q=16 R=17 S=18 T=19 U=20
+# V=21 W=22 X=23 Y=24 Z=25 AA=26 AB=27 ... AF=31
+SPREADSHEETS = [
+    {
+        "label": "arbolado",
+        "abrir": ("nombre", "Seguimiento Arbolado 2026"),
+        "tabs_operativas": {
+            # PUNTUALES: A dir, B aviso, C orden, D arme, E estado, O cond,
+            #            Q especie, R altura, U clave poda, V clave retiro
+            "PUNTUALES":     [0, 1, 2, 3, 4, 14, 16, 17, 20, 21],
+            # PLANTACIONES: A n, B dir, C aviso, D arre, E arme, F estado,
+            #               L fecha lib, X cant, Y clave, AA cant, AB clave
+            "PLANTACIONES":  [0, 1, 2, 3, 4, 5, 11, 23, 24, 26, 27],
+            # EEVV: B espacio, C referencia, L link, P estado, T orden
+            "EEVV":          [1, 2, 11, 15, 19],
+            # EXTRACCIONES: A dir, B aviso, C arre, D arme, E estado, L marca,
+            #               N especie, O DAP, P altura, Q criticidad, Z mes, AF clave
+            "EXTRACCIONES":  [0, 1, 2, 3, 4, 11, 13, 14, 15, 16, 25, 31],
+            # CORTE DE RAIZ (proyecto corte-raiz, mismo sheet): A dir, B aviso,
+            #   C arre, D arme, G estado, L marca, N especie, O altura, P DAP,
+            #   Q tipo corte, S cant, T cant, Y mes
+            "CORTE DE RAIZ": [0, 1, 2, 3, 6, 11, 13, 14, 15, 16, 18, 19, 24],
+        },
+    },
+    {
+        "label": "espacios_verdes",
+        "abrir": ("clave", "1vXQPUReQNnk27SvI3hKQ74-7-LmX0sPVLvsO7QPh1P0"),
+        "tabs_operativas": {
+            # INSPECCIÓN GENERAL: B N°tarea, C zona, E espacio, F id,
+            #   N N°presupuesto, Q link presupuesto, R monto, V estado,
+            #   W aprobado, X fecha aprob, Y N°orden SAP. (Sin INSPECTOR ni
+            #   columnas de texto libre — no hay PII de vecinos en este sheet.)
+            "INSPECCIÓN GENERAL": [1, 2, 4, 5, 13, 16, 17, 21, 22, 23, 24],
+        },
+    },
+]
 
 
 def configurar_logging() -> None:
@@ -76,11 +104,32 @@ def configurar_logging() -> None:
     )
 
 
+def _slug(texto: str) -> str:
+    """Nombre de archivo seguro: sin tildes, espacios → _."""
+    nfkd = unicodedata.normalize("NFKD", texto)
+    sin_tildes = "".join(c for c in nfkd if not unicodedata.combining(c))
+    limpio = "".join(c if c.isalnum() else "_" for c in sin_tildes)
+    return "_".join(p for p in limpio.split("_") if p) or "hoja"
+
+
+def _leer_valores(ws, reintentos: int = 3):
+    """get_all_values con backoff suave ante rate-limit (429)."""
+    for i in range(reintentos):
+        try:
+            return ws.get_all_values()
+        except gspread.exceptions.APIError as e:
+            if "429" in str(e) and i < reintentos - 1:
+                espera = 5 * (i + 1)
+                logger.warning(f"Rate limit leyendo '{ws.title}'; reintento en {espera}s")
+                time.sleep(espera)
+                continue
+            raise
+
+
 # ---------------------------------------------------------------------------
-# Local (xlsx completo)
+# Local (xlsx completo, todas las solapas)
 # ---------------------------------------------------------------------------
 def _sanear_titulo(titulo: str, usados: set[str]) -> str:
-    """xlsx: títulos <=31 chars, sin : \\ / ? * [ ]. Evita duplicados."""
     invalidos = ':\\/?*[]'
     limpio = "".join(c for c in titulo if c not in invalidos).strip() or "hoja"
     limpio = limpio[:31]
@@ -93,36 +142,34 @@ def _sanear_titulo(titulo: str, usados: set[str]) -> str:
     return limpio
 
 
-def backup_local(spreadsheet, hoy: str) -> Path | None:
+def backup_local(spreadsheet, label: str, hoy: str) -> None:
     DIR_LOCAL.mkdir(exist_ok=True)
     wb = Workbook()
     wb.remove(wb.active)
     usados: set[str] = set()
-    n_solapas = 0
+    n = 0
     for ws in spreadsheet.worksheets():
         try:
-            vals = ws.get_all_values()
+            vals = _leer_valores(ws)
         except Exception as e:
-            logger.warning(f"No se pudo leer la solapa '{ws.title}': {e}")
+            logger.warning(f"[{label}] no se pudo leer solapa '{ws.title}': {e}")
             continue
         hoja = wb.create_sheet(_sanear_titulo(ws.title, usados))
         for fila in vals:
             hoja.append(fila)
-        n_solapas += 1
-    destino = DIR_LOCAL / f"Seguimiento_Arbolado_2026_{hoy}.xlsx"
+        n += 1
+    destino = DIR_LOCAL / f"{label}_{hoy}.xlsx"
     wb.save(destino)
-    logger.info(f"Backup local: {destino} ({n_solapas} solapas)")
-    _prune_local()
-    return destino
+    logger.info(f"[{label}] backup local: {destino} ({n} solapas)")
 
 
 def _prune_local() -> None:
-    xlsxs = sorted(DIR_LOCAL.glob("Seguimiento_Arbolado_2026_*.xlsx"))
-    sobran = xlsxs[:-RETENCION_DIAS] if len(xlsxs) > RETENCION_DIAS else []
-    for viejo in sobran:
+    limite = time.time() - RETENCION_DIAS * 86400
+    for viejo in DIR_LOCAL.glob("*.xlsx"):
         try:
-            viejo.unlink()
-            logger.info(f"Backup local viejo borrado (retención {RETENCION_DIAS}d): {viejo.name}")
+            if viejo.stat().st_mtime < limite:
+                viejo.unlink()
+                logger.info(f"Backup local viejo borrado (retención {RETENCION_DIAS}d): {viejo.name}")
         except Exception as e:
             logger.warning(f"No se pudo borrar backup viejo {viejo}: {e}")
 
@@ -130,33 +177,34 @@ def _prune_local() -> None:
 # ---------------------------------------------------------------------------
 # Git (csv operativo sin PII)
 # ---------------------------------------------------------------------------
-def backup_operativo(spreadsheet) -> list[Path]:
-    DIR_GIT.mkdir(exist_ok=True)
-    escritos: list[Path] = []
+def backup_operativo(spreadsheet, label: str, tabs: dict[str, list[int]]) -> list[Path]:
+    carpeta = DIR_GIT / label
+    carpeta.mkdir(parents=True, exist_ok=True)
     titulos = {ws.title: ws for ws in spreadsheet.worksheets()}
-    for tab, cols in TABS_OPERATIVAS.items():
+    escritos: list[Path] = []
+    for tab, cols in tabs.items():
         ws = titulos.get(tab)
         if ws is None:
-            logger.warning(f"Solapa operativa '{tab}' no encontrada — se omite del backup git")
+            logger.warning(f"[{label}] solapa operativa '{tab}' no encontrada — se omite")
             continue
         try:
-            vals = ws.get_all_values()
+            vals = _leer_valores(ws)
         except Exception as e:
-            logger.warning(f"No se pudo leer '{tab}' para backup git: {e}")
+            logger.warning(f"[{label}] no se pudo leer '{tab}' para git: {e}")
             continue
-        destino = DIR_GIT / f"{tab}.csv"
+        destino = carpeta / f"{_slug(tab)}.csv"
         with destino.open("w", encoding="utf-8", newline="") as f:
             w = csv.writer(f)
-            # cabecera con la letra de columna real, para mapear de vuelta al Sheet
             w.writerow(["_fila"] + [get_column_letter(c + 1) for c in cols])
             for i, fila in enumerate(vals, start=1):
                 w.writerow([i] + [(fila[c] if c < len(fila) else "") for c in cols])
         escritos.append(destino)
-        logger.info(f"Backup git operativo: {destino} ({len(vals)} filas, cols {[get_column_letter(c+1) for c in cols]})")
+        logger.info(f"[{label}] backup git: {destino} ({len(vals)} filas, "
+                    f"cols {[get_column_letter(c+1) for c in cols]})")
     return escritos
 
 
-def _git(args: list[str], timeout: int = 60) -> tuple[int, str]:
+def _git(args: list[str], timeout: int = 120) -> tuple[int, str]:
     try:
         r = subprocess.run(["git"] + args, capture_output=True, text=True, timeout=timeout)
         return r.returncode, (r.stdout + r.stderr).strip()
@@ -164,21 +212,16 @@ def _git(args: list[str], timeout: int = 60) -> tuple[int, str]:
         return 1, str(e)
 
 
-def commitear_y_pushear(escritos: list[Path], push: bool, hoy_hms: str) -> None:
-    if not escritos:
-        logger.info("No hay CSVs operativos para commitear.")
-        return
-    # add SCOPED: sólo la carpeta de backup operativo (no toca WIP de código).
+def commitear_y_pushear(push: bool, hoy_hms: str) -> None:
     code, out = _git(["add", str(DIR_GIT)])
     if code != 0:
         logger.warning(f"git add falló (se omite commit): {out}")
         return
-    # ¿hay algo staged en esa carpeta?
     code, _ = _git(["diff", "--cached", "--quiet", "--", str(DIR_GIT)])
     if code == 0:
         logger.info("Backup operativo sin cambios respecto al último commit — nada que commitear.")
         return
-    code, out = _git(["commit", "-m", f"backup operativo Sheet {hoy_hms}", "--", str(DIR_GIT)])
+    code, out = _git(["commit", "-m", f"backup operativo Sheets {hoy_hms}", "--", str(DIR_GIT)])
     if code != 0:
         logger.warning(f"git commit falló: {out}")
         return
@@ -197,8 +240,8 @@ def commitear_y_pushear(escritos: list[Path], push: bool, hoy_hms: str) -> None:
 # Main
 # ---------------------------------------------------------------------------
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Backup diario del Google Sheet (local + git operativo)")
-    parser.add_argument("--no-git", action="store_true", help="Sólo copia local (xlsx).")
+    parser = argparse.ArgumentParser(description="Backup diario de los Google Sheets (local + git operativo)")
+    parser.add_argument("--no-git", action="store_true", help="Sólo copias locales (xlsx).")
     parser.add_argument("--no-local", action="store_true", help="Sólo csv operativo + push.")
     parser.add_argument("--no-push", action="store_true", help="No pushea (commit local sí).")
     args = parser.parse_args()
@@ -206,29 +249,45 @@ def main() -> int:
     configurar_logging()
     hoy = date.today().strftime("%Y-%m-%d")
     hoy_hms = datetime.now().strftime("%Y-%m-%d %H:%M")
-    logger.info(f"=== Backup Sheet — {hoy_hms} ===")
+    logger.info(f"=== Backup Sheets — {hoy_hms} ===")
 
     try:
-        ss = _get_spreadsheet()
+        gc = gspread.service_account(filename=CREDS)
     except Exception as e:
-        # Nunca abortar la corrida del scheduler por un fallo de backup.
-        logger.error(f"No se pudo abrir el spreadsheet para backup: {e}")
+        logger.error(f"No se pudo autenticar contra Google: {e}")
         return 0
 
-    if not args.no_local:
+    for cfg in SPREADSHEETS:
+        label = cfg["label"]
+        modo, ref = cfg["abrir"]
         try:
-            backup_local(ss, hoy)
+            ss = gc.open(ref) if modo == "nombre" else gc.open_by_key(ref)
         except Exception as e:
-            logger.error(f"Backup local falló: {e}", exc_info=True)
+            logger.error(f"[{label}] no se pudo abrir el spreadsheet ({modo}={ref}): {e}")
+            continue
+
+        if not args.no_local:
+            try:
+                backup_local(ss, label, hoy)
+            except Exception as e:
+                logger.error(f"[{label}] backup local falló: {e}", exc_info=True)
+
+        if not args.no_git:
+            try:
+                backup_operativo(ss, label, cfg["tabs_operativas"])
+            except Exception as e:
+                logger.error(f"[{label}] backup git falló: {e}", exc_info=True)
+
+    if not args.no_local:
+        _prune_local()
 
     if not args.no_git:
         try:
-            escritos = backup_operativo(ss)
-            commitear_y_pushear(escritos, push=not args.no_push, hoy_hms=hoy_hms)
+            commitear_y_pushear(push=not args.no_push, hoy_hms=hoy_hms)
         except Exception as e:
-            logger.error(f"Backup git operativo falló: {e}", exc_info=True)
+            logger.error(f"Commit/push del backup operativo falló: {e}", exc_info=True)
 
-    logger.info("=== Backup Sheet: fin ===")
+    logger.info("=== Backup Sheets: fin ===")
     return 0
 
 
