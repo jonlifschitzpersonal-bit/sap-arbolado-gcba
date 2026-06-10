@@ -48,6 +48,77 @@ def _normalizar(texto: str) -> str:
     return " ".join(sin_tildes.lower().split())
 
 
+def _primer_aviso(valor_col_b: str) -> str:
+    """La col B a veces trae más de un aviso ('S00.. S00..'); tomamos el primero
+    como identificador de la fila."""
+    if not valor_col_b or not valor_col_b.strip():
+        return ""
+    return valor_col_b.strip().split()[0]
+
+
+def localizar_filas_para_escribir(
+    all_rows: list[list[str]], posiciones: list["Posicion"]
+) -> tuple[list[int], bool]:
+    """
+    Defensa contra desfase de filas (sesión 18, 10/06/2026): si alguien edita el
+    Sheet (inserta/borra filas) mientras corre el agente, los `row_index` que se
+    leyeron al inicio quedan viejos y las escrituras por nº de fila caen en filas
+    vecinas equivocadas — corrompiendo avisos que no se tocaron.
+
+    Esta función recibe un snapshot FRESCO del Sheet (`all_rows`, base 0) y las
+    posiciones a escribir (todas del mismo aviso) y devuelve `(filas, ok)`:
+      - Camino rápido: si la col B de cada `row_index` cacheado sigue coincidiendo
+        con el aviso esperado, devuelve esos mismos row_index.
+      - Si hay desfase: reubica por (col B == aviso  AND  col E == INIC). Si el nº
+        de filas reubicadas coincide con el nº de posiciones, las devuelve.
+      - Si no se puede reubicar con seguridad (cantidad distinta / no encontrado),
+        devuelve `([], False)` para que el caller NO escriba y lo reporte.
+    """
+    if not posiciones:
+        return [], False
+    aviso = posiciones[0].aviso
+
+    # Camino rápido: validar que cada row_index cacheado siga apuntando al aviso.
+    cacheadas: list[int] = []
+    coincide = True
+    for p in posiciones:
+        idx = p.row_index - 1
+        if 0 <= idx < len(all_rows) and COL_B < len(all_rows[idx]):
+            b = _primer_aviso(all_rows[idx][COL_B])
+        else:
+            b = ""
+        if b == p.aviso:
+            cacheadas.append(p.row_index)
+        else:
+            coincide = False
+            break
+    if coincide:
+        return cacheadas, True
+
+    # Desfase detectado → reubicar por nº de aviso + estado INIC (sin procesar).
+    logger.warning(
+        f"Desfase de filas detectado para aviso {aviso}: la col B del row_index "
+        f"cacheado no coincide. Reubicando por nº de aviso + estado INIC."
+    )
+    relocal: list[int] = []
+    for i, r in enumerate(all_rows):
+        b = _primer_aviso(r[COL_B]) if COL_B < len(r) else ""
+        e = (r[COL_E].strip() if COL_E < len(r) else "")
+        if b == aviso and e == "INIC":
+            relocal.append(i + 1)
+
+    if relocal and len(relocal) == len(posiciones):
+        logger.warning(f"Aviso {aviso}: reubicado a fila(s) {relocal}.")
+        return relocal, True
+
+    logger.error(
+        f"Aviso {aviso}: NO se pudo reubicar con seguridad "
+        f"(esperaba {len(posiciones)} fila(s) INIC, encontró {len(relocal)}). "
+        f"NO se escribe en el Sheet para no corromper filas vecinas — revisar a mano."
+    )
+    return [], False
+
+
 @dataclass
 class Posicion:
     """Una fila del Drive que corresponde a una posición dentro de un aviso."""
@@ -170,13 +241,26 @@ def escribir_resultados(
             logger.info(f"[DRY-RUN] fila {p.row_index}: C={numero_orden} | D={numero_arme} | E=PROG")
         return
 
+    if not posiciones:
+        return
+
     if sheet is None:
         sheet = _get_sheet()
 
+    # Defensa contra desfase de filas: releer el Sheet y verificar/reubicar antes
+    # de escribir (ver localizar_filas_para_escribir).
+    all_rows = sheet.get_all_values()
+    filas, ok = localizar_filas_para_escribir(all_rows, posiciones)
+    if not ok:
+        raise RuntimeError(
+            f"Aviso {posiciones[0].aviso}: la orden {numero_orden} (+ARME {numero_arme}) "
+            f"se creó en SAP pero NO se pudo ubicar la fila en el Sheet sin riesgo de "
+            f"corromper filas vecinas. Cargar a mano: C={numero_orden} D={numero_arme} E=PROG."
+        )
+
     updates = []
     bold_ranges = []
-    for p in posiciones:
-        row = p.row_index
+    for row in filas:
         updates.append({"range": f"C{row}", "values": [[numero_orden]]})
         updates.append({"range": f"D{row}", "values": [[numero_arme]]})
         updates.append({"range": f"E{row}", "values": [["PROG"]]})
@@ -189,7 +273,7 @@ def escribir_resultados(
     for rng in bold_ranges:
         sheet.format(rng, fmt_bold)
 
-    logger.info(f"Drive actualizado: orden={numero_orden} ARME={numero_arme} en {len(posiciones)} fila/s")
+    logger.info(f"Drive actualizado: orden={numero_orden} ARME={numero_arme} en fila(s) {filas}")
 
 
 def get_sheet_instance() -> gspread.Worksheet:

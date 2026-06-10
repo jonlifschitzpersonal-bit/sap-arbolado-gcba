@@ -37,6 +37,7 @@ from drive_client import (
     _get_sheet,
     _normalizar,
     get_sheet_instance,
+    localizar_filas_para_escribir,
     COL_B,
     COL_E,
     COL_O,
@@ -135,10 +136,24 @@ def leer_denegados_pendientes() -> list[Aviso]:
 
 
 def escribir_cancelado(sheet: gspread.Worksheet, posiciones: list[Posicion]) -> None:
-    """Actualiza col E = CANC para todas las filas del aviso."""
-    updates = [{"range": f"E{p.row_index}", "values": [["CANC"]]} for p in posiciones]
+    """Actualiza col E = CANC para todas las filas del aviso.
+
+    Defensa contra desfase de filas (sesión 18): relee el Sheet y verifica que la
+    col B de cada fila siga siendo el aviso esperado antes de escribir; si alguien
+    editó el Sheet durante la corrida, reubica por nº de aviso + estado INIC. Si no
+    se puede reubicar con seguridad, NO escribe (para no pisar filas vecinas)."""
+    if not posiciones:
+        return
+    all_rows = sheet.get_all_values()
+    filas, ok = localizar_filas_para_escribir(all_rows, posiciones)
+    if not ok:
+        raise RuntimeError(
+            f"Aviso {posiciones[0].aviso}: se canceló en SAP pero NO se pudo ubicar "
+            f"la fila en el Sheet sin riesgo de corromper vecinas. Marcar a mano E=CANC."
+        )
+    updates = [{"range": f"E{row}", "values": [["CANC"]]} for row in filas]
     sheet.batch_update(updates)
-    logger.info(f"Drive: {len(posiciones)} fila(s) marcadas CANC")
+    logger.info(f"Drive: {len(filas)} fila(s) marcadas CANC en fila(s) {filas}")
 
 
 # ---------------------------------------------------------------------------
