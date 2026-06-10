@@ -10,6 +10,13 @@ echo ============================================================ >> scheduler.l
 echo [%date% %time%] Inicio corrida programada >> scheduler.log
 echo ============================================================ >> scheduler.log
 
+REM --- Paso 0: backup del Sheet (ANTES de tocar nada) ---
+REM No fatal: si el backup falla, la corrida sigue igual. Captura el estado
+REM "antes de" para poder volver hacia atras si la corrida rompe algo.
+echo. >> scheduler.log
+echo [%date% %time%] PASO 0/4 - backup del Sheet (local + git operativo) >> scheduler.log
+"C:\Windows\py.exe" _backup_sheet.py >> scheduler.log 2>&1
+
 REM --- Paso 1: pre-flight check ---
 echo. >> scheduler.log
 echo [%date% %time%] PASO 1/4 � preflight check >> scheduler.log

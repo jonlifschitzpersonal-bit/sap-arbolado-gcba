@@ -16,3 +16,7 @@ _*.txt
 caso_eevv_input.txt
 caso_eevv_output.txt
 preciario_eevv_*.pdf
+
+# Backup local COMPLETO del Sheet (incluye datos personales) — NUNCA subir a git.
+# El rollback total vive en la compu; a git sólo va backup_operativo/ (sin PII).
+backups/
