@@ -343,13 +343,37 @@ def main() -> int:
             ids = ", ".join(f"row:{f.row_index}" for f in salteadas)
             logger.info(f"Salteando {len(salteadas)} por skip_eevv.txt: {ids}")
 
-    # --limit
-    if args.limit is not None and args.limit > 0:
-        total_orig = len(filas)
-        filas = filas[: args.limit]
-        logger.info(f"--limit {args.limit}: procesando {len(filas)} de {total_orig}")
+    # Agrupar por presupuesto: filas con el mismo nº de presupuesto (o, en su
+    # defecto, el mismo PDF) son UNA sola orden. Se procesa una fila representante
+    # del grupo y el nº de orden resultante se escribe en TODAS las filas del grupo.
+    # (Guido 11/06/2026: antes se creaba una orden por fila → órdenes duplicadas
+    #  para el mismo presupuesto, ej. filas 25/26/27 = presupuesto 20.013.)
+    from collections import OrderedDict
+    clusters: "OrderedDict[str, list[FilaEEVV]]" = OrderedDict()
+    for f in filas:
+        clusters.setdefault(f.cluster_key(), []).append(f)
 
-    logger.info(f"Filas a procesar: {len(filas)}")
+    # --limit aplica a CLUSTERS (= cantidad de órdenes), no a filas sueltas.
+    if args.limit is not None and args.limit > 0 and len(clusters) > args.limit:
+        total_orig = len(clusters)
+        recortado: "OrderedDict[str, list[FilaEEVV]]" = OrderedDict()
+        for i, (k, v) in enumerate(clusters.items()):
+            if i >= args.limit:
+                break
+            recortado[k] = v
+        clusters = recortado
+        logger.info(f"--limit {args.limit}: procesando {len(clusters)} de {total_orig} presupuesto(s)")
+
+    logger.info(
+        f"Presupuestos (órdenes) a procesar: {len(clusters)} "
+        f"(en {sum(len(v) for v in clusters.values())} fila(s))"
+    )
+    for key, grupo in clusters.items():
+        logger.info(
+            f"  {key} -> filas {[f.row_index for f in grupo]} | "
+            f"espacio='{grupo[0].espacio[:50]}'"
+        )
+
     if args.dry_run:
         logger.info("Dry-run completado. Fin.")
         return 0
@@ -366,35 +390,50 @@ def main() -> int:
     errores: list[dict] = []
     sin_acceso: list[dict] = []
 
-    for fila in filas:
+    for key, grupo in clusters.items():
+        rep = grupo[0]
+        filas_g = [f.row_index for f in grupo]
         logger.info(
-            f"--- Fila {fila.row_index} | espacio='{fila.espacio[:60]}' ---"
+            f"--- Presupuesto {key} | filas {filas_g} | espacio='{rep.espacio[:50]}' ---"
         )
+        # Defensa: si el grupo apunta a PDFs distintos es una anomalía de datos.
+        fids = {f.file_id() for f in grupo}
+        if len(fids) > 1:
+            logger.warning(
+                f"Presupuesto {key}: las filas {filas_g} apuntan a PDFs distintos "
+                f"({fids}). Uso el PDF de la fila {rep.row_index}; revisar el Drive."
+            )
         try:
-            nro_iw31, nro_iw36 = _procesar_una_fila(fila)
-            escribir_orden_sap(sheet, fila, nro_iw36, dry_run=False)
+            nro_iw31, nro_iw36 = _procesar_una_fila(rep)
+            # Escribir el MISMO nº de orden en todas las filas del presupuesto.
+            for f in grupo:
+                escribir_orden_sap(sheet, f, nro_iw36, dry_run=False)
             exitosos.append({
-                "fila": fila.row_index, "espacio": fila.espacio,
+                "fila": rep.row_index, "filas": filas_g, "espacio": rep.espacio,
                 "iw31": nro_iw31, "iw36": nro_iw36,
             })
-            logger.info(f"Fila {fila.row_index}: OK — IW31={nro_iw31} IW36={nro_iw36}")
+            logger.info(
+                f"Presupuesto {key}: OK — IW31={nro_iw31} IW36={nro_iw36} "
+                f"escrito en filas {filas_g}"
+            )
         except PDFNoAccesible as e:
             # No es un error real de carga SAP — es un permiso de Drive.
-            # Lo reportamos al final y SEGUIMOS con la próxima fila incluso
+            # Lo reportamos al final y SEGUIMOS con el próximo presupuesto incluso
             # en modo seguro.
             logger.warning(
-                f"Fila {fila.row_index}: PDF sin acceso — saltea ({e}). "
+                f"Presupuesto {key} (filas {filas_g}): PDF sin acceso — saltea ({e}). "
                 "Pedir acceso a Guido para el service account."
             )
             sin_acceso.append({
-                "fila": fila.row_index, "espacio": fila.espacio,
-                "link": fila.link_pdf, "file_id": fila.file_id() or "?",
+                "fila": rep.row_index, "espacio": rep.espacio,
+                "link": rep.link_pdf, "file_id": rep.file_id() or "?",
             })
             continue
         except Exception as e:
-            logger.error(f"Fila {fila.row_index}: ERROR — {e}", exc_info=True)
+            logger.error(f"Presupuesto {key} (filas {filas_g}): ERROR — {e}", exc_info=True)
             errores.append({
-                "fila": fila.row_index, "espacio": fila.espacio, "error": str(e),
+                "fila": rep.row_index, "filas": filas_g,
+                "espacio": rep.espacio, "error": str(e),
             })
             if not args.continue_on_error:
                 logger.warning(
@@ -410,9 +449,9 @@ def main() -> int:
         f"{len(sin_acceso)} sin acceso al PDF ({fin - inicio} en total)"
     )
     for ok in exitosos:
-        logger.info(f"  OK   fila {ok['fila']}: IW36={ok['iw36']}")
+        logger.info(f"  OK   filas {ok.get('filas', [ok['fila']])}: IW36={ok['iw36']}")
     for err in errores:
-        logger.warning(f"  FAIL fila {err['fila']}: {err['error']}")
+        logger.warning(f"  FAIL filas {err.get('filas', [err['fila']])}: {err['error']}")
     if sin_acceso:
         logger.warning("PDFs SIN ACCESO — pedir a Guido que comparta con el service account:")
         for s in sin_acceso:

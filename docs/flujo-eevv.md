@@ -37,9 +37,30 @@ EVZ14C14/B-EV/COM) — Guido confirmó que es 100% idéntico.
 | Col | Header | Uso |
 |---|---|---|
 | B  | ESPACIO | texto legible (logging) |
+| K  | PRESUPUESTO MANTELECTRIC | nº de presupuesto (ej `20.013`) — **clave de agrupación** |
 | L  | LINK PRESUPUESTO MANTELECTRIC | URL al PDF en Drive (de ahí se parsea el `file_id`) |
 | P  | ESTADO | driver del filtro (`pendiente de ejecucion`) |
 | T  | ORDEN SAP | destino del nº de IW36 al terminar |
+
+## Agrupación por presupuesto (sesión 21 — 11/06/2026)
+
+Un mismo presupuesto suele venir **dividido en varias filas** (un ítem por fila:
+distintas especies/intervenciones del mismo PDF). Guido confirmó: **mismo nº de
+presupuesto (col K) = UNA sola orden**, y ese nº de orden se escribe en **todas**
+las filas del presupuesto.
+
+- `FilaEEVV.cluster_key()` agrupa por col K normalizada; si la col K está vacía,
+  cae al `file_id` del PDF (mismo PDF = mismo presupuesto); último recurso, la
+  propia fila (nunca fusiona filas desconocidas).
+- `main_eevv.py` arma los clusters, procesa **una fila representante** por cluster
+  (descarga el PDF, corre el VBS una vez) y escribe el mismo nº de orden en todas
+  las filas del grupo. `--limit N` ahora limita **presupuestos** (órdenes), no filas.
+- Si las filas de un mismo presupuesto apuntaran a PDFs distintos, se loguea
+  warning y se usa el PDF de la fila representante (revisar el Drive).
+
+> **Antes** (sesión 15): se creaba una orden por fila → para el presupuesto
+> `20.013` (filas 25/26/27) quedaron 3 órdenes duplicadas (4699269/4699651/4699653)
+> donde debía haber 1. Pendiente de consolidar a mano en SAP (decisión de Guido).
 
 ---
 

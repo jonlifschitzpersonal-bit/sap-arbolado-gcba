@@ -21,6 +21,7 @@ Estructura de la solapa EEVV (confirmada con get_all_values 07/06/2026):
 
 Columnas usadas por el flujo:
   B  (idx 1)  ESPACIO                       — referencia legible (no se usa para SAP)
+  K  (idx 10) PRESUPUESTO MANTELECTRIC      — nº de presupuesto (clave de agrupación)
   L  (idx 11) LINK PRESUPUESTO MANTELECTRIC — URL al PDF en Drive
   P  (idx 15) ESTADO                        — driver del filtro
   T  (idx 19) ORDEN SAP                     — destino del número (Y solo escribir si vacío)
@@ -29,6 +30,12 @@ Filtro de procesamiento:
   col P (ESTADO) normalizada == "pendiente de ejecucion"
   AND col T (ORDEN SAP) vacía
   AND col L (LINK PRESUPUESTO) no vacía
+
+Agrupación (Guido 11/06/2026): las filas con el MISMO nº de presupuesto (col K)
+son UNA sola orden — el presupuesto suele venir dividido en varias filas/ítems del
+mismo PDF. `FilaEEVV.cluster_key()` agrupa por presupuesto (o por file_id del PDF
+si la col K está vacía); `main_eevv.py` procesa una fila representante por grupo y
+escribe el mismo nº de orden en todas las filas del grupo.
 """
 
 from __future__ import annotations
@@ -52,6 +59,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 COL_B_ESPACIO       = 1
+COL_K_PRESUPUESTO   = 10   # "PRESUPUESTO MANTELECTRIC" — nº de presupuesto (ej 20.013)
 COL_L_LINK_PDF      = 11   # "LINK PRESUPUESTO MANTELECTRIC"
 COL_P_ESTADO        = 15   # "ESTADO"
 COL_T_ORDEN_SAP     = 19   # "ORDEN SAP"
@@ -79,12 +87,25 @@ class FilaEEVV:
     row_index: int     # fila real en la hoja (base 1)
     espacio: str       # col B — texto legible (logging)
     estado: str        # col P — estado crudo (para logging)
+    presupuesto: str   # col K — nº de presupuesto (clave de agrupación)
     link_pdf: str      # col L — URL al PDF en Drive
     orden_sap: str     # col T — vacío al filtrar; ya cargado si no
 
     def file_id(self) -> Optional[str]:
         """Extrae el file_id del PDF de la URL en col L. None si no matchea."""
         return extraer_file_id(self.link_pdf)
+
+    def cluster_key(self) -> str:
+        """Clave de agrupación: filas con el MISMO nº de presupuesto son UNA sola
+        orden (Guido 11/06/2026 — el presupuesto suele venir dividido en varias
+        filas/ítems del mismo PDF). Se usa el nº de presupuesto (col K); si está
+        vacío, se cae al file_id del PDF (mismo PDF = mismo presupuesto); último
+        recurso, la propia fila (nunca fusionar filas desconocidas)."""
+        ppto = _normalizar(self.presupuesto)
+        if ppto:
+            return f"ppto:{ppto}"
+        fid = self.file_id()
+        return f"file:{fid}" if fid else f"row:{self.row_index}"
 
 
 # ---------------------------------------------------------------------------
@@ -167,6 +188,7 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
             row_index=row_index,
             espacio=col(COL_B_ESPACIO),
             estado=estado_raw,
+            presupuesto=col(COL_K_PRESUPUESTO),
             link_pdf=link_pdf,
             orden_sap=orden_sap,
         )
@@ -177,8 +199,8 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
         for f in resultado:
             file_id = f.file_id() or "(no se pudo extraer file_id)"
             logger.info(
-                f"  fila {f.row_index} | espacio='{f.espacio[:60]}' | "
-                f"file_id={file_id}"
+                f"  fila {f.row_index} | ppto={f.presupuesto!r} | "
+                f"espacio='{f.espacio[:50]}' | file_id={file_id}"
             )
     return resultado
 

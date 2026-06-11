@@ -2,6 +2,14 @@
 
 ## Historial de sesiones
 
+### Sesión 21 — 11/06/2026
+**EEVV: agrupación por nº de presupuesto — varias filas del mismo presupuesto = UNA sola orden**
+- Reportado por Guido: filas 25/26/27 (presupuesto `20.013`, mismo PDF/espacio) quedaron con 3 órdenes distintas (4699269/4699651/4699653) en la corrida de sesión 15. Debe ser una sola.
+- Causa: `main_eevv.py` procesaba cada fila independiente (sin clustering, a diferencia de puntuales/plantaciones). La solapa EEVV trae el presupuesto dividido en varias filas (un ítem por fila).
+- Fix: col **K** ("PRESUPUESTO MANTELECTRIC") + `FilaEEVV.cluster_key()` (agrupa por presupuesto; fallback file_id del PDF; último recurso la propia fila). `main_eevv.py` procesa una fila representante por cluster y escribe el mismo nº de orden en todas las filas del grupo. `--limit` ahora cuenta presupuestos. Validado con `py_compile` + test de `cluster_key`; dry-run en vivo 0 pendientes → cambio forward-looking.
+- **Pendiente Guido**: consolidar el único duplicado ya creado — presupuesto `20.013`, filas 25/26/27 → 4699269/4699651/4699653 (quedarse con una, cancelar 2 en SAP). El resto de sesión 15 no comparte presupuesto.
+- Ver `docs/sesiones/sesion-21_2026-06-11.md`.
+
 ### Sesión 20 — 11/06/2026
 **Falso positivo en cancelación de denegados (puntuales): Drive=CANC pero SAP sin cancelar — fix de raíz + 7 reparados**
 - Reportado por Guido (ej. S00673094/26, S00673617/26 — esos 2 estaban OK en SAP). `_cancelar_denegados.cancelar_aviso_sap` **nunca verificaba** que SAP quedara en CANC: `_fijar_status` no señala fallo y la barra post-grabado no se validaba → si la transición o el grabar fallaban, el Drive se marcaba CANC igual. Mismo patrón que el falso positivo de IW36 (sesión 12); el "33/33 OK" de sesión 9 usó el mismo criterio no verificado.
