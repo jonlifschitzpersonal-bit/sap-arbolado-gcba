@@ -2,6 +2,51 @@
 
 ## Historial de sesiones
 
+### Sesión 19 — 11/06/2026
+**Corrida masiva EXTRACCIONES junio (8/10 OK) + fix defensivo de escritura al Drive + auditoría completa de junio**
+- **Fix de robustez**: se portó la defensa anti-desfase de filas de la sesión 18 (`localizar_filas_para_escribir`) al flujo de extracciones, que se había quedado sin ella (se creó en sesión 17, la misma mañana del incidente). Nuevos `_primer_aviso` + `_localizar_fila_para_escribir` en `extracciones_drive.py`; `escribir_resultado` reubica por (col B == aviso AND col E ∈ {INIC,PROG}) antes de escribir y lanza `RuntimeError` si no puede ubicar con seguridad. Adaptado a "una fila = una orden" (sin clustering por aviso).
+- **Corrida masiva** (`py main_extracciones.py`, ~18 min): **8/10 OK**.
+  - Cargadas: filas 73→408335138/139, 75→408335140/141, 79→408335142/143, 81→408335146/147, 82→408335148/149, 83→408335152/153, 84→408335154/155, 86→408335157/159.
+  - **2 abortadas limpio** (SAP no se tocó, siguen INIC): **fila 34** (S00582680/26, aviso ya OPER en SAP) y **fila 40** (S00581948/26, criticidad SAP=`Alto` vs Drive=`Extremo`, combo read-only; es emergencia SOS). Ambas = desincronización Drive↔SAP, necesitan a Guido.
+- **Auditoría completa de junio** (19 filas): 15 OPER (hechas), 4 INIC (34/40 bloqueadas; **85 y 91 incompletas** — Ale no cargó especie/DAP/altura/criticidad, y la 91 tiene col B="sos" sin aviso válido). No quedó ninguna fila cargable sin procesar.
+- Pendiente técnico no bloqueante: wirear `skip_extracciones.txt` en el main + commitear el flujo (sigue sin versionar en git).
+- Ver `docs/sesiones/sesion-19_2026-06-11.md`.
+
+### Sesión 17 — 10–11/06/2026
+**Flujo EXTRACCIONES codeado + calibrado + primera carga real OK (ARRE 408334934 + ARME 408334935)**
+
+### Día 11/06/2026 — calibración y primera carga real
+- Guido avisó que la fila 78 (aviso S00647762/26, criticidad `Bajo`) era el primer caso real probable.
+- **Calibración de la solapa Criticidad en IW22** con `_abrir_aviso_para_calibrar.py` + `_dump_criticidad_v2.py`: tab path `tabsTAB_GROUP_10/tabp10\TAB09`, combo `cmbQMEL-ZZRIESGO`, keys literales `'Riesgo Bajo'`/`'Riesgo Medio'`/`'Riesgo Alto'`/`'Riesgo Extremo'` (NO numéricos como había asumido). IDs documentados en `docs/ids-sap-calibrados.md`.
+- **Bug nuevo + fix**: una vez que el aviso pasa a VERI con criticidad cargada, SAP marca el combo en **read-only**. Si se intenta reescribir el mismo valor tira `'The property is readonly'`. Fix: `_setear_criticidad` lee el valor actual ANTES de escribir y, si coincide con el esperado (comparación case-insensitive porque SAP devuelve el display en MAYÚSCULAS para campos read-only), considera el paso idempotente y sigue.
+- **Bug cosmético**: logs con flecha `→` rompían la consola Windows cp1252 (`UnicodeEncodeError`). Reemplazado por `->`.
+- **Primera carga real OK** (fila 78): ARRE **408334934** (título `CABRERA, JOSE A. 4741`) + ARME **408334935** (título `CABRERA, JOSE A. 4741 EXT`) creados en SAP y volcados al Drive (C/D/E=OPER). Duración ~2:50 min.
+- Quedan 10 filas elegibles más (34, 40, 73, 75, 79, 81, 82, 83, 84, 86) esperando OK de Guido para corrida masiva.
+
+### Día 10/06/2026 — codeo del flujo
+- Videollamada con Guido confirmando que el flujo de la solapa `EXTRACCIONES` se carga **igual que corte de raíz**, con estos deltas:
+  - Filtro Drive: col **Z** = mes en curso (string "mes planificada <mes>"), col **E** ∈ {INIC, PROG}, col **L** ≠ `denegado`/`cancelado` (se aceptan vacío y `SOS`).
+  - **IW22 con aviso** es el camino normal (todas las filas suelen tener aviso); IW31 sin aviso queda implementado pero raro.
+  - **Paso NUEVO de Criticidad** en el aviso ANTES de grabar: la solapa Criticidad de IW22 tiene un campo Riesgo **obligatorio**. Valor = col **Q** normalizada (quitar prefijo `muy ` case-insensitive, lowercase → `bajo`/`medio`/`alto`/`extremo`). Si no se setea, SAP rechaza el Grabar con *"El campo de riesgo de la solapa criticidad es obligatorio"*.
+  - **Oper una sola fila** con la clave que viene en col **AF** del Drive, duración 1 (no hay AR-RV35/37 ni tipo de corte como corte-raíz).
+  - **Ampliación `ARB-DG`** con cols **invertidas** vs corte-raíz: Especie=N, **DAP=O**, **Altura=P** (en corte-raíz era O=Altura, P=DAP).
+  - **ARME** con sufijo ` EXT` en el título (el equivalente del ` PPU` de puntuales). Resto idéntico: MT1/ARC/AR-MA-14, EJEC + liberar.
+  - **Estado final col E = `OPER`** (igual que corte-raíz y plantaciones).
+- **Archivos nuevos** (todos en `C:\Users\GCBA\Desktop\claude\arbolado\`):
+  - `docs/flujo-extracciones.md` — spec completa.
+  - `extracciones_drive.py`, `sap_extracciones.py`, `main_extracciones.py`, `report_extracciones_pdf.py`.
+  - `run_extracciones.bat`, `skip_extracciones.txt`.
+  - `_dump_criticidad.py` — auxiliar read-only para calibrar IDs de la solapa Criticidad.
+  - CLAUDE.md actualizado con punto 17.
+- Sintaxis verificada (`py -m py_compile` OK en los 5 .py nuevos).
+- **NO se corrió en producción** — Guido pidió esperar a que Ale cargue la col Z para junio. No hay tarea programada en Task Scheduler todavía.
+- **Pendientes bloqueantes** (ver `proximos-pasos.md` sección 11):
+  - **Calibración de IDs de la solapa Criticidad de IW22** contra el primer aviso real (los placeholders en `ID_CRITICIDAD_TAB_CANDIDATOS` / `ID_CRITICIDAD_CAMPOS_CANDIDATOS` / `CRITICIDAD_CODIGO_SAP` son tentativos). Mientras no se calibren, `_setear_criticidad` aborta la fila antes del Grabar (no deja avisos a medias).
+  - **Probar el flujo end-to-end** con el primer aviso real cuando aparezca: dry-run primero, después `--no-guardar-sap` para ver el armado, después un `--fila N` real con `--limit 1`, y recién ahí corrida completa.
+  - Cuando aparezcan denegados en EXTRACCIONES, clonar `_cancelar_denegados.py` → `_cancelar_denegados_extracciones.py` y wirearlo al `.bat`.
+  - Crear tarea `ArboladoGCBA_Extracciones_Diaria` en Task Scheduler (slot horario por elegir en cronograma `demo`/`SAP`) **solo después** de que Guido autorice arrancar producción.
+- Ver `docs/sesiones/sesion-17_2026-06-10.md`.
+
 ### Sesión 16 — 09/06/2026
 **Infra (scheduler 16:00 + keep-alive + cronograma Sheet) + flujo "cambiar prestación a extracciones" calibrado parcialmente**
 - 3/3 cancelados de denegados con `_cancelar_denegados.py` (~1:37 min): S00675558, S00679103, S00679309.

@@ -284,3 +284,44 @@ si aparece, y grabar con menú Aviso PM > Grabar.
 > nuevo ("aparecen las opciones de prestaciones que tenemos" según el
 > usuario). IDs y mecánica de selección hay que dumpearlos contra un aviso
 > real cuando aparezca el primer caso. Ver sesión 16.
+
+---
+
+## IW22 — Pestaña Criticidad del aviso — CALIBRADO sesión 17 (11/06/2026)
+
+Calibrado contra el aviso **S00647762/26** (fila 78 del Drive EXTRACCIONES,
+criticidad = `Bajo`) con `_dump_criticidad_v2.py`.
+
+### Tab path
+```
+wnd[0]/usr/tabsTAB_GROUP_10/tabp10\TAB09     ← text='Criticidad'
+```
+
+### Campo Riesgo (combo)
+Path completo:
+```
+wnd[0]/usr/tabsTAB_GROUP_10/tabp10\TAB09
+  /ssubSUB_GROUP_10:SAPLIQS0:7217
+  /subSUBSCREEN_1:SAPLIQS0:7900
+  /ssubUSER0001:SAPLXQQM:0104
+  /cmbQMEL-ZZRIESGO
+```
+
+Entries (key == value, texto literal con prefijo `Riesgo `):
+
+| Drive col Q normalizada | Key del combo SAP |
+|---|---|
+| `bajo` | `Riesgo Bajo` |
+| `medio` | `Riesgo Medio` |
+| `alto` | `Riesgo Alto` |
+| `extremo` | `Riesgo Extremo` |
+| (vacío en SAP) | `' '` (un espacio) |
+
+> Para setear: `combo.Key = 'Riesgo Bajo'` (no `Text`). Mapeo implementado en
+> `sap_extracciones.CRITICIDAD_CODIGO_SAP` + función `_setear_criticidad`.
+
+### Otros campos visibles de la solapa Criticidad (read-only, no se tocan)
+
+- `ctxtQMEL-ZZFECHADER` — *Fecha derivación*
+- `txtZAMPLIACION_AVI-ORIGEN` — *Origen*
+- `txtQMEL-ZZCANAL` — *Canal* (ej. `Operador`)

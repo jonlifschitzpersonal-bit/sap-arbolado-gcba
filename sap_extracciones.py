@@ -1,0 +1,822 @@
+"""
+sap_extracciones.py — Arbolado Extracciones
+
+Automatiza IW22 (modificar aviso + setear criticidad + disparar creación de
+orden ARRE) o IW31 (crear ARRE sin aviso) + IW36 (crear ARME) usando SAP
+Scripting API.
+
+Clonado de corte-raiz/sap_client.py con los siguientes deltas (Guido 10/06/2026):
+
+  1. En el camino IW22, ANTES de grabar el aviso, hay un paso nuevo de
+     **Criticidad**: ir a la solapa Criticidad del aviso y setear el campo
+     Riesgo con el valor de la col Q del Drive (bajo/medio/alto/extremo).
+     SAP exige este campo obligatorio en avisos de extracciones — si no se
+     setea, el grabar tira error y el flujo aborta.
+
+  2. La pestaña Oper lleva **una sola fila** con la clave que viene en col AF
+     del Drive (no las 2 cantidades + tipo de corte de corte-raíz).
+
+  3. La Ampliación lleva las columnas **invertidas** vs corte-raíz:
+     en extracciones DAP = col O y Altura = col P (en corte-raíz era al revés).
+
+  4. El ARME lleva sufijo ' EXT' en el título (en corte-raíz no se agrega
+     sufijo; en arbolado puntuales el sufijo es ' PPU').
+
+Los IDs de la solapa Criticidad están en MODO PLACEHOLDER hasta calibrar contra
+el primer aviso real con `_dump_criticidad.py`. La función _setear_criticidad
+loguea un warning y devuelve False si los IDs no existen, lo que hace abortar
+la fila sin dejar el aviso a medias.
+"""
+
+import time
+import logging
+import calendar
+import re
+from datetime import date
+
+import win32com.client
+
+from extracciones_drive import FilaExtracciones
+
+logger = logging.getLogger(__name__)
+
+# ---------------------------------------------------------------------------
+# Tuning
+# ---------------------------------------------------------------------------
+PAUSA = 0.5
+PAUSA_L = 1.2
+
+# ---------------------------------------------------------------------------
+# Valores fijos del flujo (docs/flujo-extracciones.md)
+# ---------------------------------------------------------------------------
+CLASE_ORDEN_ARRE   = "ARRE"
+UBIC_TECNICA       = "B-VP"
+GRUPO_PLAN_ARRE    = "AR1"
+RESP_ARRE          = "C14-0001"
+CLAVE_ACTIV_PM     = "MT1"
+CLAVE_AMPLIACION   = "ARB-DG"
+EMPLAZAMIENTO      = "0022"
+AREA_EMPRESA       = "C14"
+
+CLASE_ORDEN_ARME   = "ARME"
+GRUPO_PLAN_ARME    = "ARC"
+RESP_ARME          = "AR-MA-14"
+SUFIJO_TITULO_ARME = " EXT"
+
+# ---------------------------------------------------------------------------
+# VKeys SAP
+# ---------------------------------------------------------------------------
+VKEY_ENTER   = 0
+VKEY_BACK    = 3
+VKEY_SAVE    = 11
+VKEY_RELEASE = 8
+
+# ---------------------------------------------------------------------------
+# IDs IW31 — pantalla de acceso
+# ---------------------------------------------------------------------------
+ID_AUART  = "wnd[0]/usr/ctxtAUFPAR-PM_AUFART"
+ID_TPLNR  = "wnd[0]/usr/subOBJECT:SAPLCOIH:7100/ctxtCAUFVD-TPLNR"
+
+# ---------------------------------------------------------------------------
+# IDs IW22 — pantalla de acceso al aviso + detalle + creación de orden
+# ---------------------------------------------------------------------------
+ID_IW22_QMNUM        = "wnd[0]/usr/ctxtRIWO00-QMNUM"
+ID_IW22_ESTADO       = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/txtRIWO00-ASTXT"
+ID_IW22_BTN_STATUS   = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/btnANWENDERSTATUS"
+ID_IW22_BTN_ORDEN    = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/btnXICON_ORDER"
+ID_IW22_MENU_GRABAR  = "wnd[0]/mbar/menu[0]/menu[7]"
+
+# Popup "Crear orden desde aviso" (wnd[1])
+ID_POPUP_CO_AUART    = "wnd[1]/usr/ctxtRIWO00-AUART"
+ID_POPUP_CO_GEWRK    = "wnd[1]/usr/ctxtRIWO00-GEWRK"
+
+# Popup "Fijar status de usuario" del aviso (wnd[1])
+TBL_STATUS_AVISO     = "wnd[1]/usr/tblSAPLBSVATC_E"
+
+# IDs Solapa Criticidad del aviso (IW22) — CALIBRADOS sesión 17 (11/06/2026)
+# contra aviso S00647762/26 con `_dump_criticidad_v2.py`.
+#
+# El tabstrip del detalle de IW22 se llama TAB_GROUP_10 y la solapa Criticidad
+# es TAB09. El campo Riesgo es un GuiComboBox QMEL-ZZRIESGO con los siguientes
+# entries (key == value, texto literal con prefijo "Riesgo "):
+#   'Riesgo Bajo' | 'Riesgo Medio' | 'Riesgo Alto' | 'Riesgo Extremo' | ' ' (vacío)
+ID_CRITICIDAD_TAB = "wnd[0]/usr/tabsTAB_GROUP_10/tabp10\\TAB09"
+ID_CRITICIDAD_CAMPO = (
+    "wnd[0]/usr/tabsTAB_GROUP_10/tabp10\\TAB09"
+    "/ssubSUB_GROUP_10:SAPLIQS0:7217/subSUBSCREEN_1:SAPLIQS0:7900"
+    "/ssubUSER0001:SAPLXQQM:0104/cmbQMEL-ZZRIESGO"
+)
+
+# Mapeo criticidad normalizada → key del combo SAP (calibrado).
+CRITICIDAD_CODIGO_SAP = {
+    "bajo":    "Riesgo Bajo",
+    "medio":   "Riesgo Medio",
+    "alto":    "Riesgo Alto",
+    "extremo": "Riesgo Extremo",
+}
+
+# ---------------------------------------------------------------------------
+# IDs IW36 — pantalla de acceso (Crear Suborden)
+# ---------------------------------------------------------------------------
+ID_IW36_MAUFNR = "wnd[0]/usr/ctxtCAUFVD-MAUFNR"
+ID_IW36_REFNR  = "wnd[0]/usr/ctxtRC62C-REFNR"
+
+# ---------------------------------------------------------------------------
+# IDs IW31/IW32 — Cabecera central (reusados del cliente de corte-raíz)
+# ---------------------------------------------------------------------------
+def _pref_kopf(nivel: int = 1100) -> str:
+    return (f"wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:{nivel}"
+            f"/subSUB_KOPF:SAPLCOIH:{1102 if nivel == 1100 else 1108}")
+
+def _pref_tab(nivel: int = 1100) -> str:
+    return (f"wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:{nivel}"
+            f"/tabsTS_1100")
+
+def _id_titulo(nivel: int = 1100) -> str:
+    return f"{_pref_kopf(nivel)}/txtCAUFVD-KTEXT"
+
+def _id_btn_status(nivel: int = 1100) -> str:
+    return f"{_pref_kopf(nivel)}/btnBUTTON_STATUS"
+
+_PREF_RESP = ("/tabpIHKZ/ssubSUB_AUFTRAG:SAPLCOIH:1120/subHEADER:SAPLCOIH:0154")
+ID_INGPR = lambda: _pref_tab(1100) + _PREF_RESP + "/ctxtCAUFVD-INGPR"
+ID_VAPLZ = lambda: _pref_tab(1100) + _PREF_RESP + "/ctxtCAUFVD-VAPLZ"
+ID_ILART = lambda: _pref_tab(1100) + _PREF_RESP + "/ctxtCAUFVD-ILART"
+
+_PREF_FECHAS = ("/tabpIHKZ/ssubSUB_AUFTRAG:SAPLCOIH:1120/subTERM:SAPLCOIH:7300")
+ID_GSTRP = lambda: _pref_tab(1100) + _PREF_FECHAS + "/ctxtCAUFVD-GSTRP"
+ID_GLTRP = lambda: _pref_tab(1100) + _PREF_FECHAS + "/ctxtCAUFVD-GLTRP"
+
+def _tab(nivel: int, codigo: str) -> str:
+    return f"{_pref_tab(nivel)}/tabp{codigo}"
+
+# Tabla Oper (nivel 1107)
+TBL_OPER = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1107"
+            "/tabsTS_1100/tabpVGUE/ssubSUB_AUFTRAG:SAPLCOVG:3010/tblSAPLCOVGTCTRL_3010")
+COL_KTSCH = 5
+COL_ARBEI = 10
+COL_DAUNO = 13
+
+PROBE_OPER = "wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1107"
+
+BTN_AMPLIACION = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1107"
+                  "/tabsTS_1100/tabpVGUE/ssubSUB_AUFTRAG:SAPLCOVG:3010/btnBTN_VGD5")
+
+_PREF_AMPL = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1200"
+              "/subSUB_AVO_TABSTRIP:SAPLCOIH:1205/tabsTS_1205/tabpVGD5"
+              "/ssubSUB_AVO_DETAIL:SAPLCOIH:1250")
+ID_AMPL_SLWID = f"{_PREF_AMPL}/ctxtAFVGD-SLWID"
+ID_AMPL_ESPECIE = f"{_PREF_AMPL}/ctxtAFVGD-USR00"
+ID_AMPL_DAP     = f"{_PREF_AMPL}/ctxtAFVGD-USR04"
+ID_AMPL_ALTURA  = f"{_PREF_AMPL}/ctxtAFVGD-USR05"
+
+MAX_AMPL_ESPECIE = 20
+MAX_AMPL_DAP     = 18
+MAX_AMPL_ALTURA  = 18
+
+_PREF_EMPLAZ = ("/tabpILOA/ssubSUB_AUFTRAG:SAPLCOIH:1150/subILOA:SAPMILA0:7000")
+ID_EMPLAZ_STORT = lambda: _pref_tab(1100) + _PREF_EMPLAZ + "/ctxtILOA-STORT"
+ID_EMPLAZ_BEBER = lambda: _pref_tab(1100) + _PREF_EMPLAZ + "/ctxtILOA-BEBER"
+ID_EMPLAZ_EQFNR = lambda: _pref_tab(1100) + _PREF_EMPLAZ + "/txtILOA-EQFNR"
+
+STATUS_ORDEN_TABLA = ("wnd[0]/usr/tabsTABSTRIP_0300/tabpANWS"
+                      "/ssubSUBSCREEN:SAPLBSVA:0302/tblSAPLBSVATC_E")
+
+
+# ---------------------------------------------------------------------------
+# Helpers básicos (clonados sin cambios)
+# ---------------------------------------------------------------------------
+def get_session():
+    sap = win32com.client.GetObject("SAPGUI")
+    return sap.GetScriptingEngine.Children(0).Children(0)
+
+
+def _pausa(seg: float = PAUSA) -> None:
+    time.sleep(seg)
+
+
+def _enter(session, veces: int = 1) -> None:
+    for _ in range(veces):
+        session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+        _pausa(PAUSA)
+
+
+def _volver(session) -> None:
+    session.findById("wnd[0]").sendVKey(VKEY_BACK)
+    _pausa(PAUSA)
+
+
+def _barra_estado(session) -> str:
+    try:
+        return session.findById("wnd[0]/sbar").Text
+    except Exception:
+        return ""
+
+
+def _barra_es_error(session) -> bool:
+    try:
+        return session.findById("wnd[0]/sbar").MessageType in ("E", "A")
+    except Exception:
+        return False
+
+
+def _confirmar_advertencias(session, max_intentos: int = 3) -> None:
+    avisos = ("pasado", "advertencia", "warning")
+    for _ in range(max_intentos):
+        barra = _barra_estado(session).lower()
+        if any(a in barra for a in avisos):
+            session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+            _pausa(PAUSA)
+        else:
+            break
+
+
+def _manejar_popups(session, max_intentos: int = 5) -> None:
+    for _ in range(max_intentos):
+        try:
+            wnd1 = session.findById("wnd[1]")
+        except Exception:
+            return
+        titulo = (wnd1.Text or "").lower()
+        try:
+            if "tomar texto" in titulo:
+                wnd1.findById("usr/btnSPOP-OPTION1").Press()
+            elif "modificaciones" in titulo or "grabadas" in titulo:
+                try:
+                    wnd1.findById("usr/btnSPOP-OPTION1").Press()
+                except Exception:
+                    wnd1.findById("tbar[0]/btn[0]").Press()
+            else:
+                try:
+                    wnd1.findById("usr/btnSPOP-OPTION1").Press()
+                except Exception:
+                    try:
+                        wnd1.findById("tbar[0]/btn[0]").Press()
+                    except Exception:
+                        wnd1.sendVKey(VKEY_ENTER)
+            _pausa(PAUSA)
+        except Exception as e:
+            logger.warning(f"Error manejando popup '{titulo}': {e}")
+            return
+
+
+def _ir_a_transaccion(session, tcode: str) -> None:
+    session.findById("wnd[0]/tbar[0]/okcd").Text = f"/n{tcode}"
+    session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+    _pausa(PAUSA_L)
+    _manejar_popups(session)
+
+
+def _fechas_mes_actual() -> tuple[str, str]:
+    hoy = date.today()
+    primer = date(hoy.year, hoy.month, 1)
+    ultimo_num = calendar.monthrange(hoy.year, hoy.month)[1]
+    ultimo = date(hoy.year, hoy.month, ultimo_num)
+    return primer.strftime("%d.%m.%Y"), ultimo.strftime("%d.%m.%Y")
+
+
+def _mes_anio_actual() -> str:
+    return date.today().strftime("%m/%Y")
+
+
+def _extraer_numero_orden(texto: str) -> str:
+    m = re.search(r"\b(\d{9,12})\b", texto)
+    return m.group(1) if m else ""
+
+
+# ---------------------------------------------------------------------------
+# Pestañas (Oper, Emplaz) — clonados sin cambios
+# ---------------------------------------------------------------------------
+def _oper_disponible(session) -> bool:
+    try:
+        session.findById(PROBE_OPER)
+        return True
+    except Exception:
+        return False
+
+
+def _ir_a_oper(session) -> bool:
+    if _oper_disponible(session):
+        return True
+    for path in (_tab(1100, "VGUE"), _tab(1107, "VGUE")):
+        try:
+            session.findById(path).Select()
+            _pausa(PAUSA_L)
+            break
+        except Exception:
+            continue
+    for _ in range(15):
+        _manejar_popups(session)
+        _confirmar_advertencias(session)
+        if _oper_disponible(session):
+            return True
+        for path in (_tab(1100, "VGUE"), _tab(1107, "VGUE")):
+            try:
+                session.findById(path).Select()
+                _pausa(PAUSA)
+                break
+            except Exception:
+                continue
+        try:
+            session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+        except Exception:
+            pass
+        _pausa(PAUSA)
+    return False
+
+
+def _ir_a_emplaz(session) -> bool:
+    for _ in range(15):
+        try:
+            session.findById(ID_EMPLAZ_STORT())
+            return True
+        except Exception:
+            pass
+        for path in (_tab(1107, "ILOA"), _tab(1100, "ILOA")):
+            try:
+                session.findById(path).Select()
+                _pausa(PAUSA_L)
+                break
+            except Exception:
+                continue
+        _manejar_popups(session)
+        _confirmar_advertencias(session)
+        try:
+            session.findById(ID_EMPLAZ_STORT())
+            return True
+        except Exception:
+            try:
+                session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+            except Exception:
+                pass
+            _pausa(PAUSA)
+    return False
+
+
+# ---------------------------------------------------------------------------
+# Status de orden / aviso (clonados sin cambios)
+# ---------------------------------------------------------------------------
+def _fijar_status_orden(session, codigo: str) -> bool:
+    try:
+        session.findById(_tab(1100, "IHKZ")).Select()
+        _pausa(PAUSA)
+        _manejar_popups(session)
+        _confirmar_advertencias(session)
+    except Exception:
+        pass
+
+    abierto = False
+    for _ in range(3):
+        for path in (_id_btn_status(1100), _id_btn_status(1107)):
+            try:
+                session.findById(path).Press()
+                _pausa(PAUSA_L)
+                _manejar_popups(session)
+                break
+            except Exception:
+                continue
+        try:
+            session.findById(STATUS_ORDEN_TABLA)
+            abierto = True
+            break
+        except Exception:
+            _confirmar_advertencias(session)
+            _manejar_popups(session)
+            _pausa(PAUSA)
+    if not abierto:
+        logger.error(f"No se pudo abrir Modificar status para {codigo}")
+        return False
+
+    seleccionado = False
+    try:
+        tabla = session.findById(STATUS_ORDEN_TABLA)
+        for row in range(tabla.RowCount):
+            try:
+                code = session.findById(
+                    f"{STATUS_ORDEN_TABLA}/txtJEST_BUF_E-ETX04[1,{row}]"
+                ).Text.strip().upper()
+            except Exception:
+                continue
+            if code == codigo.upper():
+                session.findById(
+                    f"{STATUS_ORDEN_TABLA}/radJ_STMAINT-ANWS[0,{row}]"
+                ).Select()
+                seleccionado = True
+                logger.info(f"Status orden: {codigo} (fila {row})")
+                break
+    except Exception as e:
+        logger.error(f"Error en Modificar status: {e}")
+        return False
+
+    _enter(session)
+    try:
+        session.findById(STATUS_ORDEN_TABLA)
+        _volver(session)
+    except Exception:
+        pass
+    return seleccionado
+
+
+def _fijar_status_aviso(session, codigo: str) -> bool:
+    try:
+        session.findById(ID_IW22_BTN_STATUS).Press()
+        _pausa(PAUSA_L)
+    except Exception as e:
+        logger.error(f"No se pudo abrir popup de status del aviso: {e}")
+        return False
+
+    seleccionado = False
+    try:
+        tabla = session.findById(TBL_STATUS_AVISO)
+        for row in range(tabla.RowCount):
+            try:
+                code = session.findById(
+                    f"{TBL_STATUS_AVISO}/txtJEST_BUF_E-ETX04[2,{row}]"
+                ).Text.strip().upper()
+            except Exception:
+                continue
+            if code == codigo.upper():
+                session.findById(
+                    f"{TBL_STATUS_AVISO}/radJ_STMAINT-ANWS[0,{row}]"
+                ).Select()
+                seleccionado = True
+                logger.info(f"Status aviso: {codigo} (fila {row})")
+                break
+    except Exception as e:
+        logger.error(f"Error en popup de status del aviso: {e}")
+        return False
+
+    try:
+        session.findById("wnd[1]").sendVKey(VKEY_ENTER)
+    except Exception:
+        pass
+    _pausa(PAUSA)
+    return seleccionado
+
+
+# ---------------------------------------------------------------------------
+# NUEVO: Setear Criticidad en IW22 (delta vs corte-raíz)
+# ---------------------------------------------------------------------------
+def _setear_criticidad(session, criticidad: str) -> bool:
+    """
+    Setea el campo Riesgo de la solapa Criticidad del aviso (IW22) con el valor
+    de col Q ya normalizado (bajo / medio / alto / extremo).
+
+    Calibrado sesión 17 (11/06/2026) contra aviso S00647762/26:
+      - Tab: tabsTAB_GROUP_10/tabp10\\TAB09 ('Criticidad')
+      - Combo: cmbQMEL-ZZRIESGO con keys
+        'Riesgo Bajo' / 'Riesgo Medio' / 'Riesgo Alto' / 'Riesgo Extremo'.
+    """
+    valor_key = CRITICIDAD_CODIGO_SAP.get(criticidad, "")
+    if not valor_key:
+        logger.error(f"Criticidad '{criticidad}' no mapeada a key SAP — revisar CRITICIDAD_CODIGO_SAP")
+        return False
+
+    # 1. Activar la solapa Criticidad
+    try:
+        session.findById(ID_CRITICIDAD_TAB).Select()
+        _pausa(PAUSA_L)
+    except Exception as e:
+        logger.error(f"No se pudo activar la solapa Criticidad: {e}")
+        return False
+
+    # 2. Leer valor actual del combo. Si ya coincide con valor_key, no
+    # intentar reescribir: SAP marca el campo read-only una vez que el aviso
+    # tiene criticidad seteada en VERI (`The property is readonly`).
+    try:
+        campo = session.findById(ID_CRITICIDAD_CAMPO)
+    except Exception as e:
+        logger.error(f"No se encontró el combo de criticidad: {e}")
+        return False
+
+    try:
+        actual_key = (campo.Key or "").strip()
+    except Exception:
+        actual_key = ""
+    try:
+        actual_text = (campo.Text or "").strip()
+    except Exception:
+        actual_text = ""
+
+    # Comparación case-insensitive: SAP devuelve el valor display en MAYÚSCULAS
+    # cuando el campo está read-only (ej. 'RIESGO BAJO' vs el key 'Riesgo Bajo').
+    def _norm(v: str) -> str:
+        return (v or "").strip().lower()
+    if _norm(actual_key) == _norm(valor_key) or _norm(actual_text) == _norm(valor_key):
+        logger.info(f"Criticidad ya seteada (idempotente): '{actual_key or actual_text}' == '{valor_key}'")
+        return True
+
+    # 3. Intentar setear. Si SAP responde 'property is readonly', es porque
+    # el aviso ya está en un estado donde no permite tocar el campo y
+    # la criticidad actual NO matchea — eso sí es un problema real.
+    try:
+        campo.Key = valor_key
+        _pausa(PAUSA)
+        logger.info(f"Criticidad seteada: {criticidad} -> key='{valor_key}'")
+        return True
+    except Exception as e:
+        msg = str(e).lower()
+        if "readonly" in msg:
+            logger.error(
+                f"Combo Riesgo en read-only y valor actual ('{actual_key or actual_text}') "
+                f"no matchea con criticidad esperada ('{valor_key}'). El aviso necesita "
+                f"intervención manual."
+            )
+        else:
+            logger.error(f"No se pudo setear Riesgo='{valor_key}': {e}")
+        return False
+
+
+# ---------------------------------------------------------------------------
+# Entrada por IW22 (con paso de Criticidad antes de grabar)
+# ---------------------------------------------------------------------------
+def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> bool:
+    """
+    Abre el aviso en IW22, avanza a VERI, **setea la Criticidad**, graba,
+    reabre y dispara la creación de ARRE desde el aviso.
+
+    Devuelve True si SAP quedó parado en la pantalla de la nueva orden ARRE
+    (lista para cabecera). Devuelve False si algún paso falló.
+    """
+    logger.info(f"IW22: abriendo aviso {numero_aviso} para crear ARRE (extracciones)")
+    _ir_a_transaccion(session, "IW22")
+
+    try:
+        session.findById(ID_IW22_QMNUM).Text = numero_aviso
+    except Exception as e:
+        logger.error(f"No se encontró campo QMNUM en IW22: {e}")
+        return False
+    _enter(session, 1)
+    _manejar_popups(session)
+    _confirmar_advertencias(session)
+
+    # Avanzar a VERI si hace falta
+    try:
+        estado_actual = session.findById(ID_IW22_ESTADO).Text
+    except Exception:
+        estado_actual = ""
+    logger.info(f"Estado aviso al abrir: '{estado_actual}'")
+    if "VERI" not in estado_actual:
+        if "PLAN" not in estado_actual:
+            if not _fijar_status_aviso(session, "PLAN"):
+                logger.error(f"No se pudo fijar PLAN en aviso {numero_aviso}")
+                return False
+        if not _fijar_status_aviso(session, "VERI"):
+            logger.error(f"No se pudo fijar VERI en aviso {numero_aviso}")
+            return False
+
+    # NUEVO: setear Criticidad antes de grabar
+    if not _setear_criticidad(session, criticidad):
+        logger.error(
+            f"No se pudo setear criticidad='{criticidad}' en aviso {numero_aviso} — "
+            f"abortando antes del Grabar (el aviso queda en VERI sin riesgo)"
+        )
+        return False
+
+    # Grabar el aviso vía menú
+    try:
+        session.findById(ID_IW22_MENU_GRABAR).Select()
+    except Exception:
+        session.findById("wnd[0]").sendVKey(VKEY_SAVE)
+    _pausa(PAUSA_L)
+    _manejar_popups(session)
+
+    # Verificar si SAP tiró error de campo obligatorio (criticidad no se aplicó bien)
+    if _barra_es_error(session):
+        barra = _barra_estado(session)
+        if "riesgo" in barra.lower() or "criticidad" in barra.lower() or "obligatorio" in barra.lower():
+            logger.error(f"SAP rechazó el Grabar del aviso por criticidad obligatoria: '{barra}'")
+            return False
+        logger.warning(f"Error en barra al grabar aviso (puede no ser fatal): '{barra}'")
+
+    # Reabrir el detalle del aviso
+    _enter(session, 1)
+    _manejar_popups(session)
+    _confirmar_advertencias(session)
+
+    # Disparar creación de orden
+    try:
+        session.findById(ID_IW22_BTN_ORDEN).Press()
+    except Exception as e:
+        logger.error(f"No se pudo presionar btnXICON_ORDER: {e}")
+        return False
+    _pausa(PAUSA_L)
+
+    # Popup "Crear orden": ARRE + C14-0001
+    try:
+        session.findById(ID_POPUP_CO_AUART).Text = CLASE_ORDEN_ARRE
+        session.findById(ID_POPUP_CO_GEWRK).Text = RESP_ARRE
+        _pausa(0.2)
+        session.findById("wnd[1]").sendVKey(VKEY_ENTER)
+    except Exception as e:
+        logger.error(f"Error completando popup 'Crear orden desde aviso': {e}")
+        return False
+    _pausa(PAUSA_L)
+    try:
+        session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+    except Exception:
+        pass
+    _pausa(PAUSA_L)
+    _manejar_popups(session)
+    _confirmar_advertencias(session)
+    logger.info(f"IW22 -> orden ARRE abierta desde aviso {numero_aviso} (titulo heredado)")
+    return True
+
+
+# ---------------------------------------------------------------------------
+# Acciones principales
+# ---------------------------------------------------------------------------
+def crear_orden_arre(session, fila: FilaExtracciones, guardar: bool = True) -> str:
+    """
+    Crea la orden ARRE en SAP a partir de una FilaExtracciones.
+    Camino IW22 si hay aviso, IW31 si no.
+    Devuelve el número de ARRE (10 dígitos) o "" si falló.
+    """
+    titulo_para_arme = ""
+
+    if fila.aviso:
+        logger.info(f"[fila {fila.row_index}] ARRE vía IW22 (aviso {fila.aviso})")
+        if not _entrar_orden_via_aviso(session, fila.aviso, fila.criticidad):
+            return ""
+        # Capturamos el título precargado del aviso para usarlo en el ARME.
+        try:
+            titulo_para_arme = session.findById(_id_titulo(1100)).Text or ""
+        except Exception:
+            titulo_para_arme = ""
+    else:
+        logger.info(f"[fila {fila.row_index}] ARRE vía IW31 (sin aviso): {fila.direccion}")
+        _ir_a_transaccion(session, "IW31")
+        session.findById(ID_AUART).Text = CLASE_ORDEN_ARRE
+        session.findById(ID_TPLNR).Text = UBIC_TECNICA
+        _enter(session)
+        session.findById(_id_titulo(1100)).Text = fila.direccion
+        titulo_para_arme = fila.direccion
+
+    # Cabecera (común)
+    session.findById(ID_INGPR()).Text = GRUPO_PLAN_ARRE
+    session.findById(ID_VAPLZ()).Text = RESP_ARRE
+    session.findById(ID_ILART()).Text = CLAVE_ACTIV_PM
+    fi, ff = _fechas_mes_actual()
+    session.findById(ID_GSTRP()).Text = fi
+    session.findById(ID_GLTRP()).Text = ff
+    _enter(session)
+    _confirmar_advertencias(session)
+
+    # Oper — una sola fila con la clave de col AF
+    if not _ir_a_oper(session):
+        logger.error("No se pudo abrir Oper — abortando fila")
+        return ""
+
+    try:
+        session.findById(f"{TBL_OPER}/ctxtAFVGD-KTSCH[{COL_KTSCH},0]").Text = fila.clave_modelo
+        _pausa(0.2)
+        session.findById(f"{TBL_OPER}/txtAFVGD-DAUNO[{COL_DAUNO},0]").Text = "1"
+        _pausa(0.2)
+    except Exception as e:
+        logger.error(f"Error escribiendo operación única ({fila.clave_modelo}): {e}")
+        return ""
+    _enter(session)
+    _manejar_popups(session)
+    _confirmar_advertencias(session)
+    logger.info(f"  Oper: {fila.clave_modelo} (duración 1)")
+
+    # Ampliación sobre la fila 0
+    try:
+        _manejar_popups(session)
+        tabla = session.findById(TBL_OPER)
+        tabla.GetAbsoluteRow(0).Selected = True
+        _pausa(PAUSA)
+        session.findById(BTN_AMPLIACION).Press()
+        _pausa(PAUSA_L)
+        _manejar_popups(session)
+        session.findById(ID_AMPL_SLWID).Text = CLAVE_AMPLIACION
+        _enter(session)
+        _confirmar_advertencias(session)
+        especie_t = (fila.especie or "")[:MAX_AMPL_ESPECIE]
+        dap_t     = (fila.dap or "")[:MAX_AMPL_DAP]
+        altura_t  = (fila.altura or "")[:MAX_AMPL_ALTURA]
+        if especie_t != fila.especie:
+            logger.warning(f"  Ampliacion: especie truncada: '{fila.especie}' -> '{especie_t}'")
+        session.findById(ID_AMPL_ESPECIE).Text = especie_t
+        session.findById(ID_AMPL_DAP).Text     = dap_t       # col O del Drive
+        session.findById(ID_AMPL_ALTURA).Text  = altura_t    # col P del Drive
+        _enter(session)
+        _confirmar_advertencias(session)
+        logger.info(f"  Ampliación: ARB-DG / esp='{especie_t}' / DAP={dap_t} / altura={altura_t}")
+        _volver(session)
+        _manejar_popups(session)
+    except Exception as e:
+        logger.error(f"Error en Ampliación: {e}")
+        return ""
+
+    # Emplazamiento
+    if _ir_a_emplaz(session):
+        try:
+            session.findById(ID_EMPLAZ_STORT()).Text = EMPLAZAMIENTO
+            session.findById(ID_EMPLAZ_BEBER()).Text = AREA_EMPRESA
+            session.findById(ID_EMPLAZ_EQFNR()).Text = _mes_anio_actual()
+            _enter(session)
+            _confirmar_advertencias(session)
+            logger.info(f"  Emplaz: {EMPLAZAMIENTO} / {AREA_EMPRESA} / {_mes_anio_actual()}")
+        except Exception as e:
+            logger.error(f"Error cargando Emplaz: {e}")
+    else:
+        logger.warning("No se pudo abrir Emplaz — sigo con valores por defecto")
+
+    # Status orden: INIC → VERI → PROG
+    if not _fijar_status_orden(session, "VERI"):
+        logger.error("No se pudo fijar status VERI — abortando")
+        return ""
+    if not _fijar_status_orden(session, "PROG"):
+        logger.error("No se pudo fijar status PROG — abortando")
+        return ""
+
+    if not guardar:
+        logger.info("guardar=False — NO se ejecuta Grabar.")
+        return "(no-guardada)"
+
+    try:
+        session.findById("wnd[0]").sendVKey(VKEY_SAVE)
+    except Exception:
+        session.findById("wnd[0]/mbar/menu[0]/menu[7]").Select()
+    _pausa(PAUSA_L)
+    _manejar_popups(session)
+
+    barra = _barra_estado(session)
+    numero = _extraer_numero_orden(barra)
+    if numero:
+        logger.info(f"[fila {fila.row_index}] ARRE creada: {numero} (titulo='{titulo_para_arme}')")
+        # Stash el título para que main pueda pasarlo a crear_arme
+        crear_orden_arre._ultimo_titulo = titulo_para_arme  # type: ignore[attr-defined]
+    else:
+        logger.warning(f"[fila {fila.row_index}] No se pudo extraer nº ARRE: '{barra}'")
+    return numero
+
+
+def crear_arme(session, arre_num: str, titulo_base: str, guardar: bool = True) -> str:
+    """
+    Crea un ARME vinculado a una ARRE. Título = titulo_base + ' EXT'.
+    """
+    titulo_arme = (titulo_base or "").rstrip() + SUFIJO_TITULO_ARME
+    logger.info(f"[ARRE {arre_num}] Creando ARME (título='{titulo_arme}')")
+    _ir_a_transaccion(session, "IW36")
+
+    session.findById(ID_AUART).Text = CLASE_ORDEN_ARME
+    session.findById(ID_IW36_MAUFNR).Text = arre_num
+    session.findById(ID_IW36_REFNR).Text = arre_num
+    _enter(session)
+    _pausa(PAUSA_L)
+    _manejar_popups(session)
+    _confirmar_advertencias(session)
+
+    barra = _barra_estado(session)
+    if "m" in barra.lower() and "xim" in barra.lower():
+        logger.error(f"No se puede crear ARME: {barra}")
+        return ""
+
+    session.findById(_id_titulo(1100)).Text = titulo_arme
+    session.findById(ID_INGPR()).Text = GRUPO_PLAN_ARME
+    session.findById(ID_VAPLZ()).Text = RESP_ARME
+    session.findById(ID_ILART()).Text = CLAVE_ACTIV_PM
+    fi, ff = _fechas_mes_actual()
+    session.findById(ID_GSTRP()).Text = fi
+    session.findById(ID_GLTRP()).Text = ff
+    _enter(session)
+    _confirmar_advertencias(session)
+    _manejar_popups(session)
+
+    if not _fijar_status_orden(session, "EJEC"):
+        logger.error("No se pudo fijar status EJEC en ARME")
+        return ""
+
+    if not guardar:
+        logger.info("guardar=False — ARME armado pero NO liberado ni grabado")
+        return "(no-guardada)"
+
+    try:
+        session.findById("wnd[0]/mbar/menu[0]/menu[9]/menu[1]").Select()
+        _pausa(PAUSA_L)
+        _manejar_popups(session)
+    except Exception as e:
+        logger.warning(f"Liberar via menú falló: {e}")
+
+    try:
+        session.findById("wnd[0]").sendVKey(VKEY_SAVE)
+    except Exception:
+        try:
+            session.findById("wnd[0]/mbar/menu[0]/menu[7]").Select()
+        except Exception as e:
+            logger.error(f"No se pudo grabar ARME: {e}")
+            return ""
+    _pausa(PAUSA_L)
+    _manejar_popups(session)
+
+    barra = _barra_estado(session)
+    numero = _extraer_numero_orden(barra)
+    if numero and numero != arre_num:
+        logger.info(f"[ARRE {arre_num}] ARME creado: {numero}")
+    elif numero == arre_num:
+        logger.warning(f"Barra devolvió el ARRE ({numero}); ARME real puede no haber sido parseado: '{barra}'")
+    else:
+        logger.warning(f"[ARRE {arre_num}] No se pudo extraer nº ARME: '{barra}'")
+    return numero

@@ -1,0 +1,71 @@
+[
+  {
+    "inicio": "2026-06-10T13:00:02.867624",
+    "fin": "2026-06-10T13:11:47.568000",
+    "total_pendientes": 6,
+    "exitosos": [
+      {
+        "aviso": "S00685109/26",
+        "orden": "408334611",
+        "arme": "408334612",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00682622/26",
+        "orden": "408334613",
+        "arme": "408334614",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00684452/26",
+        "orden": "408334615",
+        "arme": "408334616",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00688066/26",
+        "orden": "408334618",
+        "arme": "408334619",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00688944/26",
+        "orden": "408334642",
+        "arme": "408334643",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S00686676/26",
+        "error": "orden no creada en SAP (valor='')"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-10T13:57:51.913509",
+    "fin": "2026-06-10T13:58:58.635538",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S00686676/26",
+        "error": "orden no creada en SAP (valor='')"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-10T14:17:28.454202",
+    "fin": "2026-06-10T14:19:27.858131",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "aviso": "S00686676/26",
+        "orden": "408334774",
+        "arme": "408334776",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  }
+]

@@ -158,6 +158,92 @@ Todos arrancan con `_` para distinguirse del flujo principal. NO se usan en la c
 
 ---
 
+## 11. Flujo EXTRACCIONES — pendiente de calibrar y de probar con caso real
+**Responsable: Jonathan (cuando Guido avise) + Guido (cargar Drive)**
+
+Codeado de punta a punta en sesión 17 (10/06/2026) clonando corte-raíz. Ver
+`docs/flujo-extracciones.md` y `docs/sesiones/sesion-17_2026-06-10.md`.
+
+### 11a. Esperar caso real ✅
+- [x] **Guido avisó el 11/06/2026** que la fila 78 (aviso S00647762/26, criticidad
+  `Bajo`) estaba lista. Dry-run confirmó **11 filas elegibles** para junio.
+
+### 11b. Calibrar IDs de la solapa Criticidad (bloqueante) ✅
+**Calibrado el 11/06/2026 contra el aviso S00647762/26.**
+
+Resultado:
+- Tab: `wnd[0]/usr/tabsTAB_GROUP_10/tabp10\TAB09`
+- Combo: `cmbQMEL-ZZRIESGO` con keys literales `'Riesgo Bajo'`/`'Riesgo Medio'`/`'Riesgo Alto'`/`'Riesgo Extremo'`.
+- IDs documentados en `docs/ids-sap-calibrados.md`.
+- `sap_extracciones.py` actualizado: `ID_CRITICIDAD_TAB`, `ID_CRITICIDAD_CAMPO`, `CRITICIDAD_CODIGO_SAP`.
+- Bug encontrado y corregido: una vez que el aviso queda en VERI con criticidad cargada, SAP marca el combo read-only. Fix: `_setear_criticidad` ahora es idempotente (lee el valor actual antes de escribir, comparación case-insensitive).
+
+### 11b-old. (mantenido como referencia histórica)
+**Solo se puede hacer cuando hay un aviso real abierto en IW22.**
+
+Los IDs en `sap_extracciones.py` (`ID_CRITICIDAD_TAB_CANDIDATOS`,
+`ID_CRITICIDAD_CAMPOS_CANDIDATOS`, `CRITICIDAD_CODIGO_SAP`) son **placeholders
+tentativos**. Mientras no se calibren, `_setear_criticidad` aborta la fila
+antes del Grabar (no deja avisos a medias).
+
+Pasos para calibrar:
+1. Abrir SAP, conectar VPN.
+2. En IW22 abrir un aviso de extracción real (con col Q cargada en el Drive).
+3. `py _dump_criticidad.py > _criticidad_dump.txt`
+4. En el dump buscar:
+   - El tab path real de "Criticidad" (probablemente `wnd[0]/usr/tabsTABSTRIP_TAB/tabpT\\??`).
+   - El campo Riesgo (cmb o ctxt, con prefijo `VIQMEL-`).
+   - Los entries del combo (key + label) para confirmar si SAP usa códigos
+     numéricos o texto literal.
+5. Reemplazar en `sap_extracciones.py`:
+   - `ID_CRITICIDAD_TAB_CANDIDATOS` por el path único real.
+   - `ID_CRITICIDAD_CAMPOS_CANDIDATOS` por el path único real.
+   - `CRITICIDAD_CODIGO_SAP` con los keys reales (si difieren de los asumidos:
+     `bajo=4, medio=3, alto=2, extremo=1`).
+6. Actualizar `docs/ids-sap-calibrados.md` con los IDs nuevos.
+
+### 11c. Probar end-to-end (después de calibrar) ✅
+**Primera carga real OK el 11/06/2026** — fila 78 (aviso S00647762/26):
+- ARRE **408334934** (título `CABRERA, JOSE A. 4741`)
+- ARME **408334935** (título `CABRERA, JOSE A. 4741 EXT`)
+- Drive fila 78: C=408334934, D=408334935, E=OPER
+- Tiempo total ~2:50 min.
+
+### 11c-2. Corrida masiva del resto de junio ✅ (8/10 — sesión 19, 11/06/2026)
+- [x] **Corrida masiva** `py main_extracciones.py` (~18 min): **8/10 OK**. Filas
+  cargadas: 73→408335138/139, 75→408335140/141, 79→408335142/143, 81→408335146/147,
+  82→408335148/149, 83→408335152/153, 84→408335154/155, 86→408335157/159.
+- [x] PDF acumulativo validado en `reportes/extracciones_reporte_2026-06-11.pdf`.
+- [x] **Fix de robustez antes de correr**: defensa anti-desfase de filas (sesión 18)
+  portada a `extracciones_drive.py` (`_localizar_fila_para_escribir`).
+- [ ] **Fila 34 (S00582680/26)** — el aviso ya está OPER en SAP (orden previa) pero el
+  Drive dice INIC. **Guido**: confirmar qué ARRE/ARME tiene y sincronizar el Drive a
+  mano (el ARRE se lee del aviso en IW23; el ARME hija requiere búsqueda manual — IW39
+  no anda con este usuario).
+- [ ] **Fila 40 (S00581948/26)** — conflicto de criticidad: SAP=`Alto` vs Drive=`Extremo`,
+  combo read-only en VERI. Es emergencia (SOS). **Guido/Ale**: decidir cuál vale. Si Alto
+  → corregir col Q del Drive y re-correr (`--fila 40`). Si Extremo → tocar SAP a mano.
+- [ ] **Filas 85 (S00667644/26) y 91** — incompletas en el Drive (especie/DAP/altura/
+  criticidad vacías; la 91 además tiene col B=`sos` sin aviso válido). **Ale**: completar
+  los datos para que entren al filtro.
+
+### 11d. Script de cancelación de denegados (cuando aparezca el primer caso)
+- [ ] Clonar `_cancelar_denegados.py` → `_cancelar_denegados_extracciones.py`
+  ajustando la solapa (`EXTRACCIONES`) y la col estado (`E`).
+- [ ] Wirearlo al `run_extracciones.bat` como paso 4 (mismo patrón que
+  `run_main.bat` para puntuales).
+
+### 11e. Programar en Task Scheduler (solo cuando Guido autorice)
+- [ ] Elegir slot horario libre en el cronograma del Google Sheet `demo` /
+  solapa `SAP` (chequear `_actualizar_cronograma_sheet.py` para no superponer
+  con buffers de las 4 tareas existentes).
+- [ ] Registrar tarea `ArboladoGCBA_Extracciones_Diaria` Lun-Vie con
+  `Register-ScheduledTask` apuntando a `run_extracciones.bat`.
+- [ ] Actualizar `_actualizar_cronograma_sheet.py` con la nueva entrada.
+- [ ] Actualizar CLAUDE.md punto 15 (lista de tareas activas del scheduler).
+
+---
+
 ## 8. Validación en producción
 **Responsable: Jonathan + Cliente**
 

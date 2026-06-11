@@ -1,0 +1,165 @@
+[
+  {
+    "inicio": "2026-06-11T08:57:45.926152",
+    "fin": "2026-06-11T08:57:49.417467",
+    "total_elegibles": 11,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 78,
+        "aviso": "S00647762/26",
+        "direccion": "CABRERA, JOSE A. 4741",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-11T08:58:25.232362",
+    "fin": "2026-06-11T08:58:28.684153",
+    "total_elegibles": 11,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 78,
+        "aviso": "S00647762/26",
+        "direccion": "CABRERA, JOSE A. 4741",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-11T08:58:55.804580",
+    "fin": "2026-06-11T09:01:41.541217",
+    "total_elegibles": 11,
+    "exitosos": [
+      {
+        "row": 78,
+        "aviso": "S00647762/26",
+        "direccion": "CABRERA, JOSE A. 4741",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "408334934",
+        "arme": "408334935",
+        "error": ""
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-06-11T11:09:22.448114",
+    "fin": "2026-06-11T11:27:19.507108",
+    "total_elegibles": 10,
+    "exitosos": [
+      {
+        "row": 73,
+        "aviso": "S00638170/26",
+        "direccion": "CARRANZA, ANGEL JUSTINIANO 2234",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "medio",
+        "arre": "408335138",
+        "arme": "408335139",
+        "error": ""
+      },
+      {
+        "row": 75,
+        "aviso": "S00638205/26",
+        "direccion": "DUMONT, SANTOS 2728",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "408335140",
+        "arme": "408335141",
+        "error": ""
+      },
+      {
+        "row": 79,
+        "aviso": "S00647771/26",
+        "direccion": "FRAY JUSTO SANTAMARIA DE ORO 2383",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "medio",
+        "arre": "408335142",
+        "arme": "408335143",
+        "error": ""
+      },
+      {
+        "row": 81,
+        "aviso": "S00647791/26",
+        "direccion": "SALGUERO, JERONIMO 1991",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "bajo",
+        "arre": "408335146",
+        "arme": "408335147",
+        "error": ""
+      },
+      {
+        "row": 82,
+        "aviso": "S00647780/26",
+        "direccion": "SANTA FE AV. 4001",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "alto",
+        "arre": "408335148",
+        "arme": "408335149",
+        "error": ""
+      },
+      {
+        "row": 83,
+        "aviso": "S00665578/26",
+        "direccion": "santa fe 4910",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "extremo",
+        "arre": "408335152",
+        "arme": "408335153",
+        "error": ""
+      },
+      {
+        "row": 84,
+        "aviso": "S00667637/26",
+        "direccion": "CASTEX 3328",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "alto",
+        "arre": "408335154",
+        "arme": "408335155",
+        "error": ""
+      },
+      {
+        "row": 86,
+        "aviso": "S00668032/26",
+        "direccion": "SALGUERO, JERONIMO 1468",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408335157",
+        "arme": "408335159",
+        "error": ""
+      }
+    ],
+    "errores": [
+      {
+        "row": 34,
+        "aviso": "S00582680/26",
+        "direccion": "DARWIN 1302",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "medio",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      },
+      {
+        "row": 40,
+        "aviso": "S00581948/26",
+        "direccion": "arabe siria 3131",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      }
+    ]
+  }
+]
