@@ -2,6 +2,15 @@
 
 ## Historial de sesiones
 
+### Sesión 20 — 11/06/2026
+**Falso positivo en cancelación de denegados (puntuales): Drive=CANC pero SAP sin cancelar — fix de raíz + 7 reparados**
+- Reportado por Guido (ej. S00673094/26, S00673617/26 — esos 2 estaban OK en SAP). `_cancelar_denegados.cancelar_aviso_sap` **nunca verificaba** que SAP quedara en CANC: `_fijar_status` no señala fallo y la barra post-grabado no se validaba → si la transición o el grabar fallaban, el Drive se marcaba CANC igual. Mismo patrón que el falso positivo de IW36 (sesión 12); el "33/33 OK" de sesión 9 usó el mismo criterio no verificado.
+- **`_audit_cancelados_sap.py`** (nuevo, read-only): abre cada fila Drive=CANC en IW22 y relee el estado real. Sobre 16 filas CANC: **9 OK + 7 FALSOS POSITIVOS** (INIC en SAP): S00673519, S00688175, S00686633, S00686558, S00691847, S00691444, S00693722.
+- **Fix de raíz en `_cancelar_denegados.py`**: (1) verificación post-grabado (`_verificar_cancelado_en_sap` reabre y relee ASTXT; si no es CANC lanza → no se marca el Drive); (2) manejo de popups tras Grabar + dump; (3) **parche INGRP→ARP** (`_forzar_grupo_planif_puntual`) — el grabar de los más tercos abría *"Las Prestaciones no corresponden al Grp. Planif seleccionado"* (anomalía SUACI `INGRP=ARS`, sesión 13) y no commiteaba el CANC.
+- **`_recancelar_falsos_positivos.py`** (nuevo, puntual hardcodeado): re-canceló los 7 reusando el flujo verificado. **7/7 confirmados en SAP** (266 necesitó el parche INGRP; 268/271 OK al reintentar).
+- Verificación final: **16/16 CANC en SAP, 0 falsos positivos.** Drive↔SAP consistentes.
+- Ver `docs/sesiones/sesion-20_2026-06-11.md`.
+
 ### Sesión 19 — 11/06/2026
 **Corrida masiva EXTRACCIONES junio (8/10 OK) + fix defensivo de escritura al Drive + auditoría completa de junio**
 - **Fix de robustez**: se portó la defensa anti-desfase de filas de la sesión 18 (`localizar_filas_para_escribir`) al flujo de extracciones, que se había quedado sin ella (se creó en sesión 17, la misma mañana del incidente). Nuevos `_primer_aviso` + `_localizar_fila_para_escribir` en `extracciones_drive.py`; `escribir_resultado` reubica por (col B == aviso AND col E ∈ {INIC,PROG}) antes de escribir y lanza `RuntimeError` si no puede ubicar con seguridad. Adaptado a "una fila = una orden" (sin clustering por aviso).

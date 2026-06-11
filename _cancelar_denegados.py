@@ -53,6 +53,7 @@ from sap_client import (
     _barra_estado,
     _pausa,
     _dump_arbol_wnd,
+    _forzar_grupo_planif_puntual,
     PAUSA,
     PAUSA_L,
 )
@@ -235,10 +236,37 @@ def _escribir_en_editor_texto(session, texto: str) -> bool:
         return False
 
 
+def _leer_estado_aviso(session) -> str:
+    try:
+        return session.findById(ID_ESTADO_AVISO).Text or ""
+    except Exception:
+        return ""
+
+
+def _verificar_cancelado_en_sap(session, numero_aviso: str) -> str:
+    """
+    Reabre el aviso en IW22 (sin grabar) y devuelve su estado de usuario (ASTXT).
+    Sirve para confirmar que la cancelación quedó realmente COMMITEADA en SAP, no
+    sólo intentada. Releer el estado real cierra el agujero del falso positivo
+    (Drive marcaba CANC pero SAP seguía sin cancelar — reportado en S00673094/26 y
+    S00673617/26 el 11/06/2026).
+    """
+    _ir_a_transaccion(session, "IW22")
+    try:
+        _escribir_campo(session, ID_CAMPO_AVISO, numero_aviso)
+        _enter(session, 1)
+    except Exception as e:
+        logger.warning(f"No se pudo reabrir {numero_aviso} para verificar el estado: {e}")
+        return ""
+    return _leer_estado_aviso(session)
+
+
 def cancelar_aviso_sap(session, numero_aviso: str) -> None:
     """
     Ejecuta el flujo de cancelación de un aviso denegado en IW22:
-    texto largo → PLAN → CANC → guardar.
+    texto largo → PLAN → CANC → guardar, y VERIFICA que SAP quedó en CANC.
+    Lanza RuntimeError si la cancelación no quedó aplicada (así el caller NO
+    marca CANC en el Drive).
     """
     logger.info(f"IW22: abriendo aviso denegado {numero_aviso}")
     _ir_a_transaccion(session, "IW22")
@@ -262,6 +290,12 @@ def cancelar_aviso_sap(session, numero_aviso: str) -> None:
 
     # Volver al detalle del aviso
     _volver(session)
+
+    # Forzar Grupo planif. = ARP si viene distinto (anomalía SUACI, sesión 13).
+    # Sin esto, al grabar SAP dispara el popup "Las Prestaciones no corresponden al
+    # Grp. Planif seleccionado" y NO commitea el CANC (el aviso vuelve a INIC).
+    # Detectado el 11/06/2026 como causa de 3 cancelaciones que nunca se aplicaron.
+    _forzar_grupo_planif_puntual(session)
 
     # Leer estado actual para saber qué transiciones hacer
     estado_actual = ""
@@ -288,8 +322,52 @@ def cancelar_aviso_sap(session, numero_aviso: str) -> None:
         logger.warning(f"Menú[7] no disponible, usando guardar genérico: {e}")
         _guardar(session)
 
+    # El Grabar puede abrir un popup (confirmación / advertencia / texto estándar)
+    # que, si no se atiende, deja la transición a CANC sin commitear (barra vacía,
+    # estado vuelve a INIC). Atender hasta 4 popups encadenados; dumpear el primero
+    # para diagnóstico.
+    for intento in range(4):
+        try:
+            wnd1 = session.findById("wnd[1]")
+        except Exception:
+            break
+        txt = (wnd1.Text or "")
+        logger.warning(f"Popup tras Grabar de {numero_aviso}: '{txt}'")
+        if intento == 0:
+            _dump_arbol_wnd(session, "wnd[1]", "_cancel_save_popup.txt")
+        # Preferir el botón afirmativo (Sí/Continuar); si no, Enter.
+        manejado = False
+        for btn in ("usr/btnSPOP-OPTION1", "tbar[0]/btn[0]"):
+            try:
+                wnd1.findById(btn).Press()
+                manejado = True
+                break
+            except Exception:
+                continue
+        if not manejado:
+            try:
+                wnd1.sendVKey(0)  # Enter
+            except Exception:
+                break
+        _pausa(PAUSA_L)
+
     barra = _barra_estado(session)
-    logger.info(f"Aviso {numero_aviso} cancelado. Barra: '{barra}'")
+    logger.info(f"Aviso {numero_aviso}: grabado. Barra: '{barra}'")
+
+    # --- Verificación anti falso positivo ---------------------------------
+    # _fijar_status no señala si la transición a CANC se aplicó, y el grabar
+    # podría haber sido rechazado por SAP sin que lo detectemos. Reabrimos el
+    # aviso y confirmamos que SAP realmente quedó en CANC antes de dejar que el
+    # caller marque CANC en el Drive.
+    estado_post = _verificar_cancelado_en_sap(session, numero_aviso)
+    logger.info(f"Aviso {numero_aviso}: estado verificado en SAP = '{estado_post}'")
+    if "CANC" not in estado_post.upper():
+        raise RuntimeError(
+            f"Aviso {numero_aviso}: tras grabar, SAP reporta estado '{estado_post}' "
+            f"(esperado CANC). La cancelación NO quedó aplicada en SAP — NO se marca "
+            f"CANC en el Drive. Mensaje de barra al grabar: '{barra}'"
+        )
+    logger.info(f"Aviso {numero_aviso}: cancelación CONFIRMADA en SAP (CANC).")
 
 
 # ---------------------------------------------------------------------------
