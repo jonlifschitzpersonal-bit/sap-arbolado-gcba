@@ -1,3 +1,7 @@
 # skip_extracciones.txt
-# Avisos a saltear en main_extracciones.py (uno por linea, soporta comentarios con #).
+# Entradas a saltear en main_extracciones.py (uno por linea, soporta comentarios con #).
+# Cada linea puede ser:
+#   - un numero de aviso (camino IW22), ej: S00667644/26
+#   - row:N para una fila puntual sin aviso (camino IW31), ej: row:91
+# Wireado en main_extracciones.py en sesion 22 (12/06/2026).
 # Vacio al iniciar el flujo (sesion 17, 10/06/2026).

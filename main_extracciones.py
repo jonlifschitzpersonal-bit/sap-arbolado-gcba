@@ -16,12 +16,37 @@ import argparse
 import logging
 import sys
 from datetime import datetime
+from pathlib import Path
 
 from extracciones_drive import (
     leer_filas_pendientes, escribir_resultado, FilaExtracciones,
 )
 from sap_extracciones import get_session, crear_orden_arre, crear_arme
 from report_extracciones_pdf import registrar_corrida
+
+
+SKIP_FILE = Path("skip_extracciones.txt")
+
+
+def _cargar_skip() -> set[str]:
+    """Lee skip_extracciones.txt y devuelve el set de entradas a saltear.
+
+    Cada línea puede ser un número de aviso (camino IW22) o `row:N` para una
+    fila puntual (camino IW31 sin aviso). Soporta comentarios con `#`.
+    """
+    if not SKIP_FILE.exists():
+        return set()
+    items = set()
+    for linea in SKIP_FILE.read_text(encoding="utf-8").splitlines():
+        linea = linea.strip()
+        if not linea or linea.startswith("#"):
+            continue
+        items.add(linea)
+    return items
+
+
+def _es_salteada(fila: FilaExtracciones, skip: set[str]) -> bool:
+    return f"row:{fila.row_index}" in skip or (bool(fila.aviso) and fila.aviso in skip)
 
 
 def setup_logging() -> None:
@@ -108,6 +133,16 @@ def main() -> int:
 
     filas = leer_filas_pendientes(dry_run=args.dry_run)
     total_elegibles = len(filas)
+
+    # Aplicar skip list (skip_extracciones.txt) — avisos/filas con problemas
+    # conocidos en SAP que no se deben procesar en la corrida automática.
+    skip = _cargar_skip()
+    if skip:
+        salteadas = [f for f in filas if _es_salteada(f, skip)]
+        filas = [f for f in filas if not _es_salteada(f, skip)]
+        if salteadas:
+            ids = ", ".join(f"fila {f.row_index} (aviso={f.aviso or '-'})" for f in salteadas)
+            log.info(f"Salteando {len(salteadas)} por skip_extracciones.txt: {ids}")
 
     if args.fila is not None:
         filas = [f for f in filas if f.row_index == args.fila]
