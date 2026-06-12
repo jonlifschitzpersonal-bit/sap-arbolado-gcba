@@ -8,7 +8,7 @@ Lineal (AR-RV37)",m² Mosaico (AR-RV35),Mes planificada
 6,Medrano 1205,,408310296,408310297,CANC,PRIORITARIO Pluvial tapado por raices. Reemplazar.,platano,18,60,Profunda,,7,
 7,El Salvador        4052        LD1,S00401192/26,,408310293,REOK,,Fraxinus pennsylvanica,11,35,Superficial,"4,8",,abril
 8,Cabello 3331,,408307446,408307447,CANC,Realizar frente completo,Tilia moltkei,15,40,Superficial,"4,8",26,
-9,Honduras 5132,,408308227,408308229,OPER,"Ampliar plantera y reparar baldosas sueltas y rotas, faltantes",Tilia moltkei,12,60,Superficial,"6,8",9,abril
+9,Honduras 5132,S00696921/26,408308227,408308229,REOK,"Ampliar plantera y reparar baldosas sueltas y rotas, faltantes",Tilia moltkei,12,60,Superficial,"6,8",9,abril
 10,Honduras 5334 LA1,,408308232,408308233,CANC,"Reparar frente completo, dañado en varios lugares y también baldosas faltantes. Poda de rf para despejar luminaria",NN,11,70,Superficial,"5,6",21,
 11,Armenia 1547,,408308628,408308629,OPER,"Reparar frente completo, está muy dañado y ampliar plantera. 
 Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,22,110,Superficial,"7,4",20,abril
@@ -224,7 +224,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 221,Ravignani Emilio Dr.        1471        LA1,S00471738/26 S00508908/26,408311421 ,408316911,OPER,PEDIDO DE SHARON. PRIORITARIO,Jacaranda mimosifolia,10,20,Superficial con poda,"4,8",3,junio
 222,REPUBLICA DOMINICANA 3494,S00460787/26,408316358 ,408316359,OPER,PRIORITARIO,gomero,11,95,Superficial y profunda ,,,junio
 223,Julian Alvarez 1618,,,,,Ejemplar chico  seco  raíces en superficie Cerrar pn,nn,2,3,,-,2,
-224,"LACROZE, FEDERICO 1810",S00466515/26,408314318 ,408321716,OPER,,Tipuana tipu,25,100,Superficial,"8,2",16,junio
+224,"LACROZE, FEDERICO 1810",S00466515/26,408314318 ,408321716,REOK,,Tipuana tipu,25,100,Superficial,"8,2",16,junio
 225,niceto vega 5647,,,,,eliminar CE y plantar,,,,Agrandar Plantera,"4,8",,
 226,HONDURAS AV. 3831,S00477520/26,408314402 ,408321717,REOK,,tipa,16,60,Superficial,6.4,10,junio
 227,Honduras 3835 LA1,S00477520/26,408314402 ,408321717,REOK,,fresno,5,30,Superficial,6,,junio
@@ -237,7 +237,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 234,HUMBOLDT 1882,S00517481/26,408316560 ,408316561,OPER,PRIORITARIO *,platano,22,80,Superficial,"6,8",10,junio
 235,UGARTECHE 3221 LA9,S00466010/26,408322548,408322549,OPER,*,tipa,15,80,Superficial,"6,4",6,junio
 236,"VEGA, NICETO, CNEL. AV. 5508 LD1",S00515064/26,408332327,408332328,OPER,,Alamo,14,70,Superficial con poda,"6,8",17,junio
-237,"ROLDAN, BELISARIO AV. 4651 LD5",S00522427/26,408316917,408316918,OPER,PRIORTARIO,gomero,16,200,Superficial y profunda con poda,cv,,junio
+237,"ROLDAN, BELISARIO AV. 4651 LD5",S00522427/26,408316917,408316918,REOK,PRIORTARIO,gomero,16,200,Superficial y profunda con poda,cv,,junio
 238,GODOY CRUZ 1874,S00936214/25,408332329,408332330,OPER,"los de RU, hicieron mal el reclamo pero encontramos el arbol",fresno,16,50,Superficial,"4,6",22,junio
 239,BULNES 2737 LD1, S00992735/25,408322544,408322545,REOK,*,fresno,11,50,Superficial,"5,6",32,junio
 240,LAS HERAS GENERAL AV. 4078 LA30,S00950269/25,408332331,408332332,OPER,,Tipuana tipu,12,55,Superficial con poda,"5,2",6,junio
@@ -314,12 +314,12 @@ baldosas flojas no es por raices",,,,,,,
 310,BONPLAND 1745 LD4,S00647649/26,408334932,408334933,OPER,,Platano,22,60,Superficial,"5,6",,junio
 311,"GARCIA, TEODORO 1928",S00658925/26,,,CANC,"denegado La solucion es ampliar la plantera, pero no se puede ampliar porque hay una cochera",,,,,,,
 312,BULNES 1439,S00673756/26 S00673756/26,408334878,408334879,OPER,,platano,21,110,Superficial y profunda con poda,"7,4",23,junio
-313,EL SALVADOR 6016,S00677244/26,408334920,408334921,OPER,,platano,21,70,Superficial,7,5,junio
+313,EL SALVADOR 6026 ld1,S00677244/26,408334920,408334921,OPER,,platano,19,80,Superficial,"7,6",5,junio
 314,SINCLAIR 3139,S00673460/26,,,CANC,denegado vereda en buen estado,,,,,,,junio
 315,EL SALVADOR 4177,S00656589/26,408334922,408334923,OPER,,ibira pita,6,30,Superficial,"4,8",6,junio
-316,,,,,INIC,,,,,,,,
-317,,,,,INIC,,,,,,,,
-318,,,,,INIC,,,,,,,,
+316,BULNES 1460,S00693273/26,,,INIC,cambiar prestacion,platano,24,100,Superficial,"7,2",22,
+317,PARAGUAY 5438,S00572361/25,,,INIC,,fresno,16,50,Superficial,5,2,
+318,VILLANUEVA 1010,S00686235/26,,,INIC,,,,,,,,
 319,,,,,INIC,,,,,,,,
 320,,,,,INIC,,,,,,,,
 321,,,,,INIC,,,,,,,,
