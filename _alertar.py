@@ -46,6 +46,11 @@ def analizar(bloque: str) -> tuple[bool, list[str]]:
     m = re.search(r"Errores \((\d+)\):", bloque)
     if m and int(m.group(1)) > 0:
         motivos.append(f"main reportó {m.group(1)} errores")
+    # Extracciones: el main no emite "Errores (N):"; su señal es el exit code
+    # que el wrapper deja en "main_extracciones.py exit=N" (0 = todas OK).
+    m = re.search(r"main_extracciones\.py exit=(-?\d+)", bloque)
+    if m and int(m.group(1)) != 0:
+        motivos.append(f"main_extracciones terminó con exit={m.group(1)} (alguna fila falló o quedó incompleta)")
     if re.search(r"\[ERROR\]", bloque):
         if not any("reportó" in mo for mo in motivos):
             motivos.append("hubo entradas [ERROR] en el log")
@@ -62,6 +67,9 @@ def extraer_resumenes(bloque: str) -> dict:
     if m:
         r["main_exit"] = m.group(1)
     m = re.search(r"main_eevv\.py exit=(-?\d+)", bloque)
+    if m:
+        r["main_exit"] = m.group(1)
+    m = re.search(r"main_extracciones\.py exit=(-?\d+)", bloque)
     if m:
         r["main_exit"] = m.group(1)
     m = re.search(r"_cancelar_denegados\.py exit=(-?\d+)", bloque)
@@ -82,6 +90,9 @@ def extraer_resumenes(bloque: str) -> dict:
     m = re.search(r"Resumen EEVV: (\d+) OK, (\d+) con error", bloque)
     if m:
         r["main_resumen"] = f"{m.group(1)} OK / {m.group(2)} error"
+    m = re.search(r"OK: (\d+)/(\d+)", bloque)
+    if m:
+        r["main_resumen"] = f"{m.group(1)}/{m.group(2)} filas OK"
     return r
 
 

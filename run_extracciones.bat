@@ -7,7 +7,7 @@ cd /d "C:\Users\GCBA\Desktop\claude\arbolado"
 
 echo. >> scheduler_extracciones.log
 echo ============================================================ >> scheduler_extracciones.log
-echo [%date% %time%] Inicio corrida Extracciones >> scheduler_extracciones.log
+echo [%date% %time%] Inicio corrida programada Extracciones >> scheduler_extracciones.log
 echo ============================================================ >> scheduler_extracciones.log
 
 REM --- Paso 1: pre-flight ---
