@@ -217,8 +217,8 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 214,"Scalabrini Ortíz Raúl, Av 2318 Exacta",,,,,,Otros:,8,40,Sin corte - agrandar plantera,,25,
 215,"Scalabrini Ortíz Raúl, Av 2344/46 Exacta",,,,,,Fraxinus pennsylvanica,9,40,Superficial,,4,
 216,"Scalabrini Ortíz Raúl, Av 2458 Exacta",,,,,,Otros:,6,40,Superficial,,4,
-217,SOLER 5061 LD1,S00425592/26,408311273 ,408321711,OPER,,ficus,15,30,Agrandar Plantera,"4,8",2,junio
-218,FITZ ROY 1803,S00430734/26,408311276 ,408321713,OPER,,ficus,16,35,Superficial,5,10,junio
+217,SOLER 5061 LD1,S00425592/26,408311273 ,408321711,CANC,,ficus,15,30,Agrandar Plantera,"4,8",2,
+218,FITZ ROY 1803,S00430734/26,408311276 ,408321713,CANC,,ficus,16,35,Superficial,5,10,
 219,FITZ ROY 1776,S00430749/26,408311420 ,408321715,OPER,,fresno,7,35,Superficial,"5,8",25,junio
 220,Mons. Vicente Faustino Zaspe 3133 LD4,PEDIDO DE SHARON,408316913,408316914,OPER,PEDIDO DE SHARON. PRIORITARIO *,tipa,24,90,Superficial,"7,4",72,junio
 221,Ravignani Emilio Dr.        1471        LA1,S00471738/26 S00508908/26,408311421 ,408316911,OPER,PEDIDO DE SHARON. PRIORITARIO,Jacaranda mimosifolia,10,20,Superficial con poda,"4,8",3,junio
@@ -238,7 +238,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 235,UGARTECHE 3221 LA9,S00466010/26,408322548,408322549,OPER,*,tipa,15,80,Superficial,"6,4",6,junio
 236,"VEGA, NICETO, CNEL. AV. 5508 LD1",S00515064/26,408332327,408332328,OPER,,Alamo,14,70,Superficial con poda,"6,8",17,junio
 237,"ROLDAN, BELISARIO AV. 4651 LD5",S00522427/26,408316917,408316918,REOK,PRIORTARIO,gomero,16,200,Superficial y profunda con poda,cv,,junio
-238,GODOY CRUZ 1874,S00936214/25,408332329,408332330,OPER,"los de RU, hicieron mal el reclamo pero encontramos el arbol",fresno,16,50,Superficial,"4,6",22,junio
+238,GODOY CRUZ 1874,S00936214/25,408332329,408332330,CANC,"los de RU, hicieron mal el reclamo pero encontramos el arbol",fresno,16,50,Superficial,"4,6",22,
 239,BULNES 2737 LD1, S00992735/25,408322544,408322545,REOK,*,fresno,11,50,Superficial,"5,6",32,junio
 240,LAS HERAS GENERAL AV. 4078 LA30,S00950269/25,408332331,408332332,OPER,,Tipuana tipu,12,55,Superficial con poda,"5,2",6,junio
 241,LAS HERAS GENERAL AV. 4078 LA29,S00950269/25,408332333,408332334,OPER,,Tipuana tipu,17,44,Superficial con poda,"5,2",8,junio
@@ -265,7 +265,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 262,FRAY JUSTO SANTAMARIA DE ORO 2636 LD1,S00202145/26,408322542,408322543,REOK,*,Platanus x acerifolia,26,95,Superficial,"5,2",41,junio
 263,FRAY JUSTO SANTAMARIA DE ORO 2636  EX,S00202145/26,408322542,408322543,REOK,,PLAtanus x acerifolia,26,95,Superficial,"5,6",,junio
 264,FRAY JUSTO SANTAMARIA DE ORO 2636 LA1,S00202145/26,408322542,408322543,REOK,,PLAtanus x acerifolia,27,75,Superficial,5,,junio
-265,"ACUÑA DE FIGUEROA, FRANCISCO 1569",S00379010/26,408320548 ,408320549,OPER,,acer sacharinum,9,20,Superficial,"4,4",,junio
+265,"ACUÑA DE FIGUEROA, FRANCISCO 1569",S00379010/26,408320548 ,408320549,CANC,,acer sacharinum,9,20,Superficial,"4,4",,
 266,11 DE SEPTIEMBRE DE 1888 832,S00419038/26,408333445,408333446,OPER,,platano,23,80,Superficial,"6,2",23,junio
 267,CERVIÑO AV. 3481,S00422325/26,408333908,408333909,OPER,,Fraxinus pennsylvanica,13,100,Superficial,"5,4",27,junio
 268,SOLER 3870, S00648764/26,408333447,408333448,OPER,,palmera,12,40,Superficial,5,22,junio
@@ -319,9 +319,9 @@ baldosas flojas no es por raices",,,,,,,
 315,EL SALVADOR 4177,S00656589/26,408334922,408334923,OPER,,ibira pita,6,30,Superficial,"4,8",6,junio
 316,BULNES 1460,S00693273/26,,,INIC,cambiar prestacion,platano,24,100,Superficial,"7,2",22,
 317,PARAGUAY 5438,S00572361/25,,,INIC,,fresno,16,50,Superficial,5,2,
-318,VILLANUEVA 1010,S00686235/26,,,INIC,,,,,,,,
-319,"SALGUERO, JERONIMO 2745",S00696736/26,,,INIC,,,,,,,,
-320,,,,,INIC,,,,,,,,
+318,VILLANUEVA 1016 LD1,S00686235/26,,,INIC,,Tipuana tipu,26,100,Superficial,"6,4",42,
+319,"SALGUERO, JERONIMO 2745",S00696736/26,,,INIC,,Fraxinus pennsylvanica,10,40,Superficial,"3,8",2,
+320,Billinghurst 2507,s00688289/26,,,INIC,,,,,,,,
 321,,,,,INIC,,,,,,,,
 322,,,,,INIC,,,,,,,,
 323,,,,,INIC,,,,,,,,
