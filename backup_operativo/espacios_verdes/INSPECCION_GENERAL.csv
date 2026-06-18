@@ -110,7 +110,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 109,188,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,REPOSICIÓN DE ESPECIES,10945,10.945 - Plaza Unidad Latinoamericana - Plantación de Euryops.pdf,"127.718,22",,,PENDIENTE DE EJECUCIÓN
 110,190,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,EQUIPAMIENTO ,,,,,,SOLICITADO
 111,197,Zona 3,Plazoleta Luna de Enfrente,EV-14-058,,4777,4777 - Plazoleta Luna de Enfrente - Electrobomba (PRECIARIO).pdf,"1.314.542,53",,3/1/1900,REALIZADO
-112,198,ZONA N°5,"Z5 – Boulevard, Roberto Noble",EV-14-049,EQUIPAMIENTO ,10904,10.904 - Plaza Roberto Noble - Provisión y colocación de cesto de gama prima.pdf,"558.103,48",,,PRESUPUESTO ENTREGADO
+112,198,ZONA N°5,"Z5 – Boulevard, Roberto Noble",EV-14-049,EQUIPAMIENTO ,10904,10.904 - Plaza Roberto Noble - Provisión y colocación de cesto de gama prima.pdf,"558.103,48",,,CANCELADO
 113,199,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Holanda",EV-14-102,BANCOS,10963,10.963 - Parque Holanda - Reparación de banco.pdf,"258.812,40",,,REALIZADO
 114,202,ZONA N°3,"Z3 – Plazoleta, Morris, William C.",EV-14-059,,,,,,,SOLICITADO
 115,203,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,REPOSICIÓN DE ESPECIES,10964,10.964 - Sastreria Militar - Plantación de Dietes.pdf,"638.591,10",,,PENDIENTE DE EJECUCIÓN
@@ -149,7 +149,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 148,328,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
 149,329,ZONA N°3,"Z3 – Plaza, Playa Ferroviaria",EV-14-113,SOLADO SUELTO,,,,,,SOLICITADO
 150,330,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
-151,331,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,SOLADO RIGIDO,10990,10.990 - Parque del Golf - Solado hormigon peinado.pdf,"1.264.663,51",,,PRESUPUESTO ENTREGADO
+151,331,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,SOLADO RIGIDO,10990,10.990 - Parque del Golf - Solado hormigon peinado.pdf,"1.264.663,51",,,CANCELADO
 152,332,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,10993,10.993 - Parque del Golf - Solado hormigon peinado.pdf,"79.041,47",,,PRESUPUESTO ENTREGADO
 153,333,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,10994,10.994 - Parque del Golf - Rellenado de pozo.pdf,"112.606,20",,,PENDIENTE DE EJECUCIÓN
 154,334,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
@@ -210,12 +210,12 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 209,389,ZONA N°1,"Z1 – Plaza, Italia",EV-14-014,,,,,,,SOLICITADO
 210,390,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,,,,,,SOLICITADO
 211,391,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Ernesto Jaimovich",EV-14-081,BANCOS,4848,4848 - Jaimovich - Reparación de banco.pdf,,,,PENDIENTE DE EJECUCIÓN
-212,,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,,SOLICITADO
-213,,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,,,,,,SOLICITADO
+212,392,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,,SOLICITADO
+213,393,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,,,,,,SOLICITADO
 214,14,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,,,,,,SOLICITADO
 215,15,ZONA N°3,"Z3 – Patio Urbano, de la Identidad y la Memoria",EV-14-061,,,,,,,SOLICITADO
 216,290,ZONA N°2,Plaza Inmigrantes de Armenia,EV-14-013,,4828,4828 - INMIGRANTES DE ARMENIA - REPARACIÓN MURETE.pdf,"682.921,80$",2/6/2026,6/6/2026,REALIZADO
-217,56,ZONA N°8,"Z8 – Derivador de Tránsito, Virreinato del Río de la Plata",EV-14-112,,10966,10.966 - Deriv. Virrinat. Rio de la Plata - Reparación de solado de baldosa.pdf,"1.958.617,50",,3/1/1900,PRESUPUESTO ENTREGADO
+217,56,ZONA N°8,"Z8 – Derivador de Tránsito, Virreinato del Río de la Plata",EV-14-112,, ,10.966 - Deriv. Virrinat. Rio de la Plata - Reparación de solado de baldosa.pdf,"1.958.617,50",,3/1/1900,PRESUPUESTO ENTREGADO
 218,335,Zona 1 ,Parque Alemania,EV-14-001,,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",,,PRESUPUESTO ENTREGADO OBRA
 219,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"176.451.596,37$",,,PRESUPUESTO ENTREGADO OBRA
 220,375,Zona 8,Plaza De la Shoa,EV-14-104,BANCOS,10783,10.783 - Plaza de la Shoa - Reparación de banco.pdf,modificar presupuesto,20/5/2026,24/5/2026,REALIZADO
@@ -387,15 +387,15 @@ Derivador de transito Castex Mariano R.",EV-14-007,REPOSICIÓN DE ESPECIES,10833
 384,,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,,,,,,SOLICITADO
 385,,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Benjamín Gould",EV-14-098,,,,,,,SOLICITADO
 386,,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Benjamín Gould",EV-14-098,,,,,,,SOLICITADO
-387,104,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,10932,10.932 - Parque del Rosedal - Reparación de escalinata de monumento.pdf,"565.924,80",,,PENDIENTE DE EJECUCIÓN
-388,200,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Holanda",EV-14-102,,10970,10.970 - Parque Holanda - Reparación de cordon.pdf,"3.298.057,90",,,CANCELADO
-389,127,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,,,,,,,CANCELADO
-390,86,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,,10958,10.958 - Parque Facundo Quiroga - Reparación de solados.pdf,"7.745.343,71",,,CANCELADO
-391,99,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,EQUIPAMIENTO ,10886,10.886 - Plaza Quiroga - Provisión y colocación de cesto de varillas.pdf,"904.575,00",,,CANCELADO
-392,100,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,EQUIPAMIENTO ,10887,10.887 - Plaza Quiroga - Provisión y colocación de cesto de varillas.pdf,"904.575,00",,,CANCELADO
-393,,,,,,,,,,,
-394,,,,,,,,,,,
-395,,,,,,,,,,,
+387,,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
+388,,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,,,,,,SOLICITADO
+389,,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
+390,104,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,10932,10.932 - Parque del Rosedal - Reparación de escalinata de monumento.pdf,"565.924,80",,,PENDIENTE DE EJECUCIÓN
+391,200,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Holanda",EV-14-102,,10970,10.970 - Parque Holanda - Reparación de cordon.pdf,"3.298.057,90",,,CANCELADO
+392,127,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,,,,,,,CANCELADO
+393,86,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,,10958,10.958 - Parque Facundo Quiroga - Reparación de solados.pdf,"7.745.343,71",,,CANCELADO
+394,99,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,EQUIPAMIENTO ,10886,10.886 - Plaza Quiroga - Provisión y colocación de cesto de varillas.pdf,"904.575,00",,,CANCELADO
+395,100,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,EQUIPAMIENTO ,10887,10.887 - Plaza Quiroga - Provisión y colocación de cesto de varillas.pdf,"904.575,00",,,CANCELADO
 396,,,,,,,,,,,
 397,,,,,,,,,,,
 398,,,,,,,,,,,
@@ -1327,3 +1327,6 @@ Derivador de transito Castex Mariano R.",EV-14-007,REPOSICIÓN DE ESPECIES,10833
 1324,,,,,,,,,,,
 1325,,,,,,,,,,,
 1326,,,,,,,,,,,
+1327,,,,,,,,,,,
+1328,,,,,,,,,,,
+1329,,,,,,,,,,,
