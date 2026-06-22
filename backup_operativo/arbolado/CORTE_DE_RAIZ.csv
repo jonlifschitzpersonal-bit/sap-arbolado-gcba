@@ -86,8 +86,8 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 83,Gurruchaga 2241 Exacta,,,,,,Platanus x acerifolia,18,90,Superficial,,6,
 84,Bonpland 1693 Exacta,,,,,,Platanus x acerifolia,16,80,Superficial,,5,
 85,Charcas 5230 Exacta,,,,,,Platanus x acerifolia,25,80,Sin corte - agrandar plantera,,14,
-86,Fitz Roy 1885 LD1,900009957110,408333234,408333235,OPER,,Tilia moltkei,9,50,Sin corte - agrandar plantera,"4,8",6,junio
-87,Fitz Roy 1885 Exacta,900009957110,408333237,408333239,OPER,,Otros:,9,30,Sin corte - agrandar plantera,"4,8",3,junio
+86,Fitz Roy 1885 LD1,900009957110,408333234,408333235,CANC,,Tilia moltkei,9,50,Sin corte - agrandar plantera,"4,8",6,junio
+87,Fitz Roy 1885 Exacta,900009957110,408333237,408333239,CANC,,Otros:,9,30,Sin corte - agrandar plantera,"4,8",3,junio
 88,Gascón 1146 LD2,,,,,,Fraxinus pennsylvanica,12,50,Superficial,,8,
 89,Gascón 1216 Exacta,,,,,,Liquidambar styraciflua,16,65,Superficial,,8,
 90,Gascón 1212 Exacta,,,,,,Liquidambar styraciflua,16,55,Superficial,,8,
@@ -322,12 +322,12 @@ baldosas flojas no es por raices",,,,,,,
 318,VILLANUEVA 1016 LD1,S00686235/26,,,INIC,,Tipuana tipu,26,100,Superficial,"6,4",42,
 319,"SALGUERO, JERONIMO 2745",S00696736/26,,,INIC,,Fraxinus pennsylvanica,10,40,Superficial,"3,8",2,
 320,Billinghurst 2507,s00688289/26,,,INIC,,ficus,10,50,Superficial,"5,6",6,
-321,BULNES 1815,S00712521/26 S00712020/26,,,INIC,cambiar prestacion,platano,21,80,Superficial,"6,4",10,
+321,BULNES 1815,S00712521/26 S00712020/26,,,INIC,cambiar prestacion,platano,21,80,Superficial y profunda con poda,"6,4",10,
 322,FRAY JUSTO SANTAMARIA DE ORO 1829,S00714795/26,,,INIC,,,,,,,,
 323,THAMES 1976,S00714783/26,,,INIC,,,,,,,,
-324,ARRIBEÑOS 1360,S00868034/25,,,INIC,,,,,,,,
-325,,,,,INIC,,,,,,,,
-326,,,,,INIC,,,,,,,,
+324,ARRIBEÑOS 1360,S00868034/25,,,INIC,la chapa no existe no se observaron problemas con los arboles,,,,,,,
+325,GURRUCHAGA 1382,S00673691/26,,,,,liquidambar,10,50,Superficial,"6,2",10,
+326,,,,,,,,,,,,,
 327,,,,,INIC,,,,,,,,
 328,,,,,INIC,,,,,,,,
 329,,,,,INIC,,,,,,,,
