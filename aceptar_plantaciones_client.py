@@ -1,0 +1,388 @@
+"""
+=============================================================================
+FLUJO ACEPTAR PLANTACIONES — NO MEZCLAR CON PLANTACIONES, PUNTUALES NI CAMPAÑA
+=============================================================================
+
+Cliente del Drive para el flujo "ACEPTAR PLANTACIONES" sobre la solapa
+PLANTACIONES del Sheet "Seguimiento Arbolado 2026".
+
+OJO: es un flujo SEPARADO del de plantaciones "normal" (`plantaciones_client.py`
++ `main_plantaciones.py`). Comparten la misma solapa del Drive, pero acá:
+  - el filtro es por col K (Mes de Liquidación) = mes en curso, NO por col L (hoy);
+  - se entra a la pantalla Ampliación (ARB-DG, especie de col T);
+  - el ARME se ACEPTA (status hasta ACEP) y el grupo plan del ARME es AR3;
+  - el estado final que se escribe en col F es REOK (no OPER).
+
+Cuando el usuario pida "corrida de aceptar plantaciones" se usa este archivo
+y `main_aceptar_plantaciones.py`. Confirmado con Guido 24/06/2026
+(ver `docs/flujo-aceptar-plantaciones.md`).
+
+Estructura de la solapa PLANTACIONES:
+
+  Fila 1: banner azul (descartable)
+  Fila 2: headers (n | Direccion | Aviso | ARRE | ARME | Estado SAP | ... |
+                   Mes de Liquidación | Fecha de liberacion de orden | ...)
+  Fila 3: banner intermedio "DIRECCIONES LIQUIDADAS PARA REMPLAZAR" (descartable)
+  Fila 4+: datos
+
+Columnas usadas por el flujo:
+  B  (1)  Direccion          — título de la orden (en IW31 se le agrega " PLAN")
+  C  (2)  Aviso              — nº de aviso (puede estar vacío). Formato SXXXXXXXX/YY
+  D  (3)  ARRE               — nº de orden ARRE (vacío si no fue creada)
+  E  (4)  ARME               — nº de ARME (vacío si no fue creado)
+  F  (5)  Estado SAP         — INIC / PROG / vacío (a procesar) | REOK (aceptado)
+  K (10)  Mes de Liquidación — DRIVER del filtro (nombre de mes, ej "junio")
+  T (19)  Especie            — para la Ampliación (ARB-DG → USR00)
+  V (21)  Clave Modelo 1     — 1ª clave de Oper (lleva la ampliación). Duración 1.
+  W (22)  Clave Modelo 2     — 2ª clave de Oper. Duración 1.
+
+Sub-casos (resueltos dentro del flujo, no en el filtro de lectura):
+  Caso A — col C vacía + col D vacía → IW31 (crear orden) + IW36 (ARME aceptado)
+  Caso B — col C llena + col D vacía → IW22 (crear orden desde aviso) + IW36
+  Caso C — col D llena + col E vacía → solo IW36
+
+Al terminar: col D = orden ARRE, col E = ARME, col F = "REOK".
+"""
+
+import os
+import logging
+import unicodedata
+from dataclasses import dataclass
+from datetime import date
+from typing import Optional
+
+import gspread
+from dotenv import load_dotenv
+
+load_dotenv()
+
+logger = logging.getLogger(__name__)
+
+# ---------------------------------------------------------------------------
+# Índices de columna (base 0) — solapa PLANTACIONES
+# ---------------------------------------------------------------------------
+
+COL_B_DIRECCION         = 1   # dirección (título de la orden)
+COL_C_AVISO             = 2   # nº de aviso (puede venir vacío)
+COL_D_ARRE              = 3   # nº orden ARRE
+COL_E_ARME              = 4   # nº ARME
+COL_F_ESTADO            = 5   # Estado SAP
+COL_K_MES_LIQUIDACION   = 10  # Mes de Liquidación — driver del filtro
+COL_T_ESPECIE           = 19  # Especie — para la Ampliación
+COL_V_CLAVE_1           = 21  # 1ª clave modelo (Oper) — lleva la ampliación
+COL_W_CLAVE_2           = 22  # 2ª clave modelo (Oper)
+
+# Estados de col F que SE PROCESAN (normalizados). REOK/OPER/CANC quedan fuera.
+ESTADOS_PROCESABLES = {"inic", "prog", ""}
+
+# Estado final que se escribe a col F al terminar la fila (orden aceptada).
+# El Sheet real usa "REOK" (384 filas ya aceptadas); el "reoc" de la
+# transcripción del 24/06/2026 era una mala transcripción de "REOK".
+ESTADO_FINAL_REOK = "REOK"
+
+# Duración fija de cada operación (Guido 24/06/2026: "duración es uno, siempre").
+DURACION_OPER = "1"
+
+# Solapa
+SHEET_NAME_PLANTACIONES = os.getenv("SHEET_NAME_PLANTACIONES", "PLANTACIONES")
+
+# Fila desde la que arrancan los datos (1-based). Filas 1/2/3 = banner/headers/banner.
+FILA_PRIMER_DATO = 4
+
+MESES_ES = [
+    "",
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+]
+
+
+# ---------------------------------------------------------------------------
+# Tipos de fila
+# ---------------------------------------------------------------------------
+
+@dataclass
+class FilaAceptarPlantacion:
+    """Una fila procesable de ACEPTAR PLANTACIONES (solapa PLANTACIONES)."""
+    row_index: int          # fila real en la hoja (base 1)
+    direccion: str          # col B — título de la orden
+    aviso: str              # col C — nº de aviso (puede ser "")
+    arre: str               # col D — nº de orden (puede ser "")
+    arme: str               # col E — nº de ARME (puede ser "")
+    estado: str             # col F — INIC / PROG / vacío
+    mes_liquidacion: str    # col K — nombre del mes (crudo, para logging)
+    especie: str            # col T — para la Ampliación (USR00)
+    clave_1: str            # col V — 1ª clave de Oper
+    clave_2: str            # col W — 2ª clave de Oper
+
+    def caso(self) -> str:
+        """Devuelve 'A' | 'B' | 'C' | 'INDEFINIDO' según el estado de las cols C/D/E."""
+        tiene_aviso = bool(self.aviso.strip())
+        tiene_arre = bool(self.arre.strip())
+        tiene_arme = bool(self.arme.strip())
+        if not tiene_arre and not tiene_aviso:
+            return "A"
+        if not tiene_arre and tiene_aviso:
+            return "B"
+        if tiene_arre and not tiene_arme:
+            return "C"
+        return "INDEFINIDO"
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def _normalizar(texto: str) -> str:
+    """Quita tildes, lower, colapsa espacios — para comparar."""
+    if not texto:
+        return ""
+    nfkd = unicodedata.normalize("NFKD", texto)
+    sin_tildes = "".join(c for c in nfkd if not unicodedata.combining(c))
+    return " ".join(sin_tildes.lower().split())
+
+
+def _mes_actual_nombre() -> str:
+    return MESES_ES[date.today().month]
+
+
+def _clave_valida(clave: str) -> bool:
+    """False si la clave está vacía o es un error de fórmula (#N/A, #REF!, etc.)."""
+    c = clave.strip()
+    return bool(c) and not c.startswith("#")
+
+
+def _es_mes_liquidacion_actual(col_k_valor: str, mes_objetivo: str) -> bool:
+    """True si col K contiene el nombre del mes objetivo (normalizado)."""
+    norm = _normalizar(col_k_valor)
+    if not norm:
+        return False
+    return mes_objetivo in norm
+
+
+def _get_sheet() -> gspread.Worksheet:
+    creds_file = os.getenv("GOOGLE_CREDENTIALS_FILE", "credentials.json")
+    spreadsheet_name = os.getenv("SPREADSHEET_NAME", "seguimiento arbolado 2026")
+    client = gspread.service_account(filename=creds_file)
+    spreadsheet = client.open(spreadsheet_name)
+    return spreadsheet.worksheet(SHEET_NAME_PLANTACIONES)
+
+
+def get_sheet_instance() -> gspread.Worksheet:
+    return _get_sheet()
+
+
+# ---------------------------------------------------------------------------
+# Lectura
+# ---------------------------------------------------------------------------
+
+def leer_filas_pendientes(
+    dry_run: bool = False,
+    mes: Optional[str] = None,
+) -> list[FilaAceptarPlantacion]:
+    """
+    Lee la solapa PLANTACIONES y devuelve las filas a ACEPTAR según:
+
+        col K (Mes de Liquidación) contiene el mes objetivo (default = mes actual)
+        AND col F (estado) ∈ {INIC, PROG, vacío}
+
+    El routing entre Caso A/B/C se hace después (ver `FilaAceptarPlantacion.caso()`).
+    """
+    mes_objetivo = _normalizar(mes) if mes else _mes_actual_nombre()
+
+    sheet = _get_sheet()
+    all_rows = sheet.get_all_values()
+
+    # Datos desde fila FILA_PRIMER_DATO (1-based): all_rows[FILA_PRIMER_DATO-1] = primera fila.
+    data_rows = all_rows[FILA_PRIMER_DATO - 1:]
+
+    resultado: list[FilaAceptarPlantacion] = []
+    logger.info(f"ACEPTAR PLANTACIONES: filtrando mes de liquidación = '{mes_objetivo}'")
+
+    for i, row in enumerate(data_rows):
+        row_index = FILA_PRIMER_DATO + i
+
+        def col(idx: int) -> str:
+            return row[idx].strip() if idx < len(row) else ""
+
+        estado = col(COL_F_ESTADO)
+        estado_norm = _normalizar(estado)
+
+        # Filtro #1: estado procesable
+        if estado_norm not in ESTADOS_PROCESABLES:
+            continue
+
+        # Filtro #2: mes de liquidación (col K) == mes objetivo
+        if not _es_mes_liquidacion_actual(col(COL_K_MES_LIQUIDACION), mes_objetivo):
+            continue
+
+        direccion = col(COL_B_DIRECCION)
+        if not direccion:
+            logger.warning(
+                f"Fila {row_index}: estado='{estado}' y mes matchea, pero "
+                f"col B (Direccion) está vacía — se omite"
+            )
+            continue
+
+        fila = FilaAceptarPlantacion(
+            row_index=row_index,
+            direccion=direccion,
+            aviso=col(COL_C_AVISO),
+            arre=col(COL_D_ARRE),
+            arme=col(COL_E_ARME),
+            estado=estado,
+            mes_liquidacion=col(COL_K_MES_LIQUIDACION),
+            especie=col(COL_T_ESPECIE),
+            clave_1=col(COL_V_CLAVE_1),
+            clave_2=col(COL_W_CLAVE_2),
+        )
+
+        # Filtro #3: en Caso A/B (que crean la orden y cargan claves de Oper)
+        # la 1ª clave (col V) tiene que ser válida. Las filas con la fórmula
+        # rota (#N/A / #REF!) o sin clave se saltean para no romper en SAP —
+        # Guido/Ale deben completarlas. En Caso C la col V no se usa (solo IW36).
+        if fila.caso() in ("A", "B") and not _clave_valida(fila.clave_1):
+            logger.warning(
+                f"Fila {row_index} (caso {fila.caso()}): clave_1 (col V) inválida "
+                f"('{fila.clave_1}') — se omite (completar en el Drive)"
+            )
+            continue
+
+        resultado.append(fila)
+
+    logger.info(
+        f"ACEPTAR PLANTACIONES: {len(resultado)} fila(s) pendiente(s) para mes '{mes_objetivo}'"
+    )
+
+    if dry_run:
+        for f in resultado:
+            logger.info(
+                f"  fila {f.row_index} | caso {f.caso()} | direccion='{f.direccion}' | "
+                f"aviso='{f.aviso}' | ARRE='{f.arre}' | ARME='{f.arme}' | "
+                f"especie='{f.especie}' | clave1={f.clave_1} | clave2={f.clave_2}"
+            )
+    return resultado
+
+
+# ---------------------------------------------------------------------------
+# Escritura (defensiva — ver [[feedback_escritura_drive_defensiva]], sesión 18)
+# ---------------------------------------------------------------------------
+
+def _localizar_fila_para_escribir(
+    sheet: gspread.Worksheet, fila: FilaAceptarPlantacion
+) -> Optional[int]:
+    """
+    Defensa contra desfase de filas: si alguien edita el Sheet (inserta/borra
+    filas) mientras corre el agente, el `row_index` leído al inicio queda viejo
+    y la escritura por nº de fila cae en una fila vecina equivocada.
+
+    A diferencia de extracciones (que reubica por nº de aviso, único por fila),
+    acá la identidad estable de una fila es su DIRECCIÓN (col B), porque muchas
+    filas no tienen aviso (Caso A) y un mismo aviso/orden puede compartir varias
+    filas (clusters). Estrategia:
+      - Camino rápido: si la col B del `row_index` cacheado sigue coincidiendo
+        con la dirección esperada, usa ese índice.
+      - Desfase: reubica por (col B == dirección  AND  col F ∈ procesables). Si
+        hay exactamente una candidata, la usa.
+      - Ambigüedad (0 o >1 candidatas): devuelve None → el caller NO escribe y
+        reporta (mejor dejar una fila sin marcar + alerta que pisar una vecina).
+    """
+    all_rows = sheet.get_all_values()
+    idx0 = fila.row_index - 1
+    objetivo = _normalizar(fila.direccion)
+
+    # Camino rápido: la col B del row_index cacheado sigue siendo la dirección esperada.
+    if 0 <= idx0 < len(all_rows) and COL_B_DIRECCION < len(all_rows[idx0]):
+        if _normalizar(all_rows[idx0][COL_B_DIRECCION]) == objetivo:
+            return fila.row_index
+
+    # Desfase detectado → reubicar por dirección + estado aún sin procesar.
+    logger.warning(
+        f"Desfase de filas detectado para '{fila.direccion}': la col B del "
+        f"row_index cacheado ({fila.row_index}) no coincide. Reubicando por "
+        f"dirección + estado procesable."
+    )
+    candidatas = [
+        i + 1
+        for i, r in enumerate(all_rows)
+        if (_normalizar(r[COL_B_DIRECCION]) if COL_B_DIRECCION < len(r) else "") == objetivo
+        and (_normalizar(r[COL_F_ESTADO]) if COL_F_ESTADO < len(r) else "") in ESTADOS_PROCESABLES
+    ]
+    if len(candidatas) == 1:
+        logger.warning(f"'{fila.direccion}': reubicado a fila {candidatas[0]}.")
+        return candidatas[0]
+
+    logger.error(
+        f"'{fila.direccion}': NO se pudo reubicar con seguridad "
+        f"(encontró {len(candidatas)} fila(s) procesables con esa dirección). "
+        f"NO se escribe en el Sheet para no corromper filas vecinas — revisar a mano."
+    )
+    return None
+
+
+def escribir_resultado(
+    sheet: Optional[gspread.Worksheet],
+    fila: FilaAceptarPlantacion,
+    numero_orden: Optional[str] = None,
+    numero_arme: Optional[str] = None,
+    estado_final: str = ESTADO_FINAL_REOK,
+    dry_run: bool = False,
+) -> None:
+    """
+    Actualiza la fila con los nuevos valores. Solo escribe las columnas cuyos
+    valores se le pasaron (los None se ignoran — útil para Caso C que solo
+    necesita escribir col E + col F).
+
+    - numero_orden → col D
+    - numero_arme  → col E
+    - estado_final → col F (default REOK)
+
+    Antes de escribir, reubica la fila con `_localizar_fila_para_escribir` para
+    no pisar una fila vecina si el Sheet se editó durante la corrida.
+    """
+    if dry_run:
+        logger.info(
+            f"[DRY-RUN] fila {fila.row_index}: "
+            f"D={numero_orden} | E={numero_arme} | F={estado_final}"
+        )
+        return
+
+    if sheet is None:
+        sheet = _get_sheet()
+
+    row = _localizar_fila_para_escribir(sheet, fila)
+    if row is None:
+        raise RuntimeError(
+            f"No se pudo ubicar con seguridad la fila de '{fila.direccion}' "
+            f"(row_index cacheado {fila.row_index}). orden={numero_orden} / "
+            f"ARME={numero_arme} se crearon en SAP pero NO se anotaron en el "
+            f"Drive — escribir a mano."
+        )
+
+    updates = []
+    bold_ranges = []
+
+    if numero_orden is not None:
+        updates.append({"range": f"D{row}", "values": [[numero_orden]]})
+        bold_ranges.append(f"D{row}")
+    if numero_arme is not None:
+        updates.append({"range": f"E{row}", "values": [[numero_arme]]})
+        bold_ranges.append(f"E{row}")
+    if estado_final is not None:
+        updates.append({"range": f"F{row}", "values": [[estado_final]]})
+
+    if not updates:
+        logger.info(f"fila {row}: nada para escribir")
+        return
+
+    sheet.batch_update(updates)
+
+    fmt_bold = {"textFormat": {"bold": True}}
+    for rng in bold_ranges:
+        try:
+            sheet.format(rng, fmt_bold)
+        except Exception as e:
+            logger.warning(f"No se pudo aplicar formato bold en {rng}: {e}")
+
+    logger.info(
+        f"Drive actualizado (fila {row}): D={numero_orden} E={numero_arme} F={estado_final}"
+    )

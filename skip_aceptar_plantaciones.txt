@@ -1,0 +1,9 @@
+# skip_aceptar_plantaciones.txt
+# Filas/avisos que main_aceptar_plantaciones.py debe SALTEAR en cada corrida.
+# Uno por línea. Soporta comentarios con '#'.
+#
+# Formatos válidos:
+#   row:123          -> saltea la fila 123 del Sheet (1-based, como aparece en Drive)
+#   S00123456/26     -> saltea cualquier fila cuyo col C (aviso) sea ese número
+#
+# (vacío = no se saltea nada)
