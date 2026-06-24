@@ -3,7 +3,7 @@ _fila,A,B,C,D,G,L,N,O,P,Q,S,T,Y
 2,Direccion,Aviso,ARRE,ARME,Estado SAP,observaciones,Especie,Altura,Dap,Tipo de corte,"M 
 Lineal (AR-RV37)",m² Mosaico (AR-RV35),Mes planificada
 3,Honduras 4285,,408289488,408289489,CANC,,Tipuana tipu,23,70,Superficial con poda,"5,8",28,
-4,scalabrini ortiz 3180,,408296254,408296256,OPER,Eliminar CE,lliquidambar,12,50,Agrandar Plantera,5.4,2,junio
+4,scalabrini ortiz 3180,,408296254,408296256,REOK,Eliminar CE,lliquidambar,12,50,Agrandar Plantera,5.4,2,junio
 5,Charcas 3669 exacta,,408296287,408296288,CANC,cancelado,Platanus x acerifolia,14,45,Agrandar Plantera,"4,2",49,
 6,Medrano 1205,,408310296,408310297,CANC,PRIORITARIO Pluvial tapado por raices. Reemplazar.,platano,18,60,Profunda,,7,
 7,El Salvador        4052        LD1,S00401192/26,,408310293,REOK,,Fraxinus pennsylvanica,11,35,Superficial,"4,8",,abril
@@ -219,9 +219,9 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 216,"Scalabrini Ortíz Raúl, Av 2458 Exacta",,,,,,Otros:,6,40,Superficial,,4,
 217,SOLER 5061 LD1,S00425592/26,408311273 ,408321711,CANC,,ficus,15,30,Agrandar Plantera,"4,8",2,
 218,FITZ ROY 1803,S00430734/26,408311276 ,408321713,CANC,,ficus,16,35,Superficial,5,10,
-219,FITZ ROY 1776,S00430749/26,408311420 ,408321715,OPER,,fresno,7,35,Superficial,"5,8",25,junio
-220,Mons. Vicente Faustino Zaspe 3133 LD4,PEDIDO DE SHARON,408316913,408316914,OPER,PEDIDO DE SHARON. PRIORITARIO *,tipa,24,90,Superficial,"7,4",72,junio
-221,Ravignani Emilio Dr.        1471        LA1,S00471738/26 S00508908/26,408311421 ,408316911,OPER,PEDIDO DE SHARON. PRIORITARIO,Jacaranda mimosifolia,10,20,Superficial con poda,"4,8",3,junio
+219,FITZ ROY 1776,S00430749/26,408311420 ,408321715,REOK,,fresno,7,35,Superficial,"5,8",25,junio
+220,Mons. Vicente Faustino Zaspe 3133 LD4,PEDIDO DE SHARON,408316913,408316914,REOK,PEDIDO DE SHARON. PRIORITARIO *,tipa,24,90,Superficial,"7,4",72,junio
+221,Ravignani Emilio Dr.        1471        LA1,S00471738/26 S00508908/26,408311421 ,408316911,REOK,PEDIDO DE SHARON. PRIORITARIO,Jacaranda mimosifolia,10,20,Superficial con poda,"4,8",3,junio
 222,REPUBLICA DOMINICANA 3494,S00460787/26,408316358 ,408316359,OPER,PRIORITARIO,gomero,11,95,Superficial y profunda ,,,junio
 223,Julian Alvarez 1618,,,,,Ejemplar chico  seco  raíces en superficie Cerrar pn,nn,2,3,,-,2,
 224,"LACROZE, FEDERICO 1810",S00466515/26,408314318 ,408321716,REOK,,Tipuana tipu,25,100,Superficial,"8,2",16,junio
@@ -230,12 +230,12 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 227,Honduras 3835 LA1,S00477520/26,408314402 ,408321717,REOK,,fresno,5,30,Superficial,6,,junio
 228,Honduras 3825,S00477520/26,408314402 ,408321717,REOK,,tipa,18,70,Superficial,"8,4",,junio
 229,"ACUÑA DE FIGUEROA, FRANCISCO 1696",S00476899/26,408332319,408332320,OPER,arreglar entrada de autos,platano,18,70,Superficial,7,2,junio
-230,CIUDAD DE LA PAZ 330,S00446939/26,408332323,408332324,OPER,,Platanus x acerifolia,24,90,Agrandar Plantera,"8,4",5,junio
+230,CIUDAD DE LA PAZ 330,S00446939/26,408332323,408332324,REOK,,Platanus x acerifolia,24,90,Agrandar Plantera,"8,4",5,junio
 231,MAURE 1683,S00499569/26,408334924,408334925,OPER,,Fraxinus pennsylvanica,12,30,Agrandar Plantera,"5,2",,junio
 232,"TEDIN, JUEZ 2950",S00505516/26,408332325,408332326,OPER,,fresno,13,90,Superficial,"5,6",25,junio
 233,11 DE SEPTIEMBRE DE 1888 1236 LD1,S00512571/26,408322546,408322547,OPER,*,tipa,24,80,Superficial,"6,6",15,junio
 234,HUMBOLDT 1882,S00517481/26,408316560 ,408316561,OPER,PRIORITARIO *,platano,22,80,Superficial,"6,8",10,junio
-235,UGARTECHE 3221 LA9,S00466010/26,408322548,408322549,OPER,*,tipa,15,80,Superficial,"6,4",6,junio
+235,UGARTECHE 3221 LA9,S00466010/26,408322548,408322549,REOK,*,tipa,15,80,Superficial,"6,4",6,junio
 236,"VEGA, NICETO, CNEL. AV. 5508 LD1",S00515064/26,408332327,408332328,OPER,,Alamo,14,70,Superficial con poda,"6,8",17,junio
 237,"ROLDAN, BELISARIO AV. 4651 LD5",S00522427/26,408316917,408316918,REOK,PRIORTARIO,gomero,16,200,Superficial y profunda con poda,cv,,junio
 238,GODOY CRUZ 1874,S00936214/25,408332329,408332330,CANC,"los de RU, hicieron mal el reclamo pero encontramos el arbol",fresno,16,50,Superficial,"4,6",22,
@@ -248,15 +248,15 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 245,CIUDAD DE LA PAZ 244,S00963001/25,408322552,"408322553",REOK,*,Platanus x acerifolia,24,100,Agrandar Plantera,6,17,junio
 246,GASCON 1413,S01054153/25,408322554,408322555,OPER,*,fresno,8,35,Superficial con poda,"4,6",13,junio
 247,AREVALO 2088,S01158322/25,408332339,408332340,REOK,,Fraxinus pennsylvanica,16,30,Superficial,"4,8",7,junio
-248,"ARENAL, CONCEPCION 2722 LA2",S01323593/25,408332341,408332342,OPER,,Fraxinus pennsylvanica,7,15,Agrandar Plantera,"4,8",9,junio
-249,Arenal Concepción	2722	LD1,S01323593/25,408324957,,PROG,,Fraxinus pennsylvanica,9,40,Agrandar Plantera,"5,4",,junio
-250,Arenal Concepción	2712	LA1,S01323593/25,408324957,,PROG,,Fraxinus pennsylvanica,9,20,Agrandar Plantera,"5,4",,junio
-251,juez tedin 3196 ld4,S01336673/25,408322540,408322541,OPER,*,jacaranda,8,45,Superficial,cv,232,junio
-252,juez tedin 3196 ld5,S01336673/25,,,OPER,,jacaranda,10,40,Superficial,cv,,junio
-253,juez tedin 3196 ld6,S01336673/25,,,OPER,,jacaranda,11,35,Superficial,cv,,junio
-254,juez tedin 3196 ld7,S01336673/25,,,OPER,,jacaranda,12,50,Superficial,cv,,junio
-255,juez tedin 3196 ld8,S01336673/25,,,OPER,,jacaranda,9,45,Superficial,cv,,junio
-256,juez tedin 3196 ld9,S01336673/25,,,OPER,,jacaranda,11,50,Superficial,cv,,junio
+248,"ARENAL, CONCEPCION 2722 LA2",S01323593/25,408324957,,REOK,,Fraxinus pennsylvanica,7,15,Agrandar Plantera,"4,8",9,junio
+249,Arenal Concepción	2722	LD1,S01323593/25,408324957,,REOK,,Fraxinus pennsylvanica,9,40,Agrandar Plantera,"5,4",,junio
+250,Arenal Concepción	2712	LA1,S01323593/25,408324957,,REOK,,Fraxinus pennsylvanica,9,20,Agrandar Plantera,"5,4",,junio
+251,juez tedin 3196 ld4,S01336673/25,408322540,408322541,REOK,*,jacaranda,8,45,Superficial,cv,232,junio
+252,juez tedin 3196 ld5,S01336673/25,,,REOK,,jacaranda,10,40,Superficial,cv,,junio
+253,juez tedin 3196 ld6,S01336673/25,,,REOK,,jacaranda,11,35,Superficial,cv,,junio
+254,juez tedin 3196 ld7,S01336673/25,,,REOK,,jacaranda,12,50,Superficial,cv,,junio
+255,juez tedin 3196 ld8,S01336673/25,,,REOK,,jacaranda,9,45,Superficial,cv,,junio
+256,juez tedin 3196 ld9,S01336673/25,,,REOK,,jacaranda,11,50,Superficial,cv,,junio
 257,"MANSILLA, LUCIO NORBERTO, GENERAL 3451",S00039585/26,408333297,408333298,REOK,,fresno,15,30,Superficial,"4,6",20,junio
 258,CHARCAS 4960,S00046651/26,408333299,408333440,OPER,,Platanus x acerifolia,25,100,Superficial,"8,2",3,junio
 259,11 DE SEPTIEMBRE DE 1888 1320,S00077194/26,408333441,408333442,OPER,,fresno,10,20,Superficial,"4,4",10,junio
@@ -286,10 +286,10 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 283,"GUTIERREZ, JUAN MARIA 3960",S00595138/26,408334930,408334931,OPER,le tiraron brea a la plantera,jacaranda,15,55,Agrandar Plantera,"5,8",,junio
 284,"ACUÑA DE FIGUEROA, FRANCISCO 1293",S00595685/26,,,CANC,denegao la vereda no fue hecha por arbolado,,,,,,,
 285,"ALVAREZ, JULIAN 2450",S00599956/26,408332347,408332348,OPER,,ailanthus,17,70,Agrandar Plantera,"5,6",1,junio
-286,DARREGUEYRA 2190,S00598951/26,408332349,408332350,OPER,,jacaranda,21,80,Superficial,"5,2",36,junio
+286,DARREGUEYRA 2190,S00598951/26,408332349,408332350,REOK,,jacaranda,21,80,Superficial,"5,2",36,junio
 287,MALABIA 1532,S00597183/26,408332351,408332352,OPER,,fresno,14,40,Agrandar Plantera,5,0,junio
 288,"LACROZE, FEDERICO 1726",S00598979/26,408332353,408332354,REOK,,tipa,22,70,Agrandar Plantera,5,0,junio
-289,"CASTILLA, RAMON, MARISCAL 2972",S00604892/26,408332355,408332356,OPER,,fresno,15,60,Superficial,5,10,junio
+289,"CASTILLA, RAMON, MARISCAL 2972",S00604892/26,408332355,408332356,REOK,,fresno,15,60,Superficial,5,10,junio
 290,DEL LIBERTADOR AV. 5278,S00607730/26,408333280,408333281,OPER,,tipa,23,80,Superficial,"7,2",2,junio
 291,GORRITI 5814 LD2,S00610203/26,408332357,408332358,OPER,,PLATANO,18,80,Superficial,"6,4",10,junio
 292,FRAY JUSTO SANTAMARIA DE ORO 2287,S00617487/26,,,CANC,"denegado el corte de raiz, esta saliendo agua de la plantera, se aviso a AySA",,,,,,,
@@ -297,7 +297,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 294,BULNES 1545,S00622813/26,,,CANC,denegado arbol y vereda en buen estado,,,,,,,
 295,11 DE SEPTIEMBRE DE 1888 1275,S00628780/26 ,408332361,408332362,OPER,,Fraxinus pennsylvanica,14,50,Superficial con poda,"6,4",50,junio
 296,"RAVIGNANI, EMILIO, DR. 2533",S00631151/26,408332210,408332211,OPER,,Fraxinus pennsylvanica,5,15,Agrandar Plantera,"3,2",3,junio
-297,3 DE FEBRERO 1309,S00637371/26,408333282,408333283,OPER,,Platanus x acerifolia,20,50,Superficial,"7,6",10,junio
+297,3 DE FEBRERO 1309,S00637371/26,408333282,408333283,REOK,,Platanus x acerifolia,20,50,Superficial,"7,6",10,junio
 298,ARENALES 3828,S00647955/26,,,CANC,"denegado vereda en buen estado, en la descripcion el vecino dice que los caños pasan a 1,2 m de prof",,,,,,,
 299,"GARCIA, TEODORO 1811",S00444098/26,408332363,408332364,OPER,,fresno,15,30,Superficial,"4,2",22,junio
 300,"GARCIA, TEODORO 1813",S00444098/26,408332363,408332364,OPER,,fresno,4,15,Superficial,"4,8",,junio
@@ -332,9 +332,15 @@ baldosas flojas no es por raices",,,,,,,
 328,OLLEROS 2087,S00721600/26,,,INIC,,ligustro,12,20,Superficial,"4,4",5,
 329,PARAGUAY 5446,S00722350/26,,,INIC,,,,,,,,
 330,BERUTI 3882,S00726562/26,,,INIC,,platano,24,50,Superficial,"8,4",10,
-331,"DIAZ, CNEL. AV. 2834 LD1",S00725859/26,,,INIC,cambiar prestacion,tilo,14,30,Superficial,"4,8",64,
-332,"DIAZ, CNEL. AV. 2834 LD2",S00725859/26,,,INIC,,jacaranda,16,35,Superficial,"4,6",,
-333,"DIAZ, CNEL. AV. 2834 LD3",S00725859/26,,,INIC,,jacaranda,17,30,Superficial,"4,6",,
+331,"DIAZ, CNEL. AV. 2834 LD1","S00725859/26
+S00725882/26
+",,,INIC,cambiar prestacion,tilo,14,30,Superficial,"4,8",64,
+332,"DIAZ, CNEL. AV. 2834 LD2","S00725859/26
+S00725882/26
+",,,INIC,,jacaranda,16,35,Superficial,"4,6",,
+333,"DIAZ, CNEL. AV. 2834 LD3","S00725859/26
+S00725882/26
+",,,INIC,,jacaranda,17,30,Superficial,"4,6",,
 334,,,,,INIC,,,,,,,,
 335,,,,,INIC,,,,,,,,
 336,,,,,INIC,,,,,,,,
