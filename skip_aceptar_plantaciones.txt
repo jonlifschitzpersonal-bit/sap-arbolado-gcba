@@ -8,8 +8,10 @@
 #
 # (vacío = no se saltea nada)
 
-# --- Avisos SUACI que exigen el campo Riesgo (solapa Criticidad) para guardar ---
-# Pendiente: decisión de Guido sobre qué Riesgo poner (la solapa PLANTACIONES no
-# tiene columna de criticidad). Ver sesión 25 (24/06/2026).
-# S00630286/26 = fila 516 BULNES 1955 ("El campo Riesgo de la solapa Criticidad es obligatorio")
+# --- Fila MAL CLASIFICADA: es una EXTRACCIÓN, no una plantación ---
+# S00630286/26 (fila 516, BULNES 1955) tiene prestación 6.11 = "ARBOL: SOLICITUD
+# DE EXTRACCION" (las plantaciones son 6.10). Por eso SAP exige el campo Riesgo
+# (Criticidad) al guardar -- toda extracción lo requiere. NO cargarla como
+# plantación: debería ir por el flujo de extracciones o sacarse del Drive.
+# Decisión de Guido. Ver sesión 25 (24/06/2026).
 S00630286/26
