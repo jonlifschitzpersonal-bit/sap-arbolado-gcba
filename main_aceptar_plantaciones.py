@@ -101,6 +101,10 @@ def main() -> None:
         "--mes", type=str, default=None,
         help="Mes de liquidación a filtrar en col K (ej 'junio'). Default: mes actual.",
     )
+    parser.add_argument(
+        "--parar-en-error", action="store_true",
+        help="Corta la corrida apenas una fila/cluster falla (no sigue con las demás).",
+    )
     args = parser.parse_args()
 
     configurar_logging()
@@ -220,6 +224,9 @@ def main() -> None:
                         "direccion": f.direccion, "aviso": f.aviso,
                         "error": "orden no creada / no leída en SAP",
                     })
+                if args.parar_en_error:
+                    logger.error("FRENANDO la corrida por error (--parar-en-error).")
+                    break
                 continue
 
             if not numero_arme.strip():
@@ -243,6 +250,9 @@ def main() -> None:
                         "orden": numero_orden,
                         "error": "ARME no creado (Caso C pendiente para próxima corrida)",
                     })
+                if args.parar_en_error:
+                    logger.error("FRENANDO la corrida por error (--parar-en-error).")
+                    break
                 continue
 
             # Cluster OK: escribir orden + ARME + REOK en todas las filas
@@ -273,6 +283,9 @@ def main() -> None:
                     "direccion": f.direccion, "aviso": f.aviso,
                     "error": str(e),
                 })
+            if args.parar_en_error:
+                logger.error("FRENANDO la corrida por error (--parar-en-error).")
+                break
 
     # 5. Resumen
     fin = datetime.now()
