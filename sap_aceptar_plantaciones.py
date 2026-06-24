@@ -158,11 +158,33 @@ def _titulo_iw31(direccion: str) -> str:
     return _normalizar_titulo(direccion) + SUFIJO_TITULO_IW31
 
 
-def _escribir_titulo_orden(session, titulo: str) -> None:
-    """Escribe el título (KTEXT) de la orden recién abierta."""
+def _set_ktext(session, path: str, titulo: str) -> None:
+    """
+    Escribe un Texto breve (KTEXT) truncándolo al MaxLength del campo. KTEXT de la
+    orden tiene tope 40: títulos más largos (dirección larga + ' PLAN') hacían
+    fallar el .Text con "invalid argument", dejando la orden sin título y a SAP en
+    "Cabecera central: complete campos obligatorios" (calibrado 24/06).
+    """
+    campo = session.findById(path)
+    valor = titulo
     try:
-        session.findById(f"{KOPF_BASE}/txtCAUFVD-KTEXT").Text = titulo
-        _pausa(0.2)
+        maxlen = int(campo.MaxLength)
+        if maxlen and len(valor) > maxlen:
+            logger.warning(
+                f"Título '{titulo}' ({len(titulo)}) supera el máx del campo ({maxlen}) "
+                f"— se trunca a '{titulo[:maxlen]}'"
+            )
+            valor = valor[:maxlen]
+    except Exception:
+        pass
+    campo.Text = valor
+    _pausa(0.2)
+
+
+def _escribir_titulo_orden(session, titulo: str) -> None:
+    """Escribe el título (KTEXT) de la orden recién abierta (truncado a MaxLength)."""
+    try:
+        _set_ktext(session, f"{KOPF_BASE}/txtCAUFVD-KTEXT", titulo)
     except Exception as e:
         logger.warning(f"No se pudo escribir título de la orden: {e}")
 
@@ -675,8 +697,7 @@ def crear_arme_iw36_aceptado(numero_orden: str, titulo: str, clave_extra: str = 
 
     titulo_limpio = _normalizar_titulo(titulo)
     try:
-        session.findById(f"{KOPF}/txtCAUFVD-KTEXT").Text = titulo_limpio
-        _pausa(0.2)
+        _set_ktext(session, f"{KOPF}/txtCAUFVD-KTEXT", titulo_limpio)
     except Exception as e:
         logger.warning(f"No se pudo escribir título del ARME: {e}")
 

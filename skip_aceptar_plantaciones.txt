@@ -13,8 +13,3 @@
 # tiene columna de criticidad). Ver sesión 25 (24/06/2026).
 # S00630286/26 = fila 516 BULNES 1955 ("El campo Riesgo de la solapa Criticidad es obligatorio")
 S00630286/26
-
-# --- Caso A que en IW31 cae en "Cabecera central : Complete todos los campos
-# obligatorios" (determinístico, a revisar con Guido / cargar a mano) ---
-# row:713 = Acuña de Figueroa Francisco 1569 Exacta
-row:713
