@@ -59,7 +59,10 @@ def _cargar_skip() -> set[str]:
         linea = linea.strip()
         if not linea or linea.startswith("#"):
             continue
-        items.add(linea)
+        # Soportar comentario inline: "S00... # nota" → quedarse con el token previo
+        linea = linea.split("#", 1)[0].strip()
+        if linea:
+            items.add(linea)
     return items
 
 

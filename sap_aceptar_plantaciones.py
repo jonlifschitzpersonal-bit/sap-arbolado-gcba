@@ -565,8 +565,32 @@ def crear_orden_desde_aviso(fila: FilaAceptarPlantacion) -> str:
 
     _enter(session, 1)
 
+    # Crear orden desde el ícono. El popup de clase de orden (wnd[1]) a veces tarda
+    # o queda tapado por una advertencia intermedia → reintentar esperándolo, y
+    # re-apretar el ícono si todavía no apareció (idempotente: abre el mismo popup).
     _presionar_boton(session, "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/btnXICON_ORDER")
     _pausa(PAUSA_L)
+
+    popup_ok = False
+    for intento in range(5):
+        _confirmar_advertencias(session)
+        try:
+            session.findById("wnd[1]/usr/ctxtRIWO00-AUART")
+            popup_ok = True
+            break
+        except Exception:
+            pass
+        logger.info(f"Popup clase de orden aún no aparece (intento {intento}) — reintentando")
+        try:
+            _presionar_boton(session, "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/btnXICON_ORDER")
+        except Exception:
+            pass
+        _pausa(PAUSA_L)
+
+    if not popup_ok:
+        logger.error(f"Popup clase de orden no apareció para el aviso {aviso} (5 intentos)")
+        _dump_arbol_wnd(session, "wnd[0]", "_acept_iw22_sin_popup_wnd0.txt")
+        raise RuntimeError(f"No apareció el popup de clase de orden para el aviso {aviso}")
 
     try:
         session.findById("wnd[1]/usr/ctxtRIWO00-AUART").Text = CLASE_ORDEN_ARRE
@@ -578,8 +602,8 @@ def crear_orden_desde_aviso(fila: FilaAceptarPlantacion) -> str:
         session.findById("wnd[0]").sendVKey(VKEY_ENTER)
         _pausa(PAUSA_L)
     except Exception as e:
-        logger.error(f"Popup clase de orden falló: {e}")
-        _dump_arbol_wnd(session, "wnd[1]", "_acept_iw22_popup_clase_dump.txt")
+        logger.error(f"Popup clase de orden falló al completarlo: {e}")
+        _dump_arbol_wnd(session, "wnd[0]", "_acept_iw22_popup_clase_dump.txt")
         raise
 
     # NO se reescribe título (Caso B: no se toca el título del aviso).
