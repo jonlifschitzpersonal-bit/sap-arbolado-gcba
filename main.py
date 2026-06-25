@@ -27,7 +27,8 @@ def _cargar_skip() -> set[str]:
         avisos.add(linea)
     return avisos
 
-from drive_client import leer_avisos_pendientes, escribir_resultados, get_sheet_instance
+from drive_client import leer_avisos_pendientes, escribir_resultados, get_sheet_instance, verificar_estructura
+import _estructura
 from sap_client import procesar_iw22, procesar_iw36
 from report_pdf import registrar_corrida
 
@@ -90,6 +91,10 @@ def main() -> None:
         sys.exit(1)
 
     if not avisos:
+        # 0 pendientes: confirmar que no es por columnas movidas en el Excel.
+        problemas = verificar_estructura(get_sheet_instance())
+        if not _estructura.reportar_estructura(problemas, "PUNTUALES", logger):
+            sys.exit(2)
         logger.info("No hay avisos pendientes para procesar. Fin.")
         return
 

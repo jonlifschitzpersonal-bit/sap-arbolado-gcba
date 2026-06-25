@@ -2,6 +2,45 @@
 
 ## Historial de sesiones
 
+### Sesión 26 — 24/06/2026
+**Revisión completa del proyecto + corrida manual de TODOS los flujos**
+- Preflight OK (user GVILLAVERDE, S000); SAP ya en el menú por el keep-alive.
+- Dry-run de los 6 flujos: pendientes solo en **puntuales (4 avisos)** y **cancelar denegados (8)**. Extracciones / plantaciones normal / aceptar plantaciones / EEVV = 0.
+- **`main.py`: 4/4 OK.** Filas 311→408340199/200, 325→408340201/202, 327→408340203/204, 336+337→408340006/205. El 4º aviso (S00729732/26) tuvo un error transitorio en el popup "Abrir orden" pero se recuperó y creó la orden igual; ARME ≠ orden en los 4 (sin falso positivo). Reporte `reporte_2026-06-24.pdf`.
+- **`_cancelar_denegados.py`: 8/8 OK** verificados en SAP (CANC): S00724461/26 (314), S00732143/26 (324), S00729224/26 (326), S00731048/26 (328), S00730869/26 (331), S00731164/26 (332), S00728864/26 (333), S00731820/26 (338). Ninguno necesitó el parche INGRP.
+- Reset final → SAP en el menú principal para el keep-alive. **Total del día: 4 órdenes nuevas + 8 cancelados.**
+- Ver `docs/sesiones/sesion-26_2026-06-24.md`.
+
+### Sesión 24 — 23/06/2026
+**Revisión completa del proyecto + corrida manual de puntuales (la automática de las 17:00 no corrió)**
+- Primer `_preflight.py` falló (exit 3): SAP abierto pero **sin sesión activa** (no logueado). Guido logueó a mano; segundo preflight OK (user GVILLAVERDE, tx `ZAVISOSFULL`). `_reset_sap.py` lo sacó al menú al primer intento.
+- **`main.py`**: **2 avisos INIC pendientes** (primera carga real de puntuales desde sesión 13). Corrida real **2/2 OK**, ambos con ARME ≠ orden:
+  - Fila 306 → S00718783/26 (tilo, 15) → ARRE **408339458** + ARME **408339459**.
+  - Fila 319 → S00726119/26 (fresno, 18) → ARRE **408339462** + ARME **408339463**.
+  - Ambas con U vacía → auto-rellenada `AR-PP01`; V=`AR-RP02`. Reporte `reporte_2026-06-23.pdf` generado.
+- **`_cancelar_denegados.py`**: 1 denegado → **1/1 cancelado y verificado CANC**: S00722327/26 (fila 309, "denegado, no hay invasion"). INGRP ya en ARP (sin parche).
+- Reset final → SAP en el menú principal para el keep-alive.
+- Ver `docs/sesiones/sesion-24_2026-06-23.md`.
+
+### Sesión 23 — 19/06/2026
+**Revisión completa del proyecto + corrida manual de puntuales (la programada no corrió: compu apagada)**
+- La tarea `ArboladoGCBA_Diaria` no se ejecutó hoy (último registro en `scheduler.log` = 18/06 13:14; sin `reporte_2026-06-19.pdf`). La máquina estuvo apagada.
+- SAP arrancó en `ZAVISOSFULL` (preflight OK, user GVILLAVERDE); `_reset_sap.py` lo sacó al menú al primer intento.
+- **`main.py`**: 0 avisos INIC pendientes (nada que cargar).
+- **`_cancelar_denegados.py`**: 2/2 cancelados y verificados en SAP (CANC): S00710949/26 (fila 294), S00710257/26 (fila 295). Ambos con INGRP ya en ARP (sin parche). Drive marcado CANC.
+- Reset final → SAP en menú principal para el keep-alive.
+- **Observación**: hay 2 procesos `_sap_keepalive.py` corriendo en paralelo (PID 21352 `py.exe` + PID 4472 `Python311`). Redundante pero inofensivo; conviene dejar uno solo.
+- Ver `docs/sesiones/sesion-23_2026-06-19.md`.
+
+### Sesión 22 — 16/06/2026
+**Verificación de la corrida automática 13:00 + corrida manual puntuales + reset SAP robusto**
+- La tarea `ArboladoGCBA_Diaria` **sí corrió** hoy 13:00 (`LastTaskResult=0`). Puntuales: 0 INIC pendientes (sin reporte PDF). **Cancelados: 3/3 fallaron** con `control could not be found by id` — SAP quedó atascado en `ZAVISOSFULL` y el `_reset_sap.py` del paso 4 (un solo `/n`, sin verificar) no logró sacarlo. El `.bat` reportó exit 0 igual → **fallo silencioso**.
+- **Corrida manual de recuperación**: reset (esta vez salió de ZAVISOSFULL OK), `main.py` 0 pendientes, `_cancelar_denegados.py` **3/3 OK verificados CANC** (S00702130/279, S00699539/285, S00700623/288; los 3 con parche INGRP ARS→ARP).
+- **5 denegados más** (no 3): Guido vio nuevos denegados cargados en la tarde. Inspección read-only → 5 filas INIC con col O="denegado". Cancelados **5/5 verificados CANC**: S00701931/280, S00703711/282, S00700596/283, S00700880/286, S00698780/287. **Total del día: 8 cancelados.**
+- **Fix `_reset_sap.py`**: ahora reintenta 3×, fallback duro `StartTransaction("S000")` cuando `/n` no saca de la transacción (cubre ZAVISOSFULL), descarta popups apilados, **verifica** que quedó en menú y **sale con exit 1** si no (antes siempre 0). Prints en ASCII. Validado `py_compile` + corrida en vivo.
+- Pendiente menor: `_cancelar_denegados.py` no propaga exit code != 0 ante errores, así que `_alertar.py` no detecta el fallo de cancelados. Mejora futura: propagar exit code y/o que `run_main.bat` chequee el reset del paso 4.
+- Ver `docs/sesiones/sesion-22_2026-06-16.md`.
+
 ### Sesión 21 — 11/06/2026
 **EEVV: agrupación por nº de presupuesto — varias filas del mismo presupuesto = UNA sola orden**
 - Reportado por Guido: filas 25/26/27 (presupuesto `20.013`, mismo PDF/espacio) quedaron con 3 órdenes distintas (4699269/4699651/4699653) en la corrida de sesión 15. Debe ser una sola.

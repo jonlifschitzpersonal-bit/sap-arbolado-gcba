@@ -25,6 +25,23 @@ COL_R = 17  # Altura
 COL_U = 20  # Clave operación poda
 COL_V = 21  # Clave retiro de poda
 
+# Verificacion de estructura (se usa SOLO cuando una corrida da 0 pendientes, para
+# confirmar que el "0 pendientes" no es por columnas movidas). Headers en fila 2.
+FILA_HEADER = 2
+HEADERS_ESPERADOS = {
+    COL_B: "Aviso",
+    COL_E: "Estado SAP",
+    COL_O: "Observaciones",
+    COL_Q: "Especie",
+}
+
+
+def verificar_estructura(sheet) -> list[str]:
+    """Devuelve discrepancias de headers ([] = estructura OK). Ver _estructura."""
+    import _estructura
+    return _estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER)
+
+
 ESTADOS_VALIDOS = {"aceptado", "segunda posicion", "tercera posicion"}
 
 # Regla confirmada por Guido (03/06/2026): si U/V vienen vacíos en el Drive,

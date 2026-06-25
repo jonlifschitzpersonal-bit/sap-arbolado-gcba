@@ -76,6 +76,24 @@ COL_Y_CLAVE_1           = 24  # 1ª clave modelo
 COL_AA_CANT_2           = 26  # cantidad / duración para la 2ª clave
 COL_AB_CLAVE_2          = 27  # 2ª clave modelo
 
+# Verificacion de estructura (SOLO cuando una corrida da 0 pendientes). Headers
+# en fila 2. Si estas columnas clave (sobre todo Estado y Fecha de liberacion, que
+# son el filtro) no estan, el "0 pendientes" no es confiable.
+FILA_HEADER = 2
+HEADERS_ESPERADOS = {
+    COL_B_DIRECCION:        "Direccion",
+    COL_C_AVISO:            "Aviso",
+    COL_F_ESTADO:           "Estado SAP",
+    COL_L_FECHA_LIBERACION: "Fecha de liberacion de orden",
+}
+
+
+def verificar_estructura(sheet) -> list[str]:
+    """Devuelve discrepancias de headers ([] = estructura OK). Ver _estructura."""
+    import _estructura
+    return _estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER)
+
+
 # Estados de col F que SE PROCESAN (normalizados). OPER queda fuera (ya cerrado).
 ESTADOS_PROCESABLES = {"inic", "prog", ""}
 

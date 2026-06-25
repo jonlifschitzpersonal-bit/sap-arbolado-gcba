@@ -64,6 +64,23 @@ COL_L_LINK_PDF      = 11   # "LINK PRESUPUESTO MANTELECTRIC"
 COL_P_ESTADO        = 15   # "ESTADO"
 COL_T_ORDEN_SAP     = 19   # "ORDEN SAP"
 
+# Verificacion de estructura (se usa SOLO cuando una corrida da 0 pendientes).
+# Headers en la fila 1. Si estas columnas clave no estan donde se espera, el
+# "0 pendientes" no es confiable. Ver _estructura.py.
+FILA_HEADER = 1
+HEADERS_ESPERADOS = {
+    COL_K_PRESUPUESTO: "PRESUPUESTO MANTELECTRIC",
+    COL_L_LINK_PDF:    "LINK PRESUPUESTO MANTELECTRIC",
+    COL_P_ESTADO:      "ESTADO",
+    COL_T_ORDEN_SAP:   "ORDEN SAP",
+}
+
+
+def verificar_estructura(sheet) -> list[str]:
+    """Devuelve discrepancias de headers ([] = estructura OK). Ver _estructura."""
+    import _estructura
+    return _estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER)
+
 # Estado procesable (normalizado: sin tildes / lower / espacios colapsados).
 # Guido podría ampliar a "realizado" más adelante; por ahora SOLO el pedido
 # explícito: "pendiente de ejecucion".

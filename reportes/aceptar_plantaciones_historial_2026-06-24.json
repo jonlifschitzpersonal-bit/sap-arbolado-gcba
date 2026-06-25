@@ -1,0 +1,855 @@
+[
+  {
+    "inicio": "2026-06-24T11:04:15.092440",
+    "fin": "2026-06-24T11:05:35.468438",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 586,
+        "caso": "A",
+        "direccion": "Crámer 315 LD1",
+        "aviso": "",
+        "orden": "408339536",
+        "arme": "408339537"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-06-24T11:14:28.948729",
+    "fin": "2026-06-24T11:16:06.678662",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 588,
+        "caso": "A",
+        "direccion": "Cabello 3958 Exacta",
+        "aviso": "",
+        "orden": "408339583",
+        "arme": "408339644"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-06-24T13:51:25.687377",
+    "fin": "2026-06-24T13:53:50.668783",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 490,
+        "caso": "B",
+        "direccion": "GURRUCHAGA 1424",
+        "aviso": "S00521985/26",
+        "orden": "408339787",
+        "arme": "408339788"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-06-24T13:54:12.776019",
+    "fin": "2026-06-24T13:55:28.739942",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 383,
+        "caso": "C",
+        "direccion": "DARREGUEYRA 2327",
+        "aviso": "S01197843/25",
+        "orden": "408277390",
+        "arme": "408339789"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-06-24T14:38:19.363488",
+    "fin": "2026-06-24T14:59:29.904322",
+    "total_pendientes": 87,
+    "exitosos": [
+      {
+        "fila": 419,
+        "caso": "C",
+        "direccion": "DEL LIBERTADOR AV. 4850",
+        "aviso": "S00057093/26",
+        "orden": "408277053",
+        "arme": "408339904"
+      },
+      {
+        "fila": 423,
+        "caso": "C",
+        "direccion": "LAS HERAS GENERAL AV. 2985",
+        "aviso": "S01126204/25",
+        "orden": "408281371",
+        "arme": "408339905"
+      },
+      {
+        "fila": 429,
+        "caso": "C",
+        "direccion": "GARCIA, TEODORO 2307",
+        "aviso": "S00102500/26",
+        "orden": "408281375",
+        "arme": "408339908"
+      },
+      {
+        "fila": 432,
+        "caso": "C",
+        "direccion": "ALVAREZ, JULIAN 1974",
+        "aviso": "S01416779/25",
+        "orden": "408281377",
+        "arme": "408339909"
+      },
+      {
+        "fila": 438,
+        "caso": "C",
+        "direccion": "BULNES 1690",
+        "aviso": "S00127301/26 S00416680/26",
+        "orden": "408288303",
+        "arme": "408339910"
+      },
+      {
+        "fila": 441,
+        "caso": "C",
+        "direccion": "COSTA RICA 4191",
+        "aviso": "S00142615/26",
+        "orden": "408288309",
+        "arme": "408339921"
+      },
+      {
+        "fila": 442,
+        "caso": "C",
+        "direccion": "THAMES 1221",
+        "aviso": "S00149753/26 S00615455/26 S01400143/25",
+        "orden": "408288312",
+        "arme": "408339922"
+      },
+      {
+        "fila": 452,
+        "caso": "C",
+        "direccion": "DARWIN 1380 LA1",
+        "aviso": "S00201054/26",
+        "orden": "408291288",
+        "arme": "408339923"
+      },
+      {
+        "fila": 467,
+        "caso": "C",
+        "direccion": "11 DE SEPTIEMBRE DE 1888 771",
+        "aviso": "S00252134/26",
+        "orden": "408293245",
+        "arme": "408339925"
+      },
+      {
+        "fila": 468,
+        "caso": "C",
+        "direccion": "11 DE SEPTIEMBRE DE 1888 1270",
+        "aviso": "S00254561/26",
+        "orden": "408293246",
+        "arme": "408339927"
+      },
+      {
+        "fila": 494,
+        "caso": "B",
+        "direccion": "SANTA FE AV. 5381",
+        "aviso": "S00534878/26",
+        "orden": "408339929",
+        "arme": "408339930"
+      },
+      {
+        "fila": 499,
+        "caso": "B",
+        "direccion": "ARENALES 3640",
+        "aviso": "S00566420/26",
+        "orden": "408339932",
+        "arme": "408339934"
+      },
+      {
+        "fila": 513,
+        "caso": "B",
+        "direccion": "BULNES 1845",
+        "aviso": "S00630276/26",
+        "orden": "408339936",
+        "arme": "408339939"
+      },
+      {
+        "fila": 514,
+        "caso": "B",
+        "direccion": "BULNES 1969",
+        "aviso": "S00630294/26",
+        "orden": "408339961",
+        "arme": "408339963"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 516,
+        "caso": "B",
+        "direccion": "BULNES 1955",
+        "aviso": "S00630286/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-24T15:02:47.520266",
+    "fin": "2026-06-24T15:03:28.621324",
+    "total_pendientes": 73,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 516,
+        "caso": "B",
+        "direccion": "BULNES 1955",
+        "aviso": "S00630286/26",
+        "error": "No apareció el popup de clase de orden para el aviso S00630286/26"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-24T15:14:57.891734",
+    "fin": "2026-06-24T15:15:40.562837",
+    "total_pendientes": 73,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 516,
+        "caso": "B",
+        "direccion": "BULNES 1955",
+        "aviso": "S00630286/26",
+        "error": "No apareció el popup de clase de orden para el aviso S00630286/26"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-24T15:16:27.001825",
+    "fin": "2026-06-24T16:14:11.015295",
+    "total_pendientes": 72,
+    "exitosos": [
+      {
+        "fila": 571,
+        "caso": "B",
+        "direccion": "BONPLAND 2208",
+        "aviso": "S00680415/26",
+        "orden": "408340007",
+        "arme": "408340008"
+      },
+      {
+        "fila": 574,
+        "caso": "B",
+        "direccion": "3 DE FEBRERO 1222",
+        "aviso": "S00684080/26",
+        "orden": "408340011",
+        "arme": "408340013"
+      },
+      {
+        "fila": 589,
+        "caso": "A",
+        "direccion": "Cabello 3957 Exacta",
+        "aviso": "",
+        "orden": "408340014",
+        "arme": "408340015"
+      },
+      {
+        "fila": 590,
+        "caso": "A",
+        "direccion": "Alvarez Julián 1564 Exacta",
+        "aviso": "",
+        "orden": "408340017",
+        "arme": "408340018"
+      },
+      {
+        "fila": 591,
+        "caso": "A",
+        "direccion": "Alvarez Julián 2200 LA2",
+        "aviso": "",
+        "orden": "408340019",
+        "arme": "408340020"
+      },
+      {
+        "fila": 594,
+        "caso": "A",
+        "direccion": "Alvarez Julián 2638 LD1",
+        "aviso": "",
+        "orden": "408340021",
+        "arme": "408340022"
+      },
+      {
+        "fila": 596,
+        "caso": "A",
+        "direccion": "Alvarez Julián 2814 LD1",
+        "aviso": "",
+        "orden": "408340023",
+        "arme": "408340024"
+      },
+      {
+        "fila": 599,
+        "caso": "A",
+        "direccion": "Arenales 3819 LA1",
+        "aviso": "",
+        "orden": "408340025",
+        "arme": "408340026"
+      },
+      {
+        "fila": 601,
+        "caso": "A",
+        "direccion": "Bulnes 1425 Exacta",
+        "aviso": "",
+        "orden": "408340027",
+        "arme": "408340028"
+      },
+      {
+        "fila": 604,
+        "caso": "A",
+        "direccion": "Bulnes 1852 Exacta",
+        "aviso": "",
+        "orden": "408340029",
+        "arme": "408340030"
+      },
+      {
+        "fila": 605,
+        "caso": "A",
+        "direccion": "Bulnes 1976 Exacta",
+        "aviso": "",
+        "orden": "408340031",
+        "arme": "408340032"
+      },
+      {
+        "fila": 606,
+        "caso": "A",
+        "direccion": "3 de Febrero 1279 Exacta",
+        "aviso": "",
+        "orden": "408340033",
+        "arme": "408340034"
+      },
+      {
+        "fila": 607,
+        "caso": "A",
+        "direccion": "Arenal Concepción 2557 Exacta",
+        "aviso": "",
+        "orden": "408340035",
+        "arme": "408340036"
+      },
+      {
+        "fila": 610,
+        "caso": "A",
+        "direccion": "Dorrego Av. 2765 Exacta",
+        "aviso": "",
+        "orden": "408340037",
+        "arme": "408340038"
+      },
+      {
+        "fila": 615,
+        "caso": "A",
+        "direccion": "Salguero Jerónimo 1481 Exacta",
+        "aviso": "",
+        "orden": "408340039",
+        "arme": "408340080"
+      },
+      {
+        "fila": 624,
+        "caso": "A",
+        "direccion": "Salguero Jerónimo 3074 Exacta",
+        "aviso": "",
+        "orden": "408340081",
+        "arme": "408340082"
+      },
+      {
+        "fila": 629,
+        "caso": "A",
+        "direccion": "El Salvador 3887",
+        "aviso": "",
+        "orden": "408340083",
+        "arme": "408340084"
+      },
+      {
+        "fila": 632,
+        "caso": "A",
+        "direccion": "El Salvador 4761 Exacta",
+        "aviso": "",
+        "orden": "408340086",
+        "arme": "408340087"
+      },
+      {
+        "fila": 634,
+        "caso": "A",
+        "direccion": "Guatemala 4860 LA1",
+        "aviso": "",
+        "orden": "408340088",
+        "arme": "408340090"
+      },
+      {
+        "fila": 638,
+        "caso": "A",
+        "direccion": "Godoy Cruz 2300 LD1",
+        "aviso": "",
+        "orden": "408340091",
+        "arme": "408340092"
+      },
+      {
+        "fila": 649,
+        "caso": "A",
+        "direccion": "Av. Sarmiento 2715 LD4",
+        "aviso": "",
+        "orden": "408340093",
+        "arme": "408340095"
+      },
+      {
+        "fila": 661,
+        "caso": "A",
+        "direccion": "Convención 1910 LD1",
+        "aviso": "",
+        "orden": "408340096",
+        "arme": "408340097"
+      },
+      {
+        "fila": 664,
+        "caso": "A",
+        "direccion": "Serrano 1450 LA1",
+        "aviso": "",
+        "orden": "408340098",
+        "arme": "408340099"
+      },
+      {
+        "fila": 668,
+        "caso": "A",
+        "direccion": "Del Libertador, Av 4836 Exacta",
+        "aviso": "",
+        "orden": "408340100",
+        "arme": "408340102"
+      },
+      {
+        "fila": 670,
+        "caso": "A",
+        "direccion": "Del Libertador, Av 4101 LA1",
+        "aviso": "",
+        "orden": "408340103",
+        "arme": "408340104"
+      },
+      {
+        "fila": 671,
+        "caso": "A",
+        "direccion": "Del Libertador, Av 4489 LA5",
+        "aviso": "",
+        "orden": "408340105",
+        "arme": "408340106"
+      },
+      {
+        "fila": 672,
+        "caso": "A",
+        "direccion": "Del Libertador, Av 3810 Exacta",
+        "aviso": "",
+        "orden": "408340107",
+        "arme": "408340108"
+      },
+      {
+        "fila": 673,
+        "caso": "A",
+        "direccion": "Del Libertador, Av 3702 Exacta",
+        "aviso": "",
+        "orden": "408340109",
+        "arme": "408340110"
+      },
+      {
+        "fila": 674,
+        "caso": "A",
+        "direccion": "Del Libertador, Av 3186 Exacta",
+        "aviso": "",
+        "orden": "408340111",
+        "arme": "408340112"
+      },
+      {
+        "fila": 678,
+        "caso": "A",
+        "direccion": "Santa Fe Av. 5175 Exacta",
+        "aviso": "",
+        "orden": "408340113",
+        "arme": "408340114"
+      },
+      {
+        "fila": 680,
+        "caso": "A",
+        "direccion": "Aguilar 2391 LD2",
+        "aviso": "",
+        "orden": "408340115",
+        "arme": "408340116"
+      },
+      {
+        "fila": 681,
+        "caso": "A",
+        "direccion": "Aguilar 2391 LD3",
+        "aviso": "",
+        "orden": "408340117",
+        "arme": "408340118"
+      },
+      {
+        "fila": 685,
+        "caso": "A",
+        "direccion": "Seguí Juan Francisco 3581 Exacta",
+        "aviso": "",
+        "orden": "408340119",
+        "arme": "408340120"
+      },
+      {
+        "fila": 689,
+        "caso": "A",
+        "direccion": "República de la India 2729 LD4",
+        "aviso": "",
+        "orden": "408340121",
+        "arme": "408340122"
+      },
+      {
+        "fila": 690,
+        "caso": "A",
+        "direccion": "Thames 2418 Exacta",
+        "aviso": "",
+        "orden": "408340123",
+        "arme": "408340124"
+      },
+      {
+        "fila": 691,
+        "caso": "A",
+        "direccion": "Thames 2283 Exacta",
+        "aviso": "",
+        "orden": "408340125",
+        "arme": "408340126"
+      },
+      {
+        "fila": 692,
+        "caso": "A",
+        "direccion": "Thames 1320 Exacta",
+        "aviso": "",
+        "orden": "408340127",
+        "arme": "408340128"
+      },
+      {
+        "fila": 693,
+        "caso": "A",
+        "direccion": "Gascón 1571 Exacta",
+        "aviso": "",
+        "orden": "408340129",
+        "arme": "408340130"
+      },
+      {
+        "fila": 695,
+        "caso": "A",
+        "direccion": "Costa Rica 6044 LD1",
+        "aviso": "",
+        "orden": "408340131",
+        "arme": "408340132"
+      },
+      {
+        "fila": 696,
+        "caso": "A",
+        "direccion": "French 3691 Exacta",
+        "aviso": "",
+        "orden": "408340133",
+        "arme": "408340134"
+      },
+      {
+        "fila": 697,
+        "caso": "A",
+        "direccion": "Tagle 2882 LA1",
+        "aviso": "",
+        "orden": "408340135",
+        "arme": "408340136"
+      },
+      {
+        "fila": 699,
+        "caso": "A",
+        "direccion": "Soler 3742 Exacta",
+        "aviso": "",
+        "orden": "408340137",
+        "arme": "408340138"
+      },
+      {
+        "fila": 700,
+        "caso": "A",
+        "direccion": "Soler 3950 Exacta",
+        "aviso": "",
+        "orden": "408340139",
+        "arme": "408340140"
+      },
+      {
+        "fila": 701,
+        "caso": "A",
+        "direccion": "Soler 4759 Exacta",
+        "aviso": "",
+        "orden": "408340141",
+        "arme": "408340142"
+      },
+      {
+        "fila": 702,
+        "caso": "A",
+        "direccion": "Gurruchaga 1704 Exacta",
+        "aviso": "",
+        "orden": "408340143",
+        "arme": "408340144"
+      },
+      {
+        "fila": 703,
+        "caso": "A",
+        "direccion": "Soler 5399 LD2",
+        "aviso": "",
+        "orden": "408340145",
+        "arme": "408340146"
+      },
+      {
+        "fila": 704,
+        "caso": "A",
+        "direccion": "Soler 5608 Exacta",
+        "aviso": "",
+        "orden": "408340147",
+        "arme": "408340148"
+      },
+      {
+        "fila": 707,
+        "caso": "A",
+        "direccion": "Bonpland 1693 Exacta",
+        "aviso": "",
+        "orden": "408340149",
+        "arme": "408340150"
+      },
+      {
+        "fila": 708,
+        "caso": "A",
+        "direccion": "Bonpland 1726 Exacta",
+        "aviso": "",
+        "orden": "408340151",
+        "arme": "408340152"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 713,
+        "caso": "A",
+        "direccion": "Acuña de Figueroa Francisco 1569 Exacta",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-24T16:16:10.687350",
+    "fin": "2026-06-24T16:17:17.583265",
+    "total_pendientes": 23,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 713,
+        "caso": "A",
+        "direccion": "Acuña de Figueroa Francisco 1569 Exacta",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-24T16:18:42.842183",
+    "fin": "2026-06-24T16:42:40.968348",
+    "total_pendientes": 22,
+    "exitosos": [
+      {
+        "fila": 721,
+        "caso": "A",
+        "direccion": "Arévalo 1798 LD1",
+        "aviso": "",
+        "orden": "408340153",
+        "arme": "408340154"
+      },
+      {
+        "fila": 723,
+        "caso": "A",
+        "direccion": "García Teodoro 2215 Exacta",
+        "aviso": "",
+        "orden": "408340155",
+        "arme": "408340156"
+      },
+      {
+        "fila": 724,
+        "caso": "A",
+        "direccion": "García Teodoro 2316 LD1",
+        "aviso": "",
+        "orden": "408340157",
+        "arme": "408340158"
+      },
+      {
+        "fila": 731,
+        "caso": "A",
+        "direccion": "Gorriti 5302 LA1",
+        "aviso": "",
+        "orden": "408340159",
+        "arme": "408340160"
+      },
+      {
+        "fila": 732,
+        "caso": "A",
+        "direccion": "Justo Juan Bautista Av. 1659 Exacta",
+        "aviso": "",
+        "orden": "408340161",
+        "arme": "408340162"
+      },
+      {
+        "fila": 733,
+        "caso": "A",
+        "direccion": "Justo Juan Bautista Av. 1659 LA1",
+        "aviso": "",
+        "orden": "408340163",
+        "arme": "408340164"
+      },
+      {
+        "fila": 735,
+        "caso": "A",
+        "direccion": "Justo Juan Bautista Av. 1900 LD1",
+        "aviso": "",
+        "orden": "408340165",
+        "arme": "408340166"
+      },
+      {
+        "fila": 737,
+        "caso": "A",
+        "direccion": "Justo Juan Bautista Av. 1658 LD1",
+        "aviso": "",
+        "orden": "408340167",
+        "arme": "408340168"
+      },
+      {
+        "fila": 739,
+        "caso": "A",
+        "direccion": "Gorriti 4949 LA1",
+        "aviso": "",
+        "orden": "408340169",
+        "arme": "408340170"
+      },
+      {
+        "fila": 740,
+        "caso": "A",
+        "direccion": "Gorriti 4872 Exacta",
+        "aviso": "",
+        "orden": "408340171",
+        "arme": "408340172"
+      },
+      {
+        "fila": 741,
+        "caso": "A",
+        "direccion": "Gorriti 4864 Exacta",
+        "aviso": "",
+        "orden": "408340173",
+        "arme": "408340174"
+      },
+      {
+        "fila": 743,
+        "caso": "A",
+        "direccion": "Gorriti 4632 LD1",
+        "aviso": "",
+        "orden": "408340175",
+        "arme": "408340176"
+      },
+      {
+        "fila": 747,
+        "caso": "A",
+        "direccion": "Gorriti 3790 Exacta",
+        "aviso": "",
+        "orden": "408340177",
+        "arme": "408340178"
+      },
+      {
+        "fila": 749,
+        "caso": "A",
+        "direccion": "Córdoba Av. 5371 Exacta",
+        "aviso": "",
+        "orden": "408340179",
+        "arme": "408340180"
+      },
+      {
+        "fila": 752,
+        "caso": "A",
+        "direccion": "Gorriti 6046 Exacta",
+        "aviso": "",
+        "orden": "408340181",
+        "arme": "408340182"
+      },
+      {
+        "fila": 759,
+        "caso": "A",
+        "direccion": "Gorriti 5543 Exacta",
+        "aviso": "",
+        "orden": "408340183",
+        "arme": "408340184"
+      },
+      {
+        "fila": 760,
+        "caso": "A",
+        "direccion": "Gorriti 5520 Exacta",
+        "aviso": "",
+        "orden": "408340185",
+        "arme": "408340186"
+      },
+      {
+        "fila": 761,
+        "caso": "A",
+        "direccion": "Gorriti 5473 LD1",
+        "aviso": "",
+        "orden": "408340187",
+        "arme": "408340188"
+      },
+      {
+        "fila": 762,
+        "caso": "A",
+        "direccion": "Gorriti 5473 Exacta",
+        "aviso": "",
+        "orden": "408340189",
+        "arme": "408340190"
+      },
+      {
+        "fila": 766,
+        "caso": "A",
+        "direccion": "Darregueyra 2321 Exacta",
+        "aviso": "",
+        "orden": "408340191",
+        "arme": "408340192"
+      },
+      {
+        "fila": 767,
+        "caso": "A",
+        "direccion": "Darregueyra 2196 LD1",
+        "aviso": "",
+        "orden": "408340193",
+        "arme": "408340194"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 750,
+        "caso": "A",
+        "direccion": "Carranza Angel Justiniano 1859 Exacta",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-24T17:26:58.540045",
+    "fin": "2026-06-24T17:29:13.915169",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "fila": 713,
+        "caso": "A",
+        "direccion": "Acuña de Figueroa Francisco 1569 Exacta",
+        "aviso": "",
+        "orden": "408340195",
+        "arme": "408340196"
+      },
+      {
+        "fila": 750,
+        "caso": "A",
+        "direccion": "Carranza Angel Justiniano 1859 Exacta",
+        "aviso": "",
+        "orden": "408340197",
+        "arme": "408340198"
+      }
+    ],
+    "errores": []
+  }
+]

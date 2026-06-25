@@ -97,7 +97,7 @@ def _regenerar_pdf(dia: date, historial: list[dict]) -> None:
     # Portada
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 18)
-    pdf.cell(0, 12, _limpiar("Reporte diario - PLANTACIONES (GCBA)"), ln=True, align="C")
+    pdf.cell(0, 12, _limpiar("Reporte diario - AGRANDAR PLANTERA (GCBA)"), ln=True, align="C")
     pdf.set_font("Helvetica", "B", 14)
     pdf.cell(0, 9, _limpiar(f"Dia: {dia.strftime('%d/%m/%Y')}"), ln=True, align="C")
     pdf.ln(2)

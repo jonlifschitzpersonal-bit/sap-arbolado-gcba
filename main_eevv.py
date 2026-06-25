@@ -56,7 +56,9 @@ from eevv_drive import (
     leer_pendientes,
     escribir_orden_sap,
     get_sheet_instance,
+    verificar_estructura,
 )
+import _estructura
 
 
 class PDFNoAccesible(Exception):
@@ -311,7 +313,7 @@ def main() -> int:
     inicio = datetime.now()
 
     logger.info("=" * 60)
-    logger.info(f"ARBOLADO EEVV — inicio {inicio.strftime('%Y-%m-%d %H:%M:%S')}")
+    logger.info(f"ARBOLADO EN ESPACIOS VERDES (EEVV) — inicio {inicio.strftime('%Y-%m-%d %H:%M:%S')}")
     if args.dry_run:
         logger.info("MODO DRY-RUN — no se modificará nada")
     logger.info("=" * 60)
@@ -324,7 +326,22 @@ def main() -> int:
         return 2
 
     if not filas:
-        logger.info("No hay filas pendientes para procesar. Fin.")
+        # 0 pendientes: antes de declarar "todo al dia", confirmar que el Excel no
+        # tiene las columnas movidas/renombradas (eso daria un "0 pendientes" falso).
+        try:
+            problemas = verificar_estructura(get_sheet_instance())
+        except Exception as e:
+            logger.error(f"No se pudo verificar la estructura del Excel: {e}")
+            problemas = [f"no se pudo leer los encabezados: {e}"]
+        if problemas:
+            logger.error("0 pendientes PERO la estructura del Excel cambio "
+                         "-> el '0 pendientes' NO es confiable:")
+            for p in problemas:
+                logger.error(f"  {p}")
+            ruta = _estructura.alertar_estructura("EEVV", problemas)
+            logger.error(f"ALERTA dejada en: {ruta}")
+            return 2
+        logger.info("0 pendientes confirmado: la estructura del Excel esta OK. Fin.")
         return 0
 
     # Filtro --fila

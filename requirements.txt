@@ -5,3 +5,4 @@ Pillow==10.3.0
 python-dotenv==1.0.1
 pywin32==306
 fpdf2==2.8.7
+matplotlib==3.11.0

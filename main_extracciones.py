@@ -20,7 +20,9 @@ from pathlib import Path
 
 from extracciones_drive import (
     leer_filas_pendientes, escribir_resultado, FilaExtracciones,
+    get_sheet_instance, verificar_estructura,
 )
+import _estructura
 from sap_extracciones import get_session, crear_orden_arre, crear_arme
 from report_extracciones_pdf import registrar_corrida
 
@@ -153,6 +155,10 @@ def main() -> int:
         log.info(f"Limitado a las primeras {args.limit} fila/s")
 
     if not filas:
+        # 0 pendientes: confirmar que no es por columnas movidas en el Excel.
+        problemas = verificar_estructura(get_sheet_instance())
+        if not _estructura.reportar_estructura(problemas, "EXTRACCIONES", log):
+            return 2
         log.info("No hay filas elegibles para procesar. Nada que hacer.")
         return 0
 

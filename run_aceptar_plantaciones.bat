@@ -1,0 +1,52 @@
+@echo off
+REM ============================================================================
+REM FLUJO ACEPTAR PLANTACIONES (de cara al cliente: "Plantaciones") - NO mezclar
+REM con plantaciones normal ("Agrandar plantera") ni con los demas flujos.
+REM Wrapper para Windows Task Scheduler - corrida diaria Lun-Vie 16:15 ART.
+REM Secuencia: preflight -> reset SAP -> main_aceptar_plantaciones.py -> alerta.
+REM Cada paso loguea a scheduler_aceptar_plantaciones.log. Si preflight falla, aborta.
+REM ============================================================================
+
+cd /d "C:\Users\GCBA\Desktop\claude\arbolado"
+
+echo. >> scheduler_aceptar_plantaciones.log
+echo ============================================================ >> scheduler_aceptar_plantaciones.log
+echo [%date% %time%] Inicio corrida programada ACEPTAR PLANTACIONES >> scheduler_aceptar_plantaciones.log
+echo ============================================================ >> scheduler_aceptar_plantaciones.log
+
+REM --- Paso 1: pre-flight check ---
+echo. >> scheduler_aceptar_plantaciones.log
+echo [%date% %time%] PASO 1/3 - preflight check >> scheduler_aceptar_plantaciones.log
+"C:\Windows\py.exe" _preflight.py >> scheduler_aceptar_plantaciones.log 2>&1
+if %ERRORLEVEL% NEQ 0 (
+    echo [%date% %time%] ABORTADO - preflight fallo con codigo %ERRORLEVEL% >> scheduler_aceptar_plantaciones.log
+    echo [%date% %time%] SAP no esta listo. Verificar VPN, SAP GUI y login. >> scheduler_aceptar_plantaciones.log
+    "C:\Windows\py.exe" _alertar.py --log scheduler_aceptar_plantaciones.log --flujo aceptar_plantaciones >> scheduler_aceptar_plantaciones.log 2>&1
+    echo ============================================================ >> scheduler_aceptar_plantaciones.log
+    exit /b %ERRORLEVEL%
+)
+
+REM --- Paso 2: reset SAP a menu principal ---
+echo. >> scheduler_aceptar_plantaciones.log
+echo [%date% %time%] PASO 2/3 - reset SAP a menu principal >> scheduler_aceptar_plantaciones.log
+"C:\Windows\py.exe" _reset_sap.py >> scheduler_aceptar_plantaciones.log 2>&1
+
+REM --- Paso 3: main_aceptar_plantaciones.py ---
+echo. >> scheduler_aceptar_plantaciones.log
+echo [%date% %time%] PASO 3/3 - main_aceptar_plantaciones.py >> scheduler_aceptar_plantaciones.log
+"C:\Windows\py.exe" main_aceptar_plantaciones.py >> scheduler_aceptar_plantaciones.log 2>&1
+set MAIN_EXIT=%ERRORLEVEL%
+echo [%date% %time%] main_aceptar_plantaciones.py exit=%MAIN_EXIT% >> scheduler_aceptar_plantaciones.log
+
+echo. >> scheduler_aceptar_plantaciones.log
+echo [%date% %time%] Fin corrida programada ACEPTAR PLANTACIONES (exit=%MAIN_EXIT%) >> scheduler_aceptar_plantaciones.log
+
+REM --- Reset final: deja SAP en Easy Access para que el keepalive lo mantenga vivo ---
+echo. >> scheduler_aceptar_plantaciones.log
+echo [%date% %time%] Reset final SAP a menu principal >> scheduler_aceptar_plantaciones.log
+"C:\Windows\py.exe" _reset_sap.py >> scheduler_aceptar_plantaciones.log 2>&1
+
+REM --- Alerta final: deja archivo en Escritorio + popup si hubo errores ---
+"C:\Windows\py.exe" _alertar.py --log scheduler_aceptar_plantaciones.log --flujo aceptar_plantaciones >> scheduler_aceptar_plantaciones.log 2>&1
+
+echo ============================================================ >> scheduler_aceptar_plantaciones.log

@@ -49,6 +49,23 @@ COL_Q  = 16   # Criticidad (texto)
 COL_Z  = 25   # "mes planificada" + nombre del mes
 COL_AF = 31   # Clave modelo de Oper (única fila)
 
+# Verificacion de estructura (SOLO cuando una corrida da 0 pendientes). Headers
+# en fila 2. Si estas columnas clave no estan, el "0 pendientes" no es confiable.
+FILA_HEADER = 2
+HEADERS_ESPERADOS = {
+    COL_B:  "Aviso",
+    COL_E:  "Estado SAP",
+    COL_L:  "Observaciones",
+    COL_Z:  "Mes planificada",
+    COL_AF: "Clave modelo ext",
+}
+
+
+def verificar_estructura(sheet) -> list[str]:
+    """Devuelve discrepancias de headers ([] = estructura OK). Ver _estructura."""
+    import _estructura
+    return _estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER)
+
 ESTADOS_VALIDOS = {"INIC", "PROG"}
 
 # Valores de col L que excluyen la fila del flujo de carga (van por cancelación).

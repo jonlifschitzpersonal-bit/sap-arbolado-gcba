@@ -73,7 +73,12 @@ def _get_session():
 # Transacciones donde Enter es inofensivo (probado manualmente).
 # Útil para usuarios que tienen una transacción de inicio distinta a Easy Access
 # (ej. ZAVISOSFULL como pantalla de selección).
-TX_SAFE_PARA_PING = {"ZAVISOSFULL"}
+# - S000: pantalla "SAP" / "Iniciar SAP Easy Access" (programa SAPMSYST) donde queda
+#   SAP al terminar un flujo programado o tras _reset_sap.py (fallback StartTransaction).
+#   Verificado el 16/06/2026 (sesión 22): Enter ahí no abre popup ni cambia de pantalla,
+#   solo genera tráfico. Sin esto el keep-alive NO pingeaba S000 y SAP podía morir por
+#   inactividad entre flujos (justo el WSAECONNRESET que el keep-alive debe evitar).
+TX_SAFE_PARA_PING = {"ZAVISOSFULL", "S000"}
 
 
 def _en_menu_principal(session) -> tuple[bool, str]:

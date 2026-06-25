@@ -72,6 +72,25 @@ COL_T_ESPECIE           = 19  # Especie — para la Ampliación
 COL_V_CLAVE_1           = 21  # 1ª clave modelo (Oper) — lleva la ampliación
 COL_W_CLAVE_2           = 22  # 2ª clave modelo (Oper)
 
+# Verificacion de estructura (SOLO cuando una corrida da 0 pendientes). Headers
+# en fila 2. Si estas columnas clave (sobre todo Estado y Mes de Liquidacion, que
+# son el filtro) no estan, el "0 pendientes" no es confiable.
+FILA_HEADER = 2
+HEADERS_ESPERADOS = {
+    COL_B_DIRECCION:       "Direccion",
+    COL_C_AVISO:           "Aviso",
+    COL_F_ESTADO:          "Estado SAP",
+    COL_K_MES_LIQUIDACION: "Mes de Liquidacion",
+    COL_T_ESPECIE:         "Especie",
+}
+
+
+def verificar_estructura(sheet) -> list[str]:
+    """Devuelve discrepancias de headers ([] = estructura OK). Ver _estructura."""
+    import _estructura
+    return _estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER)
+
+
 # Estados de col F que SE PROCESAN (normalizados). REOK/OPER/CANC quedan fuera.
 ESTADOS_PROCESABLES = {"inic", "prog", ""}
 

@@ -42,8 +42,10 @@ from aceptar_plantaciones_client import (
     leer_filas_pendientes,
     escribir_resultado,
     get_sheet_instance,
+    verificar_estructura,
     ESTADO_FINAL_REOK,
 )
+import _estructura
 from sap_aceptar_plantaciones import procesar_fila
 from report_aceptar_plantaciones_pdf import registrar_corrida_aceptar_plantaciones
 
@@ -114,7 +116,7 @@ def main() -> None:
     inicio = datetime.now()
 
     logger.info("=" * 60)
-    logger.info(f"ACEPTAR PLANTACIONES — inicio {inicio.strftime('%Y-%m-%d %H:%M:%S')}")
+    logger.info(f"PLANTACIONES — inicio {inicio.strftime('%Y-%m-%d %H:%M:%S')}")
     if args.mes:
         logger.info(f"Mes de liquidación (col K): {args.mes}")
     if args.dry_run:
@@ -129,6 +131,10 @@ def main() -> None:
         sys.exit(1)
 
     if not filas:
+        # 0 pendientes: confirmar que no es por columnas movidas en el Excel.
+        problemas = verificar_estructura(get_sheet_instance())
+        if not _estructura.reportar_estructura(problemas, "PLANTACIONES", logger):
+            sys.exit(2)
         logger.info("No hay filas pendientes para procesar. Fin.")
         return
 
@@ -293,7 +299,7 @@ def main() -> None:
     # 5. Resumen
     fin = datetime.now()
     logger.info("=" * 60)
-    logger.info(f"Resumen ACEPTAR PLANTACIONES: {len(exitosos)}/{len(filas)} filas OK")
+    logger.info(f"Resumen PLANTACIONES: {len(exitosos)}/{len(filas)} filas OK")
     if errores:
         logger.warning(f"Errores ({len(errores)}):")
         for err in errores:
@@ -312,7 +318,7 @@ def main() -> None:
     except Exception as e:
         logger.error(f"No se pudo actualizar el reporte PDF: {e}", exc_info=True)
 
-    logger.info("Fin ACEPTAR PLANTACIONES")
+    logger.info("Fin PLANTACIONES")
     logger.info("=" * 60)
 
 
