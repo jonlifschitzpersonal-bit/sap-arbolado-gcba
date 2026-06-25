@@ -2,6 +2,16 @@
 
 ## Historial de sesiones
 
+### Sesión 30 — 25/06/2026
+**Revisión completa + corrida manual de TODOS los flujos (incl. Espacios Verdes vecino) + reporte mensual automático**
+- Preflight OK (GVILLAVERDE, S000). Dry-run de los 7 flujos: pendientes en puntuales (3), cancelar denegados (2) y Rubro B vecino (8); los otros 4 en 0.
+- **Puntuales: 3/3 OK** (todos ARME ≠ orden): S00735781/26→408340695/696 (fila 342), S00736608/26→408340697/698 (347), S00651030/26→408340699/700 (349+350).
+- **Cancelar denegados: 2/2 OK** verificados CANC: S00736767/26 (343), S00735971/26 (344).
+- **Rubro B: Espacios Verdes (vecino): 7 OK** (11015→4702017/018, 10861→…019/020, 10949→…021/022, 10860→…023/024, 10881→…025/026, 10952→…027/028, 4825→…029/030). El ppto **4848** (fila 236) ya tenía orden `4701727` → el orquestador paró por "modo seguro"; se relanzó con `--continue-on-error` y cargó los 6 restantes (4848 se salteó solo). **Total: 12 órdenes + 2 cancelados.**
+- **Pendientes Guido:** (1) actualizar estado del 4848 en el Drive (ya tiene orden); (2) la corrida programada de Rubro B 11:00 falló por *quota 429 de Sheets* → meter back-off. El reporte consolidado subcuenta Rubro B (lee `ultima_corrida.json` de las 11:00 fallida en vez del historial real).
+- **Reporte mensual automático (nuevo):** `generar_reporte_mensual.py` reporta UN mes (default = mes anterior; `--mes YYYY-MM`), filtrando todo por fecha (historiales JSON + `arbolado.log` para cancelados/EEVV); NO usa el total del Drive. EEVV se cuenta por IW36 únicos del log (2 formatos). `run_reporte_mensual.bat` + tarea `ArboladoGCBA_ReporteMensual` (día 1 de cada mes 08:00, StartWhenAvailable). Próxima: 1/7/2026 → junio. Probado junio + mayo OK. El `generar_reporte_historico.py` (acumulado) queda en disco sin programar.
+- Ver `docs/sesiones/sesion-30_2026-06-25.md`.
+
 ### Sesión 26 — 24/06/2026
 **Revisión completa del proyecto + corrida manual de TODOS los flujos**
 - Preflight OK (user GVILLAVERDE, S000); SAP ya en el menú por el keep-alive.
