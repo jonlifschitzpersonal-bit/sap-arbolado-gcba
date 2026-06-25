@@ -8,7 +8,7 @@ se usa SOLO este script.
 
 Flujo por fila:
     1. Leer pendientes de la solapa EEVV del sheet de arbolado (eevv_drive).
-       Filtro: col P = "pendiente de ejecucion" + col T vacía + col L con PDF.
+       Filtro: col P ∈ {"pendiente de ejecucion", "realizado"} + col T vacía + col L con PDF.
     2. Por cada fila pendiente:
        a) Descargar el PDF (file_id parseado del link en col L) a la carpeta
           de espacios verdes.

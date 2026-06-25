@@ -27,7 +27,7 @@ Columnas usadas por el flujo:
   T  (idx 19) ORDEN SAP                     — destino del número (Y solo escribir si vacío)
 
 Filtro de procesamiento:
-  col P (ESTADO) normalizada == "pendiente de ejecucion"
+  col P (ESTADO) normalizada ∈ {"pendiente de ejecucion", "realizado"}
   AND col T (ORDEN SAP) vacía
   AND col L (LINK PRESUPUESTO) no vacía
 
@@ -81,10 +81,12 @@ def verificar_estructura(sheet) -> list[str]:
     import _estructura
     return _estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER)
 
-# Estado procesable (normalizado: sin tildes / lower / espacios colapsados).
-# Guido podría ampliar a "realizado" más adelante; por ahora SOLO el pedido
-# explícito: "pendiente de ejecucion".
-ESTADO_PROCESABLE = "pendiente de ejecucion"
+# Estados procesables (normalizados: sin tildes / lower / espacios colapsados).
+# Guido (25/06/2026) confirmó que el filtro debe tomar SIEMPRE estos dos:
+# "pendiente de ejecucion" y "realizado" (las órdenes que faltaban cargar
+# estaban en estado "realizado"). NO incluye "presupuesto entregado" (etapa
+# previa) ni "solicitado".
+ESTADOS_PROCESABLES = {"pendiente de ejecucion", "realizado"}
 
 SHEET_NAME_EEVV = os.getenv("SHEET_NAME_EEVV", "EEVV")
 
@@ -169,7 +171,7 @@ def get_sheet_instance() -> gspread.Worksheet:
 def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
     """
     Devuelve las filas a procesar:
-        col P (ESTADO) normalizada == "pendiente de ejecucion"
+        col P (ESTADO) normalizada ∈ {"pendiente de ejecucion", "realizado"}
         AND col T (ORDEN SAP) vacía
         AND col L (LINK PRESUPUESTO) no vacía
     """
@@ -187,7 +189,7 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
             return row[idx].strip() if idx < len(row) else ""
 
         estado_raw = col(COL_P_ESTADO)
-        if _normalizar(estado_raw) != ESTADO_PROCESABLE:
+        if _normalizar(estado_raw) not in ESTADOS_PROCESABLES:
             continue
         orden_sap = col(COL_T_ORDEN_SAP)
         if orden_sap:

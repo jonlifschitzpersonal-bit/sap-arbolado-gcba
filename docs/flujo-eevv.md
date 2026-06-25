@@ -67,15 +67,17 @@ las filas del presupuesto.
 ## Filtro
 
 ```
-col P (ESTADO) normalizada == "pendiente de ejecucion"
+col P (ESTADO) normalizada ∈ {"pendiente de ejecucion", "realizado"}
 AND col T (ORDEN SAP) vacía
 AND col L (LINK PRESUPUESTO) no vacía
 ```
 
-Otros valores comunes de col P (al 07/06/2026): `presupuesto entregado`,
-`solicitado`, `realizado`. Por ahora **solo se procesan los pendientes
-de ejecución** (lo que pidió Guido). Si en algún momento hay que también
-procesar `realizado`, ampliar `ESTADO_PROCESABLE` en `eevv_drive.py`.
+Otros valores comunes de col P: `presupuesto entregado` y `solicitado`,
+que **NO se procesan**. Guido confirmó el **25/06/2026** que el filtro debe
+tomar **siempre `pendiente de ejecucion` + `realizado`** (las órdenes que
+faltaban cargar estaban en estado `realizado`). `presupuesto entregado` es
+una etapa previa y queda deliberadamente afuera. Los estados procesables
+viven en `ESTADOS_PROCESABLES` (set) en `eevv_drive.py`.
 
 ---
 
