@@ -233,5 +233,21 @@
       }
     ],
     "errores": []
+  },
+  {
+    "inicio": "2026-06-25T15:25:12.811024",
+    "fin": "2026-06-25T15:27:49.182684",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 516,
+        "caso": "B",
+        "direccion": "BULNES 1955",
+        "aviso": "S00630286/26",
+        "orden": "408340552",
+        "arme": "408340554"
+      }
+    ],
+    "errores": []
   }
 ]

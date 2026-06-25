@@ -276,14 +276,20 @@ no usadas vienen vacías):
 | **Código** | `ctxtVIQMSM-MNCOD[2, fila]` | código de prestación (ej. `6.06` poda, `6.11` extracción) | `6.06` |
 | Texto | `ctxtRIWO00-TXTCDSM[3, fila]` | descripción auto-resuelta por el código | `ARBOL: PODA DE RAMAS INTEGRAL Y DESPEJES` |
 
-Para cambiar prestación: borrar el valor de `ctxtVIQMSM-MNCOD[2,0]` y
-escribir el código nuevo (`6.11`), Enter, manejar el popup de opciones
-si aparece, y grabar con menú Aviso PM > Grabar.
+Para cambiar prestación: escribir el código nuevo en `ctxtVIQMSM-MNCOD[2,0]`
+(reemplaza el viejo), `Enter`, y grabar con menú Aviso PM > Grabar
+(`wnd[0]/mbar/menu[0]/menu[7]`).
 
-> **Pendiente de calibrar:** el popup que SAP abre al validar el código
-> nuevo ("aparecen las opciones de prestaciones que tenemos" según el
-> usuario). IDs y mecánica de selección hay que dumpearlos contra un aviso
-> real cuando aparezca el primer caso. Ver sesión 16.
+> **CALIBRADO sesión 29 (25/06/2026)** contra el aviso **S00630286/26**
+> (fila 516, cambio `6.11` → `6.10`): **escribir el código directo en la celda
+> y dar Enter NO abre ningún popup** — SAP resuelve el código solo y la columna
+> `TXTCDSM[3,0]` se actualiza al texto correcto (`ARBOL: SOLICITUD DE
+> PLANTACIONES`). El popup "Selección catálogo" de las capturas de Guido solo
+> aparece si das Enter con la celda **vacía** (match-code/F4); no hace falta si
+> ya escribís el código. Implementado en `_cambiar_prestacion.py` (idempotente:
+> verifica el código origen esperado antes de tocar, modo prueba sin grabar por
+> defecto). Esto también cubre el flujo inverso pendiente "cambiar prestación a
+> extracciones" (`6.06` → `6.11`): mismo mecanismo, solo cambia el código.
 
 ---
 

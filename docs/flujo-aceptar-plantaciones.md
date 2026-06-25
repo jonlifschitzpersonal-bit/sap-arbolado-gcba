@@ -170,6 +170,12 @@ Detalles SAP calibrados:
 
 - **Fila 586** (primera prueba, había quedado incompleta): reparada con
   `_reparar_586.py` → ARRE `408339536` con especie + ARME `408339537` en ACEP.
+- **Fila 516** (aviso `S00630286/26`, BULNES 1955), antes en `skip` por estar
+  mal clasificada (prestación `6.11` = EXTRACCIÓN). El 25/06/2026 Guido/Ale
+  indicaron cambiar la prestación a `6.10` (PLANTACIONES) en IW22 > Prestaciones.
+  Hecho con `_cambiar_prestacion.py` (`6.11` → `6.10`, grabado y verificado) y
+  luego cargada por el flujo normal (caso B) → ARRE `408340552` / ARME
+  `408340554` (ACEP), Drive col F = REOK. Ver sesión 29.
 
 ---
 

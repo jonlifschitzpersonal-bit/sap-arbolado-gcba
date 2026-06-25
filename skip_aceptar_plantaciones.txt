@@ -8,10 +8,8 @@
 #
 # (vacío = no se saltea nada)
 
-# --- Fila MAL CLASIFICADA: es una EXTRACCIÓN, no una plantación ---
-# S00630286/26 (fila 516, BULNES 1955) tiene prestación 6.11 = "ARBOL: SOLICITUD
-# DE EXTRACCION" (las plantaciones son 6.10). Por eso SAP exige el campo Riesgo
-# (Criticidad) al guardar -- toda extracción lo requiere. NO cargarla como
-# plantación: debería ir por el flujo de extracciones o sacarse del Drive.
-# Decisión de Guido. Ver sesión 25 (24/06/2026).
-S00630286/26
+# --- RESUELTO (25/06/2026): fila 516 (aviso S00630286/26, BULNES 1955) ---
+# Estaba mal clasificada con prestación 6.11 (EXTRACCION). Guido/Ale indicaron
+# cambiarla a 6.10 (PLANTACIONES) en IW22 > Prestaciones (ver _cambiar_prestacion.py).
+# Hecho y grabado el 25/06/2026 (MNCOD[2,0]: 6.11 -> 6.10 = ARBOL: SOLICITUD DE
+# PLANTACIONES). Ya NO se saltea: se carga por el flujo normal de aceptar plantaciones.
