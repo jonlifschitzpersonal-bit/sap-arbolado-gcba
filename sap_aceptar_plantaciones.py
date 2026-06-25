@@ -671,6 +671,7 @@ def crear_arme_iw36_aceptado(numero_orden: str, titulo: str, clave_extra: str = 
     session = _get_session()
     logger.info(f"ACEPTAR PLANT. IW36: creando ARME (a aceptar) para orden {numero_orden}")
 
+    _reset_a_menu_principal(session)
     _ir_a_transaccion(session, "IW36")
 
     try:

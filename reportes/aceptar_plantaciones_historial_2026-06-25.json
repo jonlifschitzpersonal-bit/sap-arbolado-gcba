@@ -1,0 +1,237 @@
+[
+  {
+    "inicio": "2026-06-25T11:57:52.066033",
+    "fin": "2026-06-25T12:00:02.377269",
+    "total_pendientes": 17,
+    "exitosos": [
+      {
+        "fila": 771,
+        "caso": "A",
+        "direccion": "Honduras 5288 Exacta",
+        "aviso": "",
+        "orden": "408340259",
+        "arme": "408340380"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 774,
+        "caso": "A",
+        "direccion": "Humboldt 1786 Exacta",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-25T12:01:46.060884",
+    "fin": "2026-06-25T12:06:23.768080",
+    "total_pendientes": 16,
+    "exitosos": [
+      {
+        "fila": 774,
+        "caso": "A",
+        "direccion": "Humboldt 1786 Exacta",
+        "aviso": "",
+        "orden": "408340381",
+        "arme": "408340382"
+      },
+      {
+        "fila": 776,
+        "caso": "A",
+        "direccion": "Humboldt 2476 Exacta",
+        "aviso": "",
+        "orden": "408340383",
+        "arme": "408340384"
+      },
+      {
+        "fila": 777,
+        "caso": "A",
+        "direccion": "Charcas 5285 Exacta",
+        "aviso": "",
+        "orden": "408340385",
+        "arme": "408340386"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 778,
+        "caso": "A",
+        "direccion": "Charcas 5051 LA1",
+        "aviso": "",
+        "orden": "408340387",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-25T12:06:40.879050",
+    "fin": "2026-06-25T12:08:14.697510",
+    "total_pendientes": 13,
+    "exitosos": [
+      {
+        "fila": 778,
+        "caso": "C",
+        "direccion": "Charcas 5051 LA1",
+        "aviso": "",
+        "orden": "408340387",
+        "arme": "408340388"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 782,
+        "caso": "A",
+        "direccion": "Beruti 3507 Exacta",
+        "aviso": "",
+        "orden": "408340389",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-25T12:09:10.899054",
+    "fin": "2026-06-25T12:10:44.431199",
+    "total_pendientes": 12,
+    "exitosos": [
+      {
+        "fila": 782,
+        "caso": "C",
+        "direccion": "Beruti 3507 Exacta",
+        "aviso": "",
+        "orden": "408340389",
+        "arme": "408340390"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 786,
+        "caso": "A",
+        "direccion": "Beruti 3846 Exacta",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-25T12:12:45.293855",
+    "fin": "2026-06-25T12:18:21.551386",
+    "total_pendientes": 11,
+    "exitosos": [
+      {
+        "fila": 786,
+        "caso": "C",
+        "direccion": "Beruti 3846 Exacta",
+        "aviso": "",
+        "orden": "408340391",
+        "arme": "408340392"
+      },
+      {
+        "fila": 787,
+        "caso": "A",
+        "direccion": "República Arabe Siria 3131 Exacta",
+        "aviso": "",
+        "orden": "408340393",
+        "arme": "408340394"
+      },
+      {
+        "fila": 788,
+        "caso": "A",
+        "direccion": "Cerviño Av. 3801 Exacta",
+        "aviso": "",
+        "orden": "408340395",
+        "arme": "408340396"
+      },
+      {
+        "fila": 790,
+        "caso": "A",
+        "direccion": "Billinghurst 2535 Exacta",
+        "aviso": "",
+        "orden": "408340397",
+        "arme": "408340398"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 791,
+        "caso": "A",
+        "direccion": "Billinghurst 2565 LA1",
+        "aviso": "",
+        "orden": "408340399",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-25T12:19:19.940538",
+    "fin": "2026-06-25T12:24:15.927209",
+    "total_pendientes": 6,
+    "exitosos": [
+      {
+        "fila": 792,
+        "caso": "A",
+        "direccion": "Castilla Ramón Mcal. 3001 Exacta",
+        "aviso": "",
+        "orden": "408340403",
+        "arme": "408340404"
+      },
+      {
+        "fila": 793,
+        "caso": "A",
+        "direccion": "Figueroa Alcorta Presidente Av 3422 Exacta",
+        "aviso": "",
+        "orden": "408340406",
+        "arme": "408340408"
+      },
+      {
+        "fila": 794,
+        "caso": "A",
+        "direccion": "Castex 3342 Exacta",
+        "aviso": "",
+        "orden": "408340409",
+        "arme": "408340410"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 795,
+        "caso": "A",
+        "direccion": "Castex 3280 Exacta",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-06-25T12:26:35.588676",
+    "fin": "2026-06-25T12:30:27.718708",
+    "total_pendientes": 3,
+    "exitosos": [
+      {
+        "fila": 795,
+        "caso": "A",
+        "direccion": "Castex 3280 Exacta",
+        "aviso": "",
+        "orden": "408340413",
+        "arme": "408340415"
+      },
+      {
+        "fila": 796,
+        "caso": "A",
+        "direccion": "Castex 3117 Exacta",
+        "aviso": "",
+        "orden": "408340416",
+        "arme": "408340417"
+      },
+      {
+        "fila": 797,
+        "caso": "A",
+        "direccion": "Beruti 4611 Exacta",
+        "aviso": "",
+        "orden": "408340419",
+        "arme": "408340442"
+      }
+    ],
+    "errores": []
+  }
+]
