@@ -96,16 +96,16 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 94,MIGUELETES 775,S00710631/26,,,INIC,denegado arbol sano,,,,,,AR-EA07
 95,MIGUELETES 1180,S00710698/26,,,INIC,noe,Fraxinus sp. (Fresno),20,2,Alto,,AR-EA09
 96,MIGUELETES 1276,S00710689/26,,,INIC,noe,Platanus x acerifolia (Platano),60,20,Extremo,,AR-EA11
-97,REPUBLICA DE LA INDIA 3065,S00712811/26,,,INIC,,,,,,,AR-EA07
+97,REPUBLICA DE LA INDIA 3065,S00712811/26,,,INIC,denegado arbol en buen estado,,,,,,AR-EA07
 98,THAMES 2380,S00712595/26,,,INIC,denegado arbol en buen estado,,,,,,AR-EA07
 99,ARENALES 3819,S00719692/26,,,INIC,en espera,,,,,,AR-EA07
 100,EL SALVADOR 3819,S00721398/26,,,INIC,"denegado, arbol verde",,,,,,AR-EA07
-101,GORRITI 4837,S00720935/26,,,INIC,,,,,,,AR-EA07
-102,MIGUELETES 654,S00719483/26,,,INIC,,,,,,,AR-EA07
-103,MIGUELETES 778,S00719475/26,,,INIC,,,,,,,AR-EA07
-104,"BORGES, JORGE LUIS 2232",S00721223/26,,,INIC,se le hace poda de BC en campaña,,,,,,AR-EA07
-105,"ALVAREZ, JULIAN 2360",S00729615/26,,,INIC,"se hizo informe hace 1 año, la obra lo mato",,,,,,AR-EA07
-106,GORRITI 4026,S00732160/26,,,INIC,"denegado, no es posible trasplantar un arbol por una obra",,,,,,AR-EA07
+101,MIGUELETES 654,S00719483/26,,,INIC,,Fraxinus sp. (Fresno),25,8,Extremo,,AR-EA10
+102,MIGUELETES 778,S00719475/26,,,INIC,,Fraxinus sp. (Fresno),50,10,Muy alto,,AR-EA11
+103,"BORGES, JORGE LUIS 2232",S00721223/26,,,INIC,se le hace poda de BC en campaña,,,,,,AR-EA07
+104,"ALVAREZ, JULIAN 2360",S00729615/26,,,INIC,"se hizo informe hace 1 año, la obra lo mato",,,,,,AR-EA07
+105,GORRITI 4026,S00732160/26,,,INIC,"denegado, es un arbol de 40 cm de dap no es posible trasplantar un arbol por una obra",,,,,,AR-EA07
+106,Santa Fe Av.	4002 Frente Ld1	FRENTE1,,,,INIC,pedido comuna,Peltophorum dubium (Ibira pita),60,13,Muy alto,,AR-EA11
 107,,,,,INIC,,,,,,,AR-EA07
 108,,,,,INIC,,,,,,,AR-EA07
 109,,,,,INIC,,,,,,,AR-EA07
@@ -950,4 +950,3 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 948,,,,,INIC,,,,,,,AR-EA07
 949,,,,,INIC,,,,,,,AR-EA07
 950,,,,,INIC,,,,,,,AR-EA07
-951,,,,,INIC,,,,,,,AR-EA07
