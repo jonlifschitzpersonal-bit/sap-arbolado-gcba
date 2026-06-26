@@ -36,11 +36,30 @@ EVZ14C14/B-EV/COM) — Guido confirmó que es 100% idéntico.
 
 | Col | Header | Uso |
 |---|---|---|
-| B  | ESPACIO | texto legible (logging) |
-| K  | PRESUPUESTO MANTELECTRIC | nº de presupuesto (ej `20.013`) — **clave de agrupación** |
+| B  | ESPACIO | nombre del espacio — va en el **título** de la orden + logging |
+| K  | PRESUPUESTO MANTELECTRIC | nº de presupuesto (ej `20.013`) — **clave de agrupación** + va en el **título** |
 | L  | LINK PRESUPUESTO MANTELECTRIC | URL al PDF en Drive (de ahí se parsea el `file_id`) |
 | P  | ESTADO | driver del filtro (`pendiente de ejecucion`) |
 | T  | ORDEN SAP | destino del nº de IW36 al terminar |
+
+## Título de la orden (Guido 26/06/2026)
+
+El título de la orden SAP se arma como **`ID + N° de presupuesto + nombre del
+espacio`** (mismo criterio que Rubro B). Particularidad de EEVV: **el `ID` NO
+está en el sheet** — vive **dentro del PDF** del presupuesto, en la línea
+`ID: EV-14-076`. El flujo lo extrae con `_extraer_id_eevv()` (regex
+`ID\s*:\s*(EV-..-...)`, confirmado en los 17 PDFs locales). El nº de presupuesto
+sale de la **col K** y el nombre del espacio de la **col B**. Se reusa el helper
+`armar_titulo()` de `procesar_caso.py` (une las partes no vacías, quita tildes,
+trunca a 40 chars = límite del campo KTEXT de SAP; el espacio va último para que
+el recorte caiga ahí y no en el ID/presupuesto). Si el PDF no trae el ID, se
+arma el título sin él (presupuesto + espacio) y se loguea warning.
+
+Ejemplo: `EV-14-076 20052 PARQUE TRES DE FEBRERO -`.
+
+> **Antes** (hasta 25/06/2026) el título salía del nombre del espacio
+> (`compactar_titulo`). Cambió a pedido de Guido para los dos flujos de espacios
+> verdes (Rubro B y EEVV).
 
 ## Agrupación por presupuesto (sesión 21 — 11/06/2026)
 

@@ -76,7 +76,7 @@ class PDFNoAccesible(Exception):
 # `cargar_caso_eevv.vbs` (en este mismo dir) embebe la adjunción dentro de
 # IW31 — no usa la transacción IW32 separada como espacios verdes.
 #
-# Los helpers de Python (`descargar_pdf`, `extraer_claves`, `compactar_titulo`)
+# Los helpers de Python (`descargar_pdf`, `extraer_claves`, `armar_titulo`)
 # sí se reusan del proyecto vecino — son lógica neutra (PDF + URL Drive).
 
 EEVV_HELPERS_DIR = Path(r"C:\Users\GCBA\Desktop\claude\espacios verdes")
@@ -88,12 +88,29 @@ if str(EEVV_HELPERS_DIR) not in sys.path:
 from procesar_caso import (   # noqa: E402  (path manipulation arriba)
     descargar_pdf,
     extraer_claves,
-    compactar_titulo,
+    armar_titulo,
     cantidad_para_duracion,
     limpiar_cantidad,
 )
 
 import re  # noqa: E402
+
+# El ID del espacio (ej. 'EV-14-076') vive DENTRO del PDF del presupuesto, en la
+# linea 'ID: EV-14-076' (Guido 26/06/2026 — la solapa EEVV no tiene columna ID
+# propia como sí la tiene Rubro B). Patron confirmado en los 17 PDFs locales.
+_RE_ID_EEVV = re.compile(r"ID\s*:\s*([A-Za-z]{2}-\d{1,3}-\d{1,4})")
+
+
+def _extraer_id_eevv(pdf_path) -> str:
+    """Devuelve el ID del espacio leido del PDF ('EV-14-076'), o '' si no aparece."""
+    import pdfplumber
+    with pdfplumber.open(str(pdf_path)) as pdf:
+        for page in pdf.pages:
+            texto = page.extract_text() or ""
+            m = _RE_ID_EEVV.search(texto)
+            if m:
+                return m.group(1).upper()
+    return ""
 
 # Fallback para PDFs donde pdfplumber no separa los datos por columna y mete
 # toda la fila en la primera celda como string. Visto en PDF de la fila 24:
@@ -253,13 +270,19 @@ def _procesar_una_fila(fila: FilaEEVV) -> tuple[str, str]:
     for c, q in claves:
         logger.info(f"    - {c} x {q}")
 
-    # Título — el motor de espacios verdes usa el filename del PDF. Como acá
-    # no tenemos un filename "humano" del PDF (Drive sirve solo bytes), usamos
-    # como base el ESPACIO del sheet más el sufijo (PRECIARIO).pdf para que
-    # `compactar_titulo` haga su limpieza normal.
-    base_titulo = fila.espacio or f"fila_{fila.row_index}"
-    titulo = compactar_titulo(f"{base_titulo} (PRECIARIO).pdf")
-    logger.info(f"  Titulo compactado ({len(titulo)} chars): {titulo!r}")
+    # Título — Guido (26/06/2026): ID + N° de presupuesto + nombre del espacio,
+    # igual que Rubro B. Particularidad de EEVV: el ID NO está en el sheet, vive
+    # DENTRO del PDF del presupuesto (línea 'ID: EV-14-076'); el nº de presupuesto
+    # sale de col K (fila.presupuesto) y el nombre del espacio de col B.
+    id_ev = _extraer_id_eevv(pdf_local)
+    if not id_ev:
+        logger.warning(
+            f"  No encontré 'ID: EV-...' en el PDF de la fila {fila.row_index}; "
+            "armo el título sin ID."
+        )
+    espacio = fila.espacio or f"fila_{fila.row_index}"
+    titulo = armar_titulo(id_ev, fila.presupuesto, espacio)
+    logger.info(f"  Titulo ({len(titulo)} chars) [ID={id_ev or '-'}]: {titulo!r}")
 
     # Identificador para el motor — el VBS sólo lo usa para logging interno.
     pseudo_n_ppto = f"EEVV-{fila.row_index}"
