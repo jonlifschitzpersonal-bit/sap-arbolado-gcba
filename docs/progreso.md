@@ -2,6 +2,14 @@
 
 ## Historial de sesiones
 
+### Sesión 32 — 29/06/2026
+**Revisión completa + corrida manual de puntuales (2ª del día) — 2 órdenes + 2 cancelados**
+- Preflight OK (GVILLAVERDE, SESSION_MANAGER); reset al menú al primer intento.
+- **Puntuales: 2/2 OK** (ambos ARME ≠ orden, parche INGRP ARS→ARP): S00746043/26→408341924/925 (fila 374), S00748429/26→408341926/928 (filas 375/376/377, multi-posición = 1 orden + 1 ARME).
+- **Cancelar denegados: 2/2 OK** verificados CANC: S00744162/26 (372), S00743703/26 (373); ambos con parche INGRP.
+- Reset final → SAP en S000 para el keep-alive. **Total del día (con sesión 31): 2 órdenes + 6 cancelados.**
+- Ver `docs/sesiones/sesion-32_2026-06-29.md`.
+
 ### Sesión 31 — 29/06/2026
 **Corrida manual de puntuales (la programada de las 13:00 no corrió: compu apagada) + fix cancelar denegados para avisos desincronizados**
 - Preflight OK (GVILLAVERDE, ZAVISOSFULL); reset al menú al primer intento.
