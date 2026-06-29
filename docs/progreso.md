@@ -2,6 +2,15 @@
 
 ## Historial de sesiones
 
+### Sesión 31 — 29/06/2026
+**Corrida manual de puntuales (la programada de las 13:00 no corrió: compu apagada) + fix cancelar denegados para avisos desincronizados**
+- Preflight OK (GVILLAVERDE, ZAVISOSFULL); reset al menú al primer intento.
+- **Puntuales: 0 INIC pendientes** (estructura del Excel verificada OK).
+- **Cancelar denegados: 4/4 OK** verificados CANC: S00733614/26 (347), S00741925/26 (353, parche INGRP), S00742040/26 (354, parche INGRP), S00741961/26 (352).
+- **S00741961/26 falló en la primera vuelta**: estaba en `VERI` en SAP pero `INIC` en el Drive (desincronización). El flujo forzaba PLAN (retroceder VERI→PLAN) → al grabar SAP reabría el popup de status y quedaba pegado en VERI. La verificación post-grabado lo atrapó (Drive intacto). Resuelto yendo directo VERI→CANC + marcando CANC en el popup post-grabado.
+- **Fix incorporado a `_cancelar_denegados.py`** para futuras corridas programadas: (1) sólo hace PLAN si el aviso arranca en INIC; si ya está avanzado va directo a CANC; (2) nuevo helper `_seleccionar_status_en_popup` re-marca CANC si SAP reabre el diálogo de status al grabar. `py_compile` OK + dry-run 0 pendientes.
+- **Total del día: 0 órdenes + 4 cancelados.** Ver `docs/sesiones/sesion-31_2026-06-29.md`.
+
 ### Sesión 30 — 25/06/2026
 **Revisión completa + corrida manual de TODOS los flujos (incl. Espacios Verdes vecino) + reporte mensual automático**
 - Preflight OK (GVILLAVERDE, S000). Dry-run de los 7 flujos: pendientes en puntuales (3), cancelar denegados (2) y Rubro B vecino (8); los otros 4 en 0.

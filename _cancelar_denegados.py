@@ -243,6 +243,37 @@ def _leer_estado_aviso(session) -> str:
         return ""
 
 
+def _seleccionar_status_en_popup(session, codigo: str) -> bool:
+    """
+    En el popup 'Fijar status de usuario' (wnd[1]) marca el radio del código dado
+    (INIC/PLAN/VERI/CANC...). Mismo formato de tabla que el popup que abre
+    _fijar_status: radJ_STMAINT-ANWS[0,fila]=radio, txtJEST_BUF_E-ETX04[2,fila]=código.
+
+    Se usa cuando, al grabar, SAP reabre este diálogo: si no se vuelve a marcar CANC,
+    el aviso queda con el status que estuviera activo (p.ej. VERI) y la cancelación no
+    se aplica (caso S00741961/26, 29/06/2026).
+    """
+    TBL = "wnd[1]/usr/tblSAPLBSVATC_E"
+    try:
+        tabla = session.findById(TBL)
+    except Exception:
+        return False
+    for row in range(tabla.RowCount):
+        try:
+            code = session.findById(f"{TBL}/txtJEST_BUF_E-ETX04[2,{row}]").Text.strip().upper()
+        except Exception:
+            continue
+        if code == codigo.upper():
+            try:
+                session.findById(f"{TBL}/radJ_STMAINT-ANWS[0,{row}]").Select()
+                logger.info(f"Popup post-grabado: seleccionado {codigo} (fila {row})")
+                return True
+            except Exception as e:
+                logger.warning(f"No se pudo seleccionar {codigo} en popup post-grabado: {e}")
+                return False
+    return False
+
+
 def _verificar_cancelado_en_sap(session, numero_aviso: str) -> str:
     """
     Reabre el aviso en IW22 (sin grabar) y devuelve su estado de usuario (ASTXT).
@@ -303,14 +334,21 @@ def cancelar_aviso_sap(session, numero_aviso: str) -> None:
         estado_actual = session.findById(ID_ESTADO_AVISO).Text
     except Exception:
         pass
-    logger.debug(f"Estado actual del aviso: '{estado_actual}'")
+    estado_norm = estado_actual.strip().upper()
+    logger.info(f"Estado actual del aviso: '{estado_actual}'")
 
-    # Avanzar a PLAN si todavía no está en PLAN ni en CANC
-    if "PLAN" not in estado_actual and "CANC" not in estado_actual:
+    # Avanzar a PLAN SOLO si el aviso todavía está en INIC (su estado normal recién
+    # llegado de SUACI). Si ya está más avanzado por una desincronización Drive↔SAP
+    # (p.ej. VERI: el Drive dice INIC pero SAP ya lo verificó), forzar PLAN haría
+    # RETROCEDER el status y al grabar SAP reabre el popup de status dejando el aviso
+    # pegado en VERI (caso S00741961/26, 29/06/2026). En ese caso vamos directo a CANC.
+    if estado_norm.startswith("INIC"):
         _fijar_status(session, "PLAN")
+    elif "CANC" not in estado_norm:
+        logger.info(f"Aviso ya avanzado ('{estado_actual}'): se omite PLAN, va directo a CANC")
 
-    # Avanzar a CANC
-    if "CANC" not in estado_actual:
+    # Avanzar a CANC (si no está ya cancelado)
+    if "CANC" not in estado_norm:
         _fijar_status(session, "CANC")
 
     # Guardar via menú Aviso PM > Grabar (mismo mecanismo que procesar_iw22)
@@ -335,6 +373,11 @@ def cancelar_aviso_sap(session, numero_aviso: str) -> None:
         logger.warning(f"Popup tras Grabar de {numero_aviso}: '{txt}'")
         if intento == 0:
             _dump_arbol_wnd(session, "wnd[1]", "_cancel_save_popup.txt")
+        # Si SAP reabre el diálogo 'Fijar status de usuario' al grabar, volver a marcar
+        # CANC antes de confirmar; si no, queda el status previo (p.ej. VERI) y la
+        # cancelación no se aplica (caso S00741961/26, 29/06/2026).
+        if "status" in txt.lower():
+            _seleccionar_status_en_popup(session, "CANC")
         # Preferir el botón afirmativo (Sí/Continuar); si no, Enter.
         manejado = False
         for btn in ("usr/btnSPOP-OPTION1", "tbar[0]/btn[0]"):
