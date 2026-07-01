@@ -133,7 +133,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 132,361,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,REPOSICIÓN DE ESPECIES,11018,11.018 - Plaza Intendente Casares - Plantación de Tradescantias.pdf,"1.703.929,50",1/7/2026,5/7/2026,REALIZADO
 133,362,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,REPOSICIÓN DE ESPECIES,11019,11.019 - Plaza Intendente Casares - Plantación de Tradescantias.pdf,"1.135.953,00",1/7/2026,5/7/2026,REALIZADO
 134,363,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,,11059,11.059 - Plaza Intendente Casares  - Provisión y colocación de tapa de banco romano.pdf,,,,PRESUPUESTO ENTREGADO
-135,364,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,SOLADO RIGIDO,11020,11.020 - Plaza Intendente Casares - Reparación de solado.pdf,"1.580.682,39",1/7/2026,5/7/2026,PENDIENTE DE EJECUCIÓN
+135,364,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,SOLADO RIGIDO,11020,11.020 - Plaza Intendente Casares - Reparación de solado.pdf,"1.580.682,39",1/7/2026,5/7/2026,REALIZADO
 136,367,ZONA N°4,"Z4 – Plazoleta, Riego y Núñez, Rafael de, Gral.",EV-14-063,,,,,,3/1/1900,SOLICITADO
 137,368,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11039,11.039 - Plaza Inmigrantes de Armenia - Reemplazo de hamaca bebe.pdf,"3.665.079,60",,,PENDIENTE DE EJECUCIÓN
 138,369,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,11011,11.011 - Plaza Unidad Latinoamericana - Reparación de reja baja.pdf,"225.212,40",16/7/2026,20/7/2026,PENDIENTE DE EJECUCIÓN
@@ -167,7 +167,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 166,399,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11052,11.052 - Parque Gral Las Heras  - Reparacion de posta aerobica.pdf,,,,PENDIENTE DE EJECUCIÓN
 167,400,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 168,401,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11036,11.036 - Parque Gral. Las Heras - Plantación de Euryops.pdf,"255.436,44",8/7/2026,12/7/2026,PENDIENTE DE EJECUCIÓN
-169,402,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11044,11.044 - Parque Gral. Las Heras - Rellenado de pozos.pdf,,,,PENDIENTE DE EJECUCIÓN
+169,402,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11044,11.044 - Parque Gral. Las Heras - Rellenado de pozos.pdf,,,,REALIZADO
 170,403,ZONA N°2,"Z2 – Plazoleta, Patio Marruecos",EV-14-134,,11038,11.038 - Plazoleta Patio Marruecos - Plantación de Salvias.pdf,"375.537,33",8/7/2026,12/7/2026,PENDIENTE DE EJECUCIÓN
 171,404,ZONA N°5,"Z5 – Plazoleta, Petión, Alejandro",EV-14-019,,,,,,,SOLICITADO
 172,406,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,,11037,11.037 - Parque Facundo Quiroga - Provisión y colocación de tocones.pdf,,6/7/2026,10/7/2026,PRESUPUESTO ENTREGADO
@@ -285,7 +285,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 284,401,Zona 6,Parque Benito J. Carrasco,EV-14-005,,10767,10.767 - Parque Benito Carrasco - Reparación de juego de resorte.pdf,"21.464.100,00",22/6/2026,26/6/2026,PENDIENTE DE EJECUCIÓN
 285,417,Zona 9,Plaza República de Bolivia,EV-14-082,,4827,4827 - BOLIVIA - REPARACIÓN SPINNER.pdf,"101.254,65$",24/5/2026,28/5/2026,PENDIENTE DE EJECUCIÓN
 286,471,Zona 2,Plaza Intendente Casares,EV-14-006,,10854,10.854 - Plaza Intendente Casares - Reparación de reja.pdf,"843.089,25",12/6/2026,16/6/2026,PENDIENTE DE EJECUCIÓN
-287,481,Zona 8,Parque del Rosedal,EV-14-103,,10861,10.861 - Parque del Rosedal - Reparación de columna con reja.pdf,"495.981,80",29/6/2026,3/7/2026,PENDIENTE DE EJECUCIÓN
+287,481,Zona 8,Parque del Rosedal,EV-14-103,,10861,10.861 - Parque del Rosedal - Reparación de columna con reja.pdf,"495.981,80",29/6/2026,3/7/2026,REALIZADO
 288,492,Zona 1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,OBRA,4806,4806 - SASTRERIA MILITAR - CANTEROS.pdf,"16.778.290,62$",,,PRESUPUESTO ENTREGADO OBRA
 289,,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
 290,,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,,,,,,SOLICITADO
@@ -293,46 +293,46 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 292,,ZONA N°3,"Z3 – Plaza, Playa Ferroviaria",EV-14-113,,,,,,,SOLICITADO
 293,,ZONA N°3,"Z3 – Plaza, Playa Ferroviaria",EV-14-113,,,,,,,SOLICITADO
 294,,ZONA N°3,"Z3 – Plaza, Playa Ferroviaria",EV-14-113,,,,,,,SOLICITADO
-295,496,Zona 4,Boulevard Dr. Emir E. Mercader,EV-14-018,,10739,10.739 - Boulevard Mercader - Reparación de murete.pdf,"666.289,00",29/6/2026,3/7/2026,PENDIENTE DE EJECUCIÓN
-296,537,Zona 2,Plaza Intendente Casares,EV-14-006,,10781,10.781 - Plaza Intendente Casares - Reparación de reja floja.pdf,"443.863,62",12/6/2026,16/6/2026,REALIZADO
-297,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",,,PRESUPUESTO ENTREGADO OBRA
-298,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",,,PRESUPUESTO ENTREGADO OBRA
-299,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",,,PRESUPUESTO ENTREGADO OBRA
-300,542,Zona 4,Plaza Martin de Alzaga,EV-14-044,,10902,10.902 - Plaza Martin de Alzaga - Provisión y colocación juego de resorte de vaca.pdf,"3.750.182,08",16/6/2026,20/6/2026,REALIZADO
-301,571,Zona 9,Plaza Armenia,EV-14-077,,10779,10.779 - Plaza Armenia - Perforación de suelo.pdf,"15.517.618,91",,,PENDIENTE DE EJECUCIÓN
-302,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",,,PRESUPUESTO ENTREGADO OBRA
-303,585,Zona 6,Parque Benito J. Carrasco,EV-14-005,,11042,11.042 - Parque Benito Carrasco - Reemplazo de tablas en mangrullo.pdf,,,,PENDIENTE DE EJECUCIÓN
-304,588,Zona 8,Ciclovia libertador entre dorrego y sarmiento,EV-14-131,REPOSICIÓN DE ESPECIES,10998,10.998 - Ciclovia Libertador entre Dorrego y Sarmiento - Plantación de Hiedras.pdf,"1.345.953,00",23/6/2026,27/6/2026,PENDIENTE DE EJECUCIÓN
-305,590,Zona 6,Plazoleta Jean Mermoz,EV-14-011,REPOSICIÓN DE ESPECIES,10949,10.949 - Plazoleta Jean Mermoz - Plantación de Paspalum.pdf,"1.357.745,76",22/6/2026,26/6/2026,PENDIENTE DE EJECUCIÓN
-306,594,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,BEBEDEROS,falta de presion corresponde a AYSA,,,,,SOLICITADO
-307,595,Zona 6,Veredon Costanera lado rio,EV-14-025,,4838,4838 - Veredon lado rio - volquete y retiro.pdf,"540.212,82",,,PENDIENTE DE EJECUCIÓN
-308,598,Zona 3,Patio Jacarandá,EV-14-050,REPOSICIÓN DE ESPECIES,11004,11.004 - Patio Jacaranda - Plantación de Calatheas.pdf,"5.072.836,86",,,PENDIENTE DE EJECUCIÓN
-309,602,Zona 3,Plazoleta Santos Dumont,EV-14-066,REPOSICIÓN DE ESPECIES,10794,10.794 - Plazoleta Santos Dumont - Plantación de Phormium.pdf,"322.600,95",25/5/2026,29/5/2026,PENDIENTE DE EJECUCIÓN
-310,607,Zona 8,Ciclovia libertador entre dorrego y sarmiento,EV-14-131,REPOSICIÓN DE ESPECIES,10800,10.800 - Ciclovia Libertador Dorrego y Sarmiento - Plantación de Agapanthus.pdf,"255.436,44",20/6/2026,24/6/2026,PENDIENTE DE EJECUCIÓN
-311,612,Zona 4,Boulevard Ciudad de Pigüé,EV-14-043,REPOSICIÓN DE ESPECIES,10976,10.976 - Boulevard Ciudad Pigue - Plantación de Phormium.pdf,"260.018,22",16/6/2026,20/6/2026,PENDIENTE DE EJECUCIÓN
-312,660,Zona 4,Plazoleta Falucho,EV-14-009,,REPETIDO,10788,,,,CANCELADO
-313,613,Zona 8,Parque del Rosedal,EV-14-103,,10860,10.860 - Parque del Rosedal - Reparación de porton.pdf,"1.172.563,62",29/6/2026,3/7/2026,PENDIENTE DE EJECUCIÓN
-314,614,Zona 2,Plaza Intendente Casares,EV-14-006,,10977,10.977 - Plaza Intendente Casares - Reparación de columna reja.pdf,"443.863,62",,,PENDIENTE DE EJECUCIÓN
-315,615,Zona 2,Plaza Intendente Casares,EV-14-006,,10978,10.978 - Plaza Intendente Casares - Reparación de columna reja.pdf,"443.863,62",,,PENDIENTE DE EJECUCIÓN
-316,569,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,,,,,,,CANCELADO
-317,620,Zona 8,Plaza Holanda,EV-14-102,,10881,10.881 - Plaza Holanda - Reparación de caja metalica.pdf,"546.512,40",18/6/2026,22/6/2026,REALIZADO
-318,628,Zona 8,Ciclovia libertador entre dorrego y sarmiento,EV-14-131,REPOSICIÓN DE ESPECIES,10999,10.999 - Ciclovia Libertador entre Dorrego y Sarmiento - Plantación de Agapanthus.pdf,"766.309,32",17/6/2026,21/6/2026,PENDIENTE DE EJECUCIÓN
-319,633,Zona 3,Parque Ferroviario,EV-14-113,,11008,11.008 - Parque Ferroviario - Reparación de suelo hundido.pdf,"820.463,87",,,PENDIENTE DE EJECUCIÓN
-320,578,Zona 8,Parque R. Gonzalez Fernandez,EV-14-097,,,,,,,CANCELADO
-321,663,Zona 5,Ciclovia Libertador entre casares y salguero,EV-14-131,REPOSICIÓN DE ESPECIES,11051,11.051 - Ciclovia Libertador  - Plantación de Agapanthus.pdf,"7.663.093,20",,,PRESUPUESTO ENTREGADO
-322,666,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,BANCOS,10952,10.952 - Parque Gral. Las Heras - Reparación de banco.pdf,"245.792,40",21/6/2026,25/6/2026,REALIZADO
-323,668,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,,10974,10.974 - Parque Gral. las Heras - Rellenado de pozo.pdf,"450.424,80",19/6/2026,23/6/2026,REALIZADO
-324,669,Zona 6,Parque Benito J. Carrasco,EV-14-005,,10885,10.885 - Parque Benito J. Carrasco - Reparación de bolardo.pdf,"225.212,40",11/6/2026,15/6/2026,PENDIENTE DE EJECUCIÓN
-325,670,Zona 3,Plazoleta Williams C. Morris,EV-14-059,,11026,11.026 - Plazoleta Williams Morris - Plantación de Dietes.pdf,"510.872,88",17/6/2026,21/6/2026,PENDIENTE DE EJECUCIÓN
-326,586,Zona 6,Parque Benito J. Carrasco,EV-14-005,,,,,,,CANCELADO
-327,587,Zona 8,Ciclovia libertador entre dorrego y sarmiento,EV-14-131,,10780,10.780 - Ciclovia Dorrego y Sarmiento - Transplantado de Herbaceas.pdf,"894.027,54",30/6/2026,4/7/2026,CANCELADO
-328,672,Zona 8,Plaza De la Shoa,EV-14-104,EQUIPAMIENTO ,10895,10.895 - Parque De La Shoa - Provisión y colocación de cesto de planchuela perforada.pdf,"1.059.120,66",,,PENDIENTE DE EJECUCIÓN
-329,673,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,,10892,10.892 - Parque Gral. Las Heras - Reparación de murete.pdf,"2.997.750,00",22/6/2026,26/6/2026,PENDIENTE DE EJECUCIÓN
-330,674,Zona 3,Plazoleta Julio Cortazar,EV-14-008,,4825,4825 - CORTAZAR - INSTALACIÓN ELÉCTRICA.pdf,"1.145.109,00$",1/7/2026,5/7/2026,PENDIENTE DE EJECUCIÓN
-331,1914,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,EQUIPAMIENTO ,10773,10.773 - Plaza Inmigrantes de Armenia - Reparación de juego de resorte.pdf,"9.660.840,00",,,REALIZADO
-332,,,,,,,,,,,
-333,,,,,,,,,,,
-334,,,,,,,,,,,
+295,,ZONA N°2,"Z2 – Calle Verde, San Vladimiro",EV-14-031,,,,,,,SOLICITADO
+296,,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,,,,,,,SOLICITADO
+297,,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,,,,,,,SOLICITADO
+298,496,Zona 4,Boulevard Dr. Emir E. Mercader,EV-14-018,,10739,10.739 - Boulevard Mercader - Reparación de murete.pdf,"666.289,00",29/6/2026,3/7/2026,PENDIENTE DE EJECUCIÓN
+299,537,Zona 2,Plaza Intendente Casares,EV-14-006,,10781,10.781 - Plaza Intendente Casares - Reparación de reja floja.pdf,"443.863,62",12/6/2026,16/6/2026,REALIZADO
+300,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",,,PRESUPUESTO ENTREGADO OBRA
+301,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",,,PRESUPUESTO ENTREGADO OBRA
+302,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",,,PRESUPUESTO ENTREGADO OBRA
+303,542,Zona 4,Plaza Martin de Alzaga,EV-14-044,,10902,10.902 - Plaza Martin de Alzaga - Provisión y colocación juego de resorte de vaca.pdf,"3.750.182,08",16/6/2026,20/6/2026,REALIZADO
+304,571,Zona 9,Plaza Armenia,EV-14-077,,10779,10.779 - Plaza Armenia - Perforación de suelo.pdf,"15.517.618,91",,,PENDIENTE DE EJECUCIÓN
+305,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",,,PRESUPUESTO ENTREGADO OBRA
+306,585,Zona 6,Parque Benito J. Carrasco,EV-14-005,,11042,11.042 - Parque Benito Carrasco - Reemplazo de tablas en mangrullo.pdf,,,,PENDIENTE DE EJECUCIÓN
+307,588,Zona 8,Ciclovia libertador entre dorrego y sarmiento,EV-14-131,REPOSICIÓN DE ESPECIES,10998,10.998 - Ciclovia Libertador entre Dorrego y Sarmiento - Plantación de Hiedras.pdf,"1.345.953,00",23/6/2026,27/6/2026,PENDIENTE DE EJECUCIÓN
+308,590,Zona 6,Plazoleta Jean Mermoz,EV-14-011,REPOSICIÓN DE ESPECIES,10949,10.949 - Plazoleta Jean Mermoz - Plantación de Paspalum.pdf,"1.357.745,76",22/6/2026,26/6/2026,PENDIENTE DE EJECUCIÓN
+309,594,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,BEBEDEROS,falta de presion corresponde a AYSA,,,,,SOLICITADO
+310,595,Zona 6,Veredon Costanera lado rio,EV-14-025,,4838,4838 - Veredon lado rio - volquete y retiro.pdf,"540.212,82",,,PENDIENTE DE EJECUCIÓN
+311,598,Zona 3,Patio Jacarandá,EV-14-050,REPOSICIÓN DE ESPECIES,11004,11.004 - Patio Jacaranda - Plantación de Calatheas.pdf,"5.072.836,86",,,PENDIENTE DE EJECUCIÓN
+312,602,Zona 3,Plazoleta Santos Dumont,EV-14-066,REPOSICIÓN DE ESPECIES,10794,10.794 - Plazoleta Santos Dumont - Plantación de Phormium.pdf,"322.600,95",25/5/2026,29/5/2026,PENDIENTE DE EJECUCIÓN
+313,607,Zona 8,Ciclovia libertador entre dorrego y sarmiento,EV-14-131,REPOSICIÓN DE ESPECIES,10800,10.800 - Ciclovia Libertador Dorrego y Sarmiento - Plantación de Agapanthus.pdf,"255.436,44",20/6/2026,24/6/2026,PENDIENTE DE EJECUCIÓN
+314,612,Zona 4,Boulevard Ciudad de Pigüé,EV-14-043,REPOSICIÓN DE ESPECIES,10976,10.976 - Boulevard Ciudad Pigue - Plantación de Phormium.pdf,"260.018,22",16/6/2026,20/6/2026,PENDIENTE DE EJECUCIÓN
+315,660,Zona 4,Plazoleta Falucho,EV-14-009,,REPETIDO,10788,,,,CANCELADO
+316,613,Zona 8,Parque del Rosedal,EV-14-103,,10860,10.860 - Parque del Rosedal - Reparación de porton.pdf,"1.172.563,62",29/6/2026,3/7/2026,PENDIENTE DE EJECUCIÓN
+317,614,Zona 2,Plaza Intendente Casares,EV-14-006,,10977,10.977 - Plaza Intendente Casares - Reparación de columna reja.pdf,"443.863,62",,,PENDIENTE DE EJECUCIÓN
+318,615,Zona 2,Plaza Intendente Casares,EV-14-006,,10978,10.978 - Plaza Intendente Casares - Reparación de columna reja.pdf,"443.863,62",,,PENDIENTE DE EJECUCIÓN
+319,569,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,,,,,,,CANCELADO
+320,620,Zona 8,Plaza Holanda,EV-14-102,,10881,10.881 - Plaza Holanda - Reparación de caja metalica.pdf,"546.512,40",18/6/2026,22/6/2026,REALIZADO
+321,628,Zona 8,Ciclovia libertador entre dorrego y sarmiento,EV-14-131,REPOSICIÓN DE ESPECIES,10999,10.999 - Ciclovia Libertador entre Dorrego y Sarmiento - Plantación de Agapanthus.pdf,"766.309,32",17/6/2026,21/6/2026,PENDIENTE DE EJECUCIÓN
+322,633,Zona 3,Parque Ferroviario,EV-14-113,,11008,11.008 - Parque Ferroviario - Reparación de suelo hundido.pdf,"820.463,87",,,PENDIENTE DE EJECUCIÓN
+323,578,Zona 8,Parque R. Gonzalez Fernandez,EV-14-097,,,,,,,CANCELADO
+324,663,Zona 5,Ciclovia Libertador entre casares y salguero,EV-14-131,REPOSICIÓN DE ESPECIES,11051,11.051 - Ciclovia Libertador  - Plantación de Agapanthus.pdf,"7.663.093,20",,,PRESUPUESTO ENTREGADO
+325,666,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,BANCOS,10952,10.952 - Parque Gral. Las Heras - Reparación de banco.pdf,"245.792,40",21/6/2026,25/6/2026,REALIZADO
+326,668,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,,10974,10.974 - Parque Gral. las Heras - Rellenado de pozo.pdf,"450.424,80",19/6/2026,23/6/2026,REALIZADO
+327,669,Zona 6,Parque Benito J. Carrasco,EV-14-005,,10885,10.885 - Parque Benito J. Carrasco - Reparación de bolardo.pdf,"225.212,40",11/6/2026,15/6/2026,PENDIENTE DE EJECUCIÓN
+328,670,Zona 3,Plazoleta Williams C. Morris,EV-14-059,,11026,11.026 - Plazoleta Williams Morris - Plantación de Dietes.pdf,"510.872,88",17/6/2026,21/6/2026,PENDIENTE DE EJECUCIÓN
+329,586,Zona 6,Parque Benito J. Carrasco,EV-14-005,,,,,,,CANCELADO
+330,587,Zona 8,Ciclovia libertador entre dorrego y sarmiento,EV-14-131,,10780,10.780 - Ciclovia Dorrego y Sarmiento - Transplantado de Herbaceas.pdf,"894.027,54",30/6/2026,4/7/2026,CANCELADO
+331,672,Zona 8,Plaza De la Shoa,EV-14-104,EQUIPAMIENTO ,10895,10.895 - Parque De La Shoa - Provisión y colocación de cesto de planchuela perforada.pdf,"1.059.120,66",,,PENDIENTE DE EJECUCIÓN
+332,673,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,,10892,10.892 - Parque Gral. Las Heras - Reparación de murete.pdf,"2.997.750,00",22/6/2026,26/6/2026,PENDIENTE DE EJECUCIÓN
+333,674,Zona 3,Plazoleta Julio Cortazar,EV-14-008,,4825,4825 - CORTAZAR - INSTALACIÓN ELÉCTRICA.pdf,"1.145.109,00$",1/7/2026,5/7/2026,PENDIENTE DE EJECUCIÓN
+334,1914,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,EQUIPAMIENTO ,10773,10.773 - Plaza Inmigrantes de Armenia - Reparación de juego de resorte.pdf,"9.660.840,00",,,REALIZADO
 335,,,,,,,,,,,
 336,,,,,,,,,,,
 337,,,,,,,,,,,
@@ -1265,3 +1265,6 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 1264,,,,,,,,,,,
 1265,,,,,,,,,,,
 1266,,,,,,,,,,,
+1267,,,,,,,,,,,
+1268,,,,,,,,,,,
+1269,,,,,,,,,,,
