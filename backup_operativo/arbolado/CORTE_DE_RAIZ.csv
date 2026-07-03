@@ -235,7 +235,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 232,11 DE SEPTIEMBRE DE 1888 1236 LD1,S00512571/26,408322546,408322547,OPER,*,tipa,24,80,Superficial,"6,6",15,junio
 233,HUMBOLDT 1882,S00517481/26,408316560 ,408316561,OPER,PRIORITARIO *,platano,22,80,Superficial,"6,8",10,junio
 234,UGARTECHE 3221 LA9,S00466010/26,408322548,408322549,REOK,*,tipa,15,80,Superficial,"6,4",6,junio
-235,"VEGA, NICETO, CNEL. AV. 5508 LD1",S00515064/26,408332327,408332328,OPER,,Alamo,14,70,Superficial con poda,"6,8",17,junio
+235,"VEGA, NICETO, CNEL. AV. 5508 LD1",S00515064/26 S00791060/24,408332327,408332328,OPER,,Alamo,14,70,Superficial con poda,"6,8",17,junio
 236,"ROLDAN, BELISARIO AV. 4651 LD5",S00522427/26,408316917,408316918,REOK,PRIORTARIO,gomero,16,200,Superficial y profunda con poda,cv,,junio
 237,GODOY CRUZ 1874,S00936214/25,408332329,408332330,CANC,"los de RU, hicieron mal el reclamo pero encontramos el arbol",fresno,16,50,Superficial,"4,6",22,
 238,BULNES 2737 LD1, S00992735/25,408322544,408322545,REOK,*,fresno,11,50,Superficial,"5,6",32,junio
@@ -316,45 +316,45 @@ baldosas flojas no es por raices",,,,,,,
 312,EL SALVADOR 6026 ld1,S00677244/26,408334920,408334921,OPER,,platano,19,80,Superficial,"7,6",5,junio
 313,SINCLAIR 3139,S00673460/26,,,CANC,denegado vereda en buen estado,,,,,,,junio
 314,EL SALVADOR 4177,S00656589/26,408334922,408334923,OPER,,ibira pita,6,30,Superficial,"4,8",6,junio
-315,BULNES 1460,S00693273/26,,,INIC,cambiar prestacion,platano,24,100,Superficial,"7,2",22,
-316,PARAGUAY 5438,S00572361/25,,,INIC,,fresno,16,50,Superficial,5,2,
-317,VILLANUEVA 1016 LD1,S00686235/26,,,INIC,,Tipuana tipu,26,100,Superficial,"6,4",42,
-318,"SALGUERO, JERONIMO 2745",S00696736/26,,,INIC,,Fraxinus pennsylvanica,10,40,Superficial,"3,8",2,
-319,Billinghurst 2507,s00688289/26,,,INIC,,ficus,10,50,Superficial,"5,6",6,
-320,BULNES 1815,S00712521/26 S00712020/26,,,INIC,cambiar prestacion,platano,21,80,Superficial y profunda con poda,"6,4",10,
-321,FRAY JUSTO SANTAMARIA DE ORO 1829,S00714795/26,,,INIC,,platano,21,90,Superficial,8,10,
-322,THAMES 1976,S00714783/26,,,INIC,,platano,14,85,Superficial,"7,4",7,
-323,ARRIBEÑOS 1360,S00868034/25,,,INIC,la chapa no existe no se observaron problemas con los arboles,,,,,,,
-324,GURRUCHAGA 1382,S00673691/26,,,INIC,,liquidambar,10,50,Superficial,"6,2",10,
-325,BULNES 1905 ex,S00721047/26,,,INIC,sacar cemento de dentro de plantera,Palo borracho,19,100,Superficial,"7,2",10,
+315,BULNES 1460,S00693273/26,408345695,408345696,OPER,cambiar prestacion,platano,24,100,Superficial,"7,2",22,julio
+316,PARAGUAY 5438,S00572361/25,408345697,408345698,OPER,,fresno,16,50,Superficial,5,2,julio
+317,VILLANUEVA 1016 LD1,S00686235/26,408345699,408345820,OPER,,Tipuana tipu,26,100,Superficial,"6,4",42,julio
+318,"SALGUERO, JERONIMO 2745",S00696736/26,408345821,408345822,OPER,,Fraxinus pennsylvanica,10,40,Superficial,"3,8",2,julio
+319,Billinghurst 2507,s00688289/26,408345823,408345824,OPER,,ficus,10,50,Superficial,"5,6",6,julio
+320,BULNES 1815,S00712521/26 S00712020/26,,,INIC,cambiar prestacion,platano,21,80,Superficial y profunda con poda,"6,4",10,julio
+321,FRAY JUSTO SANTAMARIA DE ORO 1829,S00714795/26,408345825,408345826,OPER,,platano,21,90,Superficial,8,10,julio
+322,THAMES 1976,S00714783/26,408345827,408345828,OPER,,platano,14,85,Superficial,"7,4",7,julio
+323,ARRIBEÑOS 1360,S00868034/25,,,INIC,la chapa no existe no se observaron problemas con los arboles,,,,,,,Cancelado
+324,GURRUCHAGA 1382,S00673691/26,408345829,408345830,OPER,,liquidambar,10,50,Superficial,"6,2",10,julio
+325,BULNES 1905 ex,S00721047/26,408345831,408345832,OPER,sacar cemento de dentro de plantera,Palo borracho,19,100,Superficial,"7,2",10,julio
 326,BULNES 1905 LA1,S00721047/26,,,,,fresno,12,30,Superficial,"4,4",,
-327,OLLEROS 2087,S00721600/26,,,INIC,,ligustro,12,20,Superficial,"4,4",5,
-328,PARAGUAY 5446,S00722350/26,,,INIC,,fresno,9,30,Superficial,4,25,
-329,BERUTI 3882,S00726562/26,,,INIC,,platano,24,50,Superficial,"8,4",10,
+327,OLLEROS 2087,S00721600/26,408345833,408345834,OPER,,ligustro,12,20,Superficial,"4,4",5,julio
+328,PARAGUAY 5446,S00722350/26,408345835,408345836,OPER,,fresno,9,30,Superficial,4,25,julio
+329,BERUTI 3882,S00726562/26,408345837,408345838,OPER,,platano,24,50,Superficial,"8,4",10,julio
 330,"DIAZ, CNEL. AV. 2834 LD1","S00725859/26
 S00725882/26
-",,,INIC,cambiar prestacion,tilo,14,30,Superficial,"4,8",64,
+",,,INIC,cambiar prestacion,tilo,14,30,Superficial,"4,8",64,julio
 331,"DIAZ, CNEL. AV. 2834 LD2","S00725859/26
 S00725882/26
 ",,,INIC,,jacaranda,16,35,Superficial,"4,6",,
 332,"DIAZ, CNEL. AV. 2834 LD3","S00725859/26
 S00725882/26
 ",,,INIC,,jacaranda,17,30,Superficial,"4,6",,
-333,SOLER 4612,S00736384/26,,,INIC,,tilo,7,20,Superficial,"4,4",3,
+333,SOLER 4612,S00736384/26,408345839,408345880,OPER,,tilo,7,20,Superficial,"4,4",3,julio
 334,JUNCAL 3106,S00527518/26,,,CANC,denegado cordon roto pero nada que ver con raices,,,,,,,
 335,GODOY CRUZ 2653,S01233001/25,,,CANC,"denegado 	
 Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra cordon. La suciedad se acumula porq hay un auto pegado al cordon y no deja pasar el agua",,,,,,,
 336, JUNCAL 4551,S00414050/26,,,CANC,Denegado el CR . La empresa se va a encargar de realizar los arreglos correspondientes,,,,,,,
-337,"VEGA, NICETO, CNEL. AV. 5510",S00791060/24,,,INIC,asociar a S00515064/26,,,,,,,
-338,FRAY JUSTO SANTAMARIA DE ORO 2175 exacta,S00735648/26,,,INIC,hacer tambien 2 m2 de vereda lindera LD,platano,28,100,Superficial,7,24,
-339,FRAY JUSTO SANTAMARIA DE ORO 2175 LA1,S00735648/26,,,,,platano,27,90,Superficial,"5,6",,
-340,"SCALABRINI ORTIZ, RAUL 3267",S00748856/26,,,INIC,cambiar prestacion,fresno,12,30,Agrandar Plantera,"4,4",1,
-341,AREVALO 2112,S00750511/26 S00750526/26,,,INIC,,fresno,15,40,Superficial,"4,2",5,
-342,Guise 1870,S00752948/26 S00761033/26,,,INIC,,ginkgo,14,50,Superficial,"6,4",10,
-343,"ARENAL, CONCEPCION 2774",S00662554/26,,,INIC,,,,,,,,
-344,11 DE SEPTIEMBRE DE 1888 1119 LD2,S00753717/26,,,INIC,,tipa,21,55,Superficial,"6,4",8,
-345,EL SALVADOR 4389,S00750825/26,,,INIC,,,,,,,,
-346,"SCALABRINI ORTIZ, RAUL 2751",S00749851/26,,,INIC,,fresno,9,20,Superficial,4,5,
+337,FRAY JUSTO SANTAMARIA DE ORO 2175 exacta,S00735648/26,408345881,408345882,OPER,hacer tambien 2 m2 de vereda lindera LD,platano,28,100,Superficial,7,24,julio
+338,FRAY JUSTO SANTAMARIA DE ORO 2175 LA1,S00735648/26,,,,,platano,27,90,Superficial,"5,6",,
+339,"SCALABRINI ORTIZ, RAUL 3267",S00748856/26,408345883,408345884,OPER,cambiar prestacion,fresno,12,30,Agrandar Plantera,"4,4",1,julio
+340,AREVALO 2112,S00750511/26 S00750526/26,,,INIC,,fresno,15,40,Superficial,"4,2",5,julio
+341,Guise 1870,S00752948/26 S00761033/26,,,INIC,,ginkgo,14,50,Superficial,"6,4",10,julio
+342,"ARENAL, CONCEPCION 2774",S00662554/26,,,INIC,,,,,,,,
+343,11 DE SEPTIEMBRE DE 1888 1119 LD2,S00753717/26,408345886,408345887,OPER,,tipa,21,55,Superficial,"6,4",8,julio
+344,EL SALVADOR 4389,S00750825/26,,,INIC,,,,,,,,
+345,"SCALABRINI ORTIZ, RAUL 2751",S00749851/26,408345889,408345890,OPER,,fresno,9,20,Superficial,4,5,julio
+346,BAEZ 540,,,,INIC,,fresno,8,45,Agrandar Plantera,4,1,
 347,,,,,INIC,,,,,,,,
 348,,,,,INIC,,,,,,,,
 349,,,,,INIC,,,,,,,,
@@ -856,4 +856,3 @@ Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra 
 845,,,,,INIC,,,,,,,,
 846,,,,,INIC,,,,,,,,
 847,,,,,INIC,,,,,,,,
-848,,,,,INIC,,,,,,,,
