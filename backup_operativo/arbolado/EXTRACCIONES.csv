@@ -31,7 +31,7 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 29,ARMENIA 1828,S00547454/26,408318329,408318330,OPER,,Acer saccharinum (Arce plateado - Arce blanco),45,9,Alto,JUNIO,AR-EA11
 30,HONDURAS 5365 LA4,S00546852/26,,408318325,OPER,,Bauhinia forficata (Pata de vaca - Pezuña de vaca),30,4,Medio,JUNIO,AR-EA10
 31,cordoba 3743,SOS,408319868,408319869,OPER,SOS,fresno,15,35,Extremo,JUNIO,AR-EA09
-32,Nicaragua	6065	Exacta,S00568425/26,,408319593,OPER,SHARON,Platanus x acerifolia (Platano),50,25,Alto,JUNIO,AR-EA11
+32,Nicaragua        6065        Exacta,S00568425/26,,408319593,OPER,SHARON,Platanus x acerifolia (Platano),50,25,Alto,JUNIO,AR-EA11
 33,CHARCAS 4430,S00578241/26,,408321222,OPER,,Fraxinus sp. (Fresno),15,6,Alto,,AR-EA09
 34,DARWIN 1302,S00582680/26,408321223,408321225,OPER,,NN,15,1,Medio,JUNIO,AR-EA09
 35,"FIGUEROA ALCORTA, PRES. AV. 4630",S00582720/26,,,CANC,repetido,,,,,,AR-EA07
@@ -106,17 +106,17 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 104,"ALVAREZ, JULIAN 2360",S00729615/26,,,INIC,"se hizo informe hace 1 año, la obra lo mato",,,,,,AR-EA07
 105,GORRITI 4026,S00732160/26,,,INIC,"denegado, es un arbol de 40 cm de dap no es posible trasplantar un arbol por una obra",,,,,,AR-EA07
 106,Santa Fe Av.	4002 Frente Ld1	FRENTE1,,,,INIC,pedido comuna,Peltophorum dubium (Ibira pita),60,13,Muy alto,,AR-EA11
-107,URIARTE 1286,S00743309/26,,,INIC,,nn,40,8,Bajo,,AR-EA10
+107,URIARTE 1286,S00743309/26,408347486,408347487,OPER,,nn,40,8,Bajo,JULIO,AR-EA10
 108,"ALVAREZ, JULIAN 2481",S00745730/26,,,INIC,"denegado, arbol en observacion",,,,,,AR-EA07
-109,"RUGGIERI, SILVIO L. 3045 LA1",S00753889/26,,,INIC,,fresno,20,5,Extremo,,AR-EA09
-110,SOLER 6063,S00756245/26,,,INIC,,fresno,3,20,Medio,,AR-EA07
-111,ARMENIA 1619 LD1,S00760305/26,,,INIC,,Litsea glaucescens (Laurel de la sierra - Falso laurel),10,3,Muy alto,,AR-EA08
+109,"RUGGIERI, SILVIO L. 3045 LA1",S00753889/26,408347488,408347489,OPER,,fresno,20,5,Extremo,JULIO,AR-EA09
+110,SOLER 6063,S00756245/26,408347490,408347491,OPER,,fresno,3,20,Medio,JULIO,AR-EA07
+111,ARMENIA 1619 LD1,S00760305/26,408347492,408347493,OPER,,Litsea glaucescens (Laurel de la sierra - Falso laurel),10,3,Muy alto,JULIO,AR-EA08
 112,BAEZ 742,S00758945/26,,,INIC,"denegado, ambos arboles estan en buenas condiciones fitosanitarias",,,,,,AR-EA07
 113,SOLER 5063,S00760293/26,,,INIC,"el reclamo lo hizo agustina sosa, no corresponde a ninguna extraccion de oficio",,,,,,AR-EA07
-114,URIARTE 2237,S00759517/26,,,INIC,EXTRACCION DENTRO DEL COLEGIO  Coordinar antes que vayan a realizar la extraccion. El jardin se encuentra abierto de 8 a 16 hs ,Cupressus sempervirens (Cipres),65,16,Muy alto,,AR-EA12
-115,ARMENIA 2093 LA1,S00765598/26,,,INIC,,Buganvilias sp. (Santa Rita),30,4,Muy alto,,AR-EA10
-116,"CHENAUT, INDALESIO, GRAL. AV. 1905",S00765603/26,,,INIC,,NN,45,2,Bajo,,AR-EA11
-117,FITZ ROY 1544,S00765606/26,,,INIC,,NN,20,8,Medio,,AR-EA09
+114,URIARTE 2237,S00759517/26,408347494,408347495,OPER,EXTRACCION DENTRO DEL COLEGIO  Coordinar antes que vayan a realizar la extraccion. El jardin se encuentra abierto de 8 a 16 hs ,Cupressus sempervirens (Cipres),65,16,Muy alto,JULIO,AR-EA12
+115,ARMENIA 2093 LA1,S00765598/26,408347496,408347497,OPER,,Buganvilias sp. (Santa Rita),30,4,Muy alto,JULIO,AR-EA10
+116,"CHENAUT, INDALESIO, GRAL. AV. 1905",S00765603/26,408347498,408347499,OPER,,NN,45,2,Bajo,JULIO,AR-EA11
+117,FITZ ROY 1544,S00765606/26,408347500,408347501,OPER,,NN,20,8,Medio,JULIO,AR-EA09
 118,"FRAY JUSTO SANTAMARIA DE ORO Y ZOLA, EMI",S00765880/26,,,INIC,Denegado. Se observa ahuecamientos pero el arbol compartimentalizo de forma correcta la herida y la pared remanente es de un porcentaje alto,,,,,,AR-EA07
 119,,,,,INIC,,,,,,,AR-EA07
 120,,,,,INIC,,,,,,,AR-EA07
