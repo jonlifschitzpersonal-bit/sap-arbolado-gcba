@@ -160,6 +160,67 @@ def _get_sheet() -> gspread.Worksheet:
     return client.open(spreadsheet_name).worksheet(SHEET_NAME_EEVV)
 
 
+def _leer_uris_col_L(sheet: gspread.Worksheet) -> dict[int, str]:
+    """Devuelve {row_index (base 1): uri} para las celdas de col L cuyo enlace
+    real (Drive) vive en la metadata de la celda y NO en el texto visible:
+    smart-chips (chipRuns) y texto con hipervínculo (textFormatRuns / hyperlink).
+    Una sola llamada a la Sheets API sobre toda la columna L.
+    """
+    import requests
+    from google.oauth2.service_account import Credentials
+    from google.auth.transport.requests import Request
+
+    creds_file = os.getenv("GOOGLE_CREDENTIALS_FILE", "credentials.json")
+    creds = Credentials.from_service_account_file(
+        creds_file,
+        scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"],
+    )
+    creds.refresh(Request())
+    ssid = sheet.spreadsheet.id
+    rng = f"'{SHEET_NAME_EEVV}'!L1:L"
+    url = f"https://sheets.googleapis.com/v4/spreadsheets/{ssid}"
+    params = {
+        "ranges": rng,
+        "includeGridData": "true",
+        "fields": (
+            "sheets/data/rowData/values("
+            "hyperlink,"
+            "chipRuns/chip/richLinkProperties/uri,"
+            "textFormatRuns/format/link/uri)"
+        ),
+    }
+    r = requests.get(
+        url, params=params, headers={"Authorization": f"Bearer {creds.token}"}
+    )
+    r.raise_for_status()
+    out: dict[int, str] = {}
+    sheets = r.json().get("sheets", [])
+    if not sheets:
+        return out
+    data = (sheets[0].get("data") or [{}])[0]
+    for i, rowdata in enumerate(data.get("rowData", [])):
+        vals = rowdata.get("values") or []
+        if not vals:
+            continue
+        cell = vals[0]
+        uri = cell.get("hyperlink")
+        if not uri:
+            for cr in cell.get("chipRuns", []) or []:
+                uri = (cr.get("chip", {})
+                         .get("richLinkProperties", {})
+                         .get("uri"))
+                if uri:
+                    break
+        if not uri:
+            for tr in cell.get("textFormatRuns", []) or []:
+                uri = tr.get("format", {}).get("link", {}).get("uri")
+                if uri:
+                    break
+        if uri:
+            out[i + 1] = uri
+    return out
+
+
 def get_sheet_instance() -> gspread.Worksheet:
     return _get_sheet()
 
@@ -212,6 +273,26 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
             orden_sap=orden_sap,
         )
         resultado.append(fila)
+
+    # Fallback smart-chip / hyperlink: si el texto visible de col L no trae una
+    # URL de Drive (caso típico cuando el PDF se pega como "chip" de Drive en vez
+    # de como URL de texto), la URL real vive en la metadata de la celda y
+    # get_all_values() no la ve. Se rescata con UNA llamada a la Sheets API.
+    faltan_link = [f for f in resultado if not f.file_id()]
+    if faltan_link:
+        try:
+            uris = _leer_uris_col_L(sheet)
+        except Exception as e:
+            logger.warning(f"No pude leer URIs de smart-chip de col L: {e}")
+            uris = {}
+        for f in faltan_link:
+            uri = uris.get(f.row_index)
+            if uri:
+                f.link_pdf = uri
+                logger.info(
+                    f"Fila {f.row_index}: link de col L tomado del smart-chip/"
+                    f"hyperlink -> {uri[:80]}"
+                )
 
     logger.info(f"EEVV: {len(resultado)} fila(s) pendiente(s) para procesar")
     if dry_run:
