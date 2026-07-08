@@ -36,7 +36,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 35,87,ZONA N°3,"Z3 – Plazoleta, Luna de Enfrente",EV-14-058,,4837,4837 - Luna de Enfrente - Gabinete para bomba.pdf,"607.438,02",22/6/2026,26/6/2026,PENDIENTE DE EJECUCIÓN
 36,88,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,REPETIDO,10897,,,,CANCELADO
 37,90,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,EQUIPAMIENTO ,10888,10.888 - Plaza Inmigrantes de Armenia - Provisión y colocación de expendedor de bolsas.pdf,"1.382.850,00",26/6/2026,30/6/2026,REALIZADO
-38,93,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,EQUIPAMIENTO ,10894,10.894 - Parque Gral. Las Heras - Provisión y colocación de cesto doble con columna.pdf,"1.351.142,14",29/6/2026,3/7/2026,PENDIENTE DE EJECUCIÓN
+38,93,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,EQUIPAMIENTO ,10894,10.894 - Parque Gral. Las Heras - Provisión y colocación de cesto doble con columna.pdf,"1.351.142,14",29/6/2026,3/7/2026,REALIZADO
 39,99,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,EQUIPAMIENTO ,10886,10.886 - Plaza Quiroga - Provisión y colocación de cesto de varillas.pdf,"904.575,00",,,CANCELADO
 40,100,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,EQUIPAMIENTO ,10887,10.887 - Plaza Quiroga - Provisión y colocación de cesto de varillas.pdf,"904.575,00",,,CANCELADO
 41,103,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,"NO corresponde, pertenece a otra empresa",,,,,SOLICITADO
@@ -96,7 +96,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 95,291,ZONA N°6,"Z6 – Derivador de Tránsito, Jean Mermoz",EV-14-011,SOLADO RIGIDO,,,,,,SOLICITADO
 96,296,ZONA N°6,"Z6 – Derivador de Tránsito, Entorno Jean Mermoz",EV-14-011,REPOSICIÓN DE ESPECIES,10985,10.985 - Deriv. Jean Mermoz - Plantación de Paspalum.pdf,"1.018.309,32",24/6/2026,28/6/2026,REALIZADO
 97,322,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,20051,20051 - Artigas - Vigilancia casa municipal (PRECIARIO).xlsx - Preciario (1).pdf,"20.631.975,00",1/6/2026,5/6/2026,REALIZADO
-98,324,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,10989,10.989 - Parque Gral. Las Heras - Provisión de red de trepar en juego.pdf,"9.139.003,61",30/6/2026,4/7/2026,PENDIENTE DE EJECUCIÓN
+98,324,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,10989,10.989 - Parque Gral. Las Heras - Provisión de red de trepar en juego.pdf,"9.139.003,61",30/6/2026,4/7/2026,REALIZADO
 99,325,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
 100,326,ZONA N°5,"Z5 – Plazoleta, César Iglesias Paz",EV-14-047,BANCOS,,,,,,SOLICITADO
 101,327,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Holanda",EV-14-102,,,,,,,SOLICITADO
@@ -156,11 +156,11 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 155,390,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,11034,11.034 - Parque Alemania - Colocación de tapa en camino.pdf,"225.212,40",,,PENDIENTE DE EJECUCIÓN
 156,391,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Ernesto Jaimovich",EV-14-081,BANCOS,4848,4848 - Jaimovich - Reparación de banco.pdf,"296.612,40",16/6/2026,20/6/2026,REALIZADO
 157,392,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,3/1/1900,SOLICITADO
-158,393,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11028,11.028 - Parque Gral Las Heras - Plantación de Sisyrinchium y Salvia.pdf,"763.541,10",6/1/2026,10/1/2026,PENDIENTE DE EJECUCIÓN
+158,393,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11028,11.028 - Parque Gral Las Heras - Plantación de Sisyrinchium y Salvia.pdf,"763.541,10",6/1/2026,10/1/2026,REALIZADO
 159,,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 160,,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 161,394,ZONA N°8,"Z8 – Cantero Central, Parque Tres de Febrero - S/D (entre Artigas y Haití) - Boulevard Freyre",EV-14-091,,,,,,3/1/1900,SOLICITADO
-162,395,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11045,11.045 - Parque Gral. Las Heras - Plantación de Neomaricas y transplantado de Euryops.pdf,"730.494,32",,,PENDIENTE DE EJECUCIÓN
+162,395,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11045,11.045 - Parque Gral. Las Heras - Plantación de Neomaricas y transplantado de Euryops.pdf,"730.494,32",,,REALIZADO
 163,396,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Benjamín Gould",EV-14-098,,,,,,,SOLICITADO
 164,397,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Benjamín Gould",EV-14-098,,,,,,,SOLICITADO
 165,398,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
@@ -297,10 +297,10 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 296,520,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,,,,,,SOLICITADO
 297,521,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,,,,,,SOLICITADO
 298,522,ZONA N°3,"Z3 – Plazoleta, Niceto Vega",EV-14-060,,,,,,,SOLICITADO
-299,523,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
+299,523,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,Arbolado,,,,,SOLICITADO
 300,524,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 301,525,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,,,,,,SOLICITADO
-302,526,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
+302,526,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,obra,,,,,SOLICITADO
 303,527,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,,,,,,SOLICITADO
 304,528,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 305,529,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Dr. Carlos A. Pueyrredón",EV-14-085,,20064,,"78.436.816,00",,,SOLICITADO
@@ -316,9 +316,9 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 315,539,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,,,,,,,SOLICITADO
 316,540,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,,,,,SOLICITADO
 317,541,ZONA N°5,"Z5 – Boulevard, Roberto Noble",EV-14-049,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
-318,,ZONA N°5,"Z5 – Plaza, de Elizalde, Rufino",EV-14-045,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
-319,,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
-320,,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Ernesto Jaimovich",EV-14-081,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
+318,542,ZONA N°5,"Z5 – Plaza, de Elizalde, Rufino",EV-14-045,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
+319,543,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
+320,544,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Ernesto Jaimovich",EV-14-081,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
 321,14,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,OBRA,4853,4853 - CARRANZA - IMPERMEABILIZACIÓN.pdf,"23.432.338,95$",,,PENDIENTE DE EJECUCIÓN
 322,15,ZONA N°3,"Z3 – Patio Urbano, de la Identidad y la Memoria",EV-14-061,OBRA,4852,4852 - PATIO DE LA IDENTIDAD - IMPERMEABILIZACIÓN.pdf,"14.980.087,50$",,,PENDIENTE DE EJECUCIÓN
 323,288,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,EQUIPAMIENTO ,10859,10.859 - Parque Gral Las Heras - Reparación de mesas de ajedrez.pdf,"288.212,40",,3/1/1900,PRESUPUESTO ENTREGADO
