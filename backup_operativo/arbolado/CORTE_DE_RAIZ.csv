@@ -360,7 +360,7 @@ Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra 
 349,THAMES 2159 LD1,S00763510/26,,,,,platano,22,60,Agrandar Plantera,"5,4",,
 350,THAMES 2159 LD2,S00763510/26,,,,,platano,22,65,Agrandar Plantera,"5,6",,
 351,THAMES 2159 LD3,S00763510/26,,,,,platano,21,70,Agrandar Plantera,5,,
-352,GUATEMALA 4968,S00770641/26,,,INIC,,,,,,,,
+352,GUATEMALA 4968,S00770641/26,,,INIC,denegado no hay perdida de agua,,,,,,,
 353,"CABRERA, JOSE A. 3545",S00768316/26,,,INIC,hacer poda de BC,fresno,10,20,Superficial con poda,"4,8",3,
 354,LAFINUR 3215,S00773796/26,,,INIC,cambiar prestacion,platano,22,70,Agrandar Plantera,7,1,
 355,DEL LIBERTADOR AV. 4546,S00775910/26,,,INIC,cambiar prestacion,Tipuana tipu,19,85,Superficial,"8,6",57,
