@@ -248,14 +248,14 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 245,GASCON 1413,S01054153/25,408322554,408322555,OPER,*,fresno,8,35,Superficial con poda,"4,6",13,junio
 246,AREVALO 2088,S01158322/25,408332339,408332340,REOK,,Fraxinus pennsylvanica,16,30,Superficial,"4,8",7,junio
 247,"ARENAL, CONCEPCION 2722 LA2",S01323593/25,408324957,408339366,REOK,,Fraxinus pennsylvanica,7,15,Agrandar Plantera,"4,8",9,junio
-248,Arenal Concepción	2722	LD1,S01323593/25,408324957,,REOK,,Fraxinus pennsylvanica,9,40,Agrandar Plantera,"5,4",,junio
-249,Arenal Concepción	2712	LA1,S01323593/25,408324957,,REOK,,Fraxinus pennsylvanica,9,20,Agrandar Plantera,"5,4",,junio
+248,Arenal Concepción	2722	LD1,S01323593/25,408324957,408339366,REOK,,Fraxinus pennsylvanica,9,40,Agrandar Plantera,"5,4",,junio
+249,Arenal Concepción	2712	LA1,S01323593/25,408324957,408339366,REOK,,Fraxinus pennsylvanica,9,20,Agrandar Plantera,"5,4",,junio
 250,juez tedin 3196 ld4,S01336673/25,408322540,408322541,REOK,*,jacaranda,8,45,Superficial,cv,232,junio
-251,juez tedin 3196 ld5,S01336673/25,,,REOK,,jacaranda,10,40,Superficial,cv,,junio
-252,juez tedin 3196 ld6,S01336673/25,,,REOK,,jacaranda,11,35,Superficial,cv,,junio
-253,juez tedin 3196 ld7,S01336673/25,,,REOK,,jacaranda,12,50,Superficial,cv,,junio
-254,juez tedin 3196 ld8,S01336673/25,,,REOK,,jacaranda,9,45,Superficial,cv,,junio
-255,juez tedin 3196 ld9,S01336673/25,,,REOK,,jacaranda,11,50,Superficial,cv,,junio
+251,juez tedin 3196 ld5,S01336673/25,,408322541,REOK,,jacaranda,10,40,Superficial,cv,,junio
+252,juez tedin 3196 ld6,S01336673/25,,408322541,REOK,,jacaranda,11,35,Superficial,cv,,junio
+253,juez tedin 3196 ld7,S01336673/25,,408322541,REOK,,jacaranda,12,50,Superficial,cv,,junio
+254,juez tedin 3196 ld8,S01336673/25,,408322541,REOK,,jacaranda,9,45,Superficial,cv,,junio
+255,juez tedin 3196 ld9,S01336673/25,,408322541,REOK,,jacaranda,11,50,Superficial,cv,,junio
 256,"MANSILLA, LUCIO NORBERTO, GENERAL 3451",S00039585/26,408333297,408333298,REOK,,fresno,15,30,Superficial,"4,6",20,junio
 257,CHARCAS 4960,S00046651/26,408333299,408333440,OPER,,Platanus x acerifolia,25,100,Superficial,"8,2",3,junio
 258,11 DE SEPTIEMBRE DE 1888 1320,S00077194/26,408333441,408333442,OPER,,fresno,10,20,Superficial,"4,4",10,junio
@@ -360,14 +360,14 @@ Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra 
 349,THAMES 2159 LD1,S00763510/26,,,,,platano,22,60,Agrandar Plantera,"5,4",,
 350,THAMES 2159 LD2,S00763510/26,,,,,platano,22,65,Agrandar Plantera,"5,6",,
 351,THAMES 2159 LD3,S00763510/26,,,,,platano,21,70,Agrandar Plantera,5,,
-352,GUATEMALA 4968,S00770641/26,,,INIC,denegado no hay perdida de agua,,,,,,,
+352,GUATEMALA 4968,S00770641/26,,,CANC,denegado no hay perdida de agua,,,,,,,
 353,"CABRERA, JOSE A. 3545",S00768316/26,,,INIC,hacer poda de BC,fresno,10,20,Superficial con poda,"4,8",3,
 354,LAFINUR 3215,S00773796/26,,,INIC,cambiar prestacion,platano,22,70,Agrandar Plantera,7,1,
 355,DEL LIBERTADOR AV. 4546,S00775910/26,,,INIC,cambiar prestacion,Tipuana tipu,19,85,Superficial,"8,6",57,
-356,,,,,INIC,,,,,,,,
-357,,,,,INIC,,,,,,,,
-358,,,,,INIC,,,,,,,,
-359,,,,,INIC,,,,,,,,
+356,LAFINUR 2955,S00787559/26,,,INIC,cambiar prestacion,fresno,9,20,Agrandar Plantera,"4,8",1,
+357,LAFINUR 3285,S00787570/26,,,INIC,cambiar prestacion,platano,21,80,Agrandar Plantera,6,4,
+358,LAFINUR 3287,S00787570/26,,,INIC,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,
+359,LAFINUR 3260,S00787568/26,,,INIC,cambiar prestacion,fresno,12,20,Agrandar Plantera,"4,8",1,
 360,,,,,INIC,,,,,,,,
 361,,,,,INIC,,,,,,,,
 362,,,,,INIC,,,,,,,,
