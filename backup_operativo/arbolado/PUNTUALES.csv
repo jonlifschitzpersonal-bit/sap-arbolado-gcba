@@ -364,7 +364,7 @@ luminaria despejada",,,,AR-RP01
 361,Cavia 2900 LA2,S00743948/26,408341175,408341366,REOK,segunda posicion,Jacaranda mimosifolia (Jacaranda),4,AR-PP02,AR-RP01
 362,Cavia 2900 LA1,S00743948/26,408341175,408341366,REOK,Tercer posicion,Jacaranda mimosifolia (Jacaranda),7,AR-PP02,AR-RP01
 363,Aráoz 1973 Exacta,S00743961/26,408341176,408341367,REOK,aceptado,Cedrela fissilis (Cedro misionero - Cedro colorado o Cedro real),14,AR-PP01,AR-RP02
-364,MAURE 1789,S00742107/26,408349073,408349076,REOK,cambiar prestacion,platano,30,,AR-RP03
+364,MAURE 1789,S00742107/26,408349073,408349076,REOK,cambiar prestacion,platano,30,AR-PP01,AR-RP03
 365,FITZ ROY 1731,S00743493/26,,,INIC,campaña,,,,AR-RP01
 366,"MATIENZO, BENJAMIN, TENIENTE 2550",S00744162/26,,,CANC,denegado no se encuentra el arbol descripto,,,,AR-RP01
 367,THAMES 2246,S00743703/26,,,CANC,"denegado, se recorrio todo no se vieron ramas secas, el corredor se podo hace 1 año",,,,AR-RP01
@@ -393,7 +393,7 @@ luminaria despejada",,,,AR-RP01
 390,GUATEMALA 5615,S00738341/26,,,CANC,"denegado, se podo hace un año",,,,AR-RP01
 391,"CAMPOS, LUIS M. AV. 400",S00738390/26,,,CANC,Tipa en sector militar ya fue podada,,,,AR-RP01
 392,FRAY JUSTO SANTAMARIA DE ORO 2453,S00738476/26,408346253,408346254,PROG,aceptado,platano,25,,AR-RP03
-393,SOLDADO DE LA INDEPENDENCIA 828,S00738610/26,408346106,408346107,PROG,aceptado,platano,27,,AR-RP03
+393,SOLDADO DE LA INDEPENDENCIA 828,S00738610/26,408346106,408346107,REOK,aceptado,platano,27,AR-PP01,AR-RP03
 394,FRAY JUSTO SANTAMARIA DE ORO 1842,S00738723/26,,,CANC,"denegado la poda que pide compromete la estabilidad del ejemplar, las hojas caen como consecuencia natural del arbol",,,,AR-RP01
 395,LAVALLEJA 1336,S00739053/26,408346110,408346111,REOK,aceptado,alcanforero,8,AR-PP01,AR-RP01
 396,,S00739053/26,,,REOK,segunda posicion,Fresno,10,AR-PP02,AR-RP01
@@ -418,7 +418,7 @@ luminaria despejada",,,,AR-RP01
 415,ANCON 5335 ex,S00776790/26,,,,segunda posicion,tilo,15,,
 416,ANCON 5347 ex,S00776790/26,,,,tercera posicion,tilo,15,,
 417,CHARCAS 3321,S00774612/26,,,CANC,denegado no hay motivo de poda,,,,AR-RP01
-418,EL SALVADOR 4080,S00774555/26,408347482,408347483,PROG,aceptado,paraiso,18,AR-PP01,AR-RP02
+418,EL SALVADOR 4080,S00774555/26,408347482,408347483,REOK,aceptado,paraiso,18,AR-PP01,AR-RP02
 419,GURRUCHAGA 2159,S00776574/26,,,INIC,campaña,,,,AR-RP01
 420,"MATIENZO, BENJAMIN, TENIENTE 2585 LA1",S00777072/26,408347484,408347485,PROG,aceptado,fresno,15,,AR-RP02
 421,"MATIENZO, BENJAMIN, TENIENTE 2585 LA2",S00777072/26,,,,segunda posicion,fresno,17,,
@@ -427,13 +427,13 @@ luminaria despejada",,,,AR-RP01
 424,CHARCAS 5246,S00779145/26,,,INIC,,Platano,22,AR-PP01,AR-RP03
 425,GODOY CRUZ 2867,S00778089/26,,,CANC,Denegado. No hay ramas que invadan la linea municipal e impidan realizar la obra. Hay fotos,,,,AR-RP01
 426,ARAOZ 1621,S00789658/26,,,INIC,deegedado pide retiro de poda,,,,AR-RP01
-427,SOLDADO DE LA INDEPENDENCIA 1216,S00789944/26,,,INIC,aceptado,tilo,14,,AR-RP02
+427,SOLDADO DE LA INDEPENDENCIA 1216,S00789944/26,408349107,408349108,PROG,aceptado,tilo,14,,AR-RP02
 428,SOLDADO DE LA INDEPENDENCIA 936,S00789273/26,408348916,408348917,PROG,aceptado,fresno,11,,AR-RP01
-429,SOLER 5731,S00788307/26,408348918,408348919,PROG,aceptado,fresno,12,,AR-RP01
+429,SOLER 5731,S00788307/26,408348918,408348919,REOK,aceptado,fresno,12,,AR-RP01
 430,MALABIA 1540,S00786309/26,,,CANC,denegado solicita retiro,,,,AR-RP01
 431,3 DE FEBRERO 1300,S00787617/26,,,CANC,denegado nada que ver con arbolado,,,,AR-RP01
 432,"CABRERA, JOSE A. 4380",S00785354/26,,,CANC,denegado nada que ver con arbolado,,,,AR-RP01
-433,GODOY CRUZ 1537,S00784381/26,408348922,408348923,PROG,aceptado,alamo,20,,AR-RP02
+433,GODOY CRUZ 1537,S00784381/26,408348922,408348923,REOK,aceptado,alamo,20,,AR-RP02
 434,"LACROZE, FEDERICO 1817",S00782039/26,408348927,408348928,PROG,"cancelado No presenta peligro visible de caída, no está inclinado, no está quebrado ni con rajaduras ni grietas. No hay daños en vereda",,,,AR-RP01
 435,,,,,INIC,,,,,AR-RP01
 436,,,,,INIC,,,,,AR-RP01
