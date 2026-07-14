@@ -119,10 +119,10 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 117,FITZ ROY 1544,S00765606/26,408347500,408347501,OPER,,NN,20,8,Medio,JULIO,AR-EA09
 118,"FRAY JUSTO SANTAMARIA DE ORO Y ZOLA, EMI",S00765880/26,,,INIC,Denegado. Se observa ahuecamientos pero el arbol compartimentalizo de forma correcta la herida y la pared remanente es de un porcentaje alto,,,,,,AR-EA07
 119,LAS HERAS GENERAL AV. 2921,S00788245/26,,,INIC,,,,,,,AR-EA07
-120,MEDRANO 1922,S00788071/26,,,INIC,,,,,,,AR-EA07
+120,MEDRANO 1922,S00788071/26,,,INIC,denegado arbol sano,,,,,,AR-EA07
 121,"DUMONT, SANTOS 2355",S00782081/26,,,INIC,denegado pide extraccion por cochera,,,,,,AR-EA07
-122,,,,,INIC,,,,,,,AR-EA07
-123,,,,,INIC,,,,,,,AR-EA07
+122,"MANSILLA, LUCIO NORBERTO, GENERAL 3960",S00792692/26,,,INIC,,,,,,,AR-EA07
+123,CORDOBA 4793,,,,INIC,,Fresno,,,,,AR-EA07
 124,,,,,INIC,,,,,,,AR-EA07
 125,,,,,INIC,,,,,,,AR-EA07
 126,,,,,INIC,,,,,,,AR-EA07
@@ -949,4 +949,3 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 947,,,,,INIC,,,,,,,AR-EA07
 948,,,,,INIC,,,,,,,AR-EA07
 949,,,,,INIC,,,,,,,AR-EA07
-950,,,,,INIC,,,,,,,AR-EA07
