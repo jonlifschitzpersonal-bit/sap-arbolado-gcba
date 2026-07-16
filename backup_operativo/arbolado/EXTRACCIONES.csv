@@ -39,7 +39,7 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 37,FITZ ROY 1801,S00582699/26,408321236,408321237,OPER,,Ficus benjamina (Ficus),40,10,Muy alto,,AR-EA10
 38,HUMBOLDT 1316,S00582690/26,408321231,408321232,OPER,CERRAR PLANTERA,Fraxinus sp. (Fresno),10,7,Bajo,,AR-EA08
 39,SARMIENTO AV. 3700,S00582977/26,,,CANC,repetido,,,,,,AR-EA07
-40,arabe siria 3131,S00581948/26,408335222,408335226,OPER,SOS   solo falta la vereda emergencia entro cono siria 3114,fresno,70,20,Extremo,JUNIO,AR-EA12
+40,arabe siria 3131,S00581948/26,408335222,408335226,REOK,SOS   solo falta la vereda emergencia entro cono siria 3114,fresno,70,20,Extremo,JUNIO,AR-EA12
 41,"CAMPOS, LUIS M. AV. 400",S00597534/26,,,INIC,"VA A SER PODA Y SE CAMBAIRA LA RPESTACION CUANDO SE EJCUTE.  ejemplar dentro de predio militar, aun asi ejemplar en buen estado",,,,,,AR-EA07
 42,"RUGGIERI, SILVIO L. 2860",S00599313/26,,,CANC,"denegado, no se observa con peligro de caida",,,,,,AR-EA07
 43,"Derivador De Transito, Parque Tres De Febrero, S/D (Dorrego Y Alcorta)",S00601833/26,,,CANC,,NN,30,9,Muy alto,,AR-EA10
@@ -100,12 +100,12 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 98,THAMES 2380,S00712595/26,,,INIC,denegado arbol en buen estado,,,,,,AR-EA07
 99,ARENALES 3819,S00719692/26,408349551,408349552,OPER,ejemplar para extraer por presentar inconveniente con obra de aysa. Acuerdo de compensacion,platano,80,20,Extremo,JULIO,AR-EA12
 100,EL SALVADOR 3819,S00721398/26,,,INIC,"denegado, arbol verde",,,,,,AR-EA07
-101,MIGUELETES 654,,,,INIC,,Fraxinus sp. (Fresno),25,8,Extremo,,AR-EA10
-102,MIGUELETES 778,,,,INIC,,Fraxinus sp. (Fresno),50,10,Muy alto,,AR-EA11
+101,MIGUELETES 654,s00719483/26,,,INIC,,Fraxinus sp. (Fresno),25,8,Extremo,,AR-EA10
+102,MIGUELETES 778,s00719475/26,,,INIC,,Fraxinus sp. (Fresno),50,10,Muy alto,,AR-EA11
 103,"BORGES, JORGE LUIS 2232",S00721223/26,,,INIC,se le hace poda de BC en campaña,,,,,,AR-EA07
 104,"ALVAREZ, JULIAN 2360",S00729615/26,,,INIC,"se hizo informe hace 1 año, la obra lo mato",,,,,,AR-EA07
 105,GORRITI 4026,S00732160/26,,,INIC,"denegado, es un arbol de 40 cm de dap no es posible trasplantar un arbol por una obra",,,,,,AR-EA07
-106,Santa Fe Av.	4002 Frente Ld1	FRENTE1,,,,INIC,pedido comuna,Peltophorum dubium (Ibira pita),60,13,Muy alto,,AR-EA11
+106,Santa Fe Av.	4002 Frente Ld1	FRENTE1,s00739997/26,,,INIC,pedido comuna,Peltophorum dubium (Ibira pita),60,13,Muy alto,JULIO,AR-EA11
 107,URIARTE 1286,S00743309/26,408347486,408347487,OPER,,nn,40,8,Bajo,JULIO,AR-EA10
 108,"ALVAREZ, JULIAN 2481",S00745730/26,,,INIC,"denegado, arbol en observacion",,,,,,AR-EA07
 109,"RUGGIERI, SILVIO L. 3045 LA1",S00753889/26,408347488,408347489,OPER,,fresno,20,5,Extremo,JULIO,AR-EA09
@@ -122,12 +122,12 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 120,MEDRANO 1922,S00788071/26,,,INIC,denegado arbol sano,,,,,,AR-EA07
 121,"DUMONT, SANTOS 2355",S00782081/26,,,INIC,denegado pide extraccion por cochera,,,,,,AR-EA07
 122,"MANSILLA, LUCIO NORBERTO, GENERAL 3960",S00792692/26,,,INIC,,,,,,,AR-EA07
-123,CORDOBA 4793,,,,INIC,,Fresno,,,,,AR-EA07
-124,,,,,INIC,,,,,,,AR-EA07
-125,,,,,INIC,,,,,,,AR-EA07
-126,,,,,INIC,,,,,,,AR-EA07
-127,,,,,INIC,,,,,,,AR-EA07
-128,,,,,INIC,,,,,,,AR-EA07
+123,CORDOBA 4793,,,,INIC,,Fresno,50,12,Muy bajo,,AR-EA11
+124,ARCE 902,S00796566/26,,,INIC,,,,,,,AR-EA07
+125,"LACROZE, FEDERICO AV. 2339",S00796692/26,,,INIC,,,,,,,AR-EA07
+126,"CABRERA, JOSE A. 4230",S00802054/26,,,INIC,,,,,,,AR-EA07
+127,"JUSTO, JUAN B. AV. 1620",S00799923/26,,,INIC,,,,,,,AR-EA07
+128,SANTA FE AV. 3727,S00800267/26,,,INIC,,,,,,,AR-EA07
 129,,,,,INIC,,,,,,,AR-EA07
 130,,,,,INIC,,,,,,,AR-EA07
 131,,,,,INIC,,,,,,,AR-EA07

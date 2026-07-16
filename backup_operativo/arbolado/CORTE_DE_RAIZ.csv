@@ -275,7 +275,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 272,República Árabe Siria 3166,S00539566/26,408333451,408333452,OPER,,Jacaranda mimosifolia,8,20,Superficial,5,3,junio
 273,THAMES 2127,S00547519/26,408333453,408333454,OPER,,platano,21,60,Superficial,"5,2",10,junio
 274,"GARCIA, TEODORO 2094 LD1",S00555715/26,408333455,408333456,OPER,,Platanus x acerifolia,18,85,Superficial,"6,4",27,junio
-275,SOLDADO DE LA INDEPENDENCIA 716,S00551945/26,408333269,408333272,OPER,PRIORITARIO,Platanus x acerifolia,25,100,Superficial,"7,2",27,junio
+275,SOLDADO DE LA INDEPENDENCIA 716,S00551945/26,408333269,408333272,REOK,PRIORITARIO,Platanus x acerifolia,25,100,Superficial,"7,2",27,junio
 276,CIUDAD DE LA PAZ 249,S00562479/26,408333457,408333458,OPER,el comentario del vecino corresponde a un reclamo de puntuales,platano,23,70,Superficial,6,23,junio
 277,URIARTE 1563,S00569769/26,408333273,408333276,OPER,PRIORITARIO,platano,24,80,Superficial,"6,8",3,junio
 278,ARMENIA 1697,S00571165/26,408334926,408334927,OPER,,crespon,5,10,Agrandar Plantera,"4,8",,junio
@@ -368,12 +368,12 @@ Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra 
 357,LAFINUR 3285,S00787570/26,,,INIC,cambiar prestacion,platano,21,80,Agrandar Plantera,6,4,
 358,LAFINUR 3287,S00787570/26,,,INIC,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,
 359,LAFINUR 3260,S00787568/26,,,INIC,cambiar prestacion,fresno,12,20,Agrandar Plantera,"4,8",1,
-360,,,,,INIC,,,,,,,,
-361,,,,,INIC,,,,,,,,
-362,,,,,INIC,,,,,,,,
-363,,,,,INIC,,,,,,,,
-364,,,,,INIC,,,,,,,,
-365,,,,,INIC,,,,,,,,
+360,SOLDADO DE LA INDEPENDENCIA 1216,S00789951/26,,,INIC,,tilo,16,40,Superficial,"6,8",15,
+361,CHARCAS 4599,S00782828/26,,,INIC,"denegado,, vereda en buen estado a metro y medio de profundidad arbolado no llega",,,,,,,
+362,GORRITI 3851,S00781254/26,,,INIC,,liquidambar,11,30,Superficial,"4,8",7,
+363,CIUDAD DE LA PAZ 406,S00192827/26,,,INIC,denegado nada que ver con arbolado,,,,,,,
+364,GUEMES 3856,S00799167/26,,,INIC,,,,,,,,
+365,THAMES 1943,S00799450/26,,,INIC,,,,,,,,
 366,,,,,INIC,,,,,,,,
 367,,,,,INIC,,,,,,,,
 368,,,,,INIC,,,,,,,,
@@ -857,6 +857,3 @@ Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra 
 846,,,,,INIC,,,,,,,,
 847,,,,,INIC,,,,,,,,
 848,,,,,INIC,,,,,,,,
-849,,,,,INIC,,,,,,,,
-850,,,,,INIC,,,,,,,,
-851,,,,,INIC,,,,,,,,
