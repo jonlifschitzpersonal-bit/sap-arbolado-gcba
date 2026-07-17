@@ -126,7 +126,7 @@
 - **Pendientes bloqueantes** (ver `proximos-pasos.md` sección 11):
   - **Calibración de IDs de la solapa Criticidad de IW22** contra el primer aviso real (los placeholders en `ID_CRITICIDAD_TAB_CANDIDATOS` / `ID_CRITICIDAD_CAMPOS_CANDIDATOS` / `CRITICIDAD_CODIGO_SAP` son tentativos). Mientras no se calibren, `_setear_criticidad` aborta la fila antes del Grabar (no deja avisos a medias).
   - **Probar el flujo end-to-end** con el primer aviso real cuando aparezca: dry-run primero, después `--no-guardar-sap` para ver el armado, después un `--fila N` real con `--limit 1`, y recién ahí corrida completa.
-  - Cuando aparezcan denegados en EXTRACCIONES, clonar `_cancelar_denegados.py` → `_cancelar_denegados_extracciones.py` y wirearlo al `.bat`.
+  - ~~Cuando aparezcan denegados en EXTRACCIONES, clonar `_cancelar_denegados.py` → `_cancelar_denegados_extracciones.py` y wirearlo al `.bat`.~~ **HECHO (sesión 35, 17/07/2026):** `_cancelar_denegados_extracciones.py` creado + wireado como paso 4 de `run_extracciones.bat`; corrida masiva 18/18 avisos cancelados. NO fuerza grupo planif a ARP (extracciones no lo necesita).
   - Crear tarea `ArboladoGCBA_Extracciones_Diaria` en Task Scheduler (slot horario por elegir en cronograma `demo`/`SAP`) **solo después** de que Guido autorice arrancar producción.
 - Ver `docs/sesiones/sesion-17_2026-06-10.md`.
 

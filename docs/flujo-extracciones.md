@@ -63,8 +63,12 @@ Mismas credenciales del proyecto `arbolado` (mismo SAP, misma VPN).
      como el bloque de datos del relevamiento — el código exige al menos N/O/P/Q/AF
      no vacíos para procesar)
 2. Las filas `denegado` / `cancelado` se manejan en script aparte
-   (`_cancelar_denegados_extracciones.py` — pendiente, clonar de
-   `_cancelar_denegados.py`).
+   **`_cancelar_denegados_extracciones.py`** (HECHO, sesión 35, 17/07/2026). Filtra
+   col E == `INIC` + col L con `denegado`/`cancelado`, cancela en IW22 (texto largo →
+   PLAN → CANC → grabar → verificación anti-falso-positivo) y marca col E = `CANC`.
+   **A diferencia de puntuales NO fuerza el grupo planif. a ARP** (extracciones no lo
+   necesita; si algún aviso disparara el popup de Prestaciones/Grp. Planif, usar
+   `--forzar-grupo <COD>`). Wireado como paso 4 de `run_extracciones.bat` (10:00).
 3. **Una fila del Drive = una orden ARRE** (sin agrupador por aviso, igual que
    corte-raíz).
 4. **Fechas de la orden:** primer día del mes en curso → último día del mes en

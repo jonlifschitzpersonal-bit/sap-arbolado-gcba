@@ -46,6 +46,7 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 BASE = Path(r"C:\Users\GCBA\Desktop\claude")
 ARB_REP = BASE / "arbolado" / "reportes"
 ARB_LOG = BASE / "arbolado" / "arbolado.log"
+EXT_LOG = BASE / "arbolado" / "extracciones.log"
 EV_DIR = BASE / "espacios verdes"
 EV_REP = EV_DIR / "reportes"
 CR_REP = BASE / "corte-raiz" / "reportes"
@@ -66,9 +67,14 @@ FLUJOS_JSON = [
     ("Rubro B: Espacios Verdes",  EV_REP,  "historial_*.json",                     "#8172B3"),
 ]
 COLOR_CANCELADOS = "#937860"
+COLOR_CANCELADOS_EXT = "#B4876B"
 COLOR_EEVV = "#64B5CD"
 LBL_EEVV = "Arbolado en espacios verdes"
 LBL_CANCELADOS = "Cancelar denegados (puntuales)"
+LBL_CANCELADOS_EXT = "Cancelar denegados (extracciones)"
+# Ambas categorias son cancelaciones, no cargas de ordenes: se excluyen del total
+# de "cargadas" y de la tasa de exito, y se cuentan aparte como total_cancel.
+LABELS_CANCEL = (LBL_CANCELADOS, LBL_CANCELADOS_EXT)
 
 # Horario de cada corrida programada (Lun-Vie), segun el cronograma del cliente.
 HORARIOS = {
@@ -78,13 +84,14 @@ HORARIOS = {
     "Agrandar plantera":             "11:30",
     "Puntuales (poda)":              "13:00, 15:00 y 17:00",
     LBL_CANCELADOS:                  "junto a puntuales",
+    LBL_CANCELADOS_EXT:              "junto a extracciones (10:00)",
     LBL_EEVV:                        "14:30",
     "Plantaciones":                  "16:15",
 }
 
 AGENDA = [
     ("09:30", "Corte de raiz - carga de ordenes (1ra)"),
-    ("10:00", "Extracciones - carga de ordenes"),
+    ("10:00", "Extracciones - carga de ordenes + cancelar denegados"),
     ("11:00", "Rubro B: Espacios Verdes - carga de presupuestos"),
     ("11:30", "Agrandar plantera - carga de ordenes"),
     ("12:00", "Corte de raiz - carga de ordenes (2da)"),
@@ -181,6 +188,29 @@ def recolectar(mes_obj: tuple[int, int]) -> dict:
         for d in can_ok_por_dia:
             fechas_corridas.add(d)
 
+    # Cancelar denegados de EXTRACCIONES: del extracciones.log (script
+    # `_cancelar_denegados_extracciones.py`, marca '(extracciones)'), filtrando por mes.
+    cane_ok_por_dia = defaultdict(int)
+    cane_err = 0
+    if EXT_LOG.exists():
+        for ln in EXT_LOG.read_text(encoding="utf-8", errors="replace").splitlines():
+            mfecha = re.match(r"(\d{4}-\d{2}-\d{2})", ln)
+            d = _fecha_de(mfecha.group(1)) if mfecha else None
+            if not _en_mes(d, mes_obj):
+                continue
+            if re.search(r"OK:\s+\S+\s+cancelado\s+\(extracciones\)", ln):
+                cane_ok_por_dia[d] += 1
+            elif re.search(r"ERROR aviso\s+\S+:", ln):
+                cane_err += 1
+
+    cane_ok = sum(cane_ok_por_dia.values())
+    if cane_ok or cane_err:
+        por_flujo_ok[LBL_CANCELADOS_EXT] = cane_ok
+        por_flujo_err[LBL_CANCELADOS_EXT] = cane_err
+        por_flujo_corridas[LBL_CANCELADOS_EXT] = len(cane_ok_por_dia)
+        for d in cane_ok_por_dia:
+            fechas_corridas.add(d)
+
     if eevv_ordenes:
         por_flujo_ok[LBL_EEVV] = len(eevv_ordenes)
         por_flujo_corridas[LBL_EEVV] = len(eevv_dias_corrida) if eevv_dias_corrida else -1
@@ -208,13 +238,16 @@ def _color_flujo(nombre: str) -> str:
             return color
     if nombre == LBL_EEVV:
         return COLOR_EEVV
+    if nombre == LBL_CANCELADOS_EXT:
+        return COLOR_CANCELADOS_EXT
     return COLOR_CANCELADOS
 
 
 def torta_ordenes_por_flujo(m: dict, tmp: Path) -> Path:
     datos = {k: v for k, v in m["por_flujo_ok"].items() if v > 0}
     fig, ax = plt.subplots(figsize=(5.2, 4.2))
-    labels = ["Canceladas" if k == LBL_CANCELADOS else k for k in datos.keys()]
+    _torta_lbl = {LBL_CANCELADOS: "Canceladas", LBL_CANCELADOS_EXT: "Canceladas ext"}
+    labels = [_torta_lbl.get(k, k) for k in datos.keys()]
     valores = list(datos.values())
     colores = [_color_flujo(k) for k in datos.keys()]
     ax.pie(
@@ -235,8 +268,8 @@ def torta_ordenes_por_flujo(m: dict, tmp: Path) -> Path:
 
 
 def torta_exito(m: dict, tmp: Path) -> Path:
-    ok = sum(v for k, v in m["por_flujo_ok"].items() if k != LBL_CANCELADOS)
-    err = sum(v for k, v in m["por_flujo_err"].items() if k != LBL_CANCELADOS)
+    ok = sum(v for k, v in m["por_flujo_ok"].items() if k not in LABELS_CANCEL)
+    err = sum(v for k, v in m["por_flujo_err"].items() if k not in LABELS_CANCEL)
     if ok + err == 0:
         ok = 1  # evita torta vacia
     fig, ax = plt.subplots(figsize=(4.6, 4.2))
@@ -359,9 +392,9 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
     fechas = sorted(m["fechas_corridas"])
     dias_activos = len(fechas)
 
-    total_cargadas = sum(v for k, v in m["por_flujo_ok"].items() if k != LBL_CANCELADOS)
-    total_err = sum(v for k, v in m["por_flujo_err"].items() if k != LBL_CANCELADOS)
-    total_cancel = m["por_flujo_ok"].get(LBL_CANCELADOS, 0)
+    total_cargadas = sum(v for k, v in m["por_flujo_ok"].items() if k not in LABELS_CANCEL)
+    total_err = sum(v for k, v in m["por_flujo_err"].items() if k not in LABELS_CANCEL)
+    total_cancel = sum(m["por_flujo_ok"].get(lbl, 0) for lbl in LABELS_CANCEL)
     total_corridas = sum(v for v in m["por_flujo_corridas"].values() if v > 0)
 
     g_flujo = torta_ordenes_por_flujo(m, tmp)
@@ -430,6 +463,7 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
         "Agrandar plantera",
         "Puntuales (poda)",
         LBL_CANCELADOS,
+        LBL_CANCELADOS_EXT,
         LBL_EEVV,
         "Plantaciones",
     ]

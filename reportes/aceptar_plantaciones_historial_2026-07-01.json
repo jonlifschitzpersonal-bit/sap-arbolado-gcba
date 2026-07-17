@@ -1,0 +1,314 @@
+[
+  {
+    "inicio": "2026-07-01T16:15:02.929116",
+    "fin": "2026-07-01T17:00:03.821150",
+    "total_pendientes": 38,
+    "exitosos": [
+      {
+        "fila": 436,
+        "caso": "C",
+        "direccion": "CHARCAS 3497",
+        "aviso": "S00122379/26",
+        "orden": "408281420",
+        "arme": "408344485"
+      },
+      {
+        "fila": 482,
+        "caso": "B",
+        "direccion": "LAS HERAS GENERAL AV. 4081",
+        "aviso": "S00424639/26",
+        "orden": "408344486",
+        "arme": "408344487"
+      },
+      {
+        "fila": 489,
+        "caso": "B",
+        "direccion": "CABRERA, JOSE A. 5065",
+        "aviso": "S00498860/26",
+        "orden": "408344488",
+        "arme": "408344489"
+      },
+      {
+        "fila": 807,
+        "caso": "A",
+        "direccion": "Charcas 3559 LD1",
+        "aviso": "",
+        "orden": "408344490",
+        "arme": "408344491"
+      },
+      {
+        "fila": 808,
+        "caso": "A",
+        "direccion": "Charcas 3786 Exacta",
+        "aviso": "",
+        "orden": "408344492",
+        "arme": "408344493"
+      },
+      {
+        "fila": 810,
+        "caso": "A",
+        "direccion": "Charcas 4345 Exacta",
+        "aviso": "",
+        "orden": "408344494",
+        "arme": "408344495"
+      },
+      {
+        "fila": 813,
+        "caso": "A",
+        "direccion": "Voltaire 5965 LA1",
+        "aviso": "",
+        "orden": "408344496",
+        "arme": "408344497"
+      },
+      {
+        "fila": 814,
+        "caso": "A",
+        "direccion": "Dumont Santos 2714 LD1",
+        "aviso": "",
+        "orden": "408344498",
+        "arme": "408344499"
+      },
+      {
+        "fila": 815,
+        "caso": "A",
+        "direccion": "García Teodoro 2332 Exacta",
+        "aviso": "",
+        "orden": "408344520",
+        "arme": "408344521"
+      },
+      {
+        "fila": 816,
+        "caso": "A",
+        "direccion": "García Teodoro 2425 Exacta",
+        "aviso": "",
+        "orden": "408344522",
+        "arme": "408344523"
+      },
+      {
+        "fila": 825,
+        "caso": "B",
+        "direccion": "CAMPOS, LUIS M. AV. 901 LA5",
+        "aviso": "S00741986/26",
+        "orden": "408344524",
+        "arme": "408344525"
+      },
+      {
+        "fila": 826,
+        "caso": "B",
+        "direccion": "CAMPOS, LUIS M. AV. 901 LA7",
+        "aviso": "S00741983/26",
+        "orden": "408344526",
+        "arme": "408344527"
+      },
+      {
+        "fila": 830,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 4737 LA1",
+        "aviso": "",
+        "orden": "408344528",
+        "arme": "408344529"
+      },
+      {
+        "fila": 831,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 4820 LD1",
+        "aviso": "",
+        "orden": "408344530",
+        "arme": "408344531"
+      },
+      {
+        "fila": 832,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 5054 Exacta",
+        "aviso": "",
+        "orden": "408344532",
+        "arme": "408344533"
+      },
+      {
+        "fila": 835,
+        "caso": "A",
+        "direccion": "Uriarte 1284 Exacta",
+        "aviso": "",
+        "orden": "408344534",
+        "arme": "408344535"
+      },
+      {
+        "fila": 836,
+        "caso": "A",
+        "direccion": "Uriarte 2070 Exacta",
+        "aviso": "",
+        "orden": "408344536",
+        "arme": "408344537"
+      },
+      {
+        "fila": 838,
+        "caso": "A",
+        "direccion": "Uriarte 2424 LD1",
+        "aviso": "",
+        "orden": "408344538",
+        "arme": "408344539"
+      },
+      {
+        "fila": 839,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 4306 Exacta",
+        "aviso": "",
+        "orden": "408344540",
+        "arme": "408344541"
+      },
+      {
+        "fila": 841,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 3953 Exacta",
+        "aviso": "",
+        "orden": "408344542",
+        "arme": "408344543"
+      },
+      {
+        "fila": 843,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 3721 Exacta",
+        "aviso": "",
+        "orden": "408344544",
+        "arme": "408344545"
+      },
+      {
+        "fila": 864,
+        "caso": "A",
+        "direccion": "Arévalo 2958 Exacta",
+        "aviso": "",
+        "orden": "408344546",
+        "arme": "408344547"
+      },
+      {
+        "fila": 866,
+        "caso": "A",
+        "direccion": "Olleros Av. 2105 Exacta",
+        "aviso": "",
+        "orden": "408344548",
+        "arme": "408344549"
+      },
+      {
+        "fila": 868,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 3585 Exacta",
+        "aviso": "",
+        "orden": "408344550",
+        "arme": "408344551"
+      },
+      {
+        "fila": 869,
+        "caso": "A",
+        "direccion": "Honduras 4350 Exacta",
+        "aviso": "",
+        "orden": "408344552",
+        "arme": "408344553"
+      },
+      {
+        "fila": 870,
+        "caso": "A",
+        "direccion": "Honduras 4507 Exacta",
+        "aviso": "",
+        "orden": "408344554",
+        "arme": "408344555"
+      },
+      {
+        "fila": 872,
+        "caso": "A",
+        "direccion": "Güemes 4527 Exacta",
+        "aviso": "",
+        "orden": "408344556",
+        "arme": "408344557"
+      },
+      {
+        "fila": 874,
+        "caso": "A",
+        "direccion": "Las Heras Gral. Av. 3309 Exacta",
+        "aviso": "",
+        "orden": "408344558",
+        "arme": "408344559"
+      },
+      {
+        "fila": 875,
+        "caso": "A",
+        "direccion": "Las Heras Gral. Av. 3411 Exacta",
+        "aviso": "",
+        "orden": "408344560",
+        "arme": "408344561"
+      },
+      {
+        "fila": 877,
+        "caso": "A",
+        "direccion": "Boulevard, Varela, Hector 1881 Exacta",
+        "aviso": "",
+        "orden": "408344562",
+        "arme": "408344563"
+      },
+      {
+        "fila": 878,
+        "caso": "A",
+        "direccion": "Soler 4579 Exacta",
+        "aviso": "",
+        "orden": "408344564",
+        "arme": "408344565"
+      },
+      {
+        "fila": 879,
+        "caso": "A",
+        "direccion": "Soler 4726 LA1",
+        "aviso": "",
+        "orden": "408344566",
+        "arme": "408344567"
+      },
+      {
+        "fila": 880,
+        "caso": "A",
+        "direccion": "Soler 4829 LA1",
+        "aviso": "",
+        "orden": "408344568",
+        "arme": "408344569"
+      },
+      {
+        "fila": 881,
+        "caso": "A",
+        "direccion": "Borges Jorge Luis 2020 LA1",
+        "aviso": "",
+        "orden": "408344570",
+        "arme": "408344571"
+      },
+      {
+        "fila": 882,
+        "caso": "A",
+        "direccion": "Soler 5191 Exacta",
+        "aviso": "",
+        "orden": "408344572",
+        "arme": "408344573"
+      },
+      {
+        "fila": 883,
+        "caso": "A",
+        "direccion": "Boulevard, Varela, Hector 2 Exacta",
+        "aviso": "",
+        "orden": "408344574",
+        "arme": "408344575"
+      },
+      {
+        "fila": 884,
+        "caso": "A",
+        "direccion": "Boulevard, Varela, Hector 3 Exacta",
+        "aviso": "",
+        "orden": "408344576",
+        "arme": "408344577"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 479,
+        "caso": "B",
+        "direccion": "CABRERA, JOSE A. 5793",
+        "aviso": "S00386034/26 S00386019/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      }
+    ]
+  }
+]

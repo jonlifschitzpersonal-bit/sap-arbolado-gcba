@@ -43,6 +43,7 @@ BASE = Path(r"C:\Users\GCBA\Desktop\claude")
 ARB = BASE / "arbolado"
 ARB_REP = ARB / "reportes"
 ARB_LOG = ARB / "arbolado.log"
+EXT_LOG = ARB / "extracciones.log"
 EV_DIR = BASE / "espacios verdes"
 EV_ULTIMA = EV_DIR / "ultima_corrida.json"
 OUT_DIR = BASE / "reportes"
@@ -146,6 +147,28 @@ def leer_cancelados(dia: date) -> dict:
         if m:
             err.append({"id": m.group(1), "motivo": m.group(2) or "(sin detalle)"})
     nota = "" if corrio else "No se corrio la cancelacion de denegados hoy."
+    return {"corrio": corrio, "ok": ok, "err": err, "corridas": 1 if corrio else 0, "nota": nota}
+
+
+def leer_cancelados_extracciones(dia: date) -> dict:
+    """Parsea extracciones.log: 'OK: {aviso} cancelado (extracciones)' + errores.
+
+    Es el par del flujo de puntuales `leer_cancelados`, pero para la solapa
+    EXTRACCIONES (script `_cancelar_denegados_extracciones.py`, que loguea a
+    extracciones.log con la marca '(extracciones)')."""
+    lineas = _lineas_log_del_dia(EXT_LOG, dia)
+    corrio = any("Cancelar denegados EXTRACCIONES" in ln for ln in lineas)
+    ok, err = [], []
+    vistos_ok = set()
+    for ln in lineas:
+        m = re.search(r"OK:\s+(\S+)\s+cancelado\s+\(extracciones\)", ln)
+        if m and m.group(1) not in vistos_ok:
+            vistos_ok.add(m.group(1))
+            ok.append({"id": m.group(1), "orden": "", "arme": ""})
+        m = re.search(r"ERROR aviso\s+(\S+):\s*(.*)", ln)
+        if m:
+            err.append({"id": m.group(1), "motivo": m.group(2) or "(sin detalle)"})
+    nota = "" if corrio else "No se corrio la cancelacion de denegados de extracciones hoy."
     return {"corrio": corrio, "ok": ok, "err": err, "corridas": 1 if corrio else 0, "nota": nota}
 
 
@@ -334,6 +357,7 @@ def main() -> None:
     for nombre, prefijo in FLUJOS_JSON:
         flujos.append((nombre, leer_flujo_json(prefijo, dia)))
     flujos.append(("Cancelar denegados", leer_cancelados(dia)))
+    flujos.append(("Cancelados extracciones", leer_cancelados_extracciones(dia)))
     flujos.append(("Arbolado en espacios verdes", leer_eevv(dia)))
     flujos.append(("Rubro B: Espacios Verdes", leer_espacios_verdes(dia)))
 

@@ -1,0 +1,38 @@
+[
+  {
+    "inicio": "2026-07-17T09:27:59.025374",
+    "fin": "2026-07-17T09:28:19.605537",
+    "total_pendientes": 4,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 392,
+        "caso": "C",
+        "direccion": "URIARTE 1241",
+        "aviso": "S01333670/25",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 479,
+        "caso": "B",
+        "direccion": "CABRERA, JOSE A. 5793",
+        "aviso": "S00386034/26 S00386019/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 511,
+        "caso": "B",
+        "direccion": "RAVIGNANI, EMILIO, DR. 2273",
+        "aviso": "S00615736/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 934,
+        "caso": "B",
+        "direccion": "LAFINUR 2940",
+        "aviso": "S00787561/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  }
+]

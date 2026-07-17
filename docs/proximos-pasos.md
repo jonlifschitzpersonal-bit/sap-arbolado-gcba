@@ -227,11 +227,15 @@ Pasos para calibrar:
   criticidad vacías; la 91 además tiene col B=`sos` sin aviso válido). **Ale**: completar
   los datos para que entren al filtro.
 
-### 11d. Script de cancelación de denegados (cuando aparezca el primer caso)
-- [ ] Clonar `_cancelar_denegados.py` → `_cancelar_denegados_extracciones.py`
-  ajustando la solapa (`EXTRACCIONES`) y la col estado (`E`).
-- [ ] Wirearlo al `run_extracciones.bat` como paso 4 (mismo patrón que
-  `run_main.bat` para puntuales).
+### 11d. Script de cancelación de denegados — HECHO (sesión 35, 17/07/2026)
+- [x] `_cancelar_denegados_extracciones.py` creado (solapa `EXTRACCIONES`, col L +
+  col E == `INIC`). Reusa los helpers calibrados de `_cancelar_denegados.py`; NO
+  fuerza grupo planif a ARP (extracciones no lo necesita — confirmado en vivo, ningún
+  aviso disparó el popup de Prestaciones).
+- [x] Wireado a `run_extracciones.bat` como paso 4/4 (corre 10:00 tras la carga).
+- [x] Corrida masiva 17/07/2026: **18/18 avisos cancelados** (filas 91–129), todos
+  verificados en `CANC` en SAP + Drive. Varios estaban en `VERI` en SAP con el Drive
+  en `INIC` (desincronización) — el flujo lo detectó y fue directo a CANC.
 
 ### 11e. Programar en Task Scheduler (solo cuando Guido autorice)
 - [ ] Elegir slot horario libre en el cronograma del Google Sheet `demo` /

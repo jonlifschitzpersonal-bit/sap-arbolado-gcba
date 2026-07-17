@@ -1,0 +1,356 @@
+[
+  {
+    "inicio": "2026-07-17T09:28:00.533697",
+    "fin": "2026-07-17T09:38:13.429516",
+    "fecha_referencia": "2026-07-17",
+    "total_pendientes": 24,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 498,
+        "caso": "B",
+        "direccion": "CORDOBA AV. 3743",
+        "aviso": "S00568742/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 502,
+        "caso": "B",
+        "direccion": "GOROSTIAGA 1635",
+        "aviso": "S00581029/26 S00534806/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 576,
+        "caso": "A",
+        "direccion": "PALPA 2318",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 577,
+        "caso": "A",
+        "direccion": "BONPLAND 1582 LD1",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 780,
+        "caso": "A",
+        "direccion": "Beruti\t3619",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 805,
+        "caso": "A",
+        "direccion": "Ciudad de la Paz\t135",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 843,
+        "caso": "B",
+        "direccion": "Julian Alvarez 1283",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 844,
+        "caso": "B",
+        "direccion": "gurruchaga 1974",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 845,
+        "caso": "B",
+        "direccion": "Medrano 1659",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 846,
+        "caso": "B",
+        "direccion": "Mansilla 3789 exacta",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 847,
+        "caso": "B",
+        "direccion": "Mansilla 3789 LA1",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 848,
+        "caso": "B",
+        "direccion": "Mansilla 3734",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 849,
+        "caso": "B",
+        "direccion": "Vidt 1961",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 850,
+        "caso": "B",
+        "direccion": "Vidt 1979",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 851,
+        "caso": "B",
+        "direccion": "Vidt 2018",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 852,
+        "caso": "B",
+        "direccion": "Vidt 2048",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 894,
+        "caso": "A",
+        "direccion": "Nicaragua\t4502\tLA1",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 910,
+        "caso": "B",
+        "direccion": "ARAOZ 2396",
+        "aviso": "S00768312/26",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 912,
+        "caso": "B",
+        "direccion": "PARAGUAY 3961",
+        "aviso": "S00768240/26",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 913,
+        "caso": "B",
+        "direccion": "PARAGUAY 3997",
+        "aviso": "S00768286/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 927,
+        "caso": "B",
+        "direccion": "ARAOZ 2193",
+        "aviso": "S00777787/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 928,
+        "caso": "B",
+        "direccion": "ARAOZ 2132 LD1",
+        "aviso": "S00777790/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 932,
+        "caso": "B",
+        "direccion": "PARAGUAY 4226",
+        "aviso": "S00780334/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 935,
+        "caso": "B",
+        "direccion": "LAFINUR 3183",
+        "aviso": "S00787547/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-07-17T11:30:03.348413",
+    "fin": "2026-07-17T11:59:09.153491",
+    "fecha_referencia": "2026-07-17",
+    "total_pendientes": 24,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 498,
+        "caso": "B",
+        "direccion": "CORDOBA AV. 3743",
+        "aviso": "S00568742/26",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 502,
+        "caso": "B",
+        "direccion": "GOROSTIAGA 1635",
+        "aviso": "S00581029/26 S00534806/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 576,
+        "caso": "A",
+        "direccion": "PALPA 2318",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 577,
+        "caso": "A",
+        "direccion": "BONPLAND 1582 LD1",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 780,
+        "caso": "A",
+        "direccion": "Beruti\t3619",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 805,
+        "caso": "A",
+        "direccion": "Ciudad de la Paz\t135",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 843,
+        "caso": "B",
+        "direccion": "Julian Alvarez 1283",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 844,
+        "caso": "B",
+        "direccion": "gurruchaga 1974",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 845,
+        "caso": "B",
+        "direccion": "Medrano 1659",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 846,
+        "caso": "B",
+        "direccion": "Mansilla 3789 exacta",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 847,
+        "caso": "B",
+        "direccion": "Mansilla 3789 LA1",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 848,
+        "caso": "B",
+        "direccion": "Mansilla 3734",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 849,
+        "caso": "B",
+        "direccion": "Vidt 1961",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 850,
+        "caso": "B",
+        "direccion": "Vidt 1979",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 851,
+        "caso": "B",
+        "direccion": "Vidt 2018",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 852,
+        "caso": "B",
+        "direccion": "Vidt 2048",
+        "aviso": "Aperturas Sharon",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 894,
+        "caso": "A",
+        "direccion": "Nicaragua\t4502\tLA1",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 910,
+        "caso": "B",
+        "direccion": "ARAOZ 2396",
+        "aviso": "S00768312/26",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 912,
+        "caso": "B",
+        "direccion": "PARAGUAY 3961",
+        "aviso": "S00768240/26",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 913,
+        "caso": "B",
+        "direccion": "PARAGUAY 3997",
+        "aviso": "S00768286/26",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 927,
+        "caso": "B",
+        "direccion": "ARAOZ 2193",
+        "aviso": "S00777787/26",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 928,
+        "caso": "B",
+        "direccion": "ARAOZ 2132 LD1",
+        "aviso": "S00777790/26",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 932,
+        "caso": "B",
+        "direccion": "PARAGUAY 4226",
+        "aviso": "S00780334/26",
+        "error": "orden no creada / no leída en SAP"
+      },
+      {
+        "fila": 935,
+        "caso": "B",
+        "direccion": "LAFINUR 3183",
+        "aviso": "S00787547/26",
+        "error": "orden no creada / no leída en SAP"
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "inicio": "2026-07-17T10:00:13.242256",
+    "fin": "2026-07-17T10:02:11.413619",
+    "total_elegibles": 1,
+    "exitosos": [
+      {
+        "row": 106,
+        "aviso": "S00739997/26",
+        "direccion": "Santa Fe Av.\t4002 Frente Ld1\tFRENTE1",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408350471",
+        "arme": "408350472",
+        "error": ""
+      }
+    ],
+    "errores": []
+  }
+]

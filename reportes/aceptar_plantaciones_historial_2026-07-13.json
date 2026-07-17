@@ -1,0 +1,17 @@
+[
+  {
+    "inicio": "2026-07-13T16:15:02.812564",
+    "fin": "2026-07-13T16:15:19.287171",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 479,
+        "caso": "B",
+        "direccion": "CABRERA, JOSE A. 5793",
+        "aviso": "S00386034/26 S00386019/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      }
+    ]
+  }
+]
