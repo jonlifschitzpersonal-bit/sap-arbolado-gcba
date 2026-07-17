@@ -275,16 +275,16 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 274,498,Zona 1,Parque Alemania,EV-14-001,,,,,,,CANCELADO
 275,499,ZONA N°3,"Z3 – Plaza, Playa Ferroviaria",EV-14-113,,,,,,,SOLICITADO
 276,500,ZONA N°2,"Z2 – Calle Verde, San Vladimiro",EV-14-031,,,,,,,SOLICITADO
-277,501,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,,11080,11.080 - Plaza Intendente Casares - Plantación de Clivia.pdf,"603.654,66",15/7/2026,19/7/2026,PENDIENTE DE EJECUCIÓN
-278,502,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,,11081,11.081 - Plaza Intendente Casares - Plantación de Clivia.pdf,"704.263,77",15/7/2026,19/7/2026,PENDIENTE DE EJECUCIÓN
+277,501,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,,11080,11.080 - Plaza Intendente Casares - Plantación de Clivia.pdf,"603.654,66",,,PENDIENTE DE EJECUCIÓN
+278,502,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,,11081,11.081 - Plaza Intendente Casares - Plantación de Clivia.pdf,"704.263,77",,,PENDIENTE DE EJECUCIÓN
 279,503,ZONA N°5,"Z5 – Plaza, Grand Bourg",EV-14-046,,,,,,,SOLICITADO
-280,504,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11085,11.085 - Parque del Rosedal - Reparación de banco.pdf,"260.912,40",15/7/2026,19/7/2026,PENDIENTE DE EJECUCIÓN
+280,504,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11085,11.085 - Parque del Rosedal - Reparación de banco.pdf,"260.912,40",,,PENDIENTE DE EJECUCIÓN
 281,505,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,20065,20065 - Artigas - Vigilancia casa municipal (PRECIARIO).xlsx - Preciario.pdf,"20.631.975,00",,,PENDIENTE DE EJECUCIÓN
 282,506,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,11096,11.096 - Corredor Orsna - Plantación de Ceibos (PRECIARIO).pdf,,27/7/2026,31/7/2026,PRESUPUESTO ENTREGADO
 283,507,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
 284,508,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
 285,509,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,,,,,,SOLICITADO
-286,510,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11095,11.095 - Plaza Inmigrantes de Armenia - Rellenado de pozos.pdf,,15/7/2026,19/7/2026,PENDIENTE DE EJECUCIÓN
+286,510,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11095,11.095 - Plaza Inmigrantes de Armenia - Rellenado de pozos.pdf,,,,PENDIENTE DE EJECUCIÓN
 287,511,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11100,11.100 - Plaza Inmigrantes de Armenia - Reparación de puerta en reja baja.pdf,,,,PENDIENTE DE EJECUCIÓN
 288,512,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11088,11.088 - Parque Gral. Las Heras - Plantación de agapanthus y euryops.pdf,"574.731,99",,,PENDIENTE DE EJECUCIÓN
 289,513,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11089,11.089 - Parque Gral. Las Heras - Plantación de agapanthus.pdf,,,,PENDIENTE DE EJECUCIÓN
