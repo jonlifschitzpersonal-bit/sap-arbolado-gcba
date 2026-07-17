@@ -34,19 +34,33 @@ verdad del proceso: ver "Transcripción" al final de este archivo.
 
 ### Columnas usadas por el flujo
 
-| Col | Header | Uso |
+> ⚠️ **Las columnas se resuelven POR HEADER, no por posición fija** (desde la sesión 36,
+> 17/07/2026). El 17/07 insertaron columnas nuevas y todo el bloque de Oper se corrió +1
+> → el flujo falló 24/24 leyendo la columna equivocada. `plantaciones_client.resolver_columnas`
+> ahora busca cada campo por el nombre del header (normalizado) y revienta con `ColumnasError`
+> si falta alguno. Las letras de abajo son las **actuales** (17/07/2026), pueden volver a
+> moverse — lo estable es el **nombre del header**.
+
+| Header (estable) | Col actual | Uso |
 |---|---|---|
-| A  | n          | nº interno (no se usa) |
-| B  | Direccion  | título de la orden (se pega tal cual, sin sufijo) |
-| C  | Aviso      | nº de aviso (puede estar vacío) — formato `SXXXXXXXX/YY` |
-| D  | ARRE       | nº de orden ARRE (vacío si no fue creada) |
-| E  | ARME       | nº de ARME (vacío si no fue creado) |
-| F  | Estado SAP | INIC / PROG / vacío = a procesar &nbsp;·&nbsp; OPER = cerrado |
-| L  | Fecha de liberación de orden | driver del filtro principal |
-| X  | Cant       | cantidad/duración para la 1ª clave de Oper |
-| Y  | Clave Modelo | 1ª clave de Oper |
-| AA | Cantidad   | cantidad/duración para la 2ª clave de Oper |
-| AB | Clave Modelo | 2ª clave de Oper |
+| n          | A  | nº interno (no se usa) |
+| Direccion  | B  | título de la orden (se pega tal cual, sin sufijo) |
+| Aviso      | C  | nº de aviso (puede estar vacío) — formato `SXXXXXXXX/YY` |
+| ARRE       | D  | nº de orden ARRE (vacío si no fue creada) |
+| ARME       | E  | nº de ARME (vacío si no fue creado) |
+| Estado SAP | F  | INIC / PROG / vacío = a procesar &nbsp;·&nbsp; OPER = cerrado |
+| Fecha de liberacion de orden | L | driver del filtro principal |
+| Cant       | Y  | cantidad/duración para la 1ª clave de Oper |
+| Clave Modelo (a la derecha de `Cant`) | Z | 1ª clave de Oper |
+| Cantidad   | AB | cantidad/duración para la 2ª clave de Oper |
+| Clave Modelo (a la derecha de `Cantidad`) | AC | 2ª clave de Oper |
+
+**Nota sobre las claves de Oper:** el header "Clave Modelo" aparece 3 veces en la solapa
+(col V de otro bloque + las 2 de Oper), así que la clave NO se resuelve por nombre sino por
+**adyacencia**: es la columna inmediatamente a la derecha de la cantidad (`Cant` → 1ª clave,
+`Cantidad` → 2ª clave). Columnas nuevas que aparecieron y HOY no se cargan (a confirmar con
+Guido si son operaciones): `MO PLANTACION`, `Apertura` (SI/no), `Otros`, `M2 AR-RV35`,
+`m lineal (AR-RV37)`.
 
 ---
 

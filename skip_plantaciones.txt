@@ -17,3 +17,18 @@
 # -----------------------------------------------------------------------------
 # (05/06/2026) Las pruebas iniciales (filas 551, 494, 466) quedaron escritas
 # en el Drive después de habilitar permisos a la service account. Skip limpio.
+
+# -----------------------------------------------------------------------------
+# (17/07/2026) Filas con DATOS ROTOS en col C (aviso) — no procesables por SAP.
+# Sacar del skip cuando Guido/Ale corrijan el Drive.
+row:502   # col C trae DOS avisos (S00581029/26 S00534806/26) -> QMNUM invalido en IW22
+row:843   # col C = "Aperturas Sharon" (texto, no un nro de aviso)
+row:844   # idem "Aperturas Sharon"
+row:845   # idem "Aperturas Sharon"
+row:846   # idem "Aperturas Sharon"
+row:847   # idem "Aperturas Sharon"
+row:848   # idem "Aperturas Sharon"
+row:849   # idem "Aperturas Sharon"
+row:850   # idem "Aperturas Sharon"
+row:851   # idem "Aperturas Sharon"
+row:852   # idem "Aperturas Sharon"

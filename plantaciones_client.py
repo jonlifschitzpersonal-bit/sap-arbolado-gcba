@@ -59,39 +59,137 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# Índices de columna (base 0) — solapa PLANTACIONES
+# Resolución de columnas POR HEADER, no por posición fija.
 # ---------------------------------------------------------------------------
+#
+# ⚠️ Igual que en el proyecto vecino de "espacios verdes" (ver
+# `drive_helpers.resolver_columnas`), las columnas de esta solapa se resuelven
+# buscando cada header por su NOMBRE, no por un índice hardcodeado. Motivo: el
+# 17/07/2026 la corrida de plantaciones falló 24/24 porque le habían insertado
+# columnas nuevas ('MO PLANTACION', 'Apertura', 'Otros', ...) y todo el bloque
+# de operaciones se corrió +1 posición. El código leía 'Apertura'="SI" como
+# cantidad y '0,6' como clave → SAP rechazaba el formato ("Entrada sólo en la
+# forma _.__~,_") y quedaba trabado.
+#
+# Si falta algún header reventamos con ColumnasError (nunca cargamos leyendo la
+# columna equivocada, que es el peligro silencioso).
+#
+# Detalle: el header "Clave Modelo" aparece VARIAS veces en la solapa (col V de
+# otro bloque, y las de Oper). Por eso la clave de cada operación NO se resuelve
+# por nombre (sería ambiguo) sino por ADYACENCIA: es la columna inmediatamente a
+# la derecha de la cantidad ('Cant' para la 1ª, 'Cantidad' para la 2ª), que es
+# como está construido el Sheet.
 
-COL_A_N                 = 0   # número interno
-COL_B_DIRECCION         = 1   # dirección (título de la orden)
-COL_C_AVISO             = 2   # nº de aviso (puede venir vacío)
-COL_D_ARRE              = 3   # nº orden ARRE
-COL_E_ARME              = 4   # nº ARME
-COL_F_ESTADO            = 5   # Estado SAP — driver del filtro
-COL_L_FECHA_LIBERACION  = 11  # Fecha de liberacion de orden — driver del filtro
+FILA_HEADER = 2  # los headers de esta solapa viven en la fila 2 (1-based)
 
-# Tabla de operaciones (Oper.) — primera y segunda clave + cantidades
-COL_X_CANT_1            = 23  # cantidad / duración para la 1ª clave
-COL_Y_CLAVE_1           = 24  # 1ª clave modelo
-COL_AA_CANT_2           = 26  # cantidad / duración para la 2ª clave
-COL_AB_CLAVE_2          = 27  # 2ª clave modelo
 
-# Verificacion de estructura (SOLO cuando una corrida da 0 pendientes). Headers
-# en fila 2. Si estas columnas clave (sobre todo Estado y Fecha de liberacion, que
-# son el filtro) no estan, el "0 pendientes" no es confiable.
-FILA_HEADER = 2
-HEADERS_ESPERADOS = {
-    COL_B_DIRECCION:        "Direccion",
-    COL_C_AVISO:            "Aviso",
-    COL_F_ESTADO:           "Estado SAP",
-    COL_L_FECHA_LIBERACION: "Fecha de liberacion de orden",
+class ColumnasError(Exception):
+    """La solapa PLANTACIONES no tiene las columnas esperadas (cambió la estructura)."""
+
+
+@dataclass
+class ColsPlant:
+    """Índices 0-based de cada campo lógico, resueltos por header."""
+    direccion: int
+    aviso: int
+    arre: int
+    arme: int
+    estado: int
+    fecha_liberacion: int
+    cant_1: int
+    clave_1: int
+    cant_2: int
+    clave_2: int
+
+
+def _norm_header(s) -> str:
+    """Normaliza un header: sin tildes/grados, MAYÚS, colapsa espacios y '\\n'."""
+    s = unicodedata.normalize("NFKD", str(s))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = s.replace("°", "").replace("º", "")
+    return " ".join(s.upper().split())
+
+
+def _col_letra(idx0: int) -> str:
+    """0 -> 'A', 3 -> 'D', 24 -> 'Y'."""
+    s, n = "", idx0 + 1
+    while n > 0:
+        n, r = divmod(n - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+# Headers que se resuelven por match directo de nombre (normalizado) -> campo.
+_HEADERS_DIRECTOS = {
+    "DIRECCION":                    "direccion",
+    "AVISO":                        "aviso",
+    "ARRE":                         "arre",
+    "ARME":                         "arme",
+    "ESTADO SAP":                   "estado",   # header real trae '\n': 'Estado \nSAP'
+    "FECHA DE LIBERACION DE ORDEN": "fecha_liberacion",
 }
+
+# Pares de Oper: header de la cantidad -> (campo_cant, campo_clave). La clave es
+# la columna INMEDIATA A LA DERECHA de la cantidad (debe ser 'Clave Modelo').
+_HEADERS_OPER = {
+    "CANT":     ("cant_1", "clave_1"),   # 1ª operación (col Cant + Clave Modelo)
+    "CANTIDAD": ("cant_2", "clave_2"),   # 2ª operación (col Cantidad + Clave Modelo)
+}
+
+
+def resolver_columnas(header: list[str]) -> ColsPlant:
+    """
+    Mapea los headers de la fila `FILA_HEADER` a los índices lógicos (0-based).
+    Revienta con ColumnasError si falta alguno o si la clave no está a la derecha
+    de la cantidad como se espera.
+    """
+    norm_a_idx: dict[str, int] = {}
+    for i, h in enumerate(header):  # 0-based
+        norm_a_idx.setdefault(_norm_header(h), i)  # primera ocurrencia gana
+
+    idx: dict[str, int] = {}
+    faltan: list[str] = []
+
+    for hnorm, campo in _HEADERS_DIRECTOS.items():
+        col = norm_a_idx.get(hnorm)
+        if col is None:
+            faltan.append(f"{campo} (header esperado: '{hnorm}')")
+        else:
+            idx[campo] = col
+
+    for hnorm, (campo_cant, campo_clave) in _HEADERS_OPER.items():
+        col = norm_a_idx.get(hnorm)
+        if col is None:
+            faltan.append(f"{campo_cant} (header esperado: '{hnorm}')")
+            continue
+        idx[campo_cant] = col
+        clave_col = col + 1  # la clave es la columna de al lado (a la derecha)
+        real = header[clave_col] if clave_col < len(header) else ""
+        if _norm_header(real) != "CLAVE MODELO":
+            faltan.append(
+                f"{campo_clave} (esperaba 'Clave Modelo' en col "
+                f"{_col_letra(clave_col)}, a la derecha de '{hnorm}'; "
+                f"encontré '{real or '(vacío)'}')"
+            )
+        else:
+            idx[campo_clave] = clave_col
+
+    if faltan:
+        raise ColumnasError(
+            "No pude resolver estas columnas en la solapa PLANTACIONES "
+            "(¿cambió la estructura del Sheet?): " + "; ".join(faltan)
+        )
+    return ColsPlant(**idx)
 
 
 def verificar_estructura(sheet) -> list[str]:
     """Devuelve discrepancias de headers ([] = estructura OK). Ver _estructura."""
-    import _estructura
-    return _estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER)
+    header = sheet.row_values(FILA_HEADER)
+    try:
+        resolver_columnas(header)
+        return []
+    except ColumnasError as e:
+        return [str(e)]
 
 
 # Estados de col F que SE PROCESAN (normalizados). OPER queda fuera (ya cerrado).
@@ -122,11 +220,16 @@ class FilaPlantacion:
     arme: str               # col E — nº de ARME (puede ser "")
     estado: str             # col F — INIC / PROG / vacío
     fecha_liberacion: str   # col L — fecha cruda (string como llega del Sheet)
-    # Operaciones
-    clave_1: str            # col Y
-    cant_1: str             # col X
-    clave_2: str            # col AB
-    cant_2: str             # col AA
+    # Operaciones (resueltas por header)
+    clave_1: str            # 1ª clave modelo (a la derecha de 'Cant')
+    cant_1: str             # 1ª cantidad ('Cant')
+    clave_2: str            # 2ª clave modelo (a la derecha de 'Cantidad')
+    cant_2: str             # 2ª cantidad ('Cantidad')
+    # Columnas de ESCRITURA resueltas por header (letras, ej. 'D'/'E'/'F').
+    # Se completan al leer para no depender de posiciones fijas al escribir.
+    col_arre_letra: str = "D"
+    col_arme_letra: str = "E"
+    col_estado_letra: str = "F"
 
     def caso(self) -> str:
         """Devuelve 'A' | 'B' | 'C' | 'INDEFINIDO' según el estado de las cols C/D/E."""
@@ -214,6 +317,22 @@ def leer_filas_pendientes(
     sheet = _get_sheet()
     all_rows = sheet.get_all_values()
 
+    # Resolver columnas POR HEADER (fila FILA_HEADER). Si la estructura cambió,
+    # ColumnasError sube y aborta la lectura — nunca leemos la columna equivocada.
+    header = all_rows[FILA_HEADER - 1] if len(all_rows) >= FILA_HEADER else []
+    cols = resolver_columnas(header)
+    logger.info(
+        f"PLANTACIONES columnas resueltas por header: "
+        f"direccion={_col_letra(cols.direccion)} aviso={_col_letra(cols.aviso)} "
+        f"ARRE={_col_letra(cols.arre)} ARME={_col_letra(cols.arme)} "
+        f"estado={_col_letra(cols.estado)} fecha_lib={_col_letra(cols.fecha_liberacion)} "
+        f"| Oper: cant1={_col_letra(cols.cant_1)}/clave1={_col_letra(cols.clave_1)} "
+        f"cant2={_col_letra(cols.cant_2)}/clave2={_col_letra(cols.clave_2)}"
+    )
+    col_arre_letra = _col_letra(cols.arre)
+    col_arme_letra = _col_letra(cols.arme)
+    col_estado_letra = _col_letra(cols.estado)
+
     # Saltar banner+header+banner: datos desde fila FILA_PRIMER_DATO (1-based)
     # all_rows[0] = fila 1 ... all_rows[FILA_PRIMER_DATO - 1] = primera fila de datos.
     data_rows = all_rows[FILA_PRIMER_DATO - 1:]
@@ -226,8 +345,8 @@ def leer_filas_pendientes(
         def col(idx: int) -> str:
             return row[idx].strip() if idx < len(row) else ""
 
-        fecha_liberacion_raw = col(COL_L_FECHA_LIBERACION)
-        estado = col(COL_F_ESTADO)
+        fecha_liberacion_raw = col(cols.fecha_liberacion)
+        estado = col(cols.estado)
         estado_norm = _normalizar(estado)
 
         # Filtro #1: estado procesable
@@ -242,27 +361,30 @@ def leer_filas_pendientes(
         if fecha_liberacion != referencia:
             continue
 
-        direccion = col(COL_B_DIRECCION)
+        direccion = col(cols.direccion)
         if not direccion:
             # Sin dirección no podemos cargar la orden (es el título).
             logger.warning(
                 f"Fila {row_index}: estado='{estado}' y fecha matchea, pero "
-                f"col B (Direccion) está vacía — se omite"
+                f"col Direccion está vacía — se omite"
             )
             continue
 
         fila = FilaPlantacion(
             row_index=row_index,
             direccion=direccion,
-            aviso=col(COL_C_AVISO),
-            arre=col(COL_D_ARRE),
-            arme=col(COL_E_ARME),
+            aviso=col(cols.aviso),
+            arre=col(cols.arre),
+            arme=col(cols.arme),
             estado=estado,
             fecha_liberacion=fecha_liberacion_raw,
-            clave_1=col(COL_Y_CLAVE_1),
-            cant_1=col(COL_X_CANT_1),
-            clave_2=col(COL_AB_CLAVE_2),
-            cant_2=col(COL_AA_CANT_2),
+            clave_1=col(cols.clave_1),
+            cant_1=col(cols.cant_1),
+            clave_2=col(cols.clave_2),
+            cant_2=col(cols.cant_2),
+            col_arre_letra=col_arre_letra,
+            col_arme_letra=col_arme_letra,
+            col_estado_letra=col_estado_letra,
         )
         resultado.append(fila)
 
@@ -295,16 +417,23 @@ def escribir_resultado(
     """
     Actualiza la fila con los nuevos valores. Solo escribe las columnas cuyos
     valores se le pasaron (los None se ignoran — útil para Caso C que solo
-    necesita escribir col E + col F).
+    necesita escribir ARME + estado).
 
-    - numero_orden → col D
-    - numero_arme  → col E
-    - estado_final → col F (default OPER)
+    Las columnas de destino (ARRE/ARME/Estado) se toman de las letras resueltas
+    por header en la lectura (`fila.col_*_letra`), NO de posiciones fijas.
+
+    - numero_orden → col ARRE
+    - numero_arme  → col ARME
+    - estado_final → col Estado (default OPER)
     """
+    col_arre = fila.col_arre_letra
+    col_arme = fila.col_arme_letra
+    col_estado = fila.col_estado_letra
+
     if dry_run:
         logger.info(
             f"[DRY-RUN] fila {fila.row_index}: "
-            f"D={numero_orden} | E={numero_arme} | F={estado_final}"
+            f"{col_arre}={numero_orden} | {col_arme}={numero_arme} | {col_estado}={estado_final}"
         )
         return
 
@@ -316,13 +445,13 @@ def escribir_resultado(
     row = fila.row_index
 
     if numero_orden is not None:
-        updates.append({"range": f"D{row}", "values": [[numero_orden]]})
-        bold_ranges.append(f"D{row}")
+        updates.append({"range": f"{col_arre}{row}", "values": [[numero_orden]]})
+        bold_ranges.append(f"{col_arre}{row}")
     if numero_arme is not None:
-        updates.append({"range": f"E{row}", "values": [[numero_arme]]})
-        bold_ranges.append(f"E{row}")
+        updates.append({"range": f"{col_arme}{row}", "values": [[numero_arme]]})
+        bold_ranges.append(f"{col_arme}{row}")
     if estado_final is not None:
-        updates.append({"range": f"F{row}", "values": [[estado_final]]})
+        updates.append({"range": f"{col_estado}{row}", "values": [[estado_final]]})
 
     if not updates:
         logger.info(f"fila {fila.row_index}: nada para escribir")
@@ -335,5 +464,6 @@ def escribir_resultado(
         sheet.format(rng, fmt_bold)
 
     logger.info(
-        f"Drive actualizado (fila {row}): D={numero_orden} E={numero_arme} F={estado_final}"
+        f"Drive actualizado (fila {row}): {col_arre}={numero_orden} "
+        f"{col_arme}={numero_arme} {col_estado}={estado_final}"
     )

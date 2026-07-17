@@ -392,3 +392,6 @@
 | Borrar fila fantasma 0040 de orden 408327580 (V vacía en Drive) | Guido | ⏳ Sesión 8 (cosmético) |
 | Configurar scheduler 8:30 AM | Jonathan | ⏳ Pendiente |
 | Validación final en producción | Jonathan + Cliente | ⏳ Pendiente |
+| **PLANTACIONES: columnas por header** (fix del fallo 24/24 del 17/07 por corrimiento de columnas de Oper) | Jonathan | ✅ Resuelto (sesión 36) — `plantaciones_client.resolver_columnas`; 13/13 filas cargadas |
+| PLANTACIONES: corregir filas Drive rotas 502 (doble aviso) y 843–852 (col C="Aperturas Sharon") + sacarlas del skip | Guido/Ale | ⏳ Sesión 36 |
+| PLANTACIONES: confirmar si `M2 AR-RV35` (AD) y `m lineal (AR-RV37)` (AE) son operaciones a cargar | Guido | ⏳ Sesión 36 |

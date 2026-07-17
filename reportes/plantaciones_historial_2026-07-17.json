@@ -352,5 +352,127 @@
         "error": "orden no creada / no leída en SAP"
       }
     ]
+  },
+  {
+    "inicio": "2026-07-17T14:22:31.613564",
+    "fin": "2026-07-17T14:23:32.162615",
+    "fecha_referencia": "2026-07-17",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 576,
+        "caso": "A",
+        "direccion": "PALPA 2318",
+        "aviso": "",
+        "orden": "408350934",
+        "arme": "408350935"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-07-17T14:25:23.812770",
+    "fin": "2026-07-17T14:41:34.425724",
+    "fecha_referencia": "2026-07-17",
+    "total_pendientes": 12,
+    "exitosos": [
+      {
+        "fila": 498,
+        "caso": "B",
+        "direccion": "CORDOBA AV. 3743",
+        "aviso": "S00568742/26",
+        "orden": "408350936",
+        "arme": "408350937"
+      },
+      {
+        "fila": 577,
+        "caso": "A",
+        "direccion": "BONPLAND 1582 LD1",
+        "aviso": "",
+        "orden": "408350938",
+        "arme": "408350939"
+      },
+      {
+        "fila": 780,
+        "caso": "A",
+        "direccion": "Beruti\t3619",
+        "aviso": "",
+        "orden": "408350940",
+        "arme": "408350941"
+      },
+      {
+        "fila": 805,
+        "caso": "A",
+        "direccion": "Ciudad de la Paz\t135",
+        "aviso": "",
+        "orden": "408350942",
+        "arme": "408350943"
+      },
+      {
+        "fila": 894,
+        "caso": "A",
+        "direccion": "Nicaragua\t4502\tLA1",
+        "aviso": "",
+        "orden": "408350944",
+        "arme": "408350945"
+      },
+      {
+        "fila": 910,
+        "caso": "B",
+        "direccion": "ARAOZ 2396",
+        "aviso": "S00768312/26",
+        "orden": "408350947",
+        "arme": "408350948"
+      },
+      {
+        "fila": 912,
+        "caso": "B",
+        "direccion": "PARAGUAY 3961",
+        "aviso": "S00768240/26",
+        "orden": "408350949",
+        "arme": "408350950"
+      },
+      {
+        "fila": 913,
+        "caso": "B",
+        "direccion": "PARAGUAY 3997",
+        "aviso": "S00768286/26",
+        "orden": "408350951",
+        "arme": "408350952"
+      },
+      {
+        "fila": 927,
+        "caso": "B",
+        "direccion": "ARAOZ 2193",
+        "aviso": "S00777787/26",
+        "orden": "408350953",
+        "arme": "408350954"
+      },
+      {
+        "fila": 928,
+        "caso": "B",
+        "direccion": "ARAOZ 2132 LD1",
+        "aviso": "S00777790/26",
+        "orden": "408350956",
+        "arme": "408350957"
+      },
+      {
+        "fila": 932,
+        "caso": "B",
+        "direccion": "PARAGUAY 4226",
+        "aviso": "S00780334/26",
+        "orden": "408350959",
+        "arme": "408350980"
+      },
+      {
+        "fila": 935,
+        "caso": "B",
+        "direccion": "LAFINUR 3183",
+        "aviso": "S00787547/26",
+        "orden": "408350981",
+        "arme": "408350982"
+      }
+    ],
+    "errores": []
   }
 ]

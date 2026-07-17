@@ -248,6 +248,33 @@ Pasos para calibrar:
 
 ---
 
+## 12. PLANTACIONES — columnas por header + pendientes de datos (sesión 36, 17/07/2026)
+
+**Contexto:** la corrida automática del 17/07 falló **24/24** porque insertaron columnas
+nuevas en la solapa PLANTACIONES y el bloque de Oper se corrió +1 → el código leía por índice
+fijo la columna equivocada y SAP tiraba `Entrada sólo en la forma _.__~,_`.
+
+### 12a. Fix — resolución por header ✅ (sesión 36)
+- [x] `plantaciones_client.resolver_columnas` + `ColsPlant` + `ColumnasError` (patrón del
+  vecino espacios verdes). Campos directos por nombre de header; claves de Oper por
+  **adyacencia** a `Cant`/`Cantidad` (el header "Clave Modelo" está repetido 3x).
+- [x] `escribir_resultado` escribe por columnas resueltas, no D/E/F fijos.
+- [x] `_cargar_skip` soporta comentarios inline.
+- [x] Cargadas 13/13 filas limpias (órdenes 408350934–408350982).
+
+### 12b. Pendiente Guido/Ale — corregir filas rotas en el Drive
+- [ ] **fila 502**: col C trae dos avisos (`S00581029/26 S00534806/26`) → vincularlos en SAP
+  y dejar uno solo (igual que fila 479 de aceptar plantaciones).
+- [ ] **filas 843–852**: col C = `Aperturas Sharon` (texto, no un aviso) → limpiar col C o
+  pasarlas a Caso A.
+- [ ] Al corregirlas, **sacarlas de `skip_plantaciones.txt`**.
+
+### 12c. Pendiente Guido — columnas de Oper nuevas
+- [ ] Confirmar si `M2 AR-RV35` (AD) y `m lineal (AR-RV37)` (AE) son operaciones a cargar.
+  Hoy el flujo carga solo las 2 claves de siempre (Cant/Clave + Cantidad/Clave).
+
+---
+
 ## 8. Validación en producción
 **Responsable: Jonathan + Cliente**
 
