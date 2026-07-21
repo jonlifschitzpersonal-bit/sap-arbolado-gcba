@@ -301,22 +301,22 @@ Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra 
 291,THAMES 2159 LD2,S00763510/26,,,,,platano,22,65,Agrandar Plantera,"5,6",,
 292,THAMES 2159 LD3,S00763510/26,,,,,platano,21,70,Agrandar Plantera,5,,
 293,GUATEMALA 4968,S00770641/26,,,CANC,denegado no hay perdida de agua,,,,,,,
-294,"CABRERA, JOSE A. 3545",S00768316/26,408351120,408351121,OPER,hacer poda de BC,fresno,20,20,Superficial con poda,"4,8",3,julio
-295,LAFINUR 3215,S00773796/26,408351122,408351124,OPER,cambiar prestacion,platano,70,70,Agrandar Plantera,7,1,julio
-296,DEL LIBERTADOR AV. 4546,S00775910/26,408351126,408351128,OPER,cambiar prestacion,Tipuana tipu,85,85,Superficial,"8,6",57,julio
-297,LAFINUR 2955,S00787559/26,408351129,408351130,OPER,cambiar prestacion,fresno,20,20,Agrandar Plantera,"4,8",1,julio
-298,LAFINUR 3285,S00787570/26,408351131,408351132,OPER,cambiar prestacion,platano,80,80,Agrandar Plantera,6,4,julio
+294,"CABRERA, JOSE A. 3545",S00768316/26,408351120,408351121,OPER,hacer poda de BC,fresno,10,20,Superficial con poda,"4,8",3,julio
+295,LAFINUR 3215,S00773796/26,408351122,408351124,OPER,cambiar prestacion,platano,22,70,Agrandar Plantera,7,1,julio
+296,DEL LIBERTADOR AV. 4546,S00775910/26,408351126,408351128,OPER,cambiar prestacion,Tipuana tipu,19,85,Superficial,"8,6",57,julio
+297,LAFINUR 2955,S00787559/26,408351129,408351130,OPER,cambiar prestacion,fresno,9,20,Agrandar Plantera,"4,8",1,julio
+298,LAFINUR 3285,S00787570/26,408351131,408351132,OPER,cambiar prestacion,platano,21,80,Agrandar Plantera,6,4,julio
 299,LAFINUR 3287,S00787570/26,,,INIC,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,julio
-300,LAFINUR 3260,S00787568/26,408351133,408351134,OPER,cambiar prestacion,fresno,20,20,Agrandar Plantera,"4,8",1,julio
-301,SOLDADO DE LA INDEPENDENCIA 1216,S00789951/26,408351135,408351136,OPER,,tilo,40,40,Superficial,"6,8",15,julio
+300,LAFINUR 3260,S00787568/26,408351133,408351134,OPER,cambiar prestacion,fresno,12,20,Agrandar Plantera,"4,8",1,julio
+301,SOLDADO DE LA INDEPENDENCIA 1216,S00789951/26,408351135,408351136,OPER,,tilo,16,40,Superficial,"6,8",15,julio
 302,CHARCAS 4599,S00782828/26,,,CANC,"denegado,, vereda en buen estado a metro y medio de profundidad arbolado no llega",,,,,,,
-303,GORRITI 3851,S00781254/26,408351137,408351138,OPER,,liquidambar,30,30,Superficial,"4,8",7,julio
+303,GORRITI 3851,S00781254/26,408351137,408351138,OPER,,liquidambar,11,30,Superficial,"4,8",7,julio
 304,CIUDAD DE LA PAZ 406,S00192827/26,,,CANC,denegado nada que ver con arbolado,,,,,,,
 305,GUEMES 3856,S00799167/26,,,INIC,,,,,,,,
-306,THAMES 1943,S00799450/26,408351139,408351140,OPER,,Platanus x acerifolia,120,120,Superficial,"7,2",12,julio
-307,DEL LIBERTADOR AV. 4510,S00801496/26,408351490,408351491,OPER,,Otros:,90,90,Superficial con poda,"5,2",24,julio
-308,THAMES 1555,S00808375/26,408351492,408351493,OPER,,platano,95,95,Superficial,8,6,julio
-309,THAMES 2264,S00807024/26,408351495,408351497,OPER,,platano,80,80,Superficial,"4,2",8,julio
+306,THAMES 1943,S00799450/26,408351139,408351140,OPER,,Platanus x acerifolia,18,120,Superficial,"7,2",12,julio
+307,DEL LIBERTADOR AV. 4510,S00801496/26,408351490,408351491,OPER,,Otros:,18,90,Superficial con poda,"5,2",24,julio
+308,THAMES 1555,S00808375/26,408351492,408351493,OPER,,platano,24,95,Superficial,8,6,julio
+309,THAMES 2264,S00807024/26,408351495,408351497,OPER,,platano,24,80,Superficial,"4,2",8,julio
 310,Gurruchaga 1801 LD1,sharon,,,INIC,PRIORITARIO,alcanfor,15,55,Superficial,"4,6",17,julio
 311,,,,,INIC,,,,,,,,
 312,,,,,INIC,,,,,,,,
