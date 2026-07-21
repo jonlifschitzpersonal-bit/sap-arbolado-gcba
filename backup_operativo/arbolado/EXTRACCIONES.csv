@@ -59,8 +59,8 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 57,HUERGO 129 LA5,S00804268/26,408351163,408351164,OPER,agustina sosa,Melia azedarach (Paraiso),90,12,Medio,JULIO,AR-EA13
 58,HUERGO 379 LA2,S00804271/26,408351168,408351170,OPER,agustina sosa,Fraxinus sp. (Fresno),30,5,Alto,JULIO,AR-EA10
 59,LAS HERAS GENERAL AV. 3789,S00804280/26,,,INIC,"le tuve que hacer form a unos arbustos, no se como se pasa",,,,,,AR-EA07
-60,"SALGUERO, JERONIMO 1514",S00807240/26,,,INIC,denegado arbol sano,,,,,,AR-EA07
-61,,,,,INIC,,,,,,,AR-EA07
+60,"SALGUERO, JERONIMO 1514",S00807240/26,,,CANC,denegado arbol sano,,,,,,AR-EA07
+61,CORDOBA AV. 5125,S00813480/26,,,INIC,Denegado no se cayó ningún árbol ,,,,,,AR-EA07
 62,,,,,INIC,,,,,,,AR-EA07
 63,,,,,INIC,,,,,,,AR-EA07
 64,,,,,INIC,,,,,,,AR-EA07
@@ -872,4 +872,3 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 870,,,,,INIC,,,,,,,AR-EA07
 871,,,,,INIC,,,,,,,AR-EA07
 872,,,,,INIC,,,,,,,AR-EA07
-873,,,,,INIC,,,,,,,AR-EA07
