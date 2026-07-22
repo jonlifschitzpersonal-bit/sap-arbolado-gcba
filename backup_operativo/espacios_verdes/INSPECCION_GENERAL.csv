@@ -42,7 +42,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 41,103,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,"NO corresponde, pertenece a otra empresa",,,,,SOLICITADO
 42,105,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,BANCOS,10896,10.896 - Parque del Rosedal - Provisión y colocación de tapa de banco romano.pdf,"1.611.212,40",22/6/2026,26/6/2026,REALIZADO
 43,110,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,JUEGOS,11040,11.040 - Plaza Unidad Latinoamericana - Reajustado de columna mangrullo.pdf,"4.240.950,00",,,PENDIENTE DE EJECUCIÓN
-44,112,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,BANCOS,10935,10.935 - Plaza Pita y Pedernera - Reparación de banco cemento.pdf,"450.424,80",1/7/2026,5/7/2026,PENDIENTE DE EJECUCIÓN
+44,112,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,BANCOS,10935,10.935 - Plaza Pita y Pedernera - Reparación de banco cemento.pdf,"450.424,80",1/7/2026,5/7/2026,REALIZADO
 45,113,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,BANCOS,10914,10.914 - Plaza Pita y Pedernera - Reparación de banco.pdf,"307.112,40",19/6/2026,23/6/2026,REALIZADO
 46,117,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,BANCOS,10915,10.915 - Parque Seeber - Reparación de banco.pdf,"332.312,40",19/6/2026,23/6/2026,REALIZADO
 47,114,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,10936,10.936 - Plaza Pita y Pedernera - Reparación de pilar electrico.pdf,"450.424,80",,,CANCELADO
@@ -238,7 +238,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 237,464,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11072,11.072- Sastreria Militar - Plantacion de Lantana.pdf,"3.576.110,16",,,REALIZADO
 238,473,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,,,,,,,CANCELADO
 239,474,Zona 2,Boulevard Evaristo Carriego,EV-14-042,,4826,4826 - CARRIEGO - COLUMNAS REJA.pdf,"8.665.272,00$",,,CANCELADO
-240,,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11074,11.074- Sastreria Militar - Plantacion de Lantana.pdf,"1.149.463,98",,,PENDIENTE DE EJECUCIÓN
+240,,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11074,11.074- Sastreria Militar - Plantacion de Lantana.pdf,"1.149.463,98",,,REALIZADO
 241,472,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11073,11.073- Sastreria Militar - Plantacion de Lantana.pdf,"255.436,44",,,REALIZADO
 242,475,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,,,,,SOLICITADO
 243,476,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,11067,11.067 - Parque Rep. de Chile - Provisión y colocación de cesped y granza.pdf,"1.702.525,34",,,PENDIENTE DE EJECUCIÓN
@@ -326,14 +326,14 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 325,549,ZONA N°3,"Z3 – Plaza, Playa Ferroviaria",EV-14-113,,,,,,,SOLICITADO
 326,550,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,11128,11.128 - Plaza unidad Latinoamericana - Reparación de cordon plantera.pdf,"353.363,35",,,PENDIENTE DE EJECUCIÓN
 327,551,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11127,11.127 - Plaza Inmigrantes de Armenia - Rellenado y nivelación de terreno.pdf,"56.770,64",,,PENDIENTE DE EJECUCIÓN
-328,552,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,4879,4872 - Unidad Latinoamericana - Reparación de reja.pdf,"11.381.219,01$",,,PENDIENTE DE EJECUCIÓN
+328,552,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,4872,4872 - Unidad Latinoamericana - Reparación de reja.pdf,"11.381.219,01$",,,PENDIENTE DE EJECUCIÓN
 329,553,ZONA N°5,"Z5 – Plazoleta, Martínez, Enrique, Brig. Gral., Don",EV-14-017,,,,,,,SOLICITADO
 330,554,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,,,,,,,SOLICITADO
 331,555,ZONA N°6,"Z6 – Derivador de Tránsito, Jean Mermoz",EV-14-070,,,Realizado,,,,PENDIENTE DE EJECUCIÓN
 332,556,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11121,11.121 - Plaza Inmigrantes de Armenia - Plantación de Vinca Variegada.pdf,"426.983,55",,,PENDIENTE DE EJECUCIÓN
 333,557,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11122,11.122 - Veredon Gascon - Plantación de Neomarica.pdf,"513.545,55",,,PENDIENTE DE EJECUCIÓN
 334,558,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11123,11.123 - Veredon Gascon - Plantación de Sisyrinchium.pdf,"911.591,10",,,PENDIENTE DE EJECUCIÓN
-335,559,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,,,,,,SOLICITADO
+335,559,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11131,11.131 - Veredon Gascon - Plantación.pdf,,,,PRESUPUESTO ENTREGADO
 336,560,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11124,11.124 - Veredon Gascon - Plantación de Phormium.pdf,"761.154,66",,,PENDIENTE DE EJECUCIÓN
 337,561,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11125,11.125 - Veredon Gascon - Plantación de Neomarica.pdf,"821.672,88",,,PENDIENTE DE EJECUCIÓN
 338,562,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11126,11.126 - Veredon Gascon - Plantación de Neomarica.pdf,"513.545,55",,,PENDIENTE DE EJECUCIÓN
@@ -344,19 +344,19 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 343,567,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,EQUIPAMIENTO ,4874,4874 - Pita y pedernera- Provisión y colocación de tapa soporte.pdf,"362.767,25$",,,PENDIENTE DE EJECUCIÓN
 344,568,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
 345,569,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,REPETIDO TAREA 567,,,,,CANCELADO
-346,570,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
+346,570,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,11132,11.132 - Parque Seeber - Provisión y colocación de tapa metalica.pdf,,,,PRESUPUESTO ENTREGADO
 347,571,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
 348,572,ZONA N°4,"Z4 – Plaza, Martín de Alzaga",EV-14-044,,,,,,,SOLICITADO
-349,573,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,,,,,,SOLICITADO
+349,573,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,11130,11.130 - Parque Carrasco - Provisión y colocación de portico lineal.pdf,,,,PRESUPUESTO ENTREGADO
 350,574,ZONA N°5,"Z5 – Plazoleta, Tbilisi",EV-14-068,,4881,4881 - Tbilisi - Plantación.pdf,"2.580.807,60$",,,PENDIENTE DE EJECUCIÓN
 351,575,ZONA N°4,"Z4 – Plazoleta, Alfaro, Eloy",EV-14-040,,4880,4880 - Plazoleta Eloy Alfaro - Plantación.pdf,"2.945.624,22$",,,PENDIENTE DE EJECUCIÓN
-352,,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,SOLICITADO
-353,,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,SOLICITADO
-354,,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,4883,4883 - Alemania - Retiro de caucho.pdf,,,,PENDIENTE DE EJECUCIÓN
-355,,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Fray Mocho",EV-14-079,,4882,4882 - Fray Mocho - Nivelación y reparación de riego.pdf,,,,PENDIENTE DE EJECUCIÓN
-356,,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
-357,,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
-358,,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
+352,576,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,SOLICITADO
+353,577,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,SOLICITADO
+354,578,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,4883,4883 - Alemania - Retiro de caucho.pdf,,,,PENDIENTE DE EJECUCIÓN
+355,579,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Fray Mocho",EV-14-079,,4882,4882 - Fray Mocho - Nivelación y reparación de riego.pdf,,,,PENDIENTE DE EJECUCIÓN
+356,580,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
+357,581,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
+358,582,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
 359,14,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,OBRA,4853,4853 - CARRANZA - IMPERMEABILIZACIÓN.pdf,"23.432.338,95$",,,PENDIENTE DE EJECUCIÓN
 360,15,ZONA N°3,"Z3 – Patio Urbano, de la Identidad y la Memoria",EV-14-061,OBRA,4852,4852 - PATIO DE LA IDENTIDAD - IMPERMEABILIZACIÓN.pdf,"14.980.087,50$",,,PENDIENTE DE EJECUCIÓN
 361,288,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,EQUIPAMIENTO ,10859,10.859 - Parque Gral Las Heras - Reparación de mesas de ajedrez.pdf,"288.212,40",,3/1/1900,PRESUPUESTO ENTREGADO
@@ -392,10 +392,10 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 391,598,Zona 3,Patio Jacarandá,EV-14-050,REPOSICIÓN DE ESPECIES,11004,11.004 - Patio Jacaranda - Plantación de Calatheas.pdf,"5.072.836,86",,,REALIZADO
 392,602,Zona 3,Plazoleta Santos Dumont,EV-14-066,REPOSICIÓN DE ESPECIES,10794,10.794 - Plazoleta Santos Dumont - Plantación de Phormium.pdf,"322.600,95",25/5/2026,29/5/2026,REALIZADO
 393,607,Zona 8,Ciclovia libertador entre dorrego y sarmiento,EV-14-131,REPOSICIÓN DE ESPECIES,10800,10.800 - Ciclovia Libertador Dorrego y Sarmiento - Plantación de Agapanthus.pdf,"255.436,44",20/6/2026,24/6/2026,REALIZADO
-394,612,Zona 4,Boulevard Ciudad de Pigüé,EV-14-043,REPOSICIÓN DE ESPECIES,10976,10.976 - Boulevard Ciudad Pigue - Plantación de Phormium.pdf,"260.018,22",16/6/2026,20/6/2026,PENDIENTE DE EJECUCIÓN
+394,612,Zona 4,Boulevard Ciudad de Pigüé,EV-14-043,REPOSICIÓN DE ESPECIES,10976,10.976 - Boulevard Ciudad Pigue - Plantación de Phormium.pdf,"260.018,22",16/6/2026,20/6/2026,REALIZADO
 395,660,Zona 4,Plazoleta Falucho,EV-14-009,,REPETIDO,10788,,,,CANCELADO
 396,613,Zona 8,Parque del Rosedal,EV-14-103,,10860,10.860 - Parque del Rosedal - Reparación de porton.pdf,"1.172.563,62",29/6/2026,3/7/2026,PENDIENTE DE EJECUCIÓN
-397,614,Zona 2,Plaza Intendente Casares,EV-14-006,,10977,10.977 - Plaza Intendente Casares - Reparación de columna reja.pdf,"443.863,62",30/6/2026,4/7/2026,PENDIENTE DE EJECUCIÓN
+397,614,Zona 2,Plaza Intendente Casares,EV-14-006,,10977,10.977 - Plaza Intendente Casares - Reparación de columna reja.pdf,"443.863,62",30/6/2026,4/7/2026,REALIZADO
 398,615,Zona 2,Plaza Intendente Casares,EV-14-006,,10978,10.978 - Plaza Intendente Casares - Reparación de columna reja.pdf,"443.863,62",30/6/2026,4/7/2026,REALIZADO
 399,569,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,,,,,,,CANCELADO
 400,620,Zona 8,Plaza Holanda,EV-14-102,,10881,10.881 - Plaza Holanda - Reparación de caja metalica.pdf,"546.512,40",18/6/2026,22/6/2026,REALIZADO
