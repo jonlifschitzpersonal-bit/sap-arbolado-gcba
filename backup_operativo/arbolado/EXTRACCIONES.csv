@@ -64,8 +64,8 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 62,DORREGO AV. 3499,S00817344/26,408352492,408352493,OPER,,Tipuana Tipu (Tipa blanca),55,5,Alto,JULIO,AR-EA11
 63,MEDRANO 1289 LD1,S00816396/26,408352495,408352496,OPER,,Fraxinus excelsior (Fresno - Fresno comun),20,4,Alto,JULIO,AR-EA09
 64,CIUDAD DE LA PAZ 244,S00821307/26,,,CANC,"denegado, no se corren arboles por garage",,,,,,AR-EA07
-65,CORDOBA AV. 4187,S00822095/26,,,INIC,,,,,,,AR-EA07
-66,HUMBOLDT 1803,S00819666/26,,,INIC,,,,,,,AR-EA07
+65,CORDOBA AV. 4187,S00822095/26,,,INIC,denegado arbol sano,,,,,,AR-EA07
+66,HUMBOLDT 1803,S00819666/26,,,INIC,,Eugenia sp. (Eugenia),35,4,Medio,JULIO,AR-EA10
 67,SINCLAIR 2999,S00821336/26,,,CANC,Denegado. El fresno tiene varios años y en el edificio hay muchas entradas a garage en ese lugar. No se acepta la extraccion.,,,,,,AR-EA07
 68,,,,,INIC,,,,,,,AR-EA07
 69,,,,,INIC,,,,,,,AR-EA07
