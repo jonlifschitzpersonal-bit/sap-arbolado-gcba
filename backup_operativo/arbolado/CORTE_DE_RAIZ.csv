@@ -318,9 +318,9 @@ Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra 
 308,THAMES 1555,S00808375/26,408351492,408351493,OPER,,platano,24,95,Superficial,8,6,julio
 309,THAMES 2264,S00807024/26,408351495,408351497,OPER,,platano,24,80,Superficial,"4,2",8,julio
 310,Gurruchaga 1801 LD1,sharon,,,INIC,PRIORITARIO,alcanfor,15,55,Superficial,"4,6",17,julio
-311,CHARCAS 4589,S00817420/26,,,INIC,,,,,,,,
+311,CHARCAS 4589,S00817420/26,,,CANC,denegado no se observan problemas con raices,,,,,,,
 312,Godoy Cruz	3046	LD1,S00817168/26,,,INIC,,Fraxinus pennsylvanica,12,40,Superficial,"5,2",4,
-313,,,,,INIC,,,,,,,,
+313,CHARCAS 4599,S00817177/26,,,CANC,denegado no se observan problemas con raices,,,,,,,
 314,,,,,INIC,,,,,,,,
 315,,,,,INIC,,,,,,,,
 316,,,,,INIC,,,,,,,,
