@@ -45,6 +45,7 @@ Al terminar: col D = orden ARRE, col E = ARME, col F = "REOK".
 """
 
 import os
+import re
 import logging
 import unicodedata
 from dataclasses import dataclass
@@ -170,6 +171,25 @@ def _clave_valida(clave: str) -> bool:
     return bool(c) and not c.startswith("#")
 
 
+# Patrón de nº de aviso: SXXXXXXXX/YY (ej. S00386034/26).
+_AVISO_RE = re.compile(r"S\d{6,}/\d{2}", re.IGNORECASE)
+
+
+def _primer_aviso(texto: str) -> str:
+    """
+    Col C puede traer VARIOS avisos separados por espacio (ej. una manzana con
+    dos avisos: 'S00386034/26 S00386019/26'). En IW22 va UNO solo y Guido
+    confirmó (24/07/2026) que da igual cuál -> tomamos el primero. '' si no hay.
+    """
+    if not texto:
+        return ""
+    encontrados = _AVISO_RE.findall(texto)
+    if encontrados:
+        return encontrados[0]
+    tokens = texto.split()          # fallback si el formato no matchea el patrón
+    return tokens[0] if tokens else ""
+
+
 def _es_mes_liquidacion_actual(col_k_valor: str, mes_objetivo: str) -> bool:
     """True si col K contiene el nombre del mes objetivo (normalizado)."""
     norm = _normalizar(col_k_valor)
@@ -242,10 +262,20 @@ def leer_filas_pendientes(
             )
             continue
 
+        # Col C puede traer varios avisos: en IW22 va uno solo (Guido 24/07/2026:
+        # cualquiera sirve) -> tomamos el primero y lo dejamos asentado acá.
+        aviso_raw = col(COL_C_AVISO)
+        aviso = _primer_aviso(aviso_raw)
+        if aviso and aviso != aviso_raw.strip():
+            logger.info(
+                f"Fila {row_index}: col C trae varios avisos ('{aviso_raw}') -> "
+                f"uso el primero '{aviso}' (Guido 24/07/2026: cualquiera sirve)"
+            )
+
         fila = FilaAceptarPlantacion(
             row_index=row_index,
             direccion=direccion,
-            aviso=col(COL_C_AVISO),
+            aviso=aviso,
             arre=col(COL_D_ARRE),
             arme=col(COL_E_ARME),
             estado=estado,

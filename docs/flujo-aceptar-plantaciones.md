@@ -73,6 +73,16 @@ Al terminar OK: col D = orden, col E = ARME, col F = **`REOK`**.
 > entrar en el ARRE"; equivale a hacerlo por IW32). Si col W viene rota/vacía,
 > se omite (se crea el ARME igual).
 
+> **Col C con varios avisos (Guido 24/07/2026):** una manzana puede traer DOS o
+> más avisos en la misma celda separados por espacio (ej. `S00386034/26
+> S00386019/26`). En IW22 va **uno solo** y Guido confirmó que **da igual cuál**,
+> así que el lector toma **el primero** automáticamente (`_primer_aviso` en
+> `aceptar_plantaciones_client.py`, por regex `SXXXXXXXX/YY`) y lo deja logueado.
+> Antes estas filas quedaban trabadas (QMNUM inválido) o iban al skip; ahora se
+> cargan solas. Aplica también al detector de caso y al clustering (que pasan a
+> usar el aviso único). El cambio es **solo del flujo de aceptar plantaciones**;
+> el de "agrandar plantera" (`main_plantaciones.py`) todavía no lo tiene.
+
 Clustering igual que en plantaciones normal (Caso A = fila propia; Caso B = por
 aviso; Caso C = por orden). La fila representante dispara SAP; las demás del
 cluster reciben los mismos D/E/F sin re-tocar SAP.
