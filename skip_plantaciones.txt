@@ -21,14 +21,20 @@
 # -----------------------------------------------------------------------------
 # (17/07/2026) Filas con DATOS ROTOS en col C (aviso) — no procesables por SAP.
 # Sacar del skip cuando Guido/Ale corrijan el Drive.
-row:502   # col C trae DOS avisos (S00581029/26 S00534806/26) -> QMNUM invalido en IW22
-row:843   # col C = "Aperturas Sharon" (texto, no un nro de aviso)
-row:844   # idem "Aperturas Sharon"
-row:845   # idem "Aperturas Sharon"
-row:846   # idem "Aperturas Sharon"
-row:847   # idem "Aperturas Sharon"
-row:848   # idem "Aperturas Sharon"
-row:849   # idem "Aperturas Sharon"
-row:850   # idem "Aperturas Sharon"
-row:851   # idem "Aperturas Sharon"
-row:852   # idem "Aperturas Sharon"
+#
+# OJO (24/07/2026): estos números de fila se DESINCRONIZARON porque insertaron/
+# borraron filas arriba en la solapa. Las filas rotas reales se corrieron:
+#   doble aviso  502 -> 481   |   "Aperturas Sharon"  843-852 -> 722-731
+# Re-apuntadas abajo a su posición ACTUAL. Como el skip es por nº de fila, si
+# vuelven a mover el Sheet hay que revisarlo de nuevo (verificar por col B/C).
+row:481   # GOROSTIAGA 1635 — col C trae DOS avisos (S00581029/26 S00534806/26) -> QMNUM invalido en IW22
+row:722   # Julian Alvarez 1283 — col C = "Aperturas Sharon" (texto, no un nro de aviso)
+row:723   # gurruchaga 1974 — idem "Aperturas Sharon"
+row:724   # Medrano 1659 — idem "Aperturas Sharon"
+row:725   # Mansilla 3789 exacta — idem "Aperturas Sharon"
+row:726   # Mansilla 3789 LA1 — idem "Aperturas Sharon"
+row:727   # Mansilla 3734 — idem "Aperturas Sharon"
+row:728   # Vidt 1961 — idem "Aperturas Sharon"
+row:729   # Vidt 1979 — idem "Aperturas Sharon"
+row:730   # Vidt 2018 — idem "Aperturas Sharon"
+row:731   # Vidt 2048 — idem "Aperturas Sharon"
