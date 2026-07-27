@@ -49,11 +49,18 @@ Datos desde la fila 4 (1=banner, 2=headers, 3=banner intermedio).
 
 ```
 col K (Mes de Liquidación)  contiene  el mes objetivo  (default = mes actual, ej "junio")
-AND col F (Estado SAP)      ∈   { INIC, PROG, "" }
+AND col F (Estado SAP)      NO es terminal   (todo salvo REOK / CANC / ANUL)
 ```
 
-`REOK` (y `OPER`) quedan fuera. El match de col K es "contiene", normalizado
-(sin tildes, minúsculas). Se puede forzar otro mes con `--mes julio`.
+**Cambio del 27/07/2026 (Guido): "se acepta todo lo que tenga mes de liquidación en
+curso".** El criterio pasó de lista blanca (`INIC`/`PROG`/vacío) a **lista negra**
+(`ESTADOS_TERMINALES` + `_es_procesable` en `aceptar_plantaciones_client.py`). Con eso
+entran también **`OPER`** y **`OPER S/VISUALIZACION`** — filas que ya cargó "agrandar
+plantera" y a las que solo les falta aceptar el ARME (**Caso D**) — y cualquier estado
+nuevo que aparezca no se saltea en silencio.
+
+El match de col K es "contiene", normalizado (sin tildes, minúsculas). Se puede forzar
+otro mes con `--mes julio`.
 
 ---
 
@@ -64,8 +71,23 @@ AND col F (Estado SAP)      ∈   { INIC, PROG, "" }
 | **A** | col C vacía **y** col D vacía | **IW31** (crear orden) + **IW36** (ARME + aceptar) |
 | **B** | col C llena **y** col D vacía | **IW22** (crear orden desde aviso) + **IW36** (ARME + aceptar) |
 | **C** | col D llena **y** col E vacía | solo **IW36** (la ARRE ya existe; la clave de **col W** se agrega en la Oper del ARME) |
+| **D** | col D **y** col E llenas | solo **IW32**: acepta el ARME que YA existe (no crea nada) |
 
 Al terminar OK: col D = orden, col E = ARME, col F = **`REOK`**.
+
+> **Caso D — aceptar un ARME existente (27/07/2026).** Son las filas que ya cargó
+> **"agrandar plantera"** (`main_plantaciones.py`), que termina en `OPER` dejando el ARME
+> en status **`EJEC`**, con grupo planificador **`ARC`** y **sin la ampliación `ARB-DG`**.
+> Secuencia confirmada por Guido: **(1)** agregar la especie del árbol (ampliación
+> `ARB-DG`, col T) desde **IW32**, **(2)** recién ahí cambiar el grupo planificador a
+> **`AR3`**, **(3)** y después el paso de status **`EJEC → TFIN → ACEP`**. **NO se
+> libera**: estos ARMEs ya vienen con status de sistema `LIB`. Si el ARME no queda
+> verificado en `ACEP`, **el Drive no se toca** (pisar la col F borraría el estado que
+> dejó "agrandar plantera") y la fila vuelve a entrar en la próxima corrida.
+> Implementado en `sap_aceptar_plantaciones.aceptar_arme_existente`.
+>
+> Una fila con **ARME pero sin ARRE** es un dato inconsistente y cae en `INDEFINIDO`
+> a propósito: si cayera en A/B crearía una orden nueva duplicando una que ya existe.
 
 > **Caso C — clave de col W:** la ARRE existente ya tiene la clave de col V. La
 > de col W se agrega en la pestaña **Oper del ARME** al crearlo en IW36 (Guido
@@ -169,6 +191,36 @@ Detalles SAP calibrados:
 - **Ampliación sobre la 1ª clave**: confirmado por la imagen de la videollamada
   (IW31 "Crear Arbolado - Orden de Replanteo", op 0010 = clave de col V con el
   texto/ampliación, op 0020 = clave de col W; duración 1H cada una).
+
+## Calibrado en vivo (27/07/2026) — Caso D + campo clasif. obligatorio
+
+**Caso D, 2/2 OK** (las únicas de julio en `OPER`), ambos verificados en `ACEP`:
+
+| Fila | Dirección | ARRE | ARME aceptado |
+|---|---|---|---|
+| 485 | GUATEMALA 4531 | 408333152 | `408333153` |
+| 486 | GUATEMALA 4515 LD1 | 408333154 | `408333155` |
+
+Estado real de esos ARMEs antes de tocarlos (leído con IW33): status usuario `EJEC`,
+status sistema `LIB. KKMP PREC`, `INGPR = ARC`, ampliación `AFVGD-SLWID` **vacía** —
+exactamente lo que deja "agrandar plantera".
+
+**Bug de raíz encontrado en el Caso C (no era del D):** la fila 472 (`JUNCAL 3353`,
+ARRE `408313149` de **abril**) fallaba siempre con "ARME vacío / probable falso positivo
+IW36". Instrumentando el IW36 paso a paso apareció el motivo real en la barra al grabar:
+
+```
+Campo clasificación (solapa emplazamiento) obligatorio.
+```
+
+El ARME **hereda** el campo clasif. (`ILOA-EQFNR`, MM/AAAA) de su ARRE, pero cuando la
+ARRE es de un mes viejo nace vacío y SAP rechaza el Grabar — la orden queda en pantalla
+sin número y el flujo lo leía como falso positivo. Fix: **`_asegurar_emplazamiento`**,
+que antes de grabar completa el campo con el mes en curso **solo si está vacío** (si lo
+heredó, se respeta). Aplicado al ARME de todos los casos (A/B/C) y al Caso D. Además, el
+`crear_arme_iw36_aceptado` ahora **loguea el mensaje de SAP** cuando no obtiene número,
+en vez de dejar solo "ARME vacío". Con el fix, la fila 472 cargó: ARME **`408353750`**
+(ACEP), col F = REOK.
 
 ## Pendiente
 

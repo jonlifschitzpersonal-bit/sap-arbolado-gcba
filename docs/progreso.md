@@ -2,6 +2,16 @@
 
 ## Historial de sesiones
 
+### Sesión 38 — 27/07/2026
+**Aceptar plantaciones: Caso D (aceptar ARMEs ya creados) + fix del campo clasif. obligatorio + recuperación de corte de raíz**
+- **Corte de raíz** se había caído a las 12:00 con la sesión SAP muerta (`RPC no disponible`): 0/2 carga, 0/3 cancelados. Relanzado tras el relogueo → **3/3 cancelados OK** (314/315/319). La **fila 310** falla por dato roto: col B (Aviso) = `"sharon"` → para Guido/Ale.
+- **Pedido**: sumar `OPER` al filtro de aceptar plantaciones. Agregar el estado no alcanzaba: las filas `OPER` **ya tienen ARRE y ARME** (las dejó "agrandar plantera") y caían en `INDEFINIDO`. Verificado en IW33: ARME en `EJEC`, ya liberado (`LIB`), `INGPR=ARC`, ampliación vacía.
+- **Guido (27/07)**: "se acepta todo lo que tenga mes de liquidación en curso"; y para aceptar: primero la especie desde IW32, después `INGPR` a `AR3`, y recién ahí `EJEC → TFIN → ACEP`.
+- **Implementado**: filtro de col F pasa de lista blanca a **lista negra** (`ESTADOS_TERMINALES` + `_es_procesable`) → entran `OPER` y `OPER S/VISUALIZACION`; **Caso D** (`aceptar_arme_existente`, IW32) con verificación del `ACEP` releyendo en IW33 y sin tocar el Drive si falla; helper `_buscar_control` (por nombre de control, no por path de subpantalla).
+- **Bug de raíz del Caso C arreglado**: el ARME hereda el campo clasif. de Emplaz. (`ILOA-EQFNR`) de su ARRE; si la ARRE es de un mes viejo nace vacío y SAP rechaza el Grabar con *"Campo clasificación (solapa emplazamiento) obligatorio."*, dejando la orden sin número — lo que el flujo reportaba como "falso positivo IW36". Fix `_asegurar_emplazamiento` (llena solo si está vacío) + se loguea el mensaje real de SAP. Antes de reintentar se confirmó con IW38 (por fecha de creación; la consulta por orden superior NO sirve) que no había ARME huérfano.
+- **Producción: 3/3 OK** — filas 485 (ARME 408333153) y 486 (408333155) por Caso D, y 472 → ARME **408353750**; los 3 verificados en `ACEP`. Dry-run final 0 pendientes con estructura OK. SAP en S000.
+- Ver `docs/sesiones/sesion-38_2026-07-27.md`.
+
 ### Sesión 32 — 29/06/2026
 **Revisión completa + corrida manual de puntuales (2ª del día) — 2 órdenes + 2 cancelados**
 - Preflight OK (GVILLAVERDE, SESSION_MANAGER); reset al menú al primer intento.

@@ -403,6 +403,39 @@ def _completar_emplazamiento(session, periodo: str) -> None:
     logger.warning("No se pudo escribir EQFNR en Emplaz.")
 
 
+def _asegurar_emplazamiento(session, periodo: str) -> None:
+    """
+    Garantiza que el campo clasif. (ILOA-EQFNR, MM/AAAA) de la pestaña Emplaz. esté
+    cargado ANTES de grabar. Solo escribe si está vacío — si la orden lo heredó de
+    su superior, se respeta lo que trajo.
+
+    Hace falta en el ARME: normalmente lo hereda de la ARRE, pero cuando la ARRE es
+    de un mes viejo el ARME nace con el campo vacío y SAP rechaza el Grabar con
+    "Campo clasificación (solapa emplazamiento) obligatorio." — con la orden ya
+    creada en pantalla y sin número, lo que se leía como "ARME vacío / falso
+    positivo IW36" (calibrado 27/07/2026 contra la ARRE 408313149, de abril).
+    """
+    if not _seleccionar_tab(session, "tabpILOA"):
+        logger.warning("No se pudo abrir pestaña Emplaz. para revisar el campo clasif.")
+        return
+    _confirmar_advertencias(session)
+    campo = _buscar_control(session, "txtILOA-EQFNR")
+    if campo is None:
+        logger.warning("No se encontró el campo clasif. (ILOA-EQFNR) en Emplaz.")
+    else:
+        try:
+            actual = campo.Text.strip()
+            if actual:
+                logger.info(f"Emplazamiento: campo clasif. ya venía en '{actual}' — se respeta")
+            else:
+                campo.Text = periodo
+                _pausa(0.2)
+                logger.info(f"Emplazamiento: campo clasif. estaba vacío -> '{periodo}'")
+        except Exception as e:
+            logger.warning(f"No se pudo revisar/escribir el campo clasif.: {e}")
+    _seleccionar_tab(session, "tabpIHKZ")   # volver a Datos cab.
+
+
 def _leer_numero_orden(session) -> str:
     """Lee el nº de orden (CAUFVD-AUFNR) — antes de guardar trae temporal '%...'."""
     return _leer_campo(session, ID_AUFNR_LECTURA).strip()
@@ -731,6 +764,11 @@ def crear_arme_iw36_aceptado(numero_orden: str, titulo: str, clave_extra: str = 
     elif clave_extra:
         logger.info(f"ARME: clave extra '{clave_extra}' inválida/vacía — no se agrega")
 
+    # El campo clasif. de Emplaz. es obligatorio para grabar. Normalmente el ARME
+    # lo hereda de la ARRE; si la ARRE es de un mes viejo puede venir vacío y el
+    # Grabar se rechaza dejando la orden sin número (ver `_asegurar_emplazamiento`).
+    _asegurar_emplazamiento(session, _mes_anio_actual())
+
     # Status ARME para ACEPTAR: INIC → EJEC → TFIN → ACEP.
     # Se usa el setter con scroll porque ACEP (núm 80) aparece después de TFIN
     # y queda fuera de las filas visibles de la tabla de status.
@@ -757,6 +795,12 @@ def crear_arme_iw36_aceptado(numero_orden: str, titulo: str, clave_extra: str = 
     logger.debug(f"Barra estado IW36: '{barra}'")
     numero_arme = _extraer_numero_orden(barra)
 
+    if not numero_arme:
+        # Sin número = SAP no grabó. El motivo está en la barra (ej. "Campo
+        # clasificación (solapa emplazamiento) obligatorio.") — loguearlo es lo
+        # que evita tener que reproducir el fallo a mano para diagnosticarlo.
+        logger.error(f"IW36 no devolvió nº de ARME. Mensaje de SAP: '{barra}'")
+
     if numero_arme and numero_arme == numero_orden:
         logger.error(
             f"ACEPTAR PLANT. IW36: nº de ARME leído coincide con nº de orden "
@@ -767,6 +811,185 @@ def crear_arme_iw36_aceptado(numero_orden: str, titulo: str, clave_extra: str = 
 
     logger.info(f"ACEPTAR PLANT. IW36: ARME creado y aceptado = {numero_arme}")
     return numero_arme
+
+
+# ---------------------------------------------------------------------------
+# Caso D — IW32: aceptar un ARME que YA existe
+# ---------------------------------------------------------------------------
+
+def _buscar_control(session, nombre_id: str, raiz: str = "wnd[0]/usr"):
+    """
+    Busca un control por el último tramo de su Id (ej. 'ctxtCAUFVD-INGPR')
+    recorriendo el árbol de la pantalla. Evita hardcodear el nivel de subpantalla
+    (1100/1107) y el `subHEADER`, que cambian según cómo se llegó a la orden
+    (IW31 recién creada vs. IW32 sobre una orden existente).
+    """
+    try:
+        pila = [session.findById(raiz)]
+    except Exception:
+        return None
+    while pila:
+        nodo = pila.pop()
+        try:
+            if nodo.Id.rsplit("/", 1)[-1] == nombre_id:
+                return nodo
+        except Exception:
+            pass
+        try:
+            for i in range(nodo.Children.Count):
+                pila.append(nodo.Children(i))
+        except Exception:
+            pass
+    return None
+
+
+def _leer_status_usuario(session) -> str:
+    """Status de usuario de la orden abierta (CAUFVD-ASTTX). '' si no se puede leer."""
+    ctrl = _buscar_control(session, "txtCAUFVD-ASTTX")
+    try:
+        return ctrl.Text.strip() if ctrl is not None else ""
+    except Exception:
+        return ""
+
+
+def _abrir_orden_iw32(session, numero_orden: str) -> bool:
+    """Abre `numero_orden` en IW32 (modificar). True si entró al detalle."""
+    _reset_a_menu_principal(session)
+    _ir_a_transaccion(session, "IW32")
+    escrito = False
+    for cid in ("wnd[0]/usr/ctxtCAUFVD-AUFNR", "wnd[0]/usr/txtCAUFVD-AUFNR"):
+        try:
+            session.findById(cid).Text = numero_orden
+            escrito = True
+            break
+        except Exception:
+            continue
+    if not escrito:
+        logger.error(f"IW32: no se encontró el campo de acceso para la orden {numero_orden}")
+        _dump_arbol_wnd(session, "wnd[0]", "_acept_iw32_acceso_dump.txt")
+        return False
+    _enter(session, 1)
+    _pausa(PAUSA_L)
+    _confirmar_advertencias(session)
+    leido = _buscar_control(session, "txtCAUFVD-AUFNR")
+    try:
+        abierta = leido is not None and leido.Text.strip().lstrip("0") == numero_orden.strip().lstrip("0")
+    except Exception:
+        abierta = False
+    if not abierta:
+        logger.error(
+            f"IW32: no se abrió el detalle de la orden {numero_orden} "
+            f"(barra: '{_barra_estado(session)}')"
+        )
+        return False
+    return True
+
+
+def _verificar_arme_aceptado(numero_arme: str) -> bool:
+    """
+    Reabre el ARME en IW33 (visualizar) y confirma que el status de usuario quedó
+    en ACEP. Defensa anti falso positivo: sin esto, un ACEP que no commitea deja
+    el Drive marcado REOK con SAP sin aceptar (mismo patrón de las sesiones 12 y 20).
+    """
+    session = _get_session()
+    _reset_a_menu_principal(session)
+    _ir_a_transaccion(session, "IW33")
+    for cid in ("wnd[0]/usr/ctxtCAUFVD-AUFNR", "wnd[0]/usr/txtCAUFVD-AUFNR"):
+        try:
+            session.findById(cid).Text = numero_arme
+            break
+        except Exception:
+            continue
+    _enter(session, 1)
+    _pausa(PAUSA_L)
+    estado = _leer_status_usuario(session)
+    logger.info(f"Verificación ARME {numero_arme}: status usuario = '{estado}'")
+    return "ACEP" in estado.upper()
+
+
+def aceptar_arme_existente(fila: FilaAceptarPlantacion) -> str:
+    """
+    Caso D — la fila ya tiene ARRE (col D) y ARME (col E): los creó "agrandar
+    plantera" (`main_plantaciones.py`), que deja el ARME en status EJEC, con grupo
+    planificador ARC y SIN la ampliación ARB-DG. Acá no se crea nada: se abre ese
+    ARME en IW32 y se lo acepta.
+
+    Secuencia confirmada por Guido (27/07/2026):
+        1. agregar la especie del árbol (ampliación ARB-DG, col T) desde IW32;
+        2. recién ahí cambiar el grupo planificador a AR3;
+        3. y después el paso de status EJEC → TFIN → ACEP.
+
+    NO se libera: estos ARMEs ya vienen con status de sistema LIB (verificado en
+    IW33 sobre 408333153 y 408333155 el 27/07/2026).
+
+    Devuelve el nº de ARME si quedó verificado en ACEP, o "" si no (para que el
+    orquestador NO marque REOK en el Drive).
+    """
+    session = _get_session()
+    arme = fila.arme.strip()
+    logger.info(f"ACEPTAR PLANT. IW32: aceptando ARME existente {arme} (fila {fila.row_index})")
+
+    if not _abrir_orden_iw32(session, arme):
+        return ""
+
+    estado_previo = _leer_status_usuario(session)
+    logger.info(f"ARME {arme}: status de usuario al abrir = '{estado_previo}'")
+    if "ACEP" in estado_previo.upper():
+        logger.info(f"ARME {arme} ya estaba en ACEP — nada que hacer, se marca REOK")
+        return arme
+
+    # 1. Especie (ampliación ARB-DG) sobre la 1ª operación.
+    if fila.especie.strip():
+        _cargar_ampliacion_primera_clave(session, fila.especie)
+    else:
+        logger.warning(
+            f"Fila {fila.row_index}: col T (Especie) vacía — no se puede cargar la "
+            "ampliación ARB-DG. Si el ARME no la tiene ya, SAP va a rechazar el ACEP."
+        )
+
+    # 2. Grupo planificador -> AR3 (los ARMEs de 'agrandar plantera' vienen en ARC).
+    _seleccionar_tab(session, "tabpIHKZ")
+    _confirmar_advertencias(session)
+    ctrl_ingpr = _buscar_control(session, "ctxtCAUFVD-INGPR")
+    if ctrl_ingpr is None:
+        logger.error(f"ARME {arme}: no se encontró el campo Grupo plan (INGPR)")
+        _dump_arbol_wnd(session, "wnd[0]", "_acept_iw32_ingpr_dump.txt")
+        return ""
+    try:
+        actual = ctrl_ingpr.Text.strip()
+        if actual.upper() != GRUPO_PLAN_ARME:
+            ctrl_ingpr.Text = GRUPO_PLAN_ARME
+            _pausa(0.2)
+            _enter(session, 1)
+            _confirmar_advertencias(session)
+            logger.info(f"ARME {arme}: grupo plan '{actual}' -> '{GRUPO_PLAN_ARME}'")
+        else:
+            logger.info(f"ARME {arme}: grupo plan ya estaba en {GRUPO_PLAN_ARME}")
+    except Exception as e:
+        logger.error(f"ARME {arme}: no se pudo escribir el grupo plan: {e}")
+        return ""
+
+    # 3. Campo clasif. de Emplaz. (obligatorio para grabar) si viniera vacío.
+    _asegurar_emplazamiento(session, _mes_anio_actual())
+
+    # 4. Status EJEC -> TFIN -> ACEP (ACEP queda fuera de la ventana visible: scroll).
+    for codigo in STATUS_ARME_ACEPTAR:
+        if not _fijar_status_orden_scroll(session, codigo):
+            logger.warning(f"ARME {arme}: no se pudo fijar el status {codigo}")
+
+    _guardar(session)
+    _confirmar_advertencias(session)
+    logger.info(f"ARME {arme}: grabado. Barra: '{_barra_estado(session)}'")
+
+    if not _verificar_arme_aceptado(arme):
+        logger.error(
+            f"ARME {arme}: NO quedó en ACEP después de grabar. No se toca el Drive "
+            "(la fila se reintenta en la próxima corrida)."
+        )
+        return ""
+
+    logger.info(f"ACEPTAR PLANT. IW32: ARME {arme} aceptado y verificado en ACEP")
+    return arme
 
 
 # ---------------------------------------------------------------------------
@@ -806,6 +1029,13 @@ def procesar_fila(fila: FilaAceptarPlantacion) -> tuple[str, str]:
             numero_orden, fila.direccion.strip(), clave_extra=fila.clave_2
         )
         return numero_orden, numero_arme
+
+    if caso == "D":
+        # Ya está todo creado ("agrandar plantera"): solo aceptar el ARME.
+        # Devolvemos la ARRE como nº de orden para que el orquestador vea el par
+        # completo; ninguna de las dos se reescribe en el Drive.
+        numero_arme = aceptar_arme_existente(fila)
+        return fila.arre.strip(), numero_arme
 
     raise ValueError(
         f"Fila {fila.row_index}: caso indefinido (aviso='{fila.aviso}', "

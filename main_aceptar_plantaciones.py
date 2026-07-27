@@ -17,12 +17,13 @@ Uso:
 
 Filtro de procesamiento:
     col K (Mes de Liquidación) contiene el mes objetivo (default = mes actual)
-    AND col F (Estado SAP) ∈ {INIC, PROG, vacío}
+    AND col F (Estado SAP) NO es terminal (se procesa todo salvo REOK/CANC)
 
 Routing por sub-caso (dentro de `sap_aceptar_plantaciones.procesar_fila`):
     Caso A — col C vacía + col D vacía → IW31 + IW36 (aceptado)
     Caso B — col C llena + col D vacía → IW22 + IW36 (aceptado)
     Caso C — col D llena + col E vacía → solo IW36 (aceptado)
+    Caso D — col D y col E llenas     → solo IW32: acepta el ARME ya existente
 
 Al terminar OK:
     col D = nº orden ARRE, col E = nº ARME, col F = "REOK".
@@ -188,6 +189,8 @@ def main() -> None:
             key = f"B:{fila.aviso.strip()}"
         elif caso == "C" and fila.arre.strip():
             key = f"C:{fila.arre.strip()}"
+        elif caso == "D" and fila.arme.strip():
+            key = f"D:{fila.arme.strip()}"   # varias filas pueden compartir el ARME
         else:
             key = f"{caso}:row{fila.row_index}"
         if key not in clusters:
@@ -238,6 +241,26 @@ def main() -> None:
                     break
                 continue
 
+            if not numero_arme.strip() and caso == "D":
+                # El ARME ya existía y no quedó verificado en ACEP: NO se toca el
+                # Drive (pisar la col F borraría el estado que dejó "agrandar
+                # plantera"). La fila vuelve a entrar sola en la próxima corrida.
+                logger.error(
+                    f"Cluster {key}: el ARME {principal.arme} no quedó en ACEP — "
+                    "Drive intacto, se reintenta en la próxima corrida."
+                )
+                for f in cluster:
+                    errores.append({
+                        "fila": f.row_index, "caso": caso,
+                        "direccion": f.direccion, "aviso": f.aviso,
+                        "orden": numero_orden,
+                        "error": f"ARME {f.arme} no quedó en ACEP (Drive intacto)",
+                    })
+                if args.parar_en_error:
+                    logger.error("FRENANDO la corrida por error (--parar-en-error).")
+                    break
+                continue
+
             if not numero_arme.strip():
                 logger.error(
                     f"Cluster {key}: orden={numero_orden} OK pero ARME vacío "
@@ -264,13 +287,16 @@ def main() -> None:
                     break
                 continue
 
-            # Cluster OK: escribir orden + ARME + REOK en todas las filas
+            # Cluster OK: escribir orden + ARME + REOK en todas las filas.
+            # Caso C ya tiene la ARRE en el Drive; el D ya tiene ARRE y ARME
+            # (solo hay que marcar el estado) -> se pasan en None para no
+            # reescribir celdas con el mismo valor.
             for f in cluster:
-                nro = None if caso == "C" else numero_orden
+                nro = None if caso in ("C", "D") else numero_orden
                 escribir_resultado(
                     sheet, f,
                     numero_orden=nro,
-                    numero_arme=numero_arme,
+                    numero_arme=None if caso == "D" else numero_arme,
                     estado_final=ESTADO_FINAL_REOK,
                     dry_run=False,
                 )

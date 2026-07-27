@@ -30,7 +30,8 @@ Columnas usadas por el flujo:
   C  (2)  Aviso              — nº de aviso (puede estar vacío). Formato SXXXXXXXX/YY
   D  (3)  ARRE               — nº de orden ARRE (vacío si no fue creada)
   E  (4)  ARME               — nº de ARME (vacío si no fue creado)
-  F  (5)  Estado SAP         — INIC / PROG / vacío (a procesar) | REOK (aceptado)
+  F  (5)  Estado SAP         — todo lo que no sea REOK/CANC se procesa
+                               (INIC / PROG / vacío / OPER / OPER S/VISUALIZACION)
   K (10)  Mes de Liquidación — DRIVER del filtro (nombre de mes, ej "junio")
   T (19)  Especie            — para la Ampliación (ARB-DG → USR00)
   V (21)  Clave Modelo 1     — 1ª clave de Oper (lleva la ampliación). Duración 1.
@@ -40,6 +41,8 @@ Sub-casos (resueltos dentro del flujo, no en el filtro de lectura):
   Caso A — col C vacía + col D vacía → IW31 (crear orden) + IW36 (ARME aceptado)
   Caso B — col C llena + col D vacía → IW22 (crear orden desde aviso) + IW36
   Caso C — col D llena + col E vacía → solo IW36
+  Caso D — col D y col E llenas     → solo IW32: aceptar el ARME que ya existe
+                                      (lo dejó "agrandar plantera" en EJEC)
 
 Al terminar: col D = orden ARRE, col E = ARME, col F = "REOK".
 """
@@ -92,8 +95,18 @@ def verificar_estructura(sheet) -> list[str]:
     return _estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER)
 
 
-# Estados de col F que SE PROCESAN (normalizados). REOK/OPER/CANC quedan fuera.
-ESTADOS_PROCESABLES = {"inic", "prog", ""}
+# Estados de col F TERMINALES: la fila ya está cerrada y NO se vuelve a tocar.
+# Todo lo demás se procesa. Guido 27/07/2026: "se acepta todo lo que tenga mes de
+# liquidación en curso" — por eso el criterio pasó de lista blanca (INIC/PROG/vacío)
+# a lista negra: así entran también `OPER` y `OPER S/VISUALIZACION`, que son filas
+# ya cargadas por "agrandar plantera" a las que solo les falta ACEPTAR el ARME
+# (Caso D), y cualquier estado nuevo que aparezca no se saltea en silencio.
+ESTADOS_TERMINALES = {"reok", "canc", "anul"}
+
+
+def _es_procesable(estado: str) -> bool:
+    """True si la fila todavía hay que trabajarla (col F no es un estado final)."""
+    return _normalizar(estado) not in ESTADOS_TERMINALES
 
 # Estado final que se escribe a col F al terminar la fila (orden aceptada).
 # El Sheet real usa "REOK" (384 filas ya aceptadas); el "reoc" de la
@@ -135,10 +148,18 @@ class FilaAceptarPlantacion:
     clave_2: str            # col W — 2ª clave de Oper
 
     def caso(self) -> str:
-        """Devuelve 'A' | 'B' | 'C' | 'INDEFINIDO' según el estado de las cols C/D/E."""
+        """Devuelve 'A' | 'B' | 'C' | 'D' | 'INDEFINIDO' según las cols C/D/E."""
         tiene_aviso = bool(self.aviso.strip())
         tiene_arre = bool(self.arre.strip())
         tiene_arme = bool(self.arme.strip())
+        # D primero: la fila ya tiene TODO creado (la cargó "agrandar plantera",
+        # que deja el ARME en EJEC). No hay nada que crear, solo aceptar el ARME.
+        if tiene_arre and tiene_arme:
+            return "D"
+        # ARME sin ARRE = dato inconsistente. NO cae en A/B (crearían una orden
+        # nueva duplicando una que ya existe): se deja para revisar a mano.
+        if tiene_arme:
+            return "INDEFINIDO"
         if not tiene_arre and not tiene_aviso:
             return "A"
         if not tiene_arre and tiene_aviso:
@@ -222,9 +243,9 @@ def leer_filas_pendientes(
     Lee la solapa PLANTACIONES y devuelve las filas a ACEPTAR según:
 
         col K (Mes de Liquidación) contiene el mes objetivo (default = mes actual)
-        AND col F (estado) ∈ {INIC, PROG, vacío}
+        AND col F (estado) NO es terminal (todo salvo REOK/CANC)
 
-    El routing entre Caso A/B/C se hace después (ver `FilaAceptarPlantacion.caso()`).
+    El routing entre Caso A/B/C/D se hace después (ver `FilaAceptarPlantacion.caso()`).
     """
     mes_objetivo = _normalizar(mes) if mes else _mes_actual_nombre()
 
@@ -244,10 +265,9 @@ def leer_filas_pendientes(
             return row[idx].strip() if idx < len(row) else ""
 
         estado = col(COL_F_ESTADO)
-        estado_norm = _normalizar(estado)
 
-        # Filtro #1: estado procesable
-        if estado_norm not in ESTADOS_PROCESABLES:
+        # Filtro #1: estado no terminal (REOK/CANC ya están cerradas)
+        if not _es_procesable(estado):
             continue
 
         # Filtro #2: mes de liquidación (col K) == mes objetivo
@@ -354,7 +374,7 @@ def _localizar_fila_para_escribir(
         i + 1
         for i, r in enumerate(all_rows)
         if (_normalizar(r[COL_B_DIRECCION]) if COL_B_DIRECCION < len(r) else "") == objetivo
-        and (_normalizar(r[COL_F_ESTADO]) if COL_F_ESTADO < len(r) else "") in ESTADOS_PROCESABLES
+        and _es_procesable(r[COL_F_ESTADO] if COL_F_ESTADO < len(r) else "")
     ]
     if len(candidatas) == 1:
         logger.warning(f"'{fila.direccion}': reubicado a fila {candidatas[0]}.")

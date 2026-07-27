@@ -14,7 +14,7 @@ def main():
         ridx = c.FILA_PRIMER_DATO + i
         def col(idx): return row[idx].strip() if idx < len(row) else ""
         estado = c._normalizar(col(c.COL_F_ESTADO))
-        if estado not in c.ESTADOS_PROCESABLES:          # ya cargada (REOK/OPER) o cancelada
+        if not c._es_procesable(estado):                 # ya cerrada (REOK) o cancelada
             continue
         if not c._es_mes_liquidacion_actual(col(c.COL_K_MES_LIQUIDACION), mes):
             continue
