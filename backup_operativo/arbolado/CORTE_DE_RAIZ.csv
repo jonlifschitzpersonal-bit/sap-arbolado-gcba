@@ -220,7 +220,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 217,CHARCAS 4960,S00046651/26,408333299,408333440,REOK,,Platanus x acerifolia,25,100,Superficial,"8,2",3,junio
 218,11 DE SEPTIEMBRE DE 1888 1320,S00077194/26,408333441,408333442,REOK,,fresno,10,20,Superficial,"4,4",10,junio
 219,GUATEMALA 5999 LA1,S00177406/26,408333443,408333444,REOK,,Platanus x acerifolia,24,80,Agrandar Plantera,7,2,junio
-220,GURRUCHAGA 2161,S00183423/26,408333321,408333322,OPER,PRIORITARIO,Platanus x acerifolia,25,90,Superficial,"5,6",7,junio
+220,GURRUCHAGA 2161,S00183423/26 S00837970/26,408333321,408333322,OPER,PRIORITARIO,Platanus x acerifolia,25,90,Superficial,"5,6",7,junio
 221,11 DE SEPTIEMBRE DE 1888 832,S00419038/26,408333445,408333446,OPER,,platano,23,80,Superficial,"6,2",23,junio
 222,CERVIÑO AV. 3481,S00422325/26,408333908,408333909,REOK,,Fraxinus pennsylvanica,13,100,Superficial,"5,4",27,junio
 223,SOLER 3870, S00648764/26,408333447,408333448,REOK,,palmera,12,40,Superficial,5,22,junio
@@ -331,10 +331,10 @@ Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra 
 321,"RUGGIERI, SILVIO L. 2888",S00832654/26,,,INIC,cambiar prestacion,fresno,2,5,Agrandar Plantera,"4,8",,
 322,SANTA FE AV. 5137 LA1,S00828135/26,,,INIC,,Otros:,12,80,Agrandar Plantera,"4,6",3,
 323,GODOY CRUZ 2653,S00834704/26,,,CANC,"denegado Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra cordon. La suciedad se acumula porq hay un auto pegado al cordon y no deja pasar el agua",,,,,,,
-324,HONDURAS AV. 3882,S00828020/26,,,INIC,cambiar prestacion,gomero,12,110,Superficial con poda,"6,8",,
-325,,,,,INIC,,,,,,,,
-326,,,,,INIC,,,,,,,,
-327,,,,,INIC,,,,,,,,
+324,HONDURAS AV. 3882,S00828020/26,,,INIC,cambiar prestacion,gomero,12,110,Superficial con poda,6,,
+325,"SCALABRINI ORTIZ, RAUL AV. 2092",S00835840/26,,,INIC,,fresno,15,50,Agrandar Plantera,"4,8",6,
+326,GURRUCHAGA 2159,S00837970/26,,,INIC,asociar a S00183423/26,,,,,,,
+327,BULNES 1331,S00838158/26,,,INIC,cambiar prestacion,fresno,5,15,Superficial,"4,8",5,
 328,,,,,INIC,,,,,,,,
 329,,,,,INIC,,,,,,,,
 330,,,,,INIC,,,,,,,,
