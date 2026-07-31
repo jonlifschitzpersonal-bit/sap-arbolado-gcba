@@ -50,7 +50,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 49,116,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,CANCELADO
 50,119,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,10939,10.939 - Parque Seeber - Rellenado de pozo.pdf,"225.212,40",17/6/2026,21/6/2026,REALIZADO
 51,120,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,10905,10.905 - Parque Seeber - Repintado de tapa metalica.pdf,"119.531,41",,,PRESUPUESTO ENTREGADO
-52,126,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,,11082,11.082 - R. Gonzalez Fernandez - Pozos de drenajes.pdf,"20.022.038,40",,,PENDIENTE DE EJECUCIÓN
+52,126,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,,11082,11.082 - R. Gonzalez Fernandez - Pozos de drenajes.pdf,"20.022.038,40",10/8/2026,10/8/2026,PENDIENTE DE EJECUCIÓN
 53,123,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,10941,10.941 - Parque Gral. Las Heras - Solado hormigon peinado.pdf,"790.414,70",,,CANCELADO
 54,133,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Páez, José Antonio, Gral.",EV-14-111,,,,,,,SOLICITADO
 55,127,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,,,,,,,CANCELADO
@@ -189,7 +189,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 188,423,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,11061,11.061 - Plaza Unidad Latinoamericana  - Provisión y reparación de mesas de ajedrez.pdf,"1.374.424,80",,,CANCELADO
 189,424,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,REPOSICIÓN DE ESPECIES,11053,11.053 - Plaza Inmigrantes de Armenia  - Plantación de Chlorophytum.pdf,"121.995,30",5/7/2026,5/7/2026,REALIZADO
 190,425,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,11043,11.043 - Plaza Sobral - Reemplazo de tablas en juego de ballena y reemplazo de resortes en juego.pdf,"20.638.730,70",10/8/2026,12/8/2026,PENDIENTE DE EJECUCIÓN
-191,426,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,11110,11.110 - Parque del Golf - Provisión y colocación de tapa de rejilla.pdf,"672.520,65",,,PENDIENTE DE EJECUCIÓN
+191,426,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,11110,11.110 - Parque del Golf - Provisión y colocación de tapa de rejilla.pdf,"672.520,65",3/8/2026,5/8/2026,PENDIENTE DE EJECUCIÓN
 192,427,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
 193,428,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
 194,429,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
@@ -245,7 +245,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 244,,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
 245,481,Zona 8,Plaza De la Shoa,EV-14-104,BANCOS,,,,,,CANCELADO
 246,478,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,11064,11.064 - Parque del Golf - Reparación de solado peinado.pdf,"158.082,94",9/7/2026,10/7/2026,REALIZADO
-247,479,ZONA N°6,"Z6 – Veredón, Parque Manuel Belgrano",EV-14-003,,4856,4856 - MANUEL BELGRANO - RIEGO (1).pdf,"18.887.420,72$",,,PENDIENTE DE EJECUCIÓN
+247,479,ZONA N°6,"Z6 – Veredón, Parque Manuel Belgrano",EV-14-003,,4856,4856 - MANUEL BELGRANO - RIEGO (1).pdf,"18.887.420,72$",13/7/2026,25/7/2026,PENDIENTE DE EJECUCIÓN
 248,480,ZONA N°5,"Z5 – Veredón, Ciclovía Libertador entre casares y salguero",EV-14-131,,11084,11.084 - Veredon Ciclovia Libertador (Salguero y Casares) - Plantación de Vinca Mayor.pdf,"2.744.894,25",24/7/2026,26/7/2026,REALIZADO
 249,482,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,OBRA,4858,4858 - CHILE - Reparación de instalación de riego.pdf,"1.561.274,40$",2/7/2026,3/7/2026,REALIZADO
 250,483,ZONA N°8,"Z8 – Veredón, Ciclovía Libertador de dorrego hasta olleros",EV-14-131,,4859,4859 - CICLOVIA LIBERTADOR - PLANTACIÓN.pdf,"235.903,75$",6/7/2026,7/7/2026,REALIZADO
@@ -369,7 +369,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 368,593,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,,,,,,SOLICITADO
 369,594,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11141,11.141 - Veredon Gascon - Plantación de Phormium.pdf,"507.436,44",,,PENDIENTE DE EJECUCIÓN
 370,595,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11142,11.142 - Veredon Gascon - Plantación de Neomarica.pdf,"451.920,08",,,PENDIENTE DE EJECUCIÓN
-371,596,ZONA N°2,"Z2 – Boulevard, Monte Ararat",EV-14-048,,4886,4886 - Monte Ararat - Plantación.pdf,"765.617,07",,,REALIZADO
+371,596,ZONA N°2,"Z2 – Boulevard, Monte Ararat",EV-14-048,,4886,4886 - Monte Ararat - Plantación.pdf,"765.617,07",27/7/2026,28/07/2026,REALIZADO
 372,597,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
 373,598,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,Bebedero  en funcionamiento,,,,CANCELADO
 374,599,ZONA N°4,"Z4 – Plazoleta, Alfaro, Eloy",EV-14-040,,,,,,,SOLICITADO
