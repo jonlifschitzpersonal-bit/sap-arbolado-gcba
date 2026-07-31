@@ -58,8 +58,8 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 57,139,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,REPOSICIÓN DE ESPECIES,10965,10.965 - Parque Alemania - Plantación de Hiedras.pdf,"6.056.788,50",24/6/2026,28/6/2026,REALIZADO
 58,136,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11000,11.000 - Parque del Rosedal - Provisión y colocación de reja baja.pdf,"54.273.720,48",,,CANCELADO
 59,140,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
-60,141,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,10942,10.942 - Parque Alemania - Plantación de Hiedras.pdf,"3.364.882,50",29/6/2026,3/7/2026,REALIZADO
-61,142,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,,,,,,PENDIENTE DE EJECUCIÓN
+60,141,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,REPOSICIÓN DE ESPECIES,10942,10.942 - Parque Alemania - Plantación de Hiedras.pdf,"3.364.882,50",29/6/2026,3/7/2026,REALIZADO
+61,142,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,REPOSICIÓN DE ESPECIES,,,,,,PENDIENTE DE EJECUCIÓN
 62,144,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,BANCOS,,,,,3/1/1900,SOLICITADO
 63,149,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,BANCOS,,,,,,SOLICITADO
 64,150,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,10954,"10.954 - Corredor, ORSNA - Provisión de Bolardo.pdf","2.495.183,67",,,CANCELADO
@@ -315,7 +315,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 314,539,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,,,,,,,SOLICITADO
 315,540,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,11105,11.105 - Republica de Chile - Cartel nomenclador.pdf,"1.602.584,17",27/7/2026,27/7/2026,REALIZADO
 316,541,ZONA N°5,"Z5 – Boulevard, Roberto Noble",EV-14-049,REPOSICIÓN DE ESPECIES,4884,4884 - Roberto Noble - Plantación.pdf,"13.643.678,52$",3/8/2026,9/8/2026,PENDIENTE DE EJECUCIÓN
-317,542,ZONA N°5,"Z5 – Plaza, de Elizalde, Rufino",EV-14-045,REPOSICIÓN DE ESPECIES,,"no corresponde, se hizo resiembra",,,,PRESUPUESTO ENTREGADO
+317,542,ZONA N°5,"Z5 – Plaza, de Elizalde, Rufino",EV-14-045,REPOSICIÓN DE ESPECIES,,"no corresponde, se hizo resiembra",,,,CANCELADO
 318,543,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,REPOSICIÓN DE ESPECIES,,cantero completo,,,,CANCELADO
 319,544,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Ernesto Jaimovich",EV-14-081,REPOSICIÓN DE ESPECIES,11108,11.108 - Parque Ernesto Jaimovich - Plantación de agapanthus.pdf,"638.591,10",29/7/2026,30/7/2026,PENDIENTE DE EJECUCIÓN
 320,545,ZONA N°5,"Z5 – Veredón, Ciclovía Libertador entre casares y salguero",EV-14-131,,11133,11.133 - Veredon Ciclovia Libertador Casares y Salguero - Plantación de agapanthus.pdf,"4.222.604,74",,,PENDIENTE DE EJECUCIÓN
@@ -367,13 +367,13 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 366,591,ZONA N°4,"Z4 – Plaza, Martín de Alzaga",EV-14-044,,,,,,,SOLICITADO
 367,592,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,,,,,,SOLICITADO
 368,593,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,,,,,,SOLICITADO
-369,594,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11141,11.141 - Veredon Gascon - Plantación de Phormium.pdf,,,,PENDIENTE DE EJECUCIÓN
-370,595,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11142,11.142 - Veredon Gascon - Plantación de Neomarica.pdf,,,,PENDIENTE DE EJECUCIÓN
+369,594,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11141,11.141 - Veredon Gascon - Plantación de Phormium.pdf,"507.436,44",,,PENDIENTE DE EJECUCIÓN
+370,595,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11142,11.142 - Veredon Gascon - Plantación de Neomarica.pdf,"451.920,08",,,PENDIENTE DE EJECUCIÓN
 371,596,ZONA N°2,"Z2 – Boulevard, Monte Ararat",EV-14-048,,4886,4886 - Monte Ararat - Plantación.pdf,"765.617,07",,,REALIZADO
 372,597,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
-373,598,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,Bebedero  en funcionamiento,,,,PRESUPUESTO ENTREGADO
+373,598,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,Bebedero  en funcionamiento,,,,CANCELADO
 374,599,ZONA N°4,"Z4 – Plazoleta, Alfaro, Eloy",EV-14-040,,,,,,,SOLICITADO
-375,600,ZONA N°4,"Z4 – Plazoleta, Alfaro, Eloy",EV-14-040,,,contemplado en presupuesto 4.880,,,,PRESUPUESTO ENTREGADO
+375,600,ZONA N°4,"Z4 – Plazoleta, Alfaro, Eloy",EV-14-040,,,contemplado en presupuesto 4.880,,,,CANCELADO
 376,601,ZONA N°4,"Z4 – Plazoleta, Alfaro, Eloy",EV-14-040,,,,,,,SOLICITADO
 377,602,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,,SOLICITADO
 378,603,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,,SOLICITADO
