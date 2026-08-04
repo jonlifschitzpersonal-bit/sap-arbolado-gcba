@@ -294,12 +294,12 @@ Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra 
 284,11 DE SEPTIEMBRE DE 1888 1119 LD2,S00753717/26,408345886,408345887,REOK,,tipa,21,55,Superficial,"6,4",8,julio
 285,EL SALVADOR 4389,S00750825/26,408346910,408346911,REOK,,Platanus x acerifolia,18,60,Superficial,6,18,julio
 286,"SCALABRINI ORTIZ, RAUL 2751",S00749851/26,408345889,408345890,OPER,,fresno,9,20,Superficial,4,5,julio
-287,BAEZ 540,,,,INIC,,fresno,8,45,Agrandar Plantera,4,1,
-288,THAMES 2159 LA1,S00763510/26,,,INIC,,platano,23,75,Agrandar Plantera,"5,4",,
-289,THAMES 2159 LA2,S00763510/26,,,,,platano,23,85,Agrandar Plantera,"5,6",,
-290,THAMES 2159 LD1,S00763510/26,,,,,platano,22,60,Agrandar Plantera,"5,4",,
-291,THAMES 2159 LD2,S00763510/26,,,,,platano,22,65,Agrandar Plantera,"5,6",,
-292,THAMES 2159 LD3,S00763510/26,,,,,platano,21,70,Agrandar Plantera,5,,
+287,BAEZ 540,,408358120,408358121,OPER,,fresno,8,45,Agrandar Plantera,4,1,agosto
+288,THAMES 2159 LA1,S00763510/26,408358122,408358123,OPER,,platano,23,75,Agrandar Plantera,"5,4",,agosto
+289,THAMES 2159 LA2,S00763510/26,,,,,platano,23,85,Agrandar Plantera,"5,6",,agosto
+290,THAMES 2159 LD1,S00763510/26,,,,,platano,22,60,Agrandar Plantera,"5,4",,agosto
+291,THAMES 2159 LD2,S00763510/26,,,,,platano,22,65,Agrandar Plantera,"5,6",,agosto
+292,THAMES 2159 LD3,S00763510/26,,,,,platano,21,70,Agrandar Plantera,5,,agosto
 293,GUATEMALA 4968,S00770641/26,,,CANC,denegado no hay perdida de agua,,,,,,,
 294,"CABRERA, JOSE A. 3545",S00768316/26,408351120,408351121,OPER,hacer poda de BC,fresno,10,20,Superficial con poda,"4,8",3,julio
 295,LAFINUR 3215,S00773796/26,408351122,408351124,OPER,cambiar prestacion,platano,22,70,Agrandar Plantera,7,1,julio
@@ -323,24 +323,24 @@ Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra 
 313,CHARCAS 4599,S00817177/26,,,CANC,denegado no se observan problemas con raices,,,,,,,
 314,"URIARTE 2309",S00915060/25,,,CANC,Denegado hay algunas baldosas flojas pero no hay indicios que sea por raices,,,,,,,
 315,CAVIA 3099,S00821630/26,,,CANC,"denegado, no entiendo que tiene que ver con arbolado",,,,,,,
-316,UGARTECHE 2823,S00819893/26,,,INIC,,jacaranda,10,40,Superficial,"3,8",3,
-317,"GARCIA, TEODORO 2234",S00823974/26,,,INIC,,platano,22,80,Superficial,"6,2",8,
-318,DEL LIBERTADOR AV. 4592,S00824164/26,,,INIC,Hacer poda de bc sobre rama primaria hacia la calle,palo borracho,9,80,Superficial con poda,"7,2",13,
+316,UGARTECHE 2823,S00819893/26,408358124,408358125,OPER,,jacaranda,10,40,Superficial,"3,8",3,agosto
+317,"GARCIA, TEODORO 2234",S00823974/26,408358128,408358129,OPER,,platano,22,80,Superficial,"6,2",8,agosto
+318,DEL LIBERTADOR AV. 4592,S00824164/26,408358076,408358077,OPER,Hacer poda de bc sobre rama primaria hacia la calle,palo borracho,9,80,Superficial con poda,"7,2",13,agosto
 319,"SCALABRINI ORTIZ, RAUL AV. 2346",S00826674/26,,,CANC,"denegado, una empresa hizo algun arreglo y relleno mal la vereda que ahora esta hundida, las raices no la estan afectando",,,,,,,
-320,CERVIÑO AV. 3719,S00832667/26,,,INIC,cambiar prestacion,fresno,5,10,Agrandar Plantera,"4,8",1,
-321,"RUGGIERI, SILVIO L. 2888",S00832654/26,,,INIC,cambiar prestacion,fresno,2,5,Agrandar Plantera,"4,8",,
-322,SANTA FE AV. 5137 LA1,S00828135/26,,,INIC,,Otros:,12,80,Agrandar Plantera,"4,6",3,
+320,CERVIÑO AV. 3719,S00832667/26,,,INIC,cambiar prestacion,fresno,5,10,Agrandar Plantera,"4,8",1,agosto
+321,"RUGGIERI, SILVIO L. 2888",S00832654/26,,,INIC,cambiar prestacion,fresno,2,5,Agrandar Plantera,"4,8",,agosto
+322,SANTA FE AV. 5137 LA1,S00828135/26,,,INIC,,Otros:,12,80,Agrandar Plantera,"4,6",3,agosto
 323,GODOY CRUZ 2653,S00834704/26,,,CANC,"denegado Se encuentra la raiz del arbol pegado a la calle, en ese sector no se encuentra cordon. La suciedad se acumula porq hay un auto pegado al cordon y no deja pasar el agua",,,,,,,
-324,HONDURAS AV. 3882,S00828020/26,,,INIC,cambiar prestacion,gomero,12,110,Superficial con poda,6,,
-325,"SCALABRINI ORTIZ, RAUL AV. 2092",S00835840/26,,,INIC,,fresno,15,50,Agrandar Plantera,"4,8",6,
+324,HONDURAS AV. 3882,S00828020/26,,,INIC,cambiar prestacion,gomero,12,110,Superficial con poda,6,,agosto
+325,"SCALABRINI ORTIZ, RAUL AV. 2092",S00835840/26,,,INIC,,fresno,15,50,Agrandar Plantera,"4,8",6,agosto
 326,GURRUCHAGA 2159,S00837970/26,,,INIC,asociar a S00183423/26,,,,,,,
-327,BULNES 1331,S00838158/26,,,INIC,cambiar prestacion,fresno,5,15,Superficial,"4,8",5,
+327,BULNES 1331,S00838158/26,,,INIC,cambiar prestacion,fresno,5,15,Superficial,"4,8",5,agosto
 328,"SEGUI, JUAN FRANCISCO 4653
 ","S00774576/26",,,CANC,"denegado, exactamente como describe el vecino, la vereda esta desnivelada por todo tipo de cosas ajenas a arbolado",,,,,,,
-329,"RAVIGNANI, EMILIO, DR. 2526",S00839371/26,,,INIC,,,,,,,,
-330,"DIAZ, CNEL. AV. 1876",S00846628/26,,,INIC,,Tipa,24,90,Agrandar Plantera,"5,4",3,
+329,"RAVIGNANI, EMILIO, DR. 2526",S00839371/26,,,INIC,,Fraxinus pennsylvanica,9,35,Superficial,"3,4",16,
+330,"DIAZ, CNEL. AV. 1876",S00846628/26,,,INIC,,Tipa,24,90,Agrandar Plantera,"5,4",3,agosto
 331,SOLER 4552,"S00847660/26",,,CANC,Denegado ls vereda esta deteriorada pero no parece ser por raices,,,,,,,
-332,GASCON 1427,,,,INIC,,,,,,,,
+332,ARENALES 3588 LA1,S00859883/26,,,INIC,"Hay 2 arboles en el frente, es importante leer que se trata del arbol en lado ascendente 1. El arbol esta inclinado hacia la calle y hay un leve levantamiento  desde el lado opuesto a la inclinación del ejemplar, no obstante el ejemplar esta sano y no se justifica una extraccion. Hacer cr sup y prof con poda intensa de bajada de altura. Es muy importante que se haga la bajada de altura intensa, ANTES del corte de raices, de lo contrario el riesgo seria muy alto.",platano,24,90,Superficial con poda,6,4,
 333,,,,,INIC,,,,,,,,
 334,,,,,INIC,,,,,,,,
 335,,,,,INIC,,,,,,,,

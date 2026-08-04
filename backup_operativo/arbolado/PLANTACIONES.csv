@@ -739,7 +739,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 737,892,Ravignani Emilio Dr. 1500 LA1,,408351025,408351026,REOK,,,,,
 738,892,Ravignani Emilio Dr. 1680 Exacta,,,,INIC,,,,,
 739,892,Ravignani Emilio Dr. 2222 LD1,,408351027,408351028,REOK,,,,,
-740,892,GOROSTIAGA 2010,,408343138,408343139,OPER,09-06-2026,SI,"1,4",Agregado de sustrato,"0,6"
+740,892,GOROSTIAGA 2010,,408343138,408343139,REOK,09-06-2026,SI,"1,4",Agregado de sustrato,"0,6"
 741,892,Arévalo 2958 Exacta,,408344546,408344547,REOK,,,,,
 742,892,Maure 1801 LA1,,,,INIC,,,,,
 743,892,Olleros Av. 2105 Exacta,,408344548,408344549,REOK,,,,,
@@ -840,7 +840,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 838,,"VEGA, NICETO, CNEL. 5012",S00840693/26,,,INIC,,,,,
 839,,NICARAGUA 4537 LD1,S00848888/26,,,INIC,,1,"1,4",Agregado de sustrato,
 840,,"ALVAREZ, JULIAN 2360",S00848296/26,,,INIC,,,,,
-841,,,,,,INIC,,,,,
+841,,PARAGUAY 3750,S00855825/26,,,INIC,,,,,
 842,,,,,,INIC,,,,,
 843,,,,,,INIC,,,,,
 844,,,,,,INIC,,,,,
