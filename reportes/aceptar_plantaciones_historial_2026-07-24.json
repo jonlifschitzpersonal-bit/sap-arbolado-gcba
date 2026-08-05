@@ -1,0 +1,82 @@
+[
+  {
+    "inicio": "2026-07-24T12:16:44.321430",
+    "fin": "2026-07-24T12:17:57.268109",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 827,
+        "caso": "A",
+        "direccion": "Vidt 1690 Exacta",
+        "aviso": "",
+        "orden": "408353200",
+        "arme": "408353201"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-07-24T12:18:05.320055",
+    "fin": "2026-07-24T12:19:19.468093",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 833,
+        "caso": "A",
+        "direccion": "Vidt 1908 Exacta",
+        "aviso": "",
+        "orden": "408353202",
+        "arme": "408353203"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-07-24T12:19:25.530034",
+    "fin": "2026-07-24T12:22:05.596768",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 465,
+        "caso": "B",
+        "direccion": "CABRERA, JOSE A. 5793",
+        "aviso": "S00386034/26",
+        "orden": "408353204",
+        "arme": "408353205"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-07-24T13:33:24.886569",
+    "fin": "2026-07-24T13:34:01.723958",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 472,
+        "caso": "C",
+        "direccion": "JUNCAL 3353",
+        "aviso": "S00484121/26",
+        "orden": "408313149",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-07-24T16:15:04.151092",
+    "fin": "2026-07-24T16:15:42.263800",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 472,
+        "caso": "C",
+        "direccion": "JUNCAL 3353",
+        "aviso": "S00484121/26",
+        "orden": "408313149",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  }
+]

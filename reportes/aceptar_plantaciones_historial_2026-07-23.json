@@ -1,0 +1,82 @@
+[
+  {
+    "inicio": "2026-07-23T16:15:03.552296",
+    "fin": "2026-07-23T16:25:27.031360",
+    "total_pendientes": 9,
+    "exitosos": [
+      {
+        "fila": 424,
+        "caso": "C",
+        "direccion": "ZAPATA 167",
+        "aviso": "S00096381/26",
+        "orden": "408281374",
+        "arme": "408352868"
+      },
+      {
+        "fila": 816,
+        "caso": "B",
+        "direccion": "JUNCAL 3596 ld1",
+        "aviso": "S00783880/26",
+        "orden": "408352869",
+        "arme": "408352870"
+      },
+      {
+        "fila": 828,
+        "caso": "A",
+        "direccion": "Campos Luis María Av. 1331 Exacta",
+        "aviso": "",
+        "orden": "408352871",
+        "arme": "408352872"
+      },
+      {
+        "fila": 829,
+        "caso": "A",
+        "direccion": "Castex 3328 Exacta",
+        "aviso": "",
+        "orden": "408352873",
+        "arme": "408352874"
+      },
+      {
+        "fila": 830,
+        "caso": "A",
+        "direccion": "Fray Justo Santa María de Oro 2383 Exacta",
+        "aviso": "",
+        "orden": "408352875",
+        "arme": "408352876"
+      },
+      {
+        "fila": 831,
+        "caso": "A",
+        "direccion": "Juncal 3189 LD1",
+        "aviso": "",
+        "orden": "408352877",
+        "arme": "408352878"
+      },
+      {
+        "fila": 832,
+        "caso": "A",
+        "direccion": "Santa Fe Av. 3978 Exacta",
+        "aviso": "",
+        "orden": "408352879",
+        "arme": "408352920"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 465,
+        "caso": "B",
+        "direccion": "CABRERA, JOSE A. 5793",
+        "aviso": "S00386034/26 S00386019/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 472,
+        "caso": "C",
+        "direccion": "JUNCAL 3353",
+        "aviso": "S00484121/26 S00505912/26 S00535613/26",
+        "orden": "408313149",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  }
+]

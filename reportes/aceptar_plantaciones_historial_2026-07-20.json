@@ -1,0 +1,26 @@
+[
+  {
+    "inicio": "2026-07-20T16:15:03.459785",
+    "fin": "2026-07-20T16:17:17.756854",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "fila": 813,
+        "caso": "B",
+        "direccion": "LAFINUR 2940",
+        "aviso": "S00787561/26",
+        "orden": "408351382",
+        "arme": "408351383"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 465,
+        "caso": "B",
+        "direccion": "CABRERA, JOSE A. 5793",
+        "aviso": "S00386034/26 S00386019/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      }
+    ]
+  }
+]

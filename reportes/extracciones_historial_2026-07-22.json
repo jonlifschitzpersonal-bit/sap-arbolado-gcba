@@ -1,0 +1,30 @@
+[
+  {
+    "inicio": "2026-07-22T12:19:56.157526",
+    "fin": "2026-07-22T12:20:10.128688",
+    "total_elegibles": 2,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 37,
+        "aviso": "S00719483/26",
+        "direccion": "MIGUELETES 654",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      },
+      {
+        "row": 38,
+        "aviso": "S00719475/26",
+        "direccion": "MIGUELETES 778",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      }
+    ]
+  }
+]

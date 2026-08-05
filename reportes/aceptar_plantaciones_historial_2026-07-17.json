@@ -34,5 +34,332 @@
         "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
       }
     ]
+  },
+  {
+    "inicio": "2026-07-17T16:15:03.151280",
+    "fin": "2026-07-17T17:01:17.340491",
+    "total_pendientes": 40,
+    "exitosos": [
+      {
+        "fila": 392,
+        "caso": "C",
+        "direccion": "URIARTE 1241",
+        "aviso": "S01333670/25",
+        "orden": "408277058",
+        "arme": "408350998"
+      },
+      {
+        "fila": 511,
+        "caso": "B",
+        "direccion": "RAVIGNANI, EMILIO, DR. 2273",
+        "aviso": "S00615736/26",
+        "orden": "408350999",
+        "arme": "408351020"
+      },
+      {
+        "fila": 856,
+        "caso": "A",
+        "direccion": "Güemes 3745 Exacta",
+        "aviso": "",
+        "orden": "408351021",
+        "arme": "408351022"
+      },
+      {
+        "fila": 857,
+        "caso": "A",
+        "direccion": "Ravignani Emilio Dr. 1426 Exacta",
+        "aviso": "",
+        "orden": "408351023",
+        "arme": "408351024"
+      },
+      {
+        "fila": 858,
+        "caso": "A",
+        "direccion": "Ravignani Emilio Dr. 1500 LA1",
+        "aviso": "",
+        "orden": "408351025",
+        "arme": "408351026"
+      },
+      {
+        "fila": 860,
+        "caso": "A",
+        "direccion": "Ravignani Emilio Dr. 2222 LD1",
+        "aviso": "",
+        "orden": "408351027",
+        "arme": "408351028"
+      },
+      {
+        "fila": 884,
+        "caso": "A",
+        "direccion": "Las Heras Gral. Av. 3601 LA1",
+        "aviso": "",
+        "orden": "408351029",
+        "arme": "408351030"
+      },
+      {
+        "fila": 885,
+        "caso": "A",
+        "direccion": "República de la India 2765 Exacta",
+        "aviso": "",
+        "orden": "408351031",
+        "arme": "408351032"
+      },
+      {
+        "fila": 886,
+        "caso": "A",
+        "direccion": "Del Libertador, Av 2836 Exacta",
+        "aviso": "",
+        "orden": "408351033",
+        "arme": "408351034"
+      },
+      {
+        "fila": 888,
+        "caso": "A",
+        "direccion": "Del Libertador, Av 2034 Exacta",
+        "aviso": "",
+        "orden": "408351035",
+        "arme": "408351036"
+      },
+      {
+        "fila": 890,
+        "caso": "A",
+        "direccion": "Darwin 1601 LA2",
+        "aviso": "",
+        "orden": "408351037",
+        "arme": "408351038"
+      },
+      {
+        "fila": 892,
+        "caso": "A",
+        "direccion": "Del Libertador, Av 4376 LA1",
+        "aviso": "",
+        "orden": "408351039",
+        "arme": "408351040"
+      },
+      {
+        "fila": 893,
+        "caso": "A",
+        "direccion": "Dorrego Av. 2901 LA20",
+        "aviso": "",
+        "orden": "408351041",
+        "arme": "408351042"
+      },
+      {
+        "fila": 895,
+        "caso": "A",
+        "direccion": "Las Heras Gral. Av. 3500 LA5",
+        "aviso": "",
+        "orden": "408351043",
+        "arme": "408351044"
+      },
+      {
+        "fila": 896,
+        "caso": "A",
+        "direccion": "Las Heras Gral. Av. 3300 LA1",
+        "aviso": "",
+        "orden": "408351045",
+        "arme": "408351046"
+      },
+      {
+        "fila": 897,
+        "caso": "A",
+        "direccion": "Santa Fe Av. 3801 LA2",
+        "aviso": "",
+        "orden": "408351047",
+        "arme": "408351048"
+      },
+      {
+        "fila": 898,
+        "caso": "A",
+        "direccion": "Santa Fe Av. 3801 LA7",
+        "aviso": "",
+        "orden": "408351049",
+        "arme": "408351050"
+      },
+      {
+        "fila": 900,
+        "caso": "A",
+        "direccion": "Santa Fe Av. 3801 LA11",
+        "aviso": "",
+        "orden": "408351051",
+        "arme": "408351052"
+      },
+      {
+        "fila": 901,
+        "caso": "A",
+        "direccion": "Honduras 4555 Exacta",
+        "aviso": "",
+        "orden": "408351053",
+        "arme": "408351054"
+      },
+      {
+        "fila": 902,
+        "caso": "A",
+        "direccion": "Honduras 4761 Exacta",
+        "aviso": "",
+        "orden": "408351055",
+        "arme": "408351056"
+      },
+      {
+        "fila": 903,
+        "caso": "A",
+        "direccion": "Honduras 4771 Exacta",
+        "aviso": "",
+        "orden": "408351057",
+        "arme": "408351058"
+      },
+      {
+        "fila": 904,
+        "caso": "A",
+        "direccion": "Honduras 4822 Exacta",
+        "aviso": "",
+        "orden": "408351059",
+        "arme": "408351060"
+      },
+      {
+        "fila": 905,
+        "caso": "A",
+        "direccion": "Honduras 4881 LA1",
+        "aviso": "",
+        "orden": "408351061",
+        "arme": "408351062"
+      },
+      {
+        "fila": 906,
+        "caso": "A",
+        "direccion": "Nicaragua 4599 LA1",
+        "aviso": "",
+        "orden": "408351063",
+        "arme": "408351064"
+      },
+      {
+        "fila": 907,
+        "caso": "A",
+        "direccion": "Nicaragua 5977 LD1",
+        "aviso": "",
+        "orden": "408351065",
+        "arme": "408351066"
+      },
+      {
+        "fila": 908,
+        "caso": "A",
+        "direccion": "Nicaragua 5757 Exacta",
+        "aviso": "",
+        "orden": "408351067",
+        "arme": "408351068"
+      },
+      {
+        "fila": 914,
+        "caso": "A",
+        "direccion": "Costa Rica 5676 Exacta",
+        "aviso": "",
+        "orden": "408351069",
+        "arme": "408351070"
+      },
+      {
+        "fila": 915,
+        "caso": "A",
+        "direccion": "Costa Rica 5193 Exacta",
+        "aviso": "",
+        "orden": "408351071",
+        "arme": "408351072"
+      },
+      {
+        "fila": 916,
+        "caso": "A",
+        "direccion": "Dorrego Av. 1533 Exacta",
+        "aviso": "",
+        "orden": "408351073",
+        "arme": "408351074"
+      },
+      {
+        "fila": 917,
+        "caso": "A",
+        "direccion": "República Dominicana 3340 Exacta",
+        "aviso": "",
+        "orden": "408351075",
+        "arme": "408351076"
+      },
+      {
+        "fila": 918,
+        "caso": "A",
+        "direccion": "Anasagasti 2066 Exacta",
+        "aviso": "",
+        "orden": "408351077",
+        "arme": "408351078"
+      },
+      {
+        "fila": 919,
+        "caso": "A",
+        "direccion": "Anasagasti 2078 Exacta",
+        "aviso": "",
+        "orden": "408351079",
+        "arme": "408351080"
+      },
+      {
+        "fila": 920,
+        "caso": "A",
+        "direccion": "Las Heras Gral. Av. 3400 LA2",
+        "aviso": "",
+        "orden": "408351081",
+        "arme": "408351082"
+      },
+      {
+        "fila": 921,
+        "caso": "A",
+        "direccion": "Las Heras Gral. Av. 4267 LA1",
+        "aviso": "",
+        "orden": "408351083",
+        "arme": "408351084"
+      },
+      {
+        "fila": 922,
+        "caso": "A",
+        "direccion": "San Benito De Palermo 1654 LD1",
+        "aviso": "",
+        "orden": "408351085",
+        "arme": "408351086"
+      },
+      {
+        "fila": 923,
+        "caso": "A",
+        "direccion": "San Benito De Palermo 1654 Exacta",
+        "aviso": "",
+        "orden": "408351087",
+        "arme": "408351088"
+      },
+      {
+        "fila": 924,
+        "caso": "A",
+        "direccion": "Villanueva 1164 Exacta",
+        "aviso": "",
+        "orden": "408351089",
+        "arme": "408351090"
+      },
+      {
+        "fila": 925,
+        "caso": "A",
+        "direccion": "Gorostiaga 2368 LA2",
+        "aviso": "",
+        "orden": "408351091",
+        "arme": "408351092"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 479,
+        "caso": "B",
+        "direccion": "CABRERA, JOSE A. 5793",
+        "aviso": "S00386034/26 S00386019/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)"
+      },
+      {
+        "fila": 934,
+        "caso": "B",
+        "direccion": "LAFINUR 2940",
+        "aviso": "S00787561/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (617, 'SAP Frontend Server', 'The virtual key is not enabled.', None, 0, 0), None)"
+      }
+    ]
   }
 ]

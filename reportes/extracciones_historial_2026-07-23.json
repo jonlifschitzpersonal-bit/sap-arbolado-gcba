@@ -1,0 +1,51 @@
+[
+  {
+    "inicio": "2026-07-23T10:00:07.311142",
+    "fin": "2026-07-23T10:04:10.867269",
+    "total_elegibles": 4,
+    "exitosos": [
+      {
+        "row": 62,
+        "aviso": "S00817344/26",
+        "direccion": "DORREGO AV. 3499",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408352492",
+        "arme": "408352493",
+        "error": ""
+      },
+      {
+        "row": 63,
+        "aviso": "S00816396/26",
+        "direccion": "MEDRANO 1289 LD1",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "alto",
+        "arre": "408352495",
+        "arme": "408352496",
+        "error": ""
+      }
+    ],
+    "errores": [
+      {
+        "row": 37,
+        "aviso": "S00719483/26",
+        "direccion": "MIGUELETES 654",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      },
+      {
+        "row": 38,
+        "aviso": "S00719475/26",
+        "direccion": "MIGUELETES 778",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      }
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "inicio": "2026-07-24T13:01:13.960343",
+    "fin": "2026-07-24T13:05:39.314346",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "aviso": "S00824216/26",
+        "orden": "408353245",
+        "arme": "408353246",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00824579/26",
+        "orden": "408353248",
+        "arme": "408353249",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-07-24T17:01:13.957965",
+    "fin": "2026-07-24T17:20:23.604403",
+    "total_pendientes": 9,
+    "exitosos": [
+      {
+        "aviso": "S00828352/26",
+        "orden": "408353411",
+        "arme": "408353412",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00828355/26",
+        "orden": "408353413",
+        "arme": "408353414",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00828387/26",
+        "orden": "408353415",
+        "arme": "408353416",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00828428/26",
+        "orden": "408353417",
+        "arme": "408353418",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00828443/26",
+        "orden": "408353440",
+        "arme": "408353441",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00828462/26",
+        "orden": "408353442",
+        "arme": "408353443",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S00828477/26",
+        "orden": "408353444",
+        "arme": "408353445",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00828494/26",
+        "orden": "408353446",
+        "arme": "408353447",
+        "posiciones": 2
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S00828435/26",
+        "error": "ARME no creado (orden=408353419, arme='')"
+      }
+    ]
+  }
+]

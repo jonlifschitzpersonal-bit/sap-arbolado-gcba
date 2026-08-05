@@ -23,6 +23,18 @@ from pathlib import Path
 
 DESKTOP = Path(os.path.expanduser("~/Desktop"))
 
+# --- Alertas por Telegram (módulo compartido en claude\_alertas) -------------
+# Import defensivo a propósito: si la carpeta no está o el módulo falla, esto
+# NO puede romper la corrida — el aviso del Escritorio sigue funcionando igual.
+_DIR_ALERTAS = Path(r"C:\Users\GCBA\Desktop\claude\_alertas")
+try:
+    if str(_DIR_ALERTAS) not in sys.path:
+        sys.path.insert(0, str(_DIR_ALERTAS))
+    from notificar import notificar_corrida
+except Exception as _e:  # pragma: no cover
+    notificar_corrida = None
+    print(f"(Telegram no disponible: {_e})")
+
 
 def leer_ultimo_bloque(scheduler_log: Path) -> str:
     """Devuelve el texto desde el último 'Inicio corrida programada' hasta el final."""
@@ -172,6 +184,13 @@ def main():
         contenido.append(f"  log: {scheduler_log.resolve()}")
         archivo.write_text("\n".join(contenido), encoding="utf-8")
         print(f"ESTADO OK actualizado: {archivo}")
+
+    # Telegram: manda solo si hay casos que no se pudieron cargar. Incluye los
+    # salteados (ej. presupuesto duplicado), que no cuentan como error pero
+    # necesitan que alguien los destrabe.
+    if notificar_corrida is not None:
+        if notificar_corrida(flujo, bloque, scheduler_log):
+            print("Telegram: alerta enviada")
 
 
 if __name__ == "__main__":

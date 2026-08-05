@@ -74,10 +74,18 @@ def procesar_fila(session, fila: FilaExtracciones, guardar_sap: bool, dry_run_dr
         "arre": "",
         "arme": "",
         "error": "",
+        "saltada": False,
     }
 
     # 1) ARRE
     arre = crear_orden_arre(session, fila, guardar=guardar_sap)
+    if arre == "(saltada)":
+        # Q29: el aviso ya tiene orden o está cerrado/cancelado en SAP. No es
+        # error ni éxito: no se toca el Drive y no cuenta como fallo en el
+        # resumen ni dispara la ALERTA del .bat.
+        out["saltada"] = True
+        log.info(f"[fila {fila.row_index}] Salteada (aviso {fila.aviso} ya tiene orden o está cerrado).")
+        return out
     if not arre or arre == "(no-guardada)":
         if arre == "(no-guardada)":
             out["arre"] = "(no-guardada)"
@@ -182,10 +190,18 @@ def main() -> int:
     log.info("=== Resumen ===")
     exitosos = [r for r in resultados if r["arre"] and r["arme"] and not r["error"]
                 and r["arre"] != "(no-guardada)" and r["arme"] != "(no-guardada)"]
-    errores = [r for r in resultados if r not in exitosos]
-    log.info(f"OK: {len(exitosos)}/{len(resultados)}")
+    saltadas = [r for r in resultados if r.get("saltada")]
+    # Errores = todo lo que no es éxito NI salteada. Las salteadas (Q29: aviso ya
+    # con orden o cerrado en SAP) son resultado esperado → no van a la ALERTA.
+    errores = [r for r in resultados if r not in exitosos and not r.get("saltada")]
+    log.info(f"OK: {len(exitosos)}/{len(resultados)} | salteadas: {len(saltadas)} | errores: {len(errores)}")
     for r in resultados:
-        estado = "OK" if r in exitosos else "FALLO"
+        if r.get("saltada"):
+            estado = "SALTADA"
+        elif r in exitosos:
+            estado = "OK"
+        else:
+            estado = "FALLO"
         log.info(f"  [{estado}] fila {r['row']} (aviso={r['aviso']!r}): "
                  f"ARRE={r['arre']!r} ARME={r['arme']!r}"
                  f"{(' err=' + r['error']) if r['error'] else ''}")
@@ -200,7 +216,8 @@ def main() -> int:
         except Exception as e:
             log.warning(f"No se pudo generar el reporte PDF: {e}")
 
-    return 0 if len(exitosos) == len(resultados) else 1
+    # Solo fallamos (rc=1 → ALERTA en el Escritorio) si hubo errores reales.
+    return 0 if not errores else 1
 
 
 if __name__ == "__main__":

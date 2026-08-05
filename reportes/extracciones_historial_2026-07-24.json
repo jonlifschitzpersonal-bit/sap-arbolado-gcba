@@ -1,0 +1,41 @@
+[
+  {
+    "inicio": "2026-07-24T10:00:13.579451",
+    "fin": "2026-07-24T10:02:33.842157",
+    "total_elegibles": 3,
+    "exitosos": [
+      {
+        "row": 66,
+        "aviso": "S00819666/26",
+        "direccion": "HUMBOLDT 1803",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "408353018",
+        "arme": "408353019",
+        "error": ""
+      }
+    ],
+    "errores": [
+      {
+        "row": 37,
+        "aviso": "S00719483/26",
+        "direccion": "MIGUELETES 654",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      },
+      {
+        "row": 38,
+        "aviso": "S00719475/26",
+        "direccion": "MIGUELETES 778",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      }
+    ]
+  }
+]

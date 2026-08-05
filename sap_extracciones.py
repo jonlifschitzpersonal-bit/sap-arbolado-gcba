@@ -220,15 +220,42 @@ def _barra_es_error(session) -> bool:
         return False
 
 
-def _confirmar_advertencias(session, max_intentos: int = 3) -> None:
-    avisos = ("pasado", "advertencia", "warning")
+def _tipo_barra(session) -> str:
+    """Tipo del mensaje de la barra: '' | 'S' | 'I' | 'W' | 'E' | 'A'."""
+    try:
+        return (session.findById("wnd[0]/sbar").MessageType or "").upper()
+    except Exception:
+        return ""
+
+
+def _confirmar_advertencias(session, max_intentos: int = 8) -> None:
+    """
+    Confirma con Enter los avisos que SAP deja en la barra hasta dejarla limpia.
+
+    Se confirma CUALQUIER mensaje de tipo W, no una lista de textos conocidos.
+    Por qué (04/08/2026): corte de raíz —que usa el MISMO centro de trabajo que
+    este flujo (AR1 / C14-0001 / MT1)— se trabó con todas las filas de agosto
+    porque el mes arrancó **sábado** y SAP sumó un aviso nuevo: 'Fecha
+    01.08.2026 no es día laborable; día laborable anterior es el 31.07.2026'.
+    No contenía ninguna de las palabras que se buscaban, así que no se
+    confirmaba nunca y se turnaba con el de 'fecha en el pasado' → la pestaña
+    Oper no abría jamás. Acá todavía no se vio sólo porque agosto no está
+    planificado en la solapa EXTRACCIONES; en cuanto se cargue, fallaría igual.
+    Guido confirmó el 04/08/2026 que la fecha de inicio sigue siendo el día 1
+    del mes, así que el aviso se ignora en vez de mover la fecha.
+
+    Los errores (E/A) NO se confirman a propósito: hay que resolverlos, no
+    taparlos. Para eso está `_barra_es_error`.
+    """
     for _ in range(max_intentos):
-        barra = _barra_estado(session).lower()
-        if any(a in barra for a in avisos):
-            session.findById("wnd[0]").sendVKey(VKEY_ENTER)
-            _pausa(PAUSA)
-        else:
-            break
+        if _tipo_barra(session) != "W":
+            return
+        logger.info(f"Confirmando aviso de SAP [W]: '{_barra_estado(session)}'")
+        session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+        _pausa(PAUSA)
+    logger.warning(
+        f"La barra de estado sigue con avisos tras {max_intentos} Enter: "
+        f"'{_barra_estado(session)}'")
 
 
 def _manejar_popups(session, max_intentos: int = 5) -> None:
@@ -530,13 +557,16 @@ def _setear_criticidad(session, criticidad: str) -> bool:
 # ---------------------------------------------------------------------------
 # Entrada por IW22 (con paso de Criticidad antes de grabar)
 # ---------------------------------------------------------------------------
-def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> bool:
+def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> str:
     """
     Abre el aviso en IW22, avanza a VERI, **setea la Criticidad**, graba,
     reabre y dispara la creación de ARRE desde el aviso.
 
-    Devuelve True si SAP quedó parado en la pantalla de la nueva orden ARRE
-    (lista para cabecera). Devuelve False si algún paso falló.
+    Devuelve:
+      "ok"    → SAP quedó parado en la pantalla de la nueva orden ARRE.
+      "skip"  → el aviso ya tiene orden (o está cerrado/cancelado): la fila se
+                saltea, NO es un error (Q29, Guido 11/6/2026).
+      "error" → falló algún paso de SAP.
     """
     logger.info(f"IW22: abriendo aviso {numero_aviso} para crear ARRE (extracciones)")
     _ir_a_transaccion(session, "IW22")
@@ -545,7 +575,7 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> bool
         session.findById(ID_IW22_QMNUM).Text = numero_aviso
     except Exception as e:
         logger.error(f"No se encontró campo QMNUM en IW22: {e}")
-        return False
+        return "error"
     _enter(session, 1)
     _manejar_popups(session)
     _confirmar_advertencias(session)
@@ -556,14 +586,33 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> bool
     except Exception:
         estado_actual = ""
     logger.info(f"Estado aviso al abrir: '{estado_actual}'")
+
+    # Q29 (Guido 11/6/2026), misma guarda que corte de raíz: el flujo solo lleva
+    # el aviso hasta VERI antes de crear la orden, así que INIC/PLAN/VERI son los
+    # únicos estados donde todavía no hay orden. Cualquier estado más avanzado
+    # (PROG/OPER/EJEC/TFIN…) o cerrado (CANC) significa que ya se le creó una
+    # orden o que no corresponde tocarlo → se saltea limpio, sin marcarlo como
+    # error (no dispara ALERTA ni rc=1). Caso real 30/07/2026: las filas 37 y 38
+    # (avisos S00719483/26 y S00719475/26) están CANC en SAP pero INIC en el
+    # Drive; el flujo las intentaba avanzar PLAN→VERI y moría en la criticidad,
+    # fallando 2/2 todas las mañanas.
+    estado_norm = estado_actual.strip().upper()
+    ESTADOS_SIN_ORDEN = ("INIC", "PLAN", "VERI")
+    if estado_norm and not any(e in estado_norm for e in ESTADOS_SIN_ORDEN):
+        logger.warning(
+            f"Aviso {numero_aviso} en estado '{estado_actual}' -> ya tiene orden "
+            f"(o esta cerrado/cancelado). Se saltea la fila (Q29, Guido 11/6/2026)."
+        )
+        return "skip"
+
     if "VERI" not in estado_actual:
         if "PLAN" not in estado_actual:
             if not _fijar_status_aviso(session, "PLAN"):
                 logger.error(f"No se pudo fijar PLAN en aviso {numero_aviso}")
-                return False
+                return "error"
         if not _fijar_status_aviso(session, "VERI"):
             logger.error(f"No se pudo fijar VERI en aviso {numero_aviso}")
-            return False
+            return "error"
 
     # NUEVO: setear Criticidad antes de grabar
     if not _setear_criticidad(session, criticidad):
@@ -571,7 +620,7 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> bool
             f"No se pudo setear criticidad='{criticidad}' en aviso {numero_aviso} — "
             f"abortando antes del Grabar (el aviso queda en VERI sin riesgo)"
         )
-        return False
+        return "error"
 
     # Grabar el aviso vía menú
     try:
@@ -586,7 +635,7 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> bool
         barra = _barra_estado(session)
         if "riesgo" in barra.lower() or "criticidad" in barra.lower() or "obligatorio" in barra.lower():
             logger.error(f"SAP rechazó el Grabar del aviso por criticidad obligatoria: '{barra}'")
-            return False
+            return "error"
         logger.warning(f"Error en barra al grabar aviso (puede no ser fatal): '{barra}'")
 
     # Reabrir el detalle del aviso
@@ -599,7 +648,7 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> bool
         session.findById(ID_IW22_BTN_ORDEN).Press()
     except Exception as e:
         logger.error(f"No se pudo presionar btnXICON_ORDER: {e}")
-        return False
+        return "error"
     _pausa(PAUSA_L)
 
     # Popup "Crear orden": ARRE + C14-0001
@@ -610,7 +659,7 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> bool
         session.findById("wnd[1]").sendVKey(VKEY_ENTER)
     except Exception as e:
         logger.error(f"Error completando popup 'Crear orden desde aviso': {e}")
-        return False
+        return "error"
     _pausa(PAUSA_L)
     try:
         session.findById("wnd[0]").sendVKey(VKEY_ENTER)
@@ -620,7 +669,7 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> bool
     _manejar_popups(session)
     _confirmar_advertencias(session)
     logger.info(f"IW22 -> orden ARRE abierta desde aviso {numero_aviso} (titulo heredado)")
-    return True
+    return "ok"
 
 
 # ---------------------------------------------------------------------------
@@ -630,13 +679,17 @@ def crear_orden_arre(session, fila: FilaExtracciones, guardar: bool = True) -> s
     """
     Crea la orden ARRE en SAP a partir de una FilaExtracciones.
     Camino IW22 si hay aviso, IW31 si no.
-    Devuelve el número de ARRE (10 dígitos) o "" si falló.
+    Devuelve el número de ARRE (10 dígitos), "(saltada)" si el aviso ya tiene
+    orden / está cerrado (Q29), o "" si falló.
     """
     titulo_para_arme = ""
 
     if fila.aviso:
         logger.info(f"[fila {fila.row_index}] ARRE vía IW22 (aviso {fila.aviso})")
-        if not _entrar_orden_via_aviso(session, fila.aviso, fila.criticidad):
+        estado_entrada = _entrar_orden_via_aviso(session, fila.aviso, fila.criticidad)
+        if estado_entrada == "skip":
+            return "(saltada)"
+        if estado_entrada != "ok":
             return ""
         # Capturamos el título precargado del aviso para usarlo en el ARME.
         try:

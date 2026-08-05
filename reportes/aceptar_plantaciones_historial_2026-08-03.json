@@ -1,0 +1,18 @@
+[
+  {
+    "inicio": "2026-08-03T15:33:22.956449",
+    "fin": "2026-08-03T15:34:13.026665",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 441,
+        "caso": "D",
+        "direccion": "ORTIZ DE OCAMPO 2655 ld4",
+        "aviso": "S00976859/25",
+        "orden": "408288389",
+        "arme": "408288845"
+      }
+    ],
+    "errores": []
+  }
+]

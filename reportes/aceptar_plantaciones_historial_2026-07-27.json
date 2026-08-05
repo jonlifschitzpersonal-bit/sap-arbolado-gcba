@@ -1,0 +1,75 @@
+[
+  {
+    "inicio": "2026-07-27T12:32:35.582105",
+    "fin": "2026-07-27T12:33:23.560998",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 485,
+        "caso": "D",
+        "direccion": "GUATEMALA 4531",
+        "aviso": "S00604290/26",
+        "orden": "408333152",
+        "arme": "408333153"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-07-27T12:33:31.295997",
+    "fin": "2026-07-27T12:34:55.160847",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "fila": 486,
+        "caso": "D",
+        "direccion": "GUATEMALA 4515 LD1",
+        "aviso": "S00604297/26",
+        "orden": "408333154",
+        "arme": "408333155"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 472,
+        "caso": "C",
+        "direccion": "JUNCAL 3353",
+        "aviso": "S00484121/26",
+        "orden": "408313149",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-07-27T12:38:08.623832",
+    "fin": "2026-07-27T12:38:47.800128",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 472,
+        "caso": "C",
+        "direccion": "JUNCAL 3353",
+        "aviso": "S00484121/26",
+        "orden": "408313149",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-07-27T12:41:29.763597",
+    "fin": "2026-07-27T12:42:42.640986",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 472,
+        "caso": "C",
+        "direccion": "JUNCAL 3353",
+        "aviso": "S00484121/26",
+        "orden": "408313149",
+        "arme": "408353750"
+      }
+    ],
+    "errores": []
+  }
+]

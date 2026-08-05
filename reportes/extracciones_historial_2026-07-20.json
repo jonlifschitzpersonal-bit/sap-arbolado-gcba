@@ -1,0 +1,111 @@
+[
+  {
+    "inicio": "2026-07-20T10:00:07.544398",
+    "fin": "2026-07-20T10:15:07.511303",
+    "total_elegibles": 10,
+    "exitosos": [
+      {
+        "row": 93,
+        "aviso": "",
+        "direccion": "SANTA FE 3978",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "extremo",
+        "arre": "408351144",
+        "arme": "408351145",
+        "error": ""
+      },
+      {
+        "row": 95,
+        "aviso": "S00803593/26",
+        "direccion": "MIGUELETES 1180",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "alto",
+        "arre": "408351152",
+        "arme": "408351154",
+        "error": ""
+      },
+      {
+        "row": 96,
+        "aviso": "S00803589/26",
+        "direccion": "MIGUELETES 1276",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "extremo",
+        "arre": "408351155",
+        "arme": "408351156",
+        "error": ""
+      },
+      {
+        "row": 113,
+        "aviso": "S00760293/26",
+        "direccion": "SOLER 5063",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408351157",
+        "arme": "408351158",
+        "error": ""
+      },
+      {
+        "row": 119,
+        "aviso": "S00788245/26",
+        "direccion": "LAS HERAS GENERAL AV. 2921",
+        "clave_modelo": "AR-RC08",
+        "criticidad": "alto",
+        "arre": "408351159",
+        "arme": "408351160",
+        "error": ""
+      },
+      {
+        "row": 130,
+        "aviso": "S00804275/26",
+        "direccion": "FITZ ROY 1668",
+        "clave_modelo": "AR-EA14",
+        "criticidad": "alto",
+        "arre": "408351161",
+        "arme": "408351162",
+        "error": ""
+      },
+      {
+        "row": 132,
+        "aviso": "S00804268/26",
+        "direccion": "HUERGO 129 LA5",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "medio",
+        "arre": "408351163",
+        "arme": "408351164",
+        "error": ""
+      },
+      {
+        "row": 133,
+        "aviso": "S00804271/26",
+        "direccion": "HUERGO 379 LA2",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408351168",
+        "arme": "408351170",
+        "error": ""
+      }
+    ],
+    "errores": [
+      {
+        "row": 101,
+        "aviso": "S00719483/26",
+        "direccion": "MIGUELETES 654",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      },
+      {
+        "row": 102,
+        "aviso": "S00719475/26",
+        "direccion": "MIGUELETES 778",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló"
+      }
+    ]
+  }
+]

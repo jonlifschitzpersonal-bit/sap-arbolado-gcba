@@ -2,6 +2,27 @@
 
 ## Historial de sesiones
 
+### Sesión 40 — 03/08/2026
+**Recuperación de las corridas perdidas (compu apagada toda la mañana) + incidente con `--help`**
+- La máquina se prendió ~14:30: del cronograma del día **sólo corrió EEVV (14:30)** (0 pendientes, estructura OK). Todo lo anterior (corte de raíz 09:30+12:00, extracciones 10:00, Rubro B 11:00, agrandar plantera 11:30, puntuales 13:00) se perdió; Task Scheduler no reintenta.
+- **⚠️ Incidente propio:** `py procesar_pendientes_todos.py --help` (Rubro B) **arrancó el pipeline real** — ese script no usa argparse, chequea flags con `"--x" in sys.argv` (`procesar_pendientes_todos.py:56-57`). Cargó 2 presupuestos antes de morir: fila 293/ppto 11114 → IW36 **4709313**, fila 294/ppto 11115 → IW36 **4709315**. Verificado leyendo el Sheet: ambas filas quedaron con su nº en col AB → **sin desincronización ni duplicados**. Regla: en `espacios verdes`, `procesar_pendientes_todos.py` y `procesar_caso.py` **no tienen `--help` seguro**; leer el archivo, no invocarlo (el flag seguro es `--dry-run`).
+- **Puntuales (automática 15:00): 3/3 OK** — filas 279→408357763/764, 280→408357765/766, 281→408357769/770 — + **2/2 cancelados** verificados CANC.
+- **Corte de raíz: 1/1 cancelado** (fila 331, `S00847660/26`). Carga: 0 elegibles.
+- **Rubro B: 14/14 OK, 0 FAIL** en ~19 min (filas 295–394, IW36 4709317…4709483). `listar_pendientes.py` post-corrida: **0**. Total del día en Rubro B: **16 órdenes**. Ojo: el pipeline vecino **no resetea SAP al terminar** (quedó en IW36).
+- **Plantaciones (aceptar): 1/1 OK — Caso D**, adelantado a las 15:33: fila 441, ARME **408288845** verificado en `ACEP`, col F = REOK.
+- **Hallazgo:** `EXTRACCIONES` (862 filas) y `CORTE DE RAÍZ` (788) dan **0 elegibles para agosto** — la planificación del mes no está cargada. Van a reportar "0 pendientes, estructura OK" en silencio todo el mes: la verificación de headers no lo detecta porque faltan datos, no columnas.
+- Cierre 15:35: dry-run de los 9 flujos **todos en 0** con estructura OK; SAP en `S000`.
+- **Alertas por Telegram (nuevo, cubre los 3 proyectos):** avisa cada vez que una orden no se puede cargar, con flujo + identificador + motivo. Vive en `claude\_alertas\` (fuera de git: ahí está el token). Se enganchó en los `_alertar.py` que ya corrían al final de cada `.bat`, con **import defensivo** — **no se tocó ningún script que maneje SAP o Drive**. Resumen diario a las 17:30 que además detecta **qué flujos no corrieron** (lo de hoy). Dos bugs encontrados al probarlo contra logs históricos: los `scheduler*.log` pierden los acentos (los escribe el `.bat` en la codepage de la consola) → patrones vía `_tolerante()`; y los patrones amplios capturaban líneas de ÉXITO en INFO → restringidos a WARNING/ERROR. **Pendiente del usuario:** crear el bot con @BotFather y correr `py setup.py --token <TOKEN>`.
+- Ver `docs/sesiones/sesion-40_2026-08-03.md`.
+
+### Sesión 39 — 30/07/2026
+**Revisión completa de los 3 proyectos + guarda anti-duplicado en EEVV + guarda Q29 en extracciones + carga de Rubro B**
+- Revisión de las corridas automáticas del día: puntuales **4/4 OK** (13:00), Rubro B **8 OK**, EEVV **2 OK** (4707449, 4707451); agrandar plantera / aceptar plantaciones / puntuales 15:00 y 17:00 en 0 pendientes con estructura verificada.
+- **EEVV — orden duplicada evitada:** la fila 4 tiene el **mismo `file_id` de PDF** que las filas 83/85, ya cargadas como IW36 `4707449`. No agrupaba porque su col K dice `PRESUPUESTANDO` (no un nº), y además **el clustering no alcanzaba**: las filas ya cargadas se descartan *antes* de agrupar. Fix doble en `eevv_drive.py`: (1) `cluster_key()` usa la col K sólo si tiene algún dígito; (2) **guarda anti-duplicado** — `leer_pendientes` arma un mapa `file_id → orden` con las filas ya cargadas y omite toda pendiente cuyo PDF ya esté cargado, logueando la orden y las filas de origen. EEVV quedó en 0 pendientes.
+- **Extracciones — guarda Q29 portada de corte de raíz:** las filas 37/38 (avisos `S00719483/26` y `S00719475/26`) están **CANC en SAP** pero `INIC` en el Drive, y venían fallando 2/2 todas las mañanas desde el 28/07 (`No se encontró el combo de criticidad` + ALERTA en el Escritorio). `_entrar_orden_via_aviso` pasó de `bool` a `"ok"/"skip"/"error"`; `crear_orden_arre` devuelve `"(saltada)"`; el resumen distingue OK/SALTADA/FALLO y el exit code es `0 if not errores`. Validado en vivo: `OK: 0/2 | salteadas: 2 | errores: 0`, exit=0.
+- **Rubro B (vecino): 6/6 OK** con los 4 presupuestos que llegaron después de las 11:00 + los 2 que a la mañana se habían salteado por decimales (Ale subió preciarios corregidos durante la tarde: `RB-0026` 0,25→0,3, file_id nuevo). Filas 52→4707481/482, 191→…483/484, 223→…485/486, 242→…487/488, 325→…489/490, 326→…491/492. `listar_pendientes.py` post-corrida: **0 pendientes**. Total del día en Rubro B: **14 órdenes**.
+- Ver `docs/sesiones/sesion-39_2026-07-30.md`.
+
 ### Sesión 38 — 27/07/2026
 **Aceptar plantaciones: Caso D (aceptar ARMEs ya creados) + fix del campo clasif. obligatorio + recuperación de corte de raíz**
 - **Corte de raíz** se había caído a las 12:00 con la sesión SAP muerta (`RPC no disponible`): 0/2 carga, 0/3 cancelados. Relanzado tras el relogueo → **3/3 cancelados OK** (314/315/319). La **fila 310** falla por dato roto: col B (Aviso) = `"sharon"` → para Guido/Ale.

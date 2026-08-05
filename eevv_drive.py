@@ -119,9 +119,17 @@ class FilaEEVV:
         orden (Guido 11/06/2026 — el presupuesto suele venir dividido en varias
         filas/ítems del mismo PDF). Se usa el nº de presupuesto (col K); si está
         vacío, se cae al file_id del PDF (mismo PDF = mismo presupuesto); último
-        recurso, la propia fila (nunca fusionar filas desconocidas)."""
+        recurso, la propia fila (nunca fusionar filas desconocidas).
+
+        La col K sirve como clave SOLO si trae un nº de presupuesto de verdad.
+        A veces viene con texto de trámite (ej. `PRESUPUESTANDO`), y ese texto
+        no identifica nada: la fila se quedaba sola en su propio cluster y se
+        cargaba como una orden nueva aunque su PDF ya estuviera cargado por
+        otras filas. Caso real 30/07/2026: fila 4 = `PRESUPUESTANDO` con el
+        mismo file_id que las filas 83/85, ya cargadas como IW36 4707449 —
+        reintentarla habría creado una orden duplicada."""
         ppto = _normalizar(self.presupuesto)
-        if ppto:
+        if ppto and any(c.isdigit() for c in ppto):
             return f"ppto:{ppto}"
         fid = self.file_id()
         return f"file:{fid}" if fid else f"row:{self.row_index}"
@@ -242,6 +250,9 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
     # Fila 1 = headers; datos desde fila 2.
     data_rows = all_rows[1:]
     resultado: list[FilaEEVV] = []
+    # {row_index: (link_pdf, orden_sap)} de las filas que YA tienen orden. Se usa
+    # más abajo para no volver a cargar un PDF ya cargado (ver _RE del duplicado).
+    ya_cargadas: dict[int, tuple[str, str]] = {}
 
     for i, row in enumerate(data_rows):
         row_index = i + 2
@@ -255,6 +266,8 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
         orden_sap = col(COL_T_ORDEN_SAP)
         if orden_sap:
             # Ya tiene número cargado → no procesar.
+            link_ya = col(COL_L_LINK_PDF)
+            ya_cargadas[row_index] = (link_ya, orden_sap)
             continue
         link_pdf = col(COL_L_LINK_PDF)
         if not link_pdf:
@@ -279,7 +292,9 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
     # de como URL de texto), la URL real vive en la metadata de la celda y
     # get_all_values() no la ve. Se rescata con UNA llamada a la Sheets API.
     faltan_link = [f for f in resultado if not f.file_id()]
-    if faltan_link:
+    cargadas_sin_id = [r for r, (link, _) in ya_cargadas.items()
+                       if not extraer_file_id(link)]
+    if faltan_link or cargadas_sin_id:
         try:
             uris = _leer_uris_col_L(sheet)
         except Exception as e:
@@ -293,6 +308,42 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
                     f"Fila {f.row_index}: link de col L tomado del smart-chip/"
                     f"hyperlink -> {uri[:80]}"
                 )
+        for r in cargadas_sin_id:
+            uri = uris.get(r)
+            if uri:
+                ya_cargadas[r] = (uri, ya_cargadas[r][1])
+
+    # Guarda anti-duplicado: si el PDF de una fila pendiente YA fue cargado por
+    # otra fila (mismo file_id con nº de orden en col T), procesarla crearía una
+    # orden duplicada en SAP. El clustering por sí solo no alcanza: las filas ya
+    # cargadas se descartan antes de agrupar, así que la pendiente queda sola en
+    # su grupo. Caso real 30/07/2026: fila 4 (col K = 'PRESUPUESTANDO') comparte
+    # el PDF de las filas 83/85, cargadas como IW36 4707449.
+    orden_por_file_id: dict[str, tuple[str, list[int]]] = {}
+    for r, (link, orden) in sorted(ya_cargadas.items()):
+        fid = extraer_file_id(link)
+        if not fid:
+            continue
+        if fid in orden_por_file_id:
+            orden_por_file_id[fid][1].append(r)
+        else:
+            orden_por_file_id[fid] = (orden, [r])
+
+    procesables: list[FilaEEVV] = []
+    for f in resultado:
+        fid = f.file_id()
+        ya = orden_por_file_id.get(fid) if fid else None
+        if ya:
+            orden, filas_origen = ya
+            logger.warning(
+                f"Fila {f.row_index} (ppto={f.presupuesto!r}): su PDF ya fue "
+                f"cargado como orden {orden} por la(s) fila(s) {filas_origen} — "
+                f"se OMITE para no duplicar la orden en SAP. Revisar con "
+                f"Guido/Ale si corresponde copiarle el nº a col T."
+            )
+            continue
+        procesables.append(f)
+    resultado = procesables
 
     logger.info(f"EEVV: {len(resultado)} fila(s) pendiente(s) para procesar")
     if dry_run:
