@@ -5,7 +5,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 4,21,ZONA N°3,"Z3 – Plazoleta, Cortázar, Julio",EV-14-008,BANCOS,10869,10.869 - Plazoleta Julio Cortazar - Reparacion de banco.pdf,"408.769,20",24/6/2026,28/6/2026,PENDIENTE DE EJECUCIÓN
 5,32,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Agustín P. Justo",EV-14-100,OBRA,4819,4819 - VELODROMO - SISTEMA DE RIEGO.pdf,"84.390.600,00$",,,PRESUPUESTO ENTREGADO OBRA
 6,33,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Velódromo",EV-14-094,OBRA,4819,4819 - VELODROMO - SISTEMA DE RIEGO.pdf,"84.390.600,00$",,,PRESUPUESTO ENTREGADO OBRA
-7,31,ZONA N°6,"Z6 – Corredor, Lado Río",EV-14-025,BEBEDEROS,11009,"11.009 - Corredor, Lado Rio - reparación de bebederos.pdf","1.350.908,58",,3/1/1900,PENDIENTE DE EJECUCIÓN
+7,31,ZONA N°6,"Z6 – Corredor, Lado Río",EV-14-025,BEBEDEROS,11009,"11.009 - Corredor, Lado Rio - reparación de bebederos.pdf","1.350.908,58",13/7/2026,15/7/2026,PENDIENTE DE EJECUCIÓN
 8,176,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - República Árabe de Egipto",EV-14-096,OBRA,4805,4805 - PLAZA EGIPTO - Posta Calistenia.pdf,"368.555.714,27$",,,PRESUPUESTO ENTREGADO OBRA
 9,39,ZONA N°2,"Z2 – Calle Verde, S/D Charcas e/ Bulnes y Guise",EV-14-052,OBRA,4851,4851 - CHARCAS - PALOMA (V02).pdf,"18.672.151,12$",6/7/2026,31/7/2026,PENDIENTE DE EJECUCIÓN
 10,44,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,REPOSICIÓN DE ESPECIES,11111,11.111 - Parque Alemania - Plantación de hiedras y clivias.pdf,"9.345.601,86",28/7/2026,30/7/2026,PENDIENTE DE EJECUCIÓN
@@ -197,7 +197,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 196,604,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,,SOLICITADO
 197,605,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,11156,11.156 - Boulevard Emir Mercader - Reparación de solado y cordon.pdf,"1.712.071,52",,,PENDIENTE DE EJECUCIÓN
 198,606,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,11155,11.155 - Boulevard Emir Mercader - Reparación de murete.pdf,"492.990,94",,,PENDIENTE DE EJECUCIÓN
-199,607,ZONA N°4,"Z4 – Boulevard, Rizzuto, Francisco Antonio",EV-14-051,,,,,,,SOLICITADO
+199,607,ZONA N°4,"Z4 – Boulevard, Rizzuto, Francisco Antonio",EV-14-051,,11166,11.166 - Boulevard Rizzuto - Plantación de buxus.pdf,"148.718,22",,,PENDIENTE DE EJECUCIÓN
 200,608,ZONA N°4,"Z4 – Boulevard, Rizzuto, Francisco Antonio",EV-14-051,,,,,,,SOLICITADO
 201,609,ZONA N°4,"Z4 – Plazoleta, Ciudad de Pigüé",EV-14-043,,11162,11.162 - Plazoleta Pigue - Plantación de buxus.pdf,"537.668,25",,,PENDIENTE DE EJECUCIÓN
 202,610,ZONA N°4,"Z4 – Plazoleta, Ciudad de Pigüé",EV-14-043,,,,,,,SOLICITADO
@@ -217,12 +217,12 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 216,624,ZONA N°4,"Z4 – Derivador de Tránsito, Islas Malvinas",EV-14-054,,11161,11.161 - Derivador Malvinas - Plantación de agapanthus.pdf,"439.854,66",,,PENDIENTE DE EJECUCIÓN
 217,625,ZONA N°4,"Z4 – Parque, María Teresa de Calcuta",EV-14-016,,,,,,,SOLICITADO
 218,626,ZONA N°4,"Z4 – Parque, María Teresa de Calcuta",EV-14-016,,,,,,,SOLICITADO
-219,627,ZONA N°4,"Z4 – Parque, María Teresa de Calcuta",EV-14-016,,,,,,,SOLICITADO
+219,627,ZONA N°4,"Z4 – Parque, María Teresa de Calcuta",EV-14-016,,11163,11.163 - Maria Teresa de Calcuta - Plantación.pdf,"1.421.366,31",,,PENDIENTE DE EJECUCIÓN
 220,628,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 221,629,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11150,11.150 - Inmigrantes de Armenia - Provisión de juego en canil.pdf,"3.694.750,23",,,PENDIENTE DE EJECUCIÓN
 222,630,ZONA N°5,"Z5 – Boulevard, Roberto Noble",EV-14-049,,,,,,,SOLICITADO
 223,631,ZONA N°5,"Z5 – Plaza, Grand Bourg",EV-14-046,,,,,,,SOLICITADO
-224,632,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,,,,,,,SOLICITADO
+224,632,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,,11165,11.165 - Plazoleta J. C. Cobian - Plantación de hiedras.pdf,"201.892,95",,,PENDIENTE DE EJECUCIÓN
 225,633,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,,,,,,,SOLICITADO
 226,634,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,,,,,,SOLICITADO
 227,635,ZONA N°5,"Z5 – Plazoleta, Tbilisi",EV-14-068,,,,,,,SOLICITADO
@@ -230,7 +230,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 229,637,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,SOLICITADO
 230,638,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,SOLICITADO
 231,639,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,SOLICITADO
-232,640,ZONA N°1,"Z1 – Cantero Central, Troilo, Aníbal",EV-14-034,,,,,,,SOLICITADO
+232,640,ZONA N°1,"Z1 – Cantero Central, Troilo, Aníbal",EV-14-034,,11164,11.164 - Cantero Central Troilo Anibal - Plantación de dietes.pdf,"955.338,01",,,PENDIENTE DE EJECUCIÓN
 233,641,ZONA N°1,"Z1 – Veredón, Hudson, Guillermo Enrique",EV-14-012,,11160,11.160 - Veredon Hudson - Provisión y colocación de cesto gama prima.pdf,"558.103,48",,,PENDIENTE DE EJECUCIÓN
 234,642,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,,,,,,SOLICITADO
 235,643,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11158,11.158 - Parque del Rosedal - Reparación de bancos.pdf,"296.612,40",,,PENDIENTE DE EJECUCIÓN
