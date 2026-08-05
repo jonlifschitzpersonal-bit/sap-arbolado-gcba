@@ -288,17 +288,17 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 286,ARAOZ 2305,S00859306/26,408358131,408358132,REOK,aceptado,fresno,8,,AR-RP01
 287,"CABRERA, JOSE A. 4637",S00859321/26,,,CANC,denegado pide retiro de bolsas de poda,,,,AR-RP01
 288,"CAMPOS, LUIS M. AV. 1394",S00856518/26,,,CANC,denegado ya se fue a ver como emergencia,,,,AR-RP01
-289,"DIAZ, CNEL. AV. 2882",S00858756/26,408358133,408358134,PROG,aceptado,jacaranda,12,,AR-RP01
-290,GOROSTIAGA 2014,S00857884/26,408358135,408358136,PROG,aceptado,ficus,10,,AR-RP01
+289,"DIAZ, CNEL. AV. 2882",S00858756/26,408358133,408358134,REOK,aceptado,jacaranda,12,AR-PP01,AR-RP01
+290,GOROSTIAGA 2014,S00857884/26,408358135,408358136,REOK,aceptado,ficus,10,AR-PP01,AR-RP01
 291,HUMBOLDT 2263,S00857792/26,,,INIC,asociar a S00336339/26 es la misma que reclama pero puso otra chapa en el sistema,,,,AR-RP01
-292,3 DE FEBRERO 1131,S00858514/26,408358137,408358138,PROG,aceptado,platano,22,,AR-RP03
+292,3 DE FEBRERO 1131,S00858514/26,408358137,408358138,REOK,aceptado,platano,22,AR-PP01,AR-RP03
 293,URIARTE 1925,S00857559/26,,,CANC,"denegado La obra ni siquiera comenzo, no atienden el telefono. esperar a que vuelvan a hacer el reclamo con la obra mas avanzada",,,,AR-RP01
 294,PARAGUAY 4182,S00862135/26,408358422,408358423,REOK,Aceptado,fresno,16,AR-PP01,AR-RP02
 295,AREVALO 2021,S00864271/26,,,INIC,,,,,AR-RP01
-296,CABILDO AV. 232,S00863943/26,,,INIC,aceptado,scheflera,8,,AR-RP01
-297,"GARCIA, TEODORO 1990 LD2",S00863669/26,,,INIC,aceptado,platano,12,,AR-RP01
+296,CABILDO AV. 232,S00863943/26,408358653,408358655,PROG,aceptado,scheflera,8,,AR-RP01
+297,"GARCIA, TEODORO 1990 LD2",S00863669/26,408358657,408358658,PROG,aceptado,platano,12,,AR-RP01
 298,"GARCIA, TEODORO 1990 LD3",S00863669/26,,,,segunda posicion,platano,10,,
-299,GODOY CRUZ 2867,S00861299/26,,,INIC,"denegado la rama no impide la construccion, no hay telefono pero lo que quieren es la poda por el paso de una maquina trasitoria",,,,AR-RP01
+299,GODOY CRUZ 2867,S00861299/26,,,CANC,"denegado la rama no impide la construccion, no hay telefono pero lo que quieren es la poda por el paso de una maquina trasitoria",,,,AR-RP01
 300,MEDRANO 1118,S00862055/26,,,INIC,,,,,AR-RP01
 301,FITZ ROY 2109,S00863759/26,,,INIC,cambiar prestacion,platano,22,,AR-RP03
 302,,,,,INIC,,,,,AR-RP01
