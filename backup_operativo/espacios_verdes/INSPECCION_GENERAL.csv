@@ -101,7 +101,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 100,453,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 101,454,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 102,459,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11099,11.099 - Parque Gral. Las Heras - Reparación de posta aerobica.pdf,"5.674.200,00",10/8/2026,11/8/2026,PENDIENTE DE EJECUCIÓN
-103,463,ZONA N°1,"Z1 – Plaza, Italia",EV-14-014,,,,,,,SOLICITADO
+103,463,ZONA N°1,"Z1 – Plaza, Italia",EV-14-014,,11175,11.175 - Plaza Italia - Reparación de escalinata.pdf,,,,PRESUPUESTO ENTREGADO
 104,475,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,,,,,SOLICITADO
 105,476,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,11067,11.067 - Parque Rep. de Chile - Provisión y colocación de cesped y granza.pdf,"1.702.525,34",30/7/2026,1/8/2026,PENDIENTE DE EJECUCIÓN
 106,,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
@@ -167,7 +167,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 166,571,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
 167,572,ZONA N°4,"Z4 – Plaza, Martín de Alzaga",EV-14-044,,,,,,,SOLICITADO
 168,573,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,11130,11.130 - Parque Carrasco - Provisión y colocación de portico lineal.pdf,"29.927.425,50",,,PRESUPUESTO ENTREGADO
-169,574,ZONA N°5,"Z5 – Plazoleta, Tbilisi",EV-14-068,,4881,4881 - Tbilisi - Plantación.pdf,"2.580.807,60$",29/7/2026,30/07/2026,PENDIENTE DE EJECUCIÓN
+169,574,ZONA N°5,"Z5 – Plazoleta, Tbilisi",EV-14-068,,4881,4881 - Tbilisi - Plantación.pdf,"2.580.807,60$",29/7/2026,30/07/2026,REALIZADO
 170,575,ZONA N°4,"Z4 – Plazoleta, Alfaro, Eloy",EV-14-040,,4880,4880 - Plazoleta Eloy Alfaro - Plantación.pdf,"2.945.624,22$",30/7/2026,31/07/2026,PENDIENTE DE EJECUCIÓN
 171,576,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11135,11.135 - Sastreria Militar - Provisión y colocación de cinturon hamaca butacon.pdf,"813.712,41",31/7/2026,01/08/2026,PENDIENTE DE EJECUCIÓN
 172,577,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11134,11.134 - Sastreria Militar - Provisión y colocación de apoyabrazos de banco.pdf,"218.052,45",13/8/2026,15/08/2026,PENDIENTE DE EJECUCIÓN
@@ -223,19 +223,19 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 222,630,ZONA N°5,"Z5 – Boulevard, Roberto Noble",EV-14-049,,,,,,,SOLICITADO
 223,631,ZONA N°5,"Z5 – Plaza, Grand Bourg",EV-14-046,,,,,,,SOLICITADO
 224,632,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,,11165,11.165 - Plazoleta J. C. Cobian - Plantación de hiedras.pdf,"201.892,95",,,PENDIENTE DE EJECUCIÓN
-225,633,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,,,,,,,SOLICITADO
-226,634,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,,,,,,SOLICITADO
-227,635,ZONA N°5,"Z5 – Plazoleta, Tbilisi",EV-14-068,,,,,,,SOLICITADO
+225,633,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,,11169,11.169 - Plazoleta J.C. Cobian - Plantación de liriopes.pdf,,,,PRESUPUESTO ENTREGADO
+226,634,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,11172,11.172 - Plaza Rep. del Perú - Provisión y reajustado de apoyabrazos de banco.pdf,,,,PRESUPUESTO ENTREGADO
+227,635,ZONA N°5,"Z5 – Plazoleta, Tbilisi",EV-14-068,,11170,11.170 - Plazoleta Tbilisi - Plantación de Clivias.pdf,,,,PRESUPUESTO ENTREGADO
 228,636,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,,,,,SOLICITADO
-229,637,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,SOLICITADO
-230,638,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,SOLICITADO
+229,637,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11167,11.167 - Sastreria Militar - Plantación.pdf,,,,PRESUPUESTO ENTREGADO
+230,638,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11168,11.168 - Sastreria Militar - Plantación.pdf,,,,PRESUPUESTO ENTREGADO
 231,639,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,SOLICITADO
 232,640,ZONA N°1,"Z1 – Cantero Central, Troilo, Aníbal",EV-14-034,,11164,11.164 - Cantero Central Troilo Anibal - Plantación de dietes.pdf,"955.338,01",,,PENDIENTE DE EJECUCIÓN
 233,641,ZONA N°1,"Z1 – Veredón, Hudson, Guillermo Enrique",EV-14-012,,11160,11.160 - Veredon Hudson - Provisión y colocación de cesto gama prima.pdf,"558.103,48",,,PENDIENTE DE EJECUCIÓN
 234,642,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,,,,,,SOLICITADO
 235,643,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11158,11.158 - Parque del Rosedal - Reparación de bancos.pdf,"296.612,40",,,PENDIENTE DE EJECUCIÓN
 236,644,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11159,11.159 - Parque del Rosedal - Reparación de banco.pdf,"260.912,40",,,PENDIENTE DE EJECUCIÓN
-237,645,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
+237,645,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11171,11.171 - Parque del Rosedal - Reparación de pergola.pdf,,,,PRESUPUESTO ENTREGADO
 238,646,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,4894,4894 - Pita y Pedernera -  Solado.pdf,"13.633.385,61$",,,PENDIENTE DE EJECUCIÓN
 239,647,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Sicilia",EV-14-110,JUEGOS,,,,,,SOLICITADO
 240,648,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,JUEGOS,,,,,,SOLICITADO
@@ -248,7 +248,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 247,655,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
 248,656,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
 249,657,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
-250,658,ZONA N°1,"Z1 – Cantero Central, S/D Avenida Santa Fe y Cruz Oro",EV-14-028,,,,,,,SOLICITADO
+250,658,ZONA N°1,"Z1 – Cantero Central, Troilo, Aníbal",EV-14-034,,,,,,,SOLICITADO
 251,659,ZONA N°4,"Z4 – Derivador de Tránsito, República de Montenegro",EV-14-116,,,,,,,SOLICITADO
 252,660,ZONA N°5,"Z5 – Derivador de Tránsito, El Abuelo Inmortal",EV-14-067,,,,,,,SOLICITADO
 253,661,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,,SOLICITADO
