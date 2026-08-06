@@ -16,6 +16,7 @@ quedan en esta carpeta.
 ## Índice
 
 ### Agosto 2026
+- [Sesión 41 — 06/08](sesion-41_2026-08-06.md) — falso positivo de Telegram: **toda falla de Agrandar plantera se reportaba como Plantaciones** (ancla laxa en `HEADERS`) + flujo propio para el backup del Sheet
 - [Sesión 40 — 03/08](sesion-40_2026-08-03.md) — recuperación de las corridas perdidas (máquina apagada) + **alertas por Telegram** para los 3 proyectos + incidente con `--help` en Rubro B
 
 ### Julio 2026
