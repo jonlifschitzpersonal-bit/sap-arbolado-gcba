@@ -13,7 +13,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 12,58,ZONA N°3,"Z3 – Plazoleta, Cortázar, Julio",EV-14-008,SOLADO BLANDO,,,,,,SOLICITADO
 13,80,ZONA N°3,"Z3 – Veredón, Veredón Darwin",EV-14-128,,,,,,,SOLICITADO
 14,103,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,"NO corresponde, pertenece a otra empresa",,,,,SOLICITADO
-15,120,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,10905,10.905 - Parque Seeber - Repintado de tapa metalica.pdf,"119.531,41",,,CANCELADO
+15,120,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,10905,10.905 - Parque Seeber - Repintado de tapa metalica.pdf,"119.531,41",-,-,CANCELADO
 16,126,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,POZOS,11082,11.082 - R. Gonzalez Fernandez - Pozos de drenajes.pdf,"20.022.038,40",10/8/2026,10/8/2026,PENDIENTE DE EJECUCIÓN
 17,133,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Páez, José Antonio, Gral.",EV-14-111,,,,,,,SOLICITADO
 18,135,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,,,,,,,SOLICITADO
@@ -64,7 +64,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 63,381,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,,,,,3/1/1900,SOLICITADO
 64,383,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,,,,,3/1/1900,SOLICITADO
 65,387,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,,,,,3/1/1900,SOLICITADO
-66,392,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,3/1/1900,SOLICITADO
+66,392,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,cesto retirado por pedido de comuna,,,3/1/1900,PRESUPUESTO ENTREGADO
 67,,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 68,,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 69,394,ZONA N°8,"Z8 – Cantero Central, Parque Tres de Febrero - S/D (entre Artigas y Haití) - Boulevard Freyre",EV-14-091,,,,,,3/1/1900,SOLICITADO
@@ -127,7 +127,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 126,509,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,,,,,,SOLICITADO
 127,511,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11100,11.100 - Plaza Inmigrantes de Armenia - Reparación de puerta en reja baja.pdf,"199.796,10",22/7/2026,29/7/2026,PENDIENTE DE EJECUCIÓN
 128,515,ZONA N°8,"Z8 – Veredón, Ciclovía Libertador entre dorrego y sarmiento",EV-14-131,,11097,11.097 - Veredon Ciclovia Libertador Dorrego y Sarmiento - Plantación de agapanthus.pdf,"1.181.345,80",10/8/2026,13/8/2026,PENDIENTE DE EJECUCIÓN
-129,517,ZONA N°8,"Z8 – Cantero Central, Parque Tres de Febrero - S/D (entre Artigas y Haití) - Boulevard Freyre",EV-14-091,,11098,11.098 - Boulevard Freyre - Plantación de aspidistra y colocación de garden block.pdf,"2.566.466,38",,,PRESUPUESTO ENTREGADO
+129,517,ZONA N°8,"Z8 – Cantero Central, Parque Tres de Febrero - S/D (entre Artigas y Haití) - Boulevard Freyre",EV-14-091,,11098,11.098 - Boulevard Freyre - Plantación de aspidistra y colocación de garden block.pdf,"3.215.881,89",,,PRESUPUESTO ENTREGADO
 130,518,ZONA N°3,"Z3 – Plazoleta, Dr. Esteban L. Maradona",EV-14-026,,11114,11.114 - Plaza Dr. Esteban Maradona - Plantación de Stipa.pdf,"383.154,66",4/8/2026,5/8/2026,PENDIENTE DE EJECUCIÓN
 131,519,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,11115,11.115 - Plazoleta Miguel Abuelo - Plantación de Neomaricas.pdf,"2.054.182,20",3/8/2026,3/8/2026,PENDIENTE DE EJECUCIÓN
 132,520,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,11116,11.116 - Plazoleta Miguel Abuelo - Plantación de Agapanthus.pdf,"778.909,32",4/8/2026,5/8/2026,PENDIENTE DE EJECUCIÓN
@@ -195,9 +195,9 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 194,602,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,11149,11.149 - Boulevard Emir Mercader - Plantación de Buxus.pdf,"148.718,22",,,PENDIENTE DE EJECUCIÓN
 195,603,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,,SOLICITADO
 196,604,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,,SOLICITADO
-197,605,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,11156,11.156 - Boulevard Emir Mercader - Reparación de solado y cordon.pdf,"1.712.071,52",,,PENDIENTE DE EJECUCIÓN
-198,606,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,11155,11.155 - Boulevard Emir Mercader - Reparación de murete.pdf,"492.990,94",,,PENDIENTE DE EJECUCIÓN
-199,607,ZONA N°4,"Z4 – Boulevard, Rizzuto, Francisco Antonio",EV-14-051,,11166,11.166 - Boulevard Rizzuto - Plantación de buxus.pdf,"148.718,22",,,PENDIENTE DE EJECUCIÓN
+197,605,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,11156,11.156 - Boulevard Emir Mercader - Reparación de solado y cordon.pdf,"1.712.071,52",18/8/2026,21/08/2026,PENDIENTE DE EJECUCIÓN
+198,606,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,11155,11.155 - Boulevard Emir Mercader - Reparación de murete.pdf,"492.990,94",19/8/2026,20/08/2026,PENDIENTE DE EJECUCIÓN
+199,607,ZONA N°4,"Z4 – Boulevard, Rizzuto, Francisco Antonio",EV-14-051,,11166,11.166 - Boulevard Rizzuto - Plantación de buxus.pdf,"148.718,22",15/8/2026,16/08/2026,PENDIENTE DE EJECUCIÓN
 200,608,ZONA N°4,"Z4 – Boulevard, Rizzuto, Francisco Antonio",EV-14-051,,,,,,,SOLICITADO
 201,609,ZONA N°4,"Z4 – Plazoleta, Ciudad de Pigüé",EV-14-043,,11162,11.162 - Plazoleta Pigue - Plantación de buxus.pdf,"537.668,25",,,PENDIENTE DE EJECUCIÓN
 202,610,ZONA N°4,"Z4 – Plazoleta, Ciudad de Pigüé",EV-14-043,,,,,,,SOLICITADO
@@ -208,7 +208,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 207,615,ZONA N°5,"Z5 – Plazoleta, Tbilisi",EV-14-068,,,,,,,SOLICITADO
 208,616,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11153,11.153 - Parque del Rosedal - Provisión y colocación de puntas ornamentales.pdf,"416.528,91",7/8/2026,07/08/2026,PENDIENTE DE EJECUCIÓN
 209,617,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,,,,,,SOLICITADO
-210,618,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11154,11.154 - Parque del Rosedal - Provisión y colocación de punta ornamental.pdf,"208.264,46",,,PENDIENTE DE EJECUCIÓN
+210,618,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11154,11.154 - Parque del Rosedal - Provisión y colocación de punta ornamental.pdf,"208.264,46",7/8/2026,07/08/2026,PENDIENTE DE EJECUCIÓN
 211,619,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Velódromo",EV-14-094,,11140,11.140 - Parque Velodromo - Destapacion de camaras desague.pdf,"2.520.000,00",30/7/2026,01/08/2026,PENDIENTE DE EJECUCIÓN
 212,620,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,,,,,,SOLICITADO
 213,621,ZONA N°4,"Z4 – Plazoleta, Varela, Héctor",EV-14-055,,,,,,,SOLICITADO
