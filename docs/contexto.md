@@ -1,5 +1,9 @@
 # Contexto del Proyecto — GCBA Arbolado Público
 
+> **Histórico. No refleja el estado actual.** Describe el proyecto como era en mayo de 2026, con
+> un solo flujo (puntuales) y corrida a las 8:30. Hoy son 7 flujos con otros horarios: ver el
+> `CLAUDE.md` y [`estado.md`](estado.md). Sirve para entender el problema original y el negocio.
+
 ## El cliente
 Gobierno de la Ciudad de Buenos Aires (GCBA), área de arbolado público de la Comuna. El equipo gestiona todas las prestaciones relacionadas con árboles en la vía pública: podas, extracciones, plantaciones, cortes de raíz y emergencias. Trabajan con una empresa contratista (Roblox) a quien le emiten órdenes de servicio y verifican los trabajos realizados.
 

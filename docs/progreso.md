@@ -1,5 +1,11 @@
 # Progreso del Proyecto — GCBA Arbolado Público
 
+> **Histórico. No refleja el estado actual del proyecto.** El estado vivo está en
+> [`estado.md`](estado.md); la tabla "Estado actual" del final de este archivo quedó congelada en la
+> sesión 8 (dice, por ejemplo, que el scheduler está pendiente, cuando hay 10 tareas programadas
+> desde junio). Este documento sirve para reconstruir **qué pasó y cuándo**, no para saber cómo
+> están las cosas hoy.
+
 ## Historial de sesiones
 
 ### Sesión 40 — 03/08/2026
@@ -39,7 +45,7 @@
 - **Puntuales: 2/2 OK** (ambos ARME ≠ orden, parche INGRP ARS→ARP): S00746043/26→408341924/925 (fila 374), S00748429/26→408341926/928 (filas 375/376/377, multi-posición = 1 orden + 1 ARME).
 - **Cancelar denegados: 2/2 OK** verificados CANC: S00744162/26 (372), S00743703/26 (373); ambos con parche INGRP.
 - Reset final → SAP en S000 para el keep-alive. **Total del día (con sesión 31): 2 órdenes + 6 cancelados.**
-- Ver `docs/sesiones/sesion-32_2026-06-29.md`.
+- Ver `docs/sesiones/archivo/sesion-32_2026-06-29.md`.
 
 ### Sesión 31 — 29/06/2026
 **Corrida manual de puntuales (la programada de las 13:00 no corrió: compu apagada) + fix cancelar denegados para avisos desincronizados**
@@ -48,7 +54,7 @@
 - **Cancelar denegados: 4/4 OK** verificados CANC: S00733614/26 (347), S00741925/26 (353, parche INGRP), S00742040/26 (354, parche INGRP), S00741961/26 (352).
 - **S00741961/26 falló en la primera vuelta**: estaba en `VERI` en SAP pero `INIC` en el Drive (desincronización). El flujo forzaba PLAN (retroceder VERI→PLAN) → al grabar SAP reabría el popup de status y quedaba pegado en VERI. La verificación post-grabado lo atrapó (Drive intacto). Resuelto yendo directo VERI→CANC + marcando CANC en el popup post-grabado.
 - **Fix incorporado a `_cancelar_denegados.py`** para futuras corridas programadas: (1) sólo hace PLAN si el aviso arranca en INIC; si ya está avanzado va directo a CANC; (2) nuevo helper `_seleccionar_status_en_popup` re-marca CANC si SAP reabre el diálogo de status al grabar. `py_compile` OK + dry-run 0 pendientes.
-- **Total del día: 0 órdenes + 4 cancelados.** Ver `docs/sesiones/sesion-31_2026-06-29.md`.
+- **Total del día: 0 órdenes + 4 cancelados.** Ver `docs/sesiones/archivo/sesion-31_2026-06-29.md`.
 
 ### Sesión 30 — 25/06/2026
 **Revisión completa + corrida manual de TODOS los flujos (incl. Espacios Verdes vecino) + reporte mensual automático**
@@ -58,7 +64,7 @@
 - **Rubro B: Espacios Verdes (vecino): 7 OK** (11015→4702017/018, 10861→…019/020, 10949→…021/022, 10860→…023/024, 10881→…025/026, 10952→…027/028, 4825→…029/030). El ppto **4848** (fila 236) ya tenía orden `4701727` → el orquestador paró por "modo seguro"; se relanzó con `--continue-on-error` y cargó los 6 restantes (4848 se salteó solo). **Total: 12 órdenes + 2 cancelados.**
 - **Pendientes Guido:** (1) actualizar estado del 4848 en el Drive (ya tiene orden); (2) la corrida programada de Rubro B 11:00 falló por *quota 429 de Sheets* → meter back-off. El reporte consolidado subcuenta Rubro B (lee `ultima_corrida.json` de las 11:00 fallida en vez del historial real).
 - **Reporte mensual automático (nuevo):** `generar_reporte_mensual.py` reporta UN mes (default = mes anterior; `--mes YYYY-MM`), filtrando todo por fecha (historiales JSON + `arbolado.log` para cancelados/EEVV); NO usa el total del Drive. EEVV se cuenta por IW36 únicos del log (2 formatos). `run_reporte_mensual.bat` + tarea `ArboladoGCBA_ReporteMensual` (día 1 de cada mes 08:00, StartWhenAvailable). Próxima: 1/7/2026 → junio. Probado junio + mayo OK. El `generar_reporte_historico.py` (acumulado) queda en disco sin programar.
-- Ver `docs/sesiones/sesion-30_2026-06-25.md`.
+- Ver `docs/sesiones/archivo/sesion-30_2026-06-25.md`.
 
 ### Sesión 26 — 24/06/2026
 **Revisión completa del proyecto + corrida manual de TODOS los flujos**
@@ -67,7 +73,7 @@
 - **`main.py`: 4/4 OK.** Filas 311→408340199/200, 325→408340201/202, 327→408340203/204, 336+337→408340006/205. El 4º aviso (S00729732/26) tuvo un error transitorio en el popup "Abrir orden" pero se recuperó y creó la orden igual; ARME ≠ orden en los 4 (sin falso positivo). Reporte `reporte_2026-06-24.pdf`.
 - **`_cancelar_denegados.py`: 8/8 OK** verificados en SAP (CANC): S00724461/26 (314), S00732143/26 (324), S00729224/26 (326), S00731048/26 (328), S00730869/26 (331), S00731164/26 (332), S00728864/26 (333), S00731820/26 (338). Ninguno necesitó el parche INGRP.
 - Reset final → SAP en el menú principal para el keep-alive. **Total del día: 4 órdenes nuevas + 8 cancelados.**
-- Ver `docs/sesiones/sesion-26_2026-06-24.md`.
+- Ver `docs/sesiones/archivo/sesion-26_2026-06-24.md`.
 
 ### Sesión 24 — 23/06/2026
 **Revisión completa del proyecto + corrida manual de puntuales (la automática de las 17:00 no corrió)**
@@ -78,7 +84,7 @@
   - Ambas con U vacía → auto-rellenada `AR-PP01`; V=`AR-RP02`. Reporte `reporte_2026-06-23.pdf` generado.
 - **`_cancelar_denegados.py`**: 1 denegado → **1/1 cancelado y verificado CANC**: S00722327/26 (fila 309, "denegado, no hay invasion"). INGRP ya en ARP (sin parche).
 - Reset final → SAP en el menú principal para el keep-alive.
-- Ver `docs/sesiones/sesion-24_2026-06-23.md`.
+- Ver `docs/sesiones/archivo/sesion-24_2026-06-23.md`.
 
 ### Sesión 23 — 19/06/2026
 **Revisión completa del proyecto + corrida manual de puntuales (la programada no corrió: compu apagada)**
@@ -88,7 +94,7 @@
 - **`_cancelar_denegados.py`**: 2/2 cancelados y verificados en SAP (CANC): S00710949/26 (fila 294), S00710257/26 (fila 295). Ambos con INGRP ya en ARP (sin parche). Drive marcado CANC.
 - Reset final → SAP en menú principal para el keep-alive.
 - **Observación**: hay 2 procesos `_sap_keepalive.py` corriendo en paralelo (PID 21352 `py.exe` + PID 4472 `Python311`). Redundante pero inofensivo; conviene dejar uno solo.
-- Ver `docs/sesiones/sesion-23_2026-06-19.md`.
+- Ver `docs/sesiones/archivo/sesion-23_2026-06-19.md`.
 
 ### Sesión 22 — 16/06/2026
 **Verificación de la corrida automática 13:00 + corrida manual puntuales + reset SAP robusto**
@@ -97,7 +103,7 @@
 - **5 denegados más** (no 3): Guido vio nuevos denegados cargados en la tarde. Inspección read-only → 5 filas INIC con col O="denegado". Cancelados **5/5 verificados CANC**: S00701931/280, S00703711/282, S00700596/283, S00700880/286, S00698780/287. **Total del día: 8 cancelados.**
 - **Fix `_reset_sap.py`**: ahora reintenta 3×, fallback duro `StartTransaction("S000")` cuando `/n` no saca de la transacción (cubre ZAVISOSFULL), descarta popups apilados, **verifica** que quedó en menú y **sale con exit 1** si no (antes siempre 0). Prints en ASCII. Validado `py_compile` + corrida en vivo.
 - Pendiente menor: `_cancelar_denegados.py` no propaga exit code != 0 ante errores, así que `_alertar.py` no detecta el fallo de cancelados. Mejora futura: propagar exit code y/o que `run_main.bat` chequee el reset del paso 4.
-- Ver `docs/sesiones/sesion-22_2026-06-16.md`.
+- Ver `docs/sesiones/archivo/sesion-22_2026-06-16.md`.
 
 ### Sesión 21 — 11/06/2026
 **EEVV: agrupación por nº de presupuesto — varias filas del mismo presupuesto = UNA sola orden**
@@ -105,7 +111,7 @@
 - Causa: `main_eevv.py` procesaba cada fila independiente (sin clustering, a diferencia de puntuales/plantaciones). La solapa EEVV trae el presupuesto dividido en varias filas (un ítem por fila).
 - Fix: col **K** ("PRESUPUESTO MANTELECTRIC") + `FilaEEVV.cluster_key()` (agrupa por presupuesto; fallback file_id del PDF; último recurso la propia fila). `main_eevv.py` procesa una fila representante por cluster y escribe el mismo nº de orden en todas las filas del grupo. `--limit` ahora cuenta presupuestos. Validado con `py_compile` + test de `cluster_key`; dry-run en vivo 0 pendientes → cambio forward-looking.
 - **Pendiente Guido**: consolidar el único duplicado ya creado — presupuesto `20.013`, filas 25/26/27 → 4699269/4699651/4699653 (quedarse con una, cancelar 2 en SAP). El resto de sesión 15 no comparte presupuesto.
-- Ver `docs/sesiones/sesion-21_2026-06-11.md`.
+- Ver `docs/sesiones/archivo/sesion-21_2026-06-11.md`.
 
 ### Sesión 20 — 11/06/2026
 **Falso positivo en cancelación de denegados (puntuales): Drive=CANC pero SAP sin cancelar — fix de raíz + 7 reparados**
@@ -114,7 +120,7 @@
 - **Fix de raíz en `_cancelar_denegados.py`**: (1) verificación post-grabado (`_verificar_cancelado_en_sap` reabre y relee ASTXT; si no es CANC lanza → no se marca el Drive); (2) manejo de popups tras Grabar + dump; (3) **parche INGRP→ARP** (`_forzar_grupo_planif_puntual`) — el grabar de los más tercos abría *"Las Prestaciones no corresponden al Grp. Planif seleccionado"* (anomalía SUACI `INGRP=ARS`, sesión 13) y no commiteaba el CANC.
 - **`_recancelar_falsos_positivos.py`** (nuevo, puntual hardcodeado): re-canceló los 7 reusando el flujo verificado. **7/7 confirmados en SAP** (266 necesitó el parche INGRP; 268/271 OK al reintentar).
 - Verificación final: **16/16 CANC en SAP, 0 falsos positivos.** Drive↔SAP consistentes.
-- Ver `docs/sesiones/sesion-20_2026-06-11.md`.
+- Ver `docs/sesiones/archivo/sesion-20_2026-06-11.md`.
 
 ### Sesión 19 — 11/06/2026
 **Corrida masiva EXTRACCIONES junio (8/10 OK) + fix defensivo de escritura al Drive + auditoría completa de junio**
@@ -124,7 +130,7 @@
   - **2 abortadas limpio** (SAP no se tocó, siguen INIC): **fila 34** (S00582680/26, aviso ya OPER en SAP) y **fila 40** (S00581948/26, criticidad SAP=`Alto` vs Drive=`Extremo`, combo read-only; es emergencia SOS). Ambas = desincronización Drive↔SAP, necesitan a Guido.
 - **Auditoría completa de junio** (19 filas): 15 OPER (hechas), 4 INIC (34/40 bloqueadas; **85 y 91 incompletas** — Ale no cargó especie/DAP/altura/criticidad, y la 91 tiene col B="sos" sin aviso válido). No quedó ninguna fila cargable sin procesar.
 - Pendiente técnico no bloqueante: wirear `skip_extracciones.txt` en el main + commitear el flujo (sigue sin versionar en git).
-- Ver `docs/sesiones/sesion-19_2026-06-11.md`.
+- Ver `docs/sesiones/archivo/sesion-19_2026-06-11.md`.
 
 ### Sesión 17 — 10–11/06/2026
 **Flujo EXTRACCIONES codeado + calibrado + primera carga real OK (ARRE 408334934 + ARME 408334935)**
@@ -159,7 +165,7 @@
   - **Probar el flujo end-to-end** con el primer aviso real cuando aparezca: dry-run primero, después `--no-guardar-sap` para ver el armado, después un `--fila N` real con `--limit 1`, y recién ahí corrida completa.
   - ~~Cuando aparezcan denegados en EXTRACCIONES, clonar `_cancelar_denegados.py` → `_cancelar_denegados_extracciones.py` y wirearlo al `.bat`.~~ **HECHO (sesión 35, 17/07/2026):** `_cancelar_denegados_extracciones.py` creado + wireado como paso 4 de `run_extracciones.bat`; corrida masiva 18/18 avisos cancelados. NO fuerza grupo planif a ARP (extracciones no lo necesita).
   - Crear tarea `ArboladoGCBA_Extracciones_Diaria` en Task Scheduler (slot horario por elegir en cronograma `demo`/`SAP`) **solo después** de que Guido autorice arrancar producción.
-- Ver `docs/sesiones/sesion-17_2026-06-10.md`.
+- Ver `docs/sesiones/archivo/sesion-17_2026-06-10.md`.
 
 ### Sesión 16 — 09/06/2026
 **Infra (scheduler 16:00 + keep-alive + cronograma Sheet) + flujo "cambiar prestación a extracciones" calibrado parcialmente**
@@ -168,7 +174,7 @@
 - **Keep-alive SAP** (`_sap_keepalive.py`): loop infinito que cada 7 min hace `sendVKey 0` (Enter inofensivo) si SAP está en menú principal o en transacción whitelisteada (`ZAVISOSFULL`). Si está en cualquier otra pantalla NO toca nada — defensa para no pisar corridas. Resuelve el problema de `WSAECONNRESET` por inactividad. Arranque automático via shortcut en carpeta Startup de Windows (`Register-ScheduledTask -AtLogon` falló por permisos elevados; el shortcut hace lo mismo sin requerir admin). Poll rápido de 60s mientras SAP no está abierto.
 - **Cronograma en Google Sheet** (`demo`, solapa `SAP`, ID `1uJpFrkMZOtKkhruo-HidNpOfEoDOYxiN4xQcyt1eXwk`): slots cada 15 min con código de colores (rojo=ocupado, amarillo=buffer, verde=libre). Script `_actualizar_cronograma_sheet.py` con lista editable de corridas. Es la fuente de verdad compartida del scheduler.
 - **Flujo "cambiar prestación a extracciones" — calibración parcial**: el usuario pidió un script que reemplaza el código de prestación `6.06 → 6.11` en la pestaña Prestaciones del aviso (distinto al flujo de campaña, que solo cambia el INGRP de la cabecera). `_dump_prestaciones.py` (nuevo) hizo dump read-only del tab Prestaciones del aviso S00662271/26 (fila 239). IDs calibrados: tab `TAB11 = ' Prestaciones'`, tabla `tblSAPLIQS0MASSNAHMEN_VIEWER`, columnas Grupo/Código/Texto. Se postergó el codeo porque la condición de col O del aviso 239 cambió a "Aceptado" mientras armábamos — el caso se procesa como puntual normal. Cuando aparezca el primer caso real con col O = "cambiar prestacion a extracciones", codear `_cambiar_prestacion_a_extracciones.py` clonando `_campana_a_poda.py`.
-- Ver `docs/sesiones/sesion-16_2026-06-09.md`.
+- Ver `docs/sesiones/archivo/sesion-16_2026-06-09.md`.
 
 ### Sesión 15 — 08/06/2026
 **Flujo EEVV end-to-end + 8 órdenes cargadas + tarea programada 14:30**
@@ -185,7 +191,7 @@
   - PDFs sin permiso para service account → nueva excepción `PDFNoAccesible` que saltea sin abortar.
 - **Resultado**: 8/8 filas cargadas (24, 25, 26, 27, 28, 29, 30, 45). 0 errores reales. Órdenes IW36: 4699269, 4699651, 4699653, 4699655, 4699657, 4699659, 4699721, 4699723.
 - **Scheduler**: tarea `ArboladoGCBA_EEVV_Diaria` registrada Lun-Vie 14:30 ART. Wrapper `run_eevv.bat` con preflight + reset + main_eevv + alertar (mismo patrón que plantaciones).
-- Ver `docs/sesiones/sesion-15_2026-06-08.md`.
+- Ver `docs/sesiones/archivo/sesion-15_2026-06-08.md`.
 
 ### Sesión 14 — 05/06/2026
 **Flujo PLANTACIONES end-to-end: 3 sub-casos + corrida masiva 30 órdenes + clustering**
@@ -197,7 +203,7 @@
 - **Bug 3**: filas que comparten orden (manzana CABRERA filas 461–465) — el script las procesó independientes y SAP rechazó 4 como falso positivo de IW36. **Fix**: agrupación por clusters en `main_plantaciones.py` (Caso A = fila aislada, Caso B = por aviso, Caso C = por orden ARRE).
 - **Resultado**: 30/30 filas procesadas (3 pruebas + 27 corrida masiva — las 4 de CABRERA rellenadas a mano post-fix). 0 errores reales.
 - Fila 486 (`11 DE SEPTIEMBRE 1888 1399`, aviso `S00465020/26`) queda pendiente porque col L y claves Oper. vienen vacías — Guido decide si carga a mano o completa el Drive.
-- Ver `docs/sesiones/sesion-14_2026-06-05.md`.
+- Ver `docs/sesiones/archivo/sesion-14_2026-06-05.md`.
 
 ### Sesión 13 — 05/06/2026
 **Anomalía nueva: SUACI envía avisos con `INGRP=ARS` (no ARP) + parche defensivo + 5 órdenes + 3 cancelados**
@@ -210,14 +216,14 @@
 - **Corrida con los 4 restantes**: 4/4 OK. Órdenes nuevas del día: 408333000/001, 408333003/005, 408333009/010, 408333014/016, 408333018/019.
 - **Cancelados**: 3/3 OK en <1 min (S00673617, S00673519, S00673094).
 - **Pendiente Guido**: confirmar que `ARP` es siempre correcto para puntuales y entender por qué los 5 nuevos vinieron con ARS desde SUACI. Mensaje preparado.
-- Ver `docs/sesiones/sesion-13_2026-06-05.md`.
+- Ver `docs/sesiones/archivo/sesion-13_2026-06-05.md`.
 
 ### Sesión 12 — 04/06/2026
 **Corrida diaria + bug nuevo: ARME falso positivo cuando IW36 no abre**
 - `main.py`: 3 INIC procesados; 2 OK reales (S00667081→408332213/215, S00668501→408332216/217) y 1 **falso positivo** (S00668849→408332218 + "ARME" 408332218 — IW36 falló entero pero `procesar_iw36` devolvió el nº de la orden y `main.py` lo aceptó).
 - Recuperación: Drive fila 244 revertida a mano; `_reparar_avisos.py` editado con el caso (S00668849, 408332218) → ARME real **408332280** creado y Drive escrito OK.
 - Cancelados: 1/1 OK (S00666638).
-- **Bug pendiente**: reforzar validación en `main.py` o `procesar_iw36` para detectar `numero_arme == numero_orden` (el parche de sesión 10 solo cubre string vacío). Ver `docs/sesiones/sesion-12_2026-06-04.md`.
+- **Bug pendiente**: reforzar validación en `main.py` o `procesar_iw36` para detectar `numero_arme == numero_orden` (el parche de sesión 10 solo cubre string vacío). Ver `docs/sesiones/archivo/sesion-12_2026-06-04.md`.
 
 ### Sesión 11 — 03/06/2026
 **Regla U/V por defecto + 3 órdenes nuevas + diagnóstico del bug del XICON_ORDER (era residuo de pruebas)**
@@ -250,7 +256,7 @@
   - Antes de proponer un diagnóstico: comparar contra un aviso que cargó OK antes.
 - **3 avisos pendientes de investigar** (en skip, causa real desconocida): S00658277/26, S00661104/26, S00658224/26. Falla puntual: popup `wnd[1]` con `ctxtRIWO00-AUART` no aparece al clickear `btnXICON_ORDER`.
 - Tarea programada **deshabilitada** al cierre del día hasta destrabar.
-- Ver `docs/sesiones/sesion-10_2026-06-02.md`.
+- Ver `docs/sesiones/archivo/sesion-10_2026-06-02.md`.
 
 ### Sesión 9 — 01/06/2026
 **Nuevo script `_cancelar_denegados.py` — flujo de avisos denegados completo y corrido en producción**
@@ -262,7 +268,7 @@
   - Menú "Pasar a > Cambiar editor": `mbar/menu[2]/menu[2]`.
 - **Trampa crítica**: SAP abre el editor de texto largo en modo **Word** por defecto, que la SAP Scripting API NO puede manipular. El script **alterna automáticamente** al editor de líneas vía menú cada vez que entra (el cambio no es persistente entre aperturas).
 - **Resultado**: **33/33 avisos denegados cancelados OK** (1 prueba + 32 en corrida masiva de 16 min, ~32s/aviso). 0 errores.
-- Actualizados: `docs/proximos-pasos.md` (6h), `docs/ids-sap-calibrados.md`, `docs/transcripcion-videollamada-guido.md`, `docs/sesiones/sesion-09_2026-06-01.md`, `CLAUDE.md`.
+- Actualizados: `docs/proximos-pasos.md` (6h), `docs/ids-sap-calibrados.md`, `docs/transcripcion-videollamada-guido.md`, `docs/sesiones/archivo/sesion-09_2026-06-01.md`, `CLAUDE.md`.
 
 ### Sesión 8 — 30/05/2026
 **Corrida masiva 118 avisos + bug filtro tildes + reparación de 35 órdenes incompletas**
@@ -291,7 +297,7 @@
 - Aplicadas respuestas de Guido: Duración va en `DAUNO[13]` (no Trabajo `ARBEI[10]`); popup "Tomar texto estándar" = **Sí** (`btnSPOP-OPTION1`); valores del ARME (PPU/ARC/AR-MA-14) confirmados; emplazamiento `ILOA-EQFNR`+`MM/AAAA` OK; **sin entorno QA** (todo en producción).
 - **Liberación del ARME calibrada:** F8 daba "virtual key not enabled". Encontrado el menú `mbar/menu[0]/menu[9]/menu[1]` (Orden > Liberar). `procesar_iw36` ahora usa el menú.
 - 3 corridas end-to-end exitosas: 408327421/408327422 (S00613650), 408327423/408327424 (S00615569), **408327425/408327426 (S00617678) → ARME con `LIB` confirmado por Guido**.
-- Estado: **listo para scheduler**. Ver `docs/sesiones/sesion-06_2026-05-29.md`.
+- Estado: **listo para scheduler**. Ver `docs/sesiones/archivo/sesion-06_2026-05-29.md`.
 
 ### Sesión 5 — 29/05/2026
 **IW22 completo de punta a punta + IW36 calibrado**
@@ -303,7 +309,7 @@
 - Estados de la orden: `btnBUTTON_STATUS` abre pantalla completa "Modificar status" con radios `radJ_STMAINT-ANWS[0,fila]` (NO popup). Reescrito `_fijar_status_orden`.
 - Navegación de pestañas agnóstica al nivel (`_seleccionar_tab` prueba 1100/1107).
 - IW36 calibrado: acceso (`ctxtAUFPAR-PM_AUFART`, `ctxtCAUFVD-MAUFNR`, `ctxtRC62C-REFNR`) + detalle (misma estructura SAPLCOIH que la orden; reusa KTEXT/ILART/INGPR/VAPLZ y `_fijar_status_orden`).
-- **Pendiente:** aviso INIC fresco para validación limpia (el de prueba quedó usado/flaky); probar IW36 con guardado real (crea ARME en producción); confirmar con Guido los defaults. Ver `docs/sesiones/sesion-05_2026-05-29.md`.
+- **Pendiente:** aviso INIC fresco para validación limpia (el de prueba quedó usado/flaky); probar IW36 con guardado real (crea ARME en producción); confirmar con Guido los defaults. Ver `docs/sesiones/archivo/sesion-05_2026-05-29.md`.
 
 ### Sesión 4 — 29/05/2026
 **Calibración Ampliación/Emplazamiento/estados orden + primer test end-to-end IW22**

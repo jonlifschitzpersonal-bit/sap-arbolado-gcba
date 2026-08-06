@@ -118,5 +118,5 @@ Drive a la solapa `EXTRACCIONES`. Hoy ese caso se maneja a mano con esta guía.
 ## Referencias
 
 - IDs SAP: `docs/ids-sap-calibrados.md` → "IW22 — Pestaña Prestaciones del aviso".
-- Bitácora: `docs/sesiones/sesion-29_2026-06-25.md`.
+- Bitácora: `docs/sesiones/archivo/sesion-29_2026-06-25.md`.
 - Script: `_cambiar_prestacion.py`. Auxiliar read-only: `_dump_prestaciones.py`.

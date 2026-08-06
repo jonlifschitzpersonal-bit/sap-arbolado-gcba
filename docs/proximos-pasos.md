@@ -1,5 +1,9 @@
 # Próximos Pasos — GCBA Arbolado Público
 
+> **Histórico. No refleja el estado actual.** Casi todo lo de este archivo está hecho (los
+> ~~tachados~~). Lo que sigue abierto se consolidó en [`estado.md`](estado.md), que es el doc a
+> mirar. Éste queda como registro de cómo se fue armando el proyecto.
+
 Tareas concretas para dejar el proyecto operativo. En orden de prioridad.
 
 ---
@@ -162,7 +166,7 @@ Todos arrancan con `_` para distinguirse del flujo principal. NO se usan en la c
 **Responsable: Jonathan (cuando Guido avise) + Guido (cargar Drive)**
 
 Codeado de punta a punta en sesión 17 (10/06/2026) clonando corte-raíz. Ver
-`docs/flujo-extracciones.md` y `docs/sesiones/sesion-17_2026-06-10.md`.
+`docs/flujo-extracciones.md` y `docs/sesiones/archivo/sesion-17_2026-06-10.md`.
 
 ### 11a. Esperar caso real ✅
 - [x] **Guido avisó el 11/06/2026** que la fila 78 (aviso S00647762/26, criticidad

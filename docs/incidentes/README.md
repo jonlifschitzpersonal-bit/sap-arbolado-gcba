@@ -5,7 +5,7 @@ conservan como registro; **no** forman parte de la corrida diaria.
 
 | Script | Fecha | Qué corrigió | Doc |
 |---|---|---|---|
-| `fix_sheet_sesion18.py` | 10/06/2026 | Desfase de filas: la cancelación de denegados marcó `CANC` sobre aceptados (alguien editó el Sheet durante la corrida 13:00). Realineó col E de 9 filas con la realidad de SAP. | `../sesiones/sesion-18_2026-06-10.md` |
+| `fix_sheet_sesion18.py` | 10/06/2026 | Desfase de filas: la cancelación de denegados marcó `CANC` sobre aceptados (alguien editó el Sheet durante la corrida 13:00). Realineó col E de 9 filas con la realidad de SAP. | `../sesiones/archivo/sesion-18_2026-06-10.md` |
 
 ## Safeguard permanente (para que no vuelva a pasar)
 

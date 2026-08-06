@@ -1,0 +1,52 @@
+# Estado — GCBA Arbolado (al 06/08/2026)
+
+Estado vivo del proyecto. Es el único doc, además del `CLAUDE.md`, que conviene leer al empezar.
+La historia está en `sesiones/` y en `progreso.md`; acá va sólo lo que sigue abierto.
+
+## Corriendo hoy
+
+Los 7 flujos están en producción y programados. Todos verifican la estructura del Sheet cuando dan
+0 pendientes, así que un "0 pendientes, estructura OK" en el log es una corrida sana.
+
+| Flujo | Horario | Cómo se sabe que anduvo |
+|---|---|---|
+| Extracciones + cancelados | 10:00 | `extracciones.log` · `reportes/extracciones_historial_*.json` |
+| Puntuales + cancelados | 13:00 / 15:00 / 17:00 | `arbolado.log` · `reportes/historial_*.json` |
+| Arbolado en espacios verdes | 14:30 | `arbolado.log`, header `ARBOLADO EN ESPACIOS VERDES` |
+| Agrandar plantera | 16:00 | `reportes/plantaciones_historial_*.json` |
+| Plantaciones (aceptación) | 16:15 | `reportes/aceptar_plantaciones_historial_*.json` |
+| Reporte consolidado | 17:30 | `..\reportes\reporte_consolidado_*.pdf` |
+
+Alertas activas: watcher de Telegram en tiempo real a Jonathan + PDF semanal a Guido los lunes
+09:00. Ver `..\_alertas\README.md`.
+
+## Trabado / en observación
+
+| Qué | Desde | Detalle |
+|---|---|---|
+| **Extracciones y corte de raíz sin planificación de agosto** | 03/08 | Las dos solapas dan **0 elegibles** para el mes. No es un bug: falta cargar la planificación en el Drive. Van a reportar "0 pendientes, estructura OK" en silencio todo el mes — la verificación de headers no lo detecta porque faltan **datos**, no columnas. **Confirmar con Ale.** |
+| **EEVV — presupuesto 20.013 con 3 órdenes** | 11/06 | Las filas 25/26/27 se cargaron antes del clustering y quedaron con una orden cada una. Hay que consolidarlas a mano en SAP. El bug ya está arreglado. |
+| **Rubro B no resetea SAP al terminar** | 03/08 | El pipeline vecino deja SAP en IW36 en vez del menú principal. Molesta a la corrida siguiente. |
+
+## Esperando de Guido / Ale
+
+| Qué | Desde | Quién |
+|---|---|---|
+| **Aceptar plantaciones: 17 filas con col V = `#N/A`** — el `#N/A` viene de una fórmula que depende de la especie en col T, que está vacía | 24/06 | Ale |
+| **Aceptar plantaciones: definir el Riesgo de la fila 516** (aviso `S00630286/26`, ya reclasificado a 6.10) | 25/06 | Guido |
+| **Agrandar plantera: corregir las filas rotas del Drive** — 481 (col C con dos avisos) y 722–731 (col C = "Aperturas Sharon"). Están en `skip_plantaciones.txt`; sacarlas cuando se arreglen | 17/07 | Guido/Ale |
+| **Agrandar plantera: confirmar si `M2 AR-RV35` (col AD) y `m lineal AR-RV37` (col AE) son operaciones a cargar** | 17/07 | Guido |
+| **Corte de raíz: fila 310 con col B (Aviso) = `"sharon"`** — texto en vez de número de aviso | 27/07 | Guido/Ale |
+| **Limpiar las órdenes y ARMEs de prueba en producción** (listados en las sesiones 5–8) | 30/05 | Guido |
+| **Acuerdos económicos** (setup + mensual) | 28/05 | Jonathan + cliente |
+
+## Resueltos que la documentación daba por abiertos (verificado 06/08/2026)
+
+- `skip_extracciones.txt` **sí está wireado** en `main_extracciones.py` (`_cargar_skip` /
+  `_es_salteada`), desde la sesión 22 (12/06). El `CLAUDE.md` seguía diciendo que no.
+- El flujo de extracciones **está commiteado** en git (`main_extracciones.py`,
+  `extracciones_drive.py`, `sap_extracciones.py`, `run_extracciones.bat` y su spec).
+- `skip_plantaciones.txt` **ya fue re-apuntado** a las filas reales 481 y 722–731 el 24/07. El
+  `CLAUDE.md` lo daba por desincronizado.
+- El scheduler no está "pendiente": hay 10 tareas programadas desde junio. `progreso.md` todavía
+  dice "scheduler 8:30 AM ⏳" porque esa tabla quedó congelada en la sesión 8.

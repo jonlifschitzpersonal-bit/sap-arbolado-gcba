@@ -263,3 +263,44 @@ regla son los mismos pasos. Lo único que cambia entre prestaciones es la
 clave de actividad — en puntuales es PPU, acá es MT1 — y el grupo plan.
 Después en la ARRE siempre es AR1 + C14-0001, y en el ARME siempre ARC +
 AR-MA-14, en cualquier prestación.
+
+---
+
+## Historial consolidado (movido del CLAUDE.md el 06/08/2026)
+
+Este bloque vivía en el `CLAUDE.md` del proyecto y se cargaba en todas las sesiones. Se movió acá,
+que es donde corresponde: se lee cuando se toca este flujo.
+
+### Qué es este flujo y con qué NO confundirlo
+Flujo dedicado a la solapa `PLANTACIONES` del Drive: **apertura y cierre de plantera**. De cara al
+cliente se llama **"Agrandar plantera"**. Cuando el usuario diga "corrida de plantaciones" se usa
+**únicamente** `main_plantaciones.py` (orquestador) + `plantaciones_client.py` (Drive) +
+`sap_plantaciones.py` (SAP, cubre IW31/IW22/IW36 según sub-caso) + `report_plantaciones_pdf.py`
+(PDF separado en `reportes/plantaciones_reporte_YYYY-MM-DD.pdf`) + `skip_plantaciones.txt`.
+
+**NO mezclar con puntuales ni con campaña, y NO mezclar con "Plantaciones" (aceptación)**, que es
+`main_aceptar_plantaciones.py` y comparte la misma solapa del Drive.
+
+Filtro: col L = hoy + col F ∈ {`INIC`, `PROG`, `""`}. Sub-casos A/B/C. Constantes `MT1` / `AR1` /
+`ARC` / `AR-MA-14` / `B-VP`. Estado final = `OPER`. Confirmado con Guido el 05/06/2026.
+
+### Fallo 24/24 por corrimiento de columnas (sesión 36, 17/07/2026)
+El flujo falló **24 de 24** en la corrida automática porque insertaron columnas nuevas en la solapa
+y el bloque de Oper se corrió +1: el código leía por índice fijo la columna equivocada y SAP tiraba
+`Entrada sólo en la forma _.__~,_`.
+
+**Fix:** `plantaciones_client` resuelve ahora las columnas **por header**
+(`resolver_columnas` / `ColsPlant` / `ColumnasError`), y las claves de Oper **por adyacencia** a
+`Cant` / `Cantidad`, porque el header "Clave Modelo" está repetido 3 veces y no sirve como ancla.
+
+Layout al momento del fix: `Cant`=Y / `Clave`=Z + `Cantidad`=AB / `Clave`=AC.
+
+Ese día se cargaron 13/13 filas limpias. Las filas 502 (doble aviso) y 843–852 (col C = "Aperturas
+Sharon") fueron al skip por datos rotos, para que las corrija Guido.
+
+### Pendiente conocido — skip desincronizado (sesión 37, 24/07/2026)
+`skip_plantaciones.txt` quedó desincronizado por corrimiento de filas: apunta a 502 y 843–852, pero
+las filas rotas reales pasaron a ser 481 y 722–731. **Follow-up pendiente.**
+
+Ojo también: el **multi-aviso en la col C** (varios avisos separados por espacio) se implementó
+**sólo** en aceptar-plantaciones. Este flujo sigue sin soportarlo.

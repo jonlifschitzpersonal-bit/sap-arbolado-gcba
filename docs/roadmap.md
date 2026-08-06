@@ -1,5 +1,9 @@
 # Roadmap — GCBA Arbolado Público
 
+> **Histórico. No refleja el estado actual.** Las fases 5 y 6 figuran como pendientes pero el
+> scheduler, el manejo de errores y las notificaciones están en producción desde junio, y el
+> proyecto se extendió a 7 flujos. Estado real en [`estado.md`](estado.md).
+
 ## Fase 1 — Relevamiento y documentación ✅
 - [x] Videollamada de relevamiento con el cliente
 - [x] Mapeo completo del flujo IW22 + IW36

@@ -206,3 +206,53 @@ Start-ScheduledTask -TaskName "ArboladoGCBA_EEVV_Diaria"
   de espacios verdes).
 - Si se quiere integrar al scheduler diario (sugerencia: slot a definir,
   distinto a las 11:00 que ya usa `EspaciosVerdesGCBA_Diaria`).
+
+---
+
+## Historial consolidado (movido del CLAUDE.md el 06/08/2026)
+
+Este bloque vivía en el `CLAUDE.md` del proyecto y se cargaba en todas las sesiones. Se movió acá,
+que es donde corresponde: se lee cuando se toca este flujo.
+
+### Motor SAP reusado
+El motor SAP **se reusa** desde `C:\Users\GCBA\Desktop\claude\espacios verdes\` (`cargar_caso.vbs`
++ helpers Python de `procesar_caso.py`) porque Guido confirmó que el flujo SAP es 100% idéntico al
+de "espacios verdes": IW31 EVRE + IW32 anexa PDF + IW36 EVME, valores fijos `EC0` / `ECH` /
+`EVZ14C14` / `B-EV` / `COM`. Confirmado con Guido el 07/06/2026.
+
+### Filtro
+Col P ∈ {`pendiente de ejecucion`, `realizado`} + col T vacía + col L con PDF. Al terminar OK, el
+nº de IW36 se vuelca en col T.
+
+**Sesión 28 (25/06/2026):** Guido amplió el filtro para que tome SIEMPRE `pendiente de ejecucion`
+**y** `realizado` — antes solo `pendiente de ejecucion`. **NO** incluye `presupuesto entregado`,
+que es una etapa previa. Los estados procesables están en el set `ESTADOS_PROCESABLES` de
+`eevv_drive.py`.
+
+### Agrupación por presupuesto (sesión 21, 11/06/2026)
+Varias filas con el mismo nº de presupuesto (col K = "PRESUPUESTO MANTELECTRIC") son **UNA sola
+orden**. `main_eevv.py` procesa una fila representante por presupuesto y escribe el mismo nº de
+orden en todas las filas del grupo (`FilaEEVV.cluster_key()`; fallback al `file_id` del PDF si la
+col K está vacía). Antes creaba una orden por fila, con duplicados reales: el presupuesto 20.013
+(filas 25/26/27) quedó con 3 órdenes, pendiente de consolidar a mano.
+
+### Guarda anti-duplicado (sesión 39, 30/07/2026)
+La fila 4 tenía el **mismo `file_id` de PDF** que las filas 83/85, ya cargadas como IW36 `4707449`,
+y estaba a un reintento de crear una orden duplicada en producción. Dos causas:
+
+1. `cluster_key()` usaba la col K y sólo caía al `file_id` si la col K estaba **vacía** — la fila 4
+   trae el texto `PRESUPUESTANDO`, que no es un número. Ahora la col K sirve como clave **sólo si
+   contiene algún dígito**.
+2. Más de fondo: **el clustering no alcanza**, porque `leer_pendientes` descarta las filas que ya
+   tienen col T *antes* de agrupar, así que la pendiente queda sola en su grupo igual. Por eso
+   `leer_pendientes` arma ahora un mapa `file_id → (orden, filas)` con las filas **ya cargadas**
+   (`ya_cargadas`) y **omite** toda pendiente cuyo PDF ya esté cargado, logueando el nº de orden y
+   las filas de origen. El fallback de smart-chip se extendió a esas filas.
+
+**NO escribe nada al Drive:** si el caso es legítimo, Guido/Ale copian el nº a mano.
+
+### Smart-chip en la col L (sesión 34, 07/07/2026)
+Si el link del preciario se pega como **chip de Drive** en vez de URL de texto, `get_all_values` no
+ve la URL y el caso se saltea en silencio. El fix lee el chip vía Sheets API (`_leer_uris_col_L`).
+Relacionado: ante un 404 del service account, revisar si el link de la col L quedó viejo — no
+asumir que el archivo se borró.

@@ -108,7 +108,7 @@ en el Drive, justifican el motivo en col O en pocas palabras: "denegado no hay �
 
 ### Implementación
 
-Ver `_cancelar_denegados.py` y `docs/sesiones/sesion-09_2026-06-01.md`.
+Ver `_cancelar_denegados.py` y `docs/sesiones/archivo/sesion-09_2026-06-01.md`.
 
 Trampa crítica detectada en sesión 9: SAP abre el editor de texto largo en modo **Word**
 por defecto, que la SAP Scripting API NO puede manipular. El script alterna al editor

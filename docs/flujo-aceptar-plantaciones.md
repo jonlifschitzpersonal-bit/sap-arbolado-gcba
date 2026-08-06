@@ -285,3 +285,101 @@ TFIN → ACEP, liberar, guardar). Copiar nº de ARME → col E, y col F = REOK.
 **Con ARRE ya cargada (solo IW36):** entrar directo al IW36 y generarle el ARME
 (mismo flujo de aceptación). Tener en cuenta que esas órdenes ya tienen cargada
 la clave de col V; habría que agregarles la de col W.
+
+---
+
+## Historial consolidado (movido del CLAUDE.md el 06/08/2026)
+
+Este bloque vivía en el `CLAUDE.md` del proyecto y se cargaba en todas las sesiones. Se movió acá,
+que es donde corresponde: se lee cuando se toca este flujo.
+
+### Qué es y con qué NO confundirlo (sesión 25, 24/06/2026)
+Comparte la solapa `PLANTACIONES` del Drive con `main_plantaciones.py`, pero es **otro flujo**:
+estas órdenes ya están listas para liquidar/pagar y se **aceptan** en el mismo paso. De cara al
+cliente se llama **"Plantaciones"** (mientras que `main_plantaciones.py` es "Agrandar plantera").
+
+Cuando el usuario diga "corrida de aceptar plantaciones" se usa **únicamente**
+`main_aceptar_plantaciones.py` + `aceptar_plantaciones_client.py` + `sap_aceptar_plantaciones.py` +
+`report_aceptar_plantaciones_pdf.py` + `skip_aceptar_plantaciones.txt`.
+
+**Filtro:** col K (Mes de Liquidación) contiene el mes en curso + col F NO terminal (se procesa
+todo salvo `REOK` / `CANC`; ver sesión 38).
+
+**Deltas vs "agrandar plantera":** Oper con claves de **col V (1ª) + col W (2ª), duración 1 fija**;
+**Ampliación** `ARB-DG` → especie de **col T** (`USR00`) sobre la 1ª clave; **título IW31 = col B +
+" PLAN"**; **grupo plan ARME = `AR3`** (no `ARC`); **status ARME = INIC→EJEC→TFIN→ACEP** + liberar
+(acepta la orden); **estado final col F = `REOK`** (no `OPER`).
+
+Resto igual: ARRE = `ARRE` / `B-VP` / `AR1` / `C14-0001` / `MT1`, status INIC→VERI→PROG;
+emplazamiento `0022`/`C14` + clasif. MM/AAAA; ARME `MT1` / `AR-MA-14`; defensa anti-falso-positivo
+IW36; escritura defensiva al Drive. El lector saltea filas A/B con col V rota (`#N/A` / vacía).
+
+**Caso C:** la ARRE ya tiene la clave de col V; el flujo le agrega la clave de **col W en la pestaña
+Oper del ARME** al crearlo en IW36. Guido, 24/06/2026: *"se puede poner la clave tranquilamente
+desde el ARME, para no entrar en el ARRE"* — equivale a hacerlo por IW32.
+
+### Detalles SAP calibrados (24/06/2026)
+- **`ACEP`** = "Medición Aceptada", **núm 80**, en la tabla "con núm.clasif." del ARME (esquema
+  `PM-ORD10`). Aparece **después de TFIN** y queda fuera de la ventana visible → se setea con
+  `_fijar_status_orden_scroll`, que scrollea la tabla.
+- La **ampliación** requiere mandar Enter aunque `SLWID` venga en `ARB-DG`, y **`USR00` tiene un
+  máximo de 20 caracteres** → la especie se trunca a 20.
+- El **ARME hereda la ampliación de la ARRE** al crearse (por eso `ACEP` funciona). Si la ARRE tiene
+  la ampliación vacía, el ARME no se puede aceptar.
+- El **título tiene tope de 40 chars** (`KTEXT`) → `_set_ktext` lo trunca a `MaxLength`. Era la causa
+  del fallo de las filas 713/750 ("Cabecera central").
+
+**Dry-run del 24/06/2026:** 91 filas de junio (89 A / 8 B / 11 C, 17 rotas salteadas). La col K es el
+nombre del mes en minúscula; la col F real usa `REOK`, no "REOC".
+
+**Los 3 casos calibrados en vivo el 24/06/2026:** caso A fila 588 → `408339583`/`408339644`; caso B
+fila 490, aviso `S00521985/26` → `408339787`/`408339788`; caso C fila 383 → ARME `408339789` sobre
+la ARRE existente `408277390` + clave de col W. Los 3 ARMEs verificados en `ACEP`. La fila 586 se
+reparó con `_reparar_586.py`.
+
+**Corrida masiva de junio (24/06/2026): 90/91 filas elegibles OK.** Commiteado y pusheado a `main`.
+
+### Fila 516 — prestación mal clasificada (sesión 29, 25/06/2026)
+El aviso `S00630286/26` estaba mal clasificado con prestación **6.11 (EXTRACCIÓN)**. Guido/Ale
+indicaron cambiarla a **6.10 (PLANTACIÓN)** en IW22 > Prestaciones. Hecho con `_cambiar_prestacion.py`
+y luego cargada por el flujo normal (caso B) → ARRE `408340552` / ARME `408340554` (`ACEP`), col F =
+`REOK`. Ya no está en el skip. Ver `cambiar-prestacion.md`.
+
+Robustez agregada en esa sesión: el caso B reintenta el popup de clase de orden; flag
+`--parar-en-error`; `_cargar_skip` soporta comentarios inline.
+
+### Multi-aviso en la col C (sesión 37, 24/07/2026)
+Guido confirmó que cuando una fila trae varios avisos en la col C separados por espacio (ej.
+`S00386034/26 S00386019/26`), para IW22 va **uno solo y da igual cuál**. El lector toma el primero
+automáticamente (`_primer_aviso`, por regex `SXXXXXXXX/YY`, en `aceptar_plantaciones_client.py`);
+antes esas filas se trababan o iban al skip. Aplica al detector de caso **y** al clustering.
+
+Con eso + la col V ya corregida por Ale se cargaron 3 filas de julio que habían quedado colgadas:
+**827 Vidt 1690** (ARRE `408353200` / ARME `408353201`), **833 Vidt 1908**
+(`408353202`/`408353203`) y **465 CABRERA 5793** (`408353204`/`408353205`), las 3 REOK/ACEP.
+
+**El cambio es SÓLO de este flujo:** "agrandar plantera" (`main_plantaciones.py`) sigue sin
+multi-aviso.
+
+### Caso D — aceptar un ARME que YA existe (sesión 38, 27/07/2026)
+Guido: *"se acepta todo lo que tenga mes de liquidación en curso"* → el filtro de col F pasó de
+lista blanca (`INIC`/`PROG`/`""`) a **lista negra** (`ESTADOS_TERMINALES = {reok, canc, anul}` +
+`_es_procesable`), así entran `OPER` y `OPER S/VISUALIZACION`.
+
+Esas filas **ya tienen ARRE y ARME** (las cargó "agrandar plantera", que deja el ARME en `EJEC`,
+`INGPR=ARC`, sin ampliación y ya liberado) → **Caso D**: `aceptar_arme_existente` abre el ARME en
+**IW32** y hace, en este orden: **(1)** ampliación `ARB-DG` con la especie de col T, **(2)** `INGPR`
+→ **`AR3`**, **(3)** status `EJEC → TFIN → ACEP`, grabar.
+
+**No libera** (ya está en `LIB`) y **verifica el `ACEP` releyendo en IW33**; si no quedó aceptado
+NO toca el Drive. Una fila con ARME pero sin ARRE cae en `INDEFINIDO` **a propósito**: si cayera en
+A/B duplicaría la orden.
+
+Calibrado 2/2 en vivo: filas 485 (ARME `408333153`) y 486 (`408333155`).
+
+**Bug de raíz del Caso C arreglado de paso:** el ARME hereda el campo clasif. de Emplaz.
+(`ILOA-EQFNR`) de su ARRE, pero si la ARRE es de un mes viejo nace vacío y SAP rechaza el Grabar con
+*"Campo clasificación (solapa emplazamiento) obligatorio."* — la orden quedaba sin número y el flujo
+lo reportaba como "falso positivo IW36". Fix: `_asegurar_emplazamiento` (completa con el mes en curso
+**sólo si está vacío**) + ahora se loguea el mensaje real de SAP. Con eso cargó la fila 472 → ARME
+`408353750`.
