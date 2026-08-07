@@ -2,7 +2,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 1,N° TAREA,ZONA,ESPACIO,ID ,SUB ITEM,N° PRESUPUESTO,PRESUPUESTO MERCADO,MONTO REEDETERMINADO (presupuesto mercado),FECHA DE INICIO SEGUN PRESUPUESTO,FECHA FIN SEGUN RPESUPUESTO,ESTADO
 2,6,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,SOLADO BLANDO,,,,,,CANCELADO
 3,10,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,SOLADO BLANDO,,,,,3/1/1900,SOLICITADO
-4,21,ZONA N°3,"Z3 – Plazoleta, Cortázar, Julio",EV-14-008,BANCOS,10869,10.869 - Plazoleta Julio Cortazar - Reparacion de banco.pdf,"408.769,20",24/6/2026,28/6/2026,PENDIENTE DE EJECUCIÓN
+4,21,ZONA N°3,"Z3 – Plazoleta, Cortázar, Julio",EV-14-008,BANCOS,10869,10.869 - Plazoleta Julio Cortazar - Reparacion de banco.pdf,"408.769,20",24/6/2026,28/6/2026,REALIZADO
 5,32,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Agustín P. Justo",EV-14-100,OBRA,4819,4819 - VELODROMO - SISTEMA DE RIEGO.pdf,"84.390.600,00$",,,PRESUPUESTO ENTREGADO OBRA
 6,33,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Velódromo",EV-14-094,OBRA,4819,4819 - VELODROMO - SISTEMA DE RIEGO.pdf,"84.390.600,00$",,,PRESUPUESTO ENTREGADO OBRA
 7,31,ZONA N°6,"Z6 – Corredor, Lado Río",EV-14-025,BEBEDEROS,11009,"11.009 - Corredor, Lado Rio - reparación de bebederos.pdf","1.350.908,58",13/7/2026,15/7/2026,PENDIENTE DE EJECUCIÓN
@@ -132,7 +132,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 131,519,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,11115,11.115 - Plazoleta Miguel Abuelo - Plantación de Neomaricas.pdf,"2.054.182,20",3/8/2026,3/8/2026,PENDIENTE DE EJECUCIÓN
 132,520,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,11116,11.116 - Plazoleta Miguel Abuelo - Plantación de Agapanthus.pdf,"778.909,32",4/8/2026,5/8/2026,PENDIENTE DE EJECUCIÓN
 133,521,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,11109,11.109 - Plazoleta Miguel Abuelo - Plantación de neomaricas.pdf,"1.949.182,20",31/7/2026,2/8/2026,PENDIENTE DE EJECUCIÓN
-134,522,ZONA N°3,"Z3 – Plazoleta, Niceto Vega",EV-14-060,,,contemplado en informe,,,,PRESUPUESTO ENTREGADO
+134,522,ZONA N°3,"Z3 – Plazoleta, Niceto Vega",,,,contemplado en informe,,,,PRESUPUESTO ENTREGADO
 135,523,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,Arbolado,,,,,SOLICITADO
 136,524,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 137,526,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,11104,11.104 - Parque del golf - Rellenado y nivelación de terreno.pdf,"454.165,11",27/7/2026,28/7/2026,REALIZADO
@@ -233,8 +233,8 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 232,640,ZONA N°1,"Z1 – Cantero Central, Troilo, Aníbal",EV-14-034,,11164,11.164 - Cantero Central Troilo Anibal - Plantación de dietes.pdf,"955.338,01",,,PENDIENTE DE EJECUCIÓN
 233,641,ZONA N°1,"Z1 – Veredón, Hudson, Guillermo Enrique",EV-14-012,,11160,11.160 - Veredon Hudson - Provisión y colocación de cesto gama prima.pdf,"558.103,48",5/8/2026,6/8/2026,PENDIENTE DE EJECUCIÓN
 234,642,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,,,,,,SOLICITADO
-235,643,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11158,11.158 - Parque del Rosedal - Reparación de bancos.pdf,"296.612,40",5/8/2026,6/8/2026,PENDIENTE DE EJECUCIÓN
-236,644,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11159,11.159 - Parque del Rosedal - Reparación de banco.pdf,"260.912,40",5/8/2026,6/8/2026,PENDIENTE DE EJECUCIÓN
+235,643,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,BANCOS,11158,11.158 - Parque del Rosedal - Reparación de bancos.pdf,"296.612,40",5/8/2026,6/8/2026,REALIZADO
+236,644,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11159,11.159 - Parque del Rosedal - Reparación de banco.pdf,"260.912,40",5/8/2026,6/8/2026,REALIZADO
 237,645,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11171,11.171 - Parque del Rosedal - Reparación de pergola.pdf,"4.830.000,00",,,PRESUPUESTO ENTREGADO
 238,646,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,4894,4894 - Pita y Pedernera -  Solado.pdf,"13.633.385,61$",4/8/2026,13/08/2026,PENDIENTE DE EJECUCIÓN
 239,647,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Sicilia",EV-14-110,JUEGOS,,,,,,SOLICITADO
