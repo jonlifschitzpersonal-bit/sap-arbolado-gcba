@@ -26,6 +26,7 @@ CORRIDAS = [
     ("13:00", "puntuales carga de ordenes",                           "arbolado puntuales"),
     ("14:30", "arbolado carga de presupuestos de espacios verdes",    "arbolado solapa eevv"),
     ("15:00", "puntuales carga de ordenes",                           "arbolado puntuales"),
+    ("16:15", "plantaciones aceptacion",                              "arbolado plantaciones"),
     ("17:00", "puntuales carga de ordenes",                           "arbolado puntuales"),
 ]
 

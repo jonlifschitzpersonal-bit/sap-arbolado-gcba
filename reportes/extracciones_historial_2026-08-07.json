@@ -1,0 +1,65 @@
+[
+  {
+    "inicio": "2026-08-07T10:00:08.364232",
+    "fin": "2026-08-07T10:07:37.098412",
+    "total_elegibles": 5,
+    "exitosos": [
+      {
+        "row": 57,
+        "aviso": "S00804280/26",
+        "direccion": "LAS HERAS GENERAL AV. 3789",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "medio",
+        "arre": "408359522",
+        "arme": "408359523",
+        "error": "",
+        "saltada": false
+      },
+      {
+        "row": 68,
+        "aviso": "S00833733/26",
+        "direccion": "GORRITI 4384",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408359524",
+        "arme": "408359525",
+        "error": "",
+        "saltada": false
+      },
+      {
+        "row": 69,
+        "aviso": "S00833710/26",
+        "direccion": "GORRITI 4727",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408359526",
+        "arme": "408359527",
+        "error": "",
+        "saltada": false
+      },
+      {
+        "row": 71,
+        "aviso": "",
+        "direccion": "Gascón\t1427\tLA1",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408359528",
+        "arme": "408359529",
+        "error": "",
+        "saltada": false
+      },
+      {
+        "row": 73,
+        "aviso": "",
+        "direccion": "Ravignani Emilio Dr.\t1460\tExacta",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408359530",
+        "arme": "408359531",
+        "error": "",
+        "saltada": false
+      }
+    ],
+    "errores": []
+  }
+]

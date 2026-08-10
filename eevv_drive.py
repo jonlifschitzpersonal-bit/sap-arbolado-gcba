@@ -40,11 +40,14 @@ escribe el mismo nº de orden en todas las filas del grupo.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import logging
 import unicodedata
 from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
 from typing import Optional
 
 import gspread
@@ -53,6 +56,194 @@ from dotenv import load_dotenv
 load_dotenv()
 
 logger = logging.getLogger(__name__)
+
+# ---------------------------------------------------------------------------
+# Registro local de órdenes por PDF — memoria propia, independiente del Sheet
+# ---------------------------------------------------------------------------
+# Hasta el 07/08/2026 la ÚNICA memoria de "este preciario ya se cargó" era el nº
+# de orden escrito en la col T del Sheet. Ese Sheet es la hoja de respuestas de
+# un Form: se reordena solo, pierde filas y lo edita gente todos los días. Que
+# la celda desaparezca es esperable; que eso alcance para crear una orden de más
+# en producción es un defecto nuestro.
+#
+# Pasó exactamente eso: la orden 4707449 se cargó el 30/07 y su nº quedó en las
+# filas 83 y 85. El 04/08 vaciaron la col T de la 85, el 07/08 ya no estaba la
+# 83, y sin ancla el flujo cargó de nuevo el mismo PDF como IW36 4709802.
+# Verificado por IW33 el 08/08: las dos órdenes vivas, la original en ACEP.
+#
+# Este archivo es una memoria que no depende de que nadie mantenga una celda.
+RUTA_REGISTRO_ORDENES = Path(__file__).resolve().parent / "eevv_ordenes_por_pdf.json"
+
+
+def cargar_registro_ordenes(ruta: Path | None = None) -> dict:
+    """Devuelve {file_id: {iw31, iw36, fecha, filas}}. {} si no existe o está roto.
+
+    Nunca lanza: un registro ilegible no puede frenar la corrida, sólo deja al
+    flujo sin esta memoria extra (que es lo que había antes de existir).
+    """
+    ruta = ruta or RUTA_REGISTRO_ORDENES
+    try:
+        if not ruta.exists():
+            return {}
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+        return datos if isinstance(datos, dict) else {}
+    except Exception as e:
+        logger.warning(f"No pude leer el registro de órdenes {ruta.name}: {e}")
+        return {}
+
+
+def msg_duplicado_registro(file_id: str, anotada: dict, row_index: int,
+                           presupuesto: str) -> str:
+    """Arma el WARNING de "este PDF ya tenía orden y el Sheet se olvidó".
+
+    Vive en una función y no inline para que el test de clasificación de
+    `_alertas` pueda pedir el texto EXACTO en vez de copiarlo a mano: si cambia
+    la redacción, el patrón de `incidencias.py` tiene que seguir matcheando, y
+    con una copia pegada eso se descubre recién en producción.
+
+    El prefijo `DUPLICADO: el PDF` es el token que lo manda a Telegram y no al
+    PDF de Guido — no tocarlo sin actualizar `PATRONES_TECNICOS`.
+    """
+    return (
+        f"DUPLICADO: el PDF {file_id} ya tenia orden "
+        f"{anotada.get('iw36', '?')} ({anotada.get('fecha', 'fecha ?')}, "
+        f"filas {anotada.get('filas', [])}) segun el registro local, y la "
+        f"fila {row_index} (ppto={presupuesto!r}) lo vuelve a traer — "
+        f"NO se carga. En el Sheet ya no queda ninguna fila con ese nº. "
+        f"Si la carga tiene que rehacerse igual (por ejemplo porque la "
+        f"orden se anuló en SAP), destrabarlo con: "
+        f"py _seed_eevv_ordenes.py --olvidar {file_id}"
+    )
+
+
+def fusionar_clusters_por_pdf(clusters):
+    """Junta los grupos de filas que apuntan al MISMO PDF.
+
+    `cluster_key()` agrupa por nº de presupuesto cuando la col K trae dígitos y
+    por file_id cuando no. Dos filas del mismo preciario caen entonces en claves
+    distintas si a una le pusieron texto de trámite en la col K, y el flujo las
+    trata como dos órdenes.
+
+    Pasó el 07/08/2026: la fila 4 (col K = 'PRESUPUESTANDO') quedó como
+    `file:1ApD…` y la fila 78 (col K = '20,041') como `ppto:20,041`, siendo el
+    mismo PDF. Se procesaron como dos presupuestos en la misma corrida; se
+    crearon dos órdenes en vez de una porque la primera falló por un timeout de
+    SAP — si no, salían las dos.
+
+    La guarda del registro local NO cubre esto: dentro de una misma corrida
+    todavía no hay ninguna orden anotada para ese PDF.
+
+    Función pura: no toca el Sheet ni el disco.
+    """
+    from collections import OrderedDict
+
+    por_pdf: dict[str, str] = {}      # file_id -> clave del cluster que lo tomó
+    fusionados = OrderedDict()
+    for key, grupo in clusters.items():
+        fids = {f.file_id() for f in grupo if f.file_id()}
+        destino = next((por_pdf[fid] for fid in sorted(fids) if fid in por_pdf), None)
+        if destino is None:
+            fusionados[key] = list(grupo)
+            for fid in fids:
+                por_pdf[fid] = key
+            continue
+        logger.warning(
+            f"Los presupuestos {key!r} y {destino!r} apuntan al MISMO PDF "
+            f"({sorted(fids)}): se fusionan en uno solo para no crear dos "
+            f"órdenes del mismo preciario. Filas "
+            f"{[f.row_index for f in fusionados[destino]]} + "
+            f"{[f.row_index for f in grupo]}."
+        )
+        fusionados[destino].extend(grupo)
+        for fid in fids:
+            por_pdf.setdefault(fid, destino)
+    return fusionados
+
+
+def filtrar_ya_cargados(filas: list, orden_por_file_id: dict,
+                        registro: dict) -> list:
+    """Saca de `filas` las que traen un PDF que ya generó una orden.
+
+    Función pura (no toca el Sheet ni el disco) para poder probar la decisión:
+    es la única barrera entre "el Sheet perdió una celda" y "hay una orden de
+    más facturable en SAP".
+
+    Dos fuentes, y el mensaje que emite cada una NO es intercambiable:
+
+    * `orden_por_file_id` — el Sheet todavía tiene el nº en otra fila. Es una
+      fila trabada: la destraba Ale copiando el nº a col T. Va al PDF de Guido.
+    * `registro` — el Sheet ya no tiene ninguna fila con ese nº y lo único que
+      lo recuerda somos nosotros. Eso es falla nuestra: va por Telegram, con el
+      prefijo `DUPLICADO: el PDF`.
+
+    El Sheet tiene prioridad porque su dato es más rico (trae las filas reales
+    de hoy, no las del día de la carga).
+    """
+    procesables = []
+    for f in filas:
+        fid = f.file_id()
+        ya = orden_por_file_id.get(fid) if fid else None
+        if ya:
+            orden, filas_origen = ya
+            logger.warning(
+                f"Fila {f.row_index} (ppto={f.presupuesto!r}): su PDF ya fue "
+                f"cargado como orden {orden} por la(s) fila(s) {filas_origen} — "
+                f"se OMITE para no duplicar la orden en SAP. Revisar con "
+                f"Guido/Ale si corresponde copiarle el nº a col T."
+            )
+            continue
+
+        anotada = registro.get(fid) if fid else None
+        if anotada:
+            # El Sheet ya no lo dice, pero nosotros lo cargamos. Este es el caso
+            # del 07/08/2026, el que creó la orden de más (IW36 4709802).
+            logger.warning(
+                msg_duplicado_registro(fid, anotada, f.row_index, f.presupuesto))
+            continue
+
+        procesables.append(f)
+    return procesables
+
+
+def registrar_orden(file_id: str, iw31: str, iw36: str, filas: list,
+                    ruta: Path | None = None) -> bool:
+    """Anota que `file_id` ya generó la orden `iw36`. True si quedó guardado.
+
+    Se llama apenas la carga sale OK y ANTES de escribir al Drive, para que la
+    memoria no dependa de que el Sheet responda. Nunca lanza: si falla, la
+    corrida sigue (perder el registro es malo, abortar una carga ya hecha es
+    peor) — pero deja un ERROR en el log, porque el próximo día esta ausencia
+    es lo que permite un duplicado.
+    """
+    if not file_id:
+        logger.warning(
+            f"Orden IW36={iw36} sin file_id: no se puede registrar contra un PDF. "
+            "La guarda anti-duplicado no la va a ver."
+        )
+        return False
+    ruta = ruta or RUTA_REGISTRO_ORDENES
+    try:
+        registro = cargar_registro_ordenes(ruta)
+        registro[file_id] = {
+            "iw31": str(iw31 or ""),
+            "iw36": str(iw36 or ""),
+            "fecha": date.today().isoformat(),
+            "filas": sorted({int(f) for f in filas}),
+        }
+        tmp = ruta.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(registro, indent=2, ensure_ascii=False),
+                       encoding="utf-8")
+        tmp.replace(ruta)          # atómico: nunca deja el registro a medio escribir
+        logger.info(f"Registro local: PDF {file_id} -> IW36={iw36}")
+        return True
+    except Exception as e:
+        logger.error(
+            f"NO pude guardar el registro local de la orden {iw36} (PDF {file_id}): {e}. "
+            "Ojo: sin este registro, si el Sheet pierde la celda de col T el PDF "
+            "se puede volver a cargar y duplicar la orden.",
+            exc_info=True,
+        )
+        return False
 
 # ---------------------------------------------------------------------------
 # Índices de columna (base 0) — solapa EEVV
@@ -271,9 +462,17 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
             continue
         link_pdf = col(COL_L_LINK_PDF)
         if not link_pdf:
+            # El nº de fila solo no alcanza: al Sheet (hoja de respuestas de un
+            # Form) le insertan y le borran filas, así que para cuando Ale abre
+            # el informe semanal apunta a otra cosa. Se agregan el espacio verde
+            # y el ppto, que son con lo que se busca la fila. Ver sesión 43.
+            detalle = ", ".join(p for p in (
+                col(COL_B_ESPACIO).strip(),
+                f"ppto {col(COL_K_PRESUPUESTO).strip()}" if col(COL_K_PRESUPUESTO).strip() else "",
+            ) if p) or "sin espacio ni ppto"
             logger.info(
-                f"Fila {row_index}: estado='{estado_raw}' y T vacía pero col L "
-                "sin link de PDF — se omite (sin PDF no hay carga)"
+                f"Fila {row_index} ({detalle}): estado='{estado_raw}' y T vacía "
+                "pero col L sin link de PDF — se omite (sin PDF no hay carga)"
             )
             continue
 
@@ -329,21 +528,11 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
         else:
             orden_por_file_id[fid] = (orden, [r])
 
-    procesables: list[FilaEEVV] = []
-    for f in resultado:
-        fid = f.file_id()
-        ya = orden_por_file_id.get(fid) if fid else None
-        if ya:
-            orden, filas_origen = ya
-            logger.warning(
-                f"Fila {f.row_index} (ppto={f.presupuesto!r}): su PDF ya fue "
-                f"cargado como orden {orden} por la(s) fila(s) {filas_origen} — "
-                f"se OMITE para no duplicar la orden en SAP. Revisar con "
-                f"Guido/Ale si corresponde copiarle el nº a col T."
-            )
-            continue
-        procesables.append(f)
-    resultado = procesables
+    # Segunda fuente: el registro local. El Sheet sólo sabe lo que hoy tiene
+    # escrito en col T; el registro sabe lo que este flujo cargó alguna vez,
+    # aunque después hayan borrado la fila.
+    resultado = filtrar_ya_cargados(
+        resultado, orden_por_file_id, cargar_registro_ordenes())
 
     logger.info(f"EEVV: {len(resultado)} fila(s) pendiente(s) para procesar")
     if dry_run:

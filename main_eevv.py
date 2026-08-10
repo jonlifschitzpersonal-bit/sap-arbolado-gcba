@@ -53,9 +53,11 @@ import requests
 
 from eevv_drive import (
     FilaEEVV,
+    fusionar_clusters_por_pdf,
     leer_pendientes,
     escribir_orden_sap,
     get_sheet_instance,
+    registrar_orden,
     verificar_estructura,
 )
 import _estructura
@@ -393,6 +395,8 @@ def main() -> int:
     for f in filas:
         clusters.setdefault(f.cluster_key(), []).append(f)
 
+    clusters = fusionar_clusters_por_pdf(clusters)
+
     # --limit aplica a CLUSTERS (= cantidad de órdenes), no a filas sueltas.
     if args.limit is not None and args.limit > 0 and len(clusters) > args.limit:
         total_orig = len(clusters)
@@ -445,6 +449,11 @@ def main() -> int:
             )
         try:
             nro_iw31, nro_iw36 = _procesar_una_fila(rep)
+            # Registrar la orden en la memoria local ANTES de tocar el Drive: si
+            # el Sheet no responde, o si más adelante alguien borra la fila donde
+            # quedó el nº, esta anotación es lo único que impide volver a cargar
+            # el mismo PDF mañana. (Duplicado del 07/08/2026, IW36 4709802.)
+            registrar_orden(rep.file_id(), nro_iw31, nro_iw36, filas_g)
             # Escribir el MISMO nº de orden en todas las filas del presupuesto.
             for f in grupo:
                 escribir_orden_sap(sheet, f, nro_iw36, dry_run=False)

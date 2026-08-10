@@ -1,0 +1,25 @@
+{
+  "1ApDyEA_BR8R9ptxANq-dp7AB3MV08otK": {
+    "ordenes": [
+      {
+        "fecha": "2026-07-30",
+        "iw31": "4707448",
+        "iw36": "4707449",
+        "filas": [
+          83,
+          85
+        ]
+      },
+      {
+        "fecha": "2026-08-07",
+        "iw31": "4709801",
+        "iw36": "4709802",
+        "filas": [
+          78
+        ]
+      }
+    ],
+    "resuelto": false,
+    "nota": "EV-14-074, ppto 20.041, PARQUE TRES DE FEBRERO - MARIA MARGARITA RAVIOLI (clave RB-0649 x 2). Verificado por IW33 el 08/08/2026: las cuatro ordenes vivas, ninguna anulada. La del 30/07 (4707449) esta en estado ACEP; la del 07/08 (4709802) en EJEC."
+  }
+}

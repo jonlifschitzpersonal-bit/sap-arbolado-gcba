@@ -576,7 +576,15 @@ Sub EsperarPopupYClickSi(maxSegundos, descripcion)
             End If
         Next
         If ultimoIdx >= 1 Then
-            Log "  Popup en " & t & "s [" & descripcion & "] wnd[" & ultimoIdx & "]"
+            ' Loguear el TEXTO del popup, no solo el indice: cuando este popup
+            ' se comio 90s el 07/08/2026, el log no alcanzaba para saber cual
+            ' era ni por que no cerraba. El motor de Rubro B si lo loguea, y esa
+            ' diferencia fue lo que permitio comparar y encontrar el bug.
+            Dim txtPopup : txtPopup = ""
+            On Error Resume Next
+            txtPopup = session.findById("wnd[" & ultimoIdx & "]").Text
+            On Error GoTo 0
+            Log "  Popup en " & t & "s [" & descripcion & "] wnd[" & ultimoIdx & "]: " & txtPopup
             If CerrarWndConEstrategias(ultimoIdx) Then
                 Log "  Popup cerrado OK"
                 Pausa PAUSA_M
@@ -618,19 +626,29 @@ Function CerrarWndConEstrategias(idx)
     WScript.Sleep 400
     On Error GoTo 0
     Dim estrategias
-    ' Orden de estrategias optimizado para el popup "¿Esta seguro asignar
-    ' archivo?". SENDKEYS va PRIMERO porque cuando SAP esta minimizado o
-    ' en background, .press/.sendVKey fallan silenciosamente — solo el Enter
-    ' del teclado real (SendKeys del SO) atraviesa la barrera. Probado en
-    ' fila 24: las primeras 25 iteraciones de press/sendVKey no cerraron
-    ' nada, solo el VKEY que coincidio con click del usuario lo destrabo.
+    ' Orden: primero los botones concretos (deterministas y no dependen del
+    ' foco del SO), y SENDKEYS al final como ultimo recurso.
+    '
+    ' btnBUTTON_1 es EL boton del popup "¿Esta seguro asignar archivo?" — no es
+    ' el btnSPOP-OPTION1 estandar. Ya estaba documentado en el motor de Rubro B
+    ' (`espacios verdes\cargar_caso.vbs`, EsperarPopupYClickSi: "OJO: el boton es
+    ' btnBUTTON_1, NO el btnSPOP-OPTION1 estandar", confirmado 08/06/2026) pero
+    ' nunca se habia traido a este archivo. Sin el, ninguna de las estrategias
+    ' apretaba nada real y el popup se comia los 90s del timeout: eso fue lo que
+    ' hizo fallar la fila 4 el 07/08/2026. Rubro B, en la misma maquina y con el
+    ' mismo popup, lo cierra en 1 segundo.
+    '
+    ' Esto tambien corrige el diagnostico viejo que decia que ".press/.sendVKey
+    ' fallan en background y solo SendKeys atraviesa": no fallaban por el foco,
+    ' fallaban porque apretaban un boton que en ese popup no existe.
     estrategias = Array( _
-        "SENDKEYS:{ENTER}", _
-        "VKEY:0", _
-        "BTN:tbar[0]/btn[0]", _
         "BTN:usr/btnSPOP-OPTION1", _
+        "BTN:usr/btnBUTTON_1", _
+        "BTN:tbar[0]/btn[0]", _
+        "VKEY:0", _
         "BTN:usr/btnSPOP-VAROPT1", _
-        "BTN:usr/btnSPOPLI-VAROPT1" _
+        "BTN:usr/btnSPOPLI-VAROPT1", _
+        "SENDKEYS:{ENTER}" _
     )
     For i = 0 To UBound(estrategias)
         estrategia = estrategias(i)

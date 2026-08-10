@@ -144,6 +144,25 @@ def _parsear_aviso_col_b(texto: str) -> tuple[str, int]:
     return (crudo, 1) if crudo else ("", 0)
 
 
+def _ref_fila(row_index: int, direccion: str, aviso: str) -> str:
+    """
+    Cómo se nombra una fila en los WARNING que terminan en el PDF de Guido.
+
+    El número de fila solo NO sirve: al Sheet le insertan y le reordenan filas,
+    así que para cuando Ale abre el informe apunta a otra cosa. Caso real: el
+    07/08/2026 a las 10:00 la fila 75 era LAFINUR 3291 / S00863443/26, y a las
+    13:00 del mismo día ya estaba vacía (se ve comparando dos backups
+    operativos consecutivos — sesión 43).
+
+    La dirección va primero porque es la que siempre está: el camino IW31 no
+    lleva aviso (`sap_extracciones.py:700`) y en el Sheet hay filas elegibles
+    sin col B. El nº de fila se conserva para ubicarla el mismo día.
+    """
+    partes = [p for p in (direccion.strip(), f"aviso {aviso}" if aviso else "") if p]
+    detalle = ", ".join(partes) if partes else "sin dirección ni aviso"
+    return f"Fila {row_index} ({detalle})"
+
+
 def _get_sheet() -> gspread.Worksheet:
     creds_file = os.getenv("GOOGLE_CREDENTIALS_FILE", "credentials.json")
     spreadsheet_name = os.getenv("SPREADSHEET_NAME", "Seguimiento Arbolado 2026")
@@ -217,7 +236,8 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaExtracciones]:
         if not clave_modelo:
             salteadas["sin_clave_modelo"] += 1
             logger.warning(
-                f"Fila {row_index}: col AF (clave modelo) vacía — se saltea hasta que Ale la complete"
+                f"{_ref_fila(row_index, direccion, aviso)}: col AF (clave modelo) "
+                f"vacía — se saltea hasta que Ale la complete"
             )
             continue
 
@@ -225,7 +245,8 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaExtracciones]:
         if not criticidad:
             salteadas["criticidad_no_reconocida"] += 1
             logger.warning(
-                f"Fila {row_index}: criticidad '{criticidad_raw}' no reconocida "
+                f"{_ref_fila(row_index, direccion, aviso)}: criticidad "
+                f"'{criticidad_raw}' no reconocida "
                 f"(esperado bajo/medio/alto/extremo, eventualmente con prefijo 'muy ') — se saltea"
             )
             continue
@@ -234,7 +255,7 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaExtracciones]:
         if not especie or not dap or not altura:
             salteadas["sin_datos_arbol"] += 1
             logger.warning(
-                f"Fila {row_index}: faltan datos del árbol "
+                f"{_ref_fila(row_index, direccion, aviso)}: faltan datos del árbol "
                 f"(especie='{especie}', DAP='{dap}', altura='{altura}') — se saltea"
             )
             continue
@@ -243,7 +264,8 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaExtracciones]:
         if n_avisos >= 2:
             salteadas["multiples_avisos"] += 1
             logger.warning(
-                f"Fila {row_index}: col B tiene {n_avisos} avisos ({aviso_crudo!r}) "
+                f"{_ref_fila(row_index, direccion, aviso)}: col B tiene "
+                f"{n_avisos} avisos ({aviso_crudo!r}) "
                 f"— se saltea hasta que el equipo deje uno solo"
             )
             continue
