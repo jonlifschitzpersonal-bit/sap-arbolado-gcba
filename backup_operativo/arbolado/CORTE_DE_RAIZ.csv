@@ -254,7 +254,7 @@ S00725882/26
 245,DEL LIBERTADOR AV. 4510,S00801496/26,408351490,408351491,OPER,,Otros:,18,90,Superficial con poda,"5,2",24,julio
 246,THAMES 1555,S00808375/26,408351492,408351493,OPER,,platano,24,95,Superficial,8,6,julio
 247,THAMES 2264,S00807024/26,408351495,408351497,OPER,,platano,24,80,Superficial,"4,2",8,julio
-248,Gurruchaga 1801 LD1,sharon,,,INIC,PRIORITARIO,alcanfor,15,55,Superficial,"4,6",17,julio
+248,Gurruchaga 1801 LD1,S00881984/26,408360342,408360347,OPER,PRIORITARIO,alcanfor,15,55,Superficial,"4,6",17,agosto
 249,Godoy Cruz	3046	LD1,S00817168/26,408352995,408352996,OPER,,Fraxinus pennsylvanica,12,40,Superficial,"5,2",4,julio
 250,UGARTECHE 2823,S00819893/26,408358124,408358125,OPER,,jacaranda,10,40,Superficial,"3,8",3,agosto
 251,"GARCIA, TEODORO 2234",S00823974/26,408358128,408358129,OPER,,platano,22,80,Superficial,"6,2",8,agosto
@@ -268,24 +268,24 @@ S00725882/26
 259,"RAVIGNANI, EMILIO, DR. 2526",S00839371/26,408359214,408359215,OPER,,Fraxinus pennsylvanica,9,35,Superficial,"3,4",16,agosto
 260,"DIAZ, CNEL. AV. 1876",S00846628/26,408358236,408358237,OPER,,Tipa,24,90,Agrandar Plantera,"5,4",3,agosto
 261,ARENALES 3588 LA1,S00859883/26,,,INIC,"Hay 2 arboles en el frente, es importante leer que se trata del arbol en lado ascendente 1. El arbol esta inclinado hacia la calle y hay un leve levantamiento  desde el lado opuesto a la inclinación del ejemplar, no obstante el ejemplar esta sano y no se justifica una extraccion. Hacer cr sup y prof con poda intensa de bajada de altura. Es muy importante que se haga la bajada de altura intensa, ANTES del corte de raices, de lo contrario el riesgo seria muy alto.",platano,24,90,Superficial con poda,6,4,agosto
-262,HUMBOLDT 2438,S00864150/26,,,INIC,cambiar prestacion,Fraxinus pennsylvanica,16,70,Agrandar Plantera,"6,4",55,agosto
-263,AREVALO 2021,S00864271/26,,,INIC,,Fraxinus pennsylvanica,16,90,Superficial,6,25,agosto
-264,GODOY CRUZ 1832,S00934405/25,,,INIC,Baldosas flojas y rotas ,,,,,,,
-265,GODOY CRUZ 1838,S00936236/25,,,INIC,VEREDA,,,,,,,
-266,"NEWBERY, JORGE 1976 - CDR",S01002699/25,,,INIC,Reparación de Vereda. ,,,,,,,
-267,"CARRANZA, ANGEL JUSTINIANO 2036 .- CDR",S01078878/25,,,INIC,"Solicitamos la reparación de la vereda ya que se encuentra rota, en desnivel y con rajaduras en algunos lados, motivo por el cual al pasar la gente se tropieza. Gracias y aguardamos la reparación de la misma.",,,,,,,
-268,GUATEMALA 4150 - /G - C14,S00054291/26,,,INIC,Me confirmaron que la vereda de mi domicilio está en condiciones pero la foto que adjuntaron NO es de mi domicilio sino de la esquina de Guatemala y Medrano. Vuelvo a adjuntar las fotos correspondientes,,,,,,,
-269,GUATEMALA 5450,S00190004/26,,,INIC,"Vereda rota por raices de los arboles. Peligroso para transitar. Están reparando en Humboldt, a la vuelta. La pueden reparar a esta?",,,,,,,
-270,"NEWBERY, JORGE 2436",S00853873/26,,,INIC,Veredas levantadas por raíces de árboles,,,,,,,
-271,GUEMES 4181,S00858011/26,,,INIC,"Se requiere reparación de la vereda del Edificio de Calle Guemes 4181. Resulta que ya arreglaron la vereda lindera que da hacia la calle Mallabia y ahora están arreglando la vereda lindera que da a la calle Armenia, y la edificio 4181 nada. Si hay algún inconveniente con algún tema por el que no se pueda hacer (árboles, cañería, etc.) se solicita que lo informen y solucionen el problema para poder reparar la vereda, que aparte de estéticamente fea, es muy peligrosa para los transeúntes por los desniveles que tiene.",,,,,,,
-272,EL SALVADOR 4548,S00864417/26,,,INIC,ASOCIAR A S00440990/26,,,,,,,
-273,LAFINUR 3291,S00863469/26,,,INIC,Las raíces del Palo borracho levantaron la vereda.,,,,,,,
-274,GOROSTIAGA 2035,S00867161/26,,,INIC,Es una vereda de listones de madera sumamente peligrosa. Porque algunas maderas están levantadas. El sábado pasado me caí de espaldas golpeando mi cabeza. Soy el párroco de San Benito y un feligrés me comentó que se cayó al día siguiente,,,,,,,
-275,,,,,INIC,,,,,,,,
-276,,,,,INIC,,,,,,,,
-277,,,,,INIC,,,,,,,,
-278,,,,,INIC,,,,,,,,
-279,,,,,INIC,,,,,,,,
+262,HUMBOLDT 2438,S00864150/26,408360088,408360089,OPER,cambiar prestacion,Fraxinus pennsylvanica,16,70,Agrandar Plantera,"6,4",55,agosto
+263,AREVALO 2021,S00864271/26,408360090,408360091,OPER,,Fraxinus pennsylvanica,16,90,Superficial,6,25,agosto
+264,GODOY CRUZ 1832,S00934405/25,,,INIC,Baldosas flojas y rotas ,Platanus x acerifolia,22,70,Agrandar Plantera,6.8,1,agosto
+265,GODOY CRUZ 1838,S00936236/25,,,CANC,denegado,,,,,,,
+266,"NEWBERY, JORGE 1979",S01002699/25,408360344,408360346,OPER,Reparar superficie de HA y primeras baldosas hacia local. Hacer corte superficial para nicelar la vereda,Tilia moltkei,10,40,Superficial,"4,2",12,agosto
+267,"CARRANZA, ANGEL JUSTINIANO 2046",S01078878/25,408360348,408360349,OPER,"Solicitamos la reparación de la vereda ya que se encuentra rota, en desnivel y con rajaduras en algunos lados, motivo por el cual al pasar la gente se tropieza. Gracias y aguardamos la reparación de la misma.",NN,7,15,Superficial,"5,2",8,agosto
+268,GUATEMALA 4150 - /G - C14  LA1,S00054291/26,408360350,408360351,OPER,Me confirmaron que la vereda de mi domicilio está en condiciones pero la foto que adjuntaron NO es de mi domicilio sino de la esquina de Guatemala y Medrano. Vuelvo a adjuntar las fotos correspondientes,Fraxinus pennsylvanica,16,45,Superficial,5,23,agosto
+269,GUATEMALA 5402 ex,S00190004/26,408360352,408360353,OPER,"Vereda rota por raices de los arboles. Peligroso para transitar. Están reparando en Humboldt, a la vuelta. La pueden reparar a esta?",Otros:,9,40,Agrandar Plantera,"4,2",48,agosto
+270,GUATEMALA 5402 LA1,S00190004/26,,,,,Otros:,9,100,Agrandar Plantera,"4,2",,
+271,GUATEMALA 5402 LA2,S00190004/26,,,,,Fraxinus pennsylvanica,9,40,Agrandar Plantera,"4,2",,
+272,"NEWBERY, JORGE 2436",S00853873/26,408360355,408360356,OPER,Veredas levantadas por raíces de árboles,Tipuana tipu,24,80,Agrandar Plantera,"6,4",18,agosto
+273,GUEMES 4181,S00858011/26,408360358,408360359,OPER,"Se requiere reparación de la vereda del Edificio de Calle Guemes 4181. Resulta que ya arreglaron la vereda lindera que da hacia la calle Mallabia y ahora están arreglando la vereda lindera que da a la calle Armenia, y la edificio 4181 nada. Si hay algún inconveniente con algún tema por el que no se pueda hacer (árboles, cañería, etc.) se solicita que lo informen y solucionen el problema para poder reparar la vereda, que aparte de estéticamente fea, es muy peligrosa para los transeúntes por los desniveles que tiene.",Fraxinus pennsylvanica,9,35,Superficial,4,18,agosto
+274,EL SALVADOR 4548,S00864417/26,,,INIC,ASOCIAR A S00440990/26,,,,,,,
+275,LAFINUR 3291,S00863469/26,408360360,408360361,OPER,Las raíces del Palo borracho levantaron la vereda.,Otros:,16,90,Superficial,6,11,agosto
+276,GOROSTIAGA 2035,S00867161/26,,,INIC,avisado al grupo de inspectores por tomas el 7/8/2026,,,,,,,
+277,"DUMONT, SANTOS 2502",S00870094/26,,,INIC,"literal un árbol creciendo en la cañería, ESO HACE QUE SE ME INUNDE LA CASA TODOS LOS DÍAS DE LLUVIA LES PIDO POR FAVOR AYUDA CON ESTO CON PRIORIDAD, tienen acceso para ver esto sobre Zapata al 200 al lado de la obra en construcción, desde ya muchas gracias",,,,,,,
+278,"SCALABRINI ORTIZ, RAUL AV. 2476",S00872508/26,,,INIC,Vereda rota por raices de arboles,,,,,,,
+279,BERUTI 3466,S00704921/26,408360362,408360363,OPER,cambiar prestacion,Platanus x acerifolia,25,90,Superficial,6,22,agosto
 280,,,,,INIC,,,,,,,,
 281,,,,,INIC,,,,,,,,
 282,,,,,INIC,,,,,,,,
@@ -711,3 +711,5 @@ S00725882/26
 702,,,,,INIC,,,,,,,,
 703,,,,,INIC,,,,,,,,
 704,,,,,INIC,,,,,,,,
+705,,,,,INIC,,,,,,,,
+706,,,,,INIC,,,,,,,,

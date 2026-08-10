@@ -52,13 +52,13 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 51,Gascón	1427	LA1,,408359528,408359529,OPER,,Albizia julibrissin (Acacia de constantinopla),40,9,Alto,AGOSTO,AR-EA10
 52,Ravignani Emilio Dr.	1460	Exacta,,408359530,408359531,OPER,,Acer negundo (Arce negundo),35,9,Alto,AGOSTO,AR-EA10
 53,LAFINUR 3291,S00863443/26,,,INIC,,,,,,AGOSTO,AR-EA07
-54,BERUTI 3466,S00704921/26,,,INIC,,,,,,,AR-EA07
-55,ARENALES 3832,S00738346/26,,,INIC,,,,,,,AR-EA07
-56,ARENALES 3828,S00738361/26,,,INIC,,,,,,,AR-EA07
-57,FITZ ROY 2046,S00740010/26,,,INIC,,,,,,,AR-EA07
-58,FITZ ROY 2311,S00740004/26,,,INIC,,,,,,,AR-EA07
-59,URIARTE 1359,S00738883/26,,,INIC,No se extraen arboles por garaje,,,,,,AR-EA07
-60,,,,,INIC,,,,,,,AR-EA07
+54,ARENALES 3832,S00738346/26,,,CANC,denegado el 7/8,,,,,,AR-EA07
+55,ARENALES 3828,S00738361/26,,,CANC,denegado el 7/8,,,,,,AR-EA07
+56,FITZ ROY 2046,S00740010/26,,,INIC,,Fraxinus sp. (Fresno),15,8,Medio,,AR-EA09
+57,FITZ ROY 2311,S00740004/26,,,INIC,,Fraxinus sp. (Fresno),20,9,Bajo,,AR-EA09
+58,URIARTE 1359,S00738883/26,,,INIC,No se extraen arboles por garaje,,,,,,AR-EA07
+59,BONPLAND 1855,S00870152/26,,,INIC,entro como problemas de intervencion de arbolado se hizo un retiro de cepa el 7/8/2026,nn,15,,Extremo,,AR-EA09
+60,FITZ ROY 2266,S00876283/26,,,INIC,,,,,,,AR-EA07
 61,,,,,INIC,,,,,,,AR-EA07
 62,,,,,INIC,,,,,,,AR-EA07
 63,,,,,INIC,,,,,,,AR-EA07
@@ -823,4 +823,3 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 822,,,,,INIC,,,,,,,AR-EA07
 823,,,,,INIC,,,,,,,AR-EA07
 824,,,,,INIC,,,,,,,AR-EA07
-825,,,,,INIC,,,,,,,AR-EA07
