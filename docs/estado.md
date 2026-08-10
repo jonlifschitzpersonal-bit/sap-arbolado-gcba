@@ -1,4 +1,4 @@
-# Estado — GCBA Arbolado (al 06/08/2026)
+# Estado — GCBA Arbolado (al 10/08/2026)
 
 Estado vivo del proyecto. Es el único doc, además del `CLAUDE.md`, que conviene leer al empezar.
 La historia está en `sesiones/` y en `progreso.md`; acá va sólo lo que sigue abierto.
@@ -17,6 +17,10 @@ Los 7 flujos están en producción y programados. Todos verifican la estructura 
 | Plantaciones (aceptación) | 16:15 | `reportes/aceptar_plantaciones_historial_*.json` |
 | Reporte consolidado | 17:30 | `..\reportes\reporte_consolidado_*.pdf` |
 
+**Reposiciones** (`main_reposiciones.py`) no entra en esa tabla: era una **corrida única a mano**, sin
+tarea programada, y **ya se hizo** — 177/177 el 10/08/2026. No tiene trabajo pendiente. Ver
+`flujo-reposiciones.md`.
+
 Alertas activas: watcher de Telegram en tiempo real a Jonathan + PDF semanal a Guido los lunes
 09:00. Ver `..\_alertas\README.md`.
 
@@ -26,12 +30,15 @@ Alertas activas: watcher de Telegram en tiempo real a Jonathan + PDF semanal a G
 |---|---|---|
 | **Extracciones y corte de raíz sin planificación de agosto** | 03/08 | Las dos solapas dan **0 elegibles** para el mes. No es un bug: falta cargar la planificación en el Drive. Van a reportar "0 pendientes, estructura OK" en silencio todo el mes — la verificación de headers no lo detecta porque faltan **datos**, no columnas. **Confirmar con Ale.** |
 | **EEVV — presupuesto 20.013 con 3 órdenes** | 11/06 | Las filas 25/26/27 se cargaron antes del clustering y quedaron con una orden cada una. Hay que consolidarlas a mano en SAP. El bug ya está arreglado. |
+| **EEVV — orden duplicada `4709802`** | 07/08 | **Confirmado por IW33 el 08/08**: las cuatro órdenes vivas, ninguna anulada, mismo título `EV-14-074 20,041`. La original `4707449` (30/07) está en **ACEP**; el par del 07/08 (`4709801`/`4709802`) está en EJEC y es **el que sobra**. Decidir la anulación con Guido. El bug ya está arreglado (sesión 42): memoria local + fusión de clusters por `file_id`. |
 | **Rubro B no resetea SAP al terminar** | 03/08 | El pipeline vecino deja SAP en IW36 en vez del menú principal. Molesta a la corrida siguiente. |
 
 ## Esperando de Guido / Ale
 
 | Qué | Desde | Quién |
 |---|---|---|
+| **EEVV: decidir la anulación del duplicado** — `4709801`/`4709802` (07/08) duplican `4707448`/`4707449` (30/07, en ACEP). Confirmado con IW33 | 08/08 | Guido |
+| **EEVV: fila 4 sigue sin orden** — col K dice `PRESUPUESTANDO` y comparte PDF con una fila ya cargada; si corresponde, copiarle el nº a col T | 30/07 | Guido/Ale |
 | **Aceptar plantaciones: 17 filas con col V = `#N/A`** — el `#N/A` viene de una fórmula que depende de la especie en col T, que está vacía | 24/06 | Ale |
 | **Aceptar plantaciones: definir el Riesgo de la fila 516** (aviso `S00630286/26`, ya reclasificado a 6.10) | 25/06 | Guido |
 | **Agrandar plantera: corregir las filas rotas del Drive** — 481 (col C con dos avisos) y 722–731 (col C = "Aperturas Sharon"). Están en `skip_plantaciones.txt`; sacarlas cuando se arreglen | 17/07 | Guido/Ale |

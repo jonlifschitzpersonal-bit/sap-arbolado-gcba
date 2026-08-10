@@ -1,0 +1,15 @@
+# Skip list del flujo REPOSICIONES (main_reposiciones.py)
+#
+# Una entrada por linea. Se puede saltear por numero de fila del Sheet
+# (formato "row:123") o por numero de aviso. Todo lo que va despues de un '#'
+# es comentario, tambien al final de la linea.
+#
+# Poner una fila aca cuando tiene datos rotos que hay que corregir en el Drive:
+# NO se adivina ni se completa por nuestra cuenta. Avisarle a Guido/Ale y
+# sacarla del skip cuando la arreglen.
+#
+# Ejemplo:
+#   row:474    # Acuna de Figueroa 1437: ya tiene ARRE 408360015 sin ARME
+#
+# (El flujo ya saltea solo las filas que tienen algo en ARRE o ARME, asi que
+#  ese caso no hace falta listarlo aca — es solo un ejemplo de formato.)

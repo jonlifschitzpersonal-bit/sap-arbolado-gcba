@@ -1,0 +1,1241 @@
+{
+  "ACUNA DE FIGUEROA FRANCISCO 1785 EXACTA": {
+    "direccion": "Acuña de Figueroa Francisco 1785 Exacta",
+    "fila": 475,
+    "actualizado": "2026-08-10T14:20:21",
+    "arre": "408360519",
+    "arme": "408360520"
+  },
+  "GUATEMALA 4391 EXACTA": {
+    "direccion": "Guatemala 4391 Exacta",
+    "fila": 476,
+    "actualizado": "2026-08-10T14:28:20",
+    "arre": "408360521",
+    "arme": "408360522"
+  },
+  "GUATEMALA 4446 EXACTA": {
+    "direccion": "Guatemala 4446 Exacta",
+    "fila": 477,
+    "actualizado": "2026-08-10T14:49:39",
+    "arre": "408360530",
+    "arme": "408360532"
+  },
+  "ARAOZ 2356 EXACTA": {
+    "direccion": "Aráoz 2356 Exacta",
+    "fila": 478,
+    "actualizado": "2026-08-10T14:50:56",
+    "arre": "408360533",
+    "arme": "408360535"
+  },
+  "CASTEX 3217 LA1": {
+    "direccion": "Castex 3217 LA1",
+    "fila": 479,
+    "actualizado": "2026-08-10T14:52:11",
+    "arre": "408360536",
+    "arme": "408360537"
+  },
+  "FIGUEROA ALCORTA PRESIDENTE AV 3446 FRENTE1": {
+    "direccion": "Figueroa Alcorta Presidente Av 3446 FRENTE1",
+    "fila": 480,
+    "actualizado": "2026-08-10T14:53:26",
+    "arre": "408360538",
+    "arme": "408360539"
+  },
+  "GELLY 3425 EXACTA": {
+    "direccion": "Gelly 3425 Exacta",
+    "fila": 481,
+    "actualizado": "2026-08-10T14:54:41",
+    "arre": "408360580",
+    "arme": "408360581"
+  },
+  "SINCLAIR 3151 EXACTA": {
+    "direccion": "Sinclair 3151 Exacta",
+    "fila": 482,
+    "actualizado": "2026-08-10T14:55:58",
+    "arre": "408360584",
+    "arme": "408360586"
+  },
+  "CORDOBA AV. 4533 EXACTA": {
+    "direccion": "Córdoba Av. 4533 Exacta",
+    "fila": 483,
+    "actualizado": "2026-08-10T14:57:13",
+    "arre": "408360587",
+    "arme": "408360588"
+  },
+  "CAMPOS LUIS MARIA AV. 0 LA4": {
+    "direccion": "Campos Luis María Av. 0 LA4",
+    "fila": 484,
+    "actualizado": "2026-08-10T14:58:28",
+    "arre": "408360589",
+    "arme": "408360590"
+  },
+  "REPUBLICA DE ESLOVENIA 1980 EXACTA": {
+    "direccion": "República de Eslovenia 1980 Exacta",
+    "fila": 485,
+    "actualizado": "2026-08-10T14:59:43",
+    "arre": "408360591",
+    "arme": "408360592"
+  },
+  "BAEZ 548 EXACTA": {
+    "direccion": "Báez 548 Exacta",
+    "fila": 486,
+    "actualizado": "2026-08-10T15:00:59",
+    "arre": "408360593",
+    "arme": "408360595"
+  },
+  "SOLDADO DE LA INDEPENDENCIA 537 EXACTA": {
+    "direccion": "Soldado de La Independencia 537 Exacta",
+    "fila": 487,
+    "actualizado": "2026-08-10T15:02:17",
+    "arre": "408360597",
+    "arme": "408360598"
+  },
+  "SOLDADO DE LA INDEPENDENCIA 837 EXACTA": {
+    "direccion": "Soldado de La Independencia 837 Exacta",
+    "fila": 488,
+    "actualizado": "2026-08-10T15:03:34",
+    "arre": "408360599",
+    "arme": "408360600"
+  },
+  "CABILDO AV. 651 EXACTA": {
+    "direccion": "Cabildo Av. 651 Exacta",
+    "fila": 489,
+    "actualizado": "2026-08-10T15:04:48",
+    "arre": "408360601",
+    "arme": "408360602"
+  },
+  "CABILDO AV. 1139 EXACTA": {
+    "direccion": "Cabildo Av. 1139 Exacta",
+    "fila": 490,
+    "actualizado": "2026-08-10T15:06:03",
+    "arre": "408360603",
+    "arme": "408360604"
+  },
+  "CAMPOS LUIS MARIA AV. 980 EXACTA": {
+    "direccion": "Campos Luis María Av. 980 Exacta",
+    "fila": 491,
+    "actualizado": "2026-08-10T15:07:19",
+    "arre": "408360605",
+    "arme": "408360606"
+  },
+  "CAMPOS LUIS MARIA AV. 600 LA1": {
+    "direccion": "Campos Luis María Av. 600 LA1",
+    "fila": 492,
+    "actualizado": "2026-08-10T15:08:33",
+    "arre": "408360607",
+    "arme": "408360609"
+  },
+  "ARRIBENOS 1232 LA3": {
+    "direccion": "Arribeños 1232 LA3",
+    "fila": 526,
+    "actualizado": "2026-08-10T15:09:47",
+    "arre": "408360611",
+    "arme": "408360612"
+  },
+  "VILLANUEVA 1175 EXACTA": {
+    "direccion": "Villanueva 1175 Exacta",
+    "fila": 527,
+    "actualizado": "2026-08-10T15:11:02",
+    "arre": "408360613",
+    "arme": "408360614"
+  },
+  "SOLDADO DE LA INDEPENDENCIA 1080 EXACTA": {
+    "direccion": "Soldado de La Independencia 1080 Exacta",
+    "fila": 528,
+    "actualizado": "2026-08-10T15:12:23",
+    "arre": "408360615",
+    "arme": "408360616"
+  },
+  "GOROSTIAGA 1516 EXACTA": {
+    "direccion": "Gorostiaga 1516 Exacta",
+    "fila": 529,
+    "actualizado": "2026-08-10T15:13:37",
+    "arre": "408360617",
+    "arme": "408360618"
+  },
+  "CESPEDES 2280 EXACTA": {
+    "direccion": "Céspedes 2280 Exacta",
+    "fila": 530,
+    "actualizado": "2026-08-10T15:14:52",
+    "arre": "408360619",
+    "arme": "408360620"
+  },
+  "CABELLO 3019 EXACTA": {
+    "direccion": "Cabello 3019 Exacta",
+    "fila": 531,
+    "actualizado": "2026-08-10T15:16:07",
+    "arre": "408360621",
+    "arme": "408360622"
+  },
+  "ALVAREZ JULIAN 2456 EXACTA": {
+    "direccion": "Alvarez Julián 2456 Exacta",
+    "fila": 532,
+    "actualizado": "2026-08-10T15:17:23",
+    "arre": "408360623",
+    "arme": "408360624"
+  },
+  "ALVAREZ JULIAN 2617 EXACTA": {
+    "direccion": "Alvarez Julián 2617 Exacta",
+    "fila": 533,
+    "actualizado": "2026-08-10T15:18:38",
+    "arre": "408360625",
+    "arme": "408360626"
+  },
+  "ALVAREZ JULIAN 2666 EXACTA": {
+    "direccion": "Alvarez Julián 2666 Exacta",
+    "fila": 534,
+    "actualizado": "2026-08-10T15:19:53",
+    "arre": "408360627",
+    "arme": "408360628"
+  },
+  "ARENALES 3504 LA1": {
+    "direccion": "Arenales 3504 LA1",
+    "fila": 535,
+    "actualizado": "2026-08-10T15:21:10",
+    "arre": "408360629",
+    "arme": "408360630"
+  },
+  "ARENALES 3837 LD1": {
+    "direccion": "Arenales 3837 LD1",
+    "fila": 536,
+    "actualizado": "2026-08-10T15:22:28",
+    "arre": "408360631",
+    "arme": "408360632"
+  },
+  "ARENALES 3359 LA3": {
+    "direccion": "Arenales 3359 LA3",
+    "fila": 537,
+    "actualizado": "2026-08-10T15:23:44",
+    "arre": "408360633",
+    "arme": "408360634"
+  },
+  "BULNES 1479 EXACTA": {
+    "direccion": "Bulnes 1479 Exacta",
+    "fila": 538,
+    "actualizado": "2026-08-10T15:24:58",
+    "arre": "408360635",
+    "arme": "408360636"
+  },
+  "BULNES 1523 EXACTA": {
+    "direccion": "Bulnes 1523 Exacta",
+    "fila": 539,
+    "actualizado": "2026-08-10T15:26:14",
+    "arre": "408360637",
+    "arme": "408360638"
+  },
+  "DARWIN 1380 LD1": {
+    "direccion": "Darwin 1380 LD1",
+    "fila": 540,
+    "actualizado": "2026-08-10T15:27:30",
+    "arre": "408360639",
+    "arme": "408360660"
+  },
+  "DARWIN 1402 LA1": {
+    "direccion": "Darwin 1402 LA1",
+    "fila": 541,
+    "actualizado": "2026-08-10T15:28:44",
+    "arre": "408360661",
+    "arme": "408360662"
+  },
+  "DORREGO AV. 2765 LD2": {
+    "direccion": "Dorrego Av. 2765 LD2",
+    "fila": 542,
+    "actualizado": "2026-08-10T15:29:59",
+    "arre": "408360663",
+    "arme": "408360664"
+  },
+  "SALGUERO JERONIMO 1453 EXACTA": {
+    "direccion": "Salguero Jerónimo 1453 Exacta",
+    "fila": 543,
+    "actualizado": "2026-08-10T15:31:20",
+    "arre": "408360665",
+    "arme": "408360666"
+  },
+  "SALGUERO JERONIMO 1469 EXACTA": {
+    "direccion": "Salguero Jerónimo 1469 Exacta",
+    "fila": 544,
+    "actualizado": "2026-08-10T15:32:35",
+    "arre": "408360667",
+    "arme": "408360668"
+  },
+  "SALGUERO JERONIMO 1471 EXACTA": {
+    "direccion": "Salguero Jerónimo 1471 Exacta",
+    "fila": 545,
+    "actualizado": "2026-08-10T15:33:49",
+    "arre": "408360669",
+    "arme": "408360670"
+  },
+  "SALGUERO JERONIMO 1521 EXACTA": {
+    "direccion": "Salguero Jerónimo 1521 Exacta",
+    "fila": 546,
+    "actualizado": "2026-08-10T15:35:04",
+    "arre": "408360671",
+    "arme": "408360672"
+  },
+  "SALGUERO JERONIMO 1575 EXACTA": {
+    "direccion": "Salguero Jerónimo 1575 Exacta",
+    "fila": 547,
+    "actualizado": "2026-08-10T15:36:19",
+    "arre": "408360673",
+    "arme": "408360674"
+  },
+  "SALGUERO JERONIMO 1581 EXACTA": {
+    "direccion": "Salguero Jerónimo 1581 Exacta",
+    "fila": 548,
+    "actualizado": "2026-08-10T15:37:34",
+    "arre": "408360675",
+    "arme": "408360676"
+  },
+  "SALGUERO JERONIMO 1587 EXACTA": {
+    "direccion": "Salguero Jerónimo 1587 Exacta",
+    "fila": 549,
+    "actualizado": "2026-08-10T15:38:48",
+    "arre": "408360677",
+    "arme": "408360678"
+  },
+  "SALGUERO JERONIMO 1733 EXACTA": {
+    "direccion": "Salguero Jerónimo 1733 Exacta",
+    "fila": 550,
+    "actualizado": "2026-08-10T15:40:03",
+    "arre": "408360679",
+    "arme": "408360720"
+  },
+  "SALGUERO JERONIMO 2301 LA3": {
+    "direccion": "Salguero Jerónimo 2301 LA3",
+    "fila": 551,
+    "actualizado": "2026-08-10T15:41:19",
+    "arre": "408360721",
+    "arme": "408360722"
+  },
+  "SALGUERO JERONIMO 2301 LA5": {
+    "direccion": "Salguero Jerónimo 2301 LA5",
+    "fila": 552,
+    "actualizado": "2026-08-10T15:42:34",
+    "arre": "408360723",
+    "arme": "408360724"
+  },
+  "SALGUERO JERONIMO 2301 LA7": {
+    "direccion": "Salguero Jerónimo 2301 LA7",
+    "fila": 553,
+    "actualizado": "2026-08-10T15:43:48",
+    "arre": "408360725",
+    "arme": "408360726"
+  },
+  "EL SALVADOR 3819 EXACTA": {
+    "direccion": "El Salvador 3819 Exacta",
+    "fila": 557,
+    "actualizado": "2026-08-10T15:45:03",
+    "arre": "408360727",
+    "arme": "408360728"
+  },
+  "EL SALVADOR 4151 EXACTA": {
+    "direccion": "El Salvador 4151 Exacta",
+    "fila": 558,
+    "actualizado": "2026-08-10T15:46:17",
+    "arre": "408360729",
+    "arme": "408360730"
+  },
+  "EL SALVADOR 4185 EXACTA": {
+    "direccion": "El Salvador 4185 Exacta",
+    "fila": 559,
+    "actualizado": "2026-08-10T15:47:31",
+    "arre": "408360731",
+    "arme": "408360732"
+  },
+  "GUATEMALA 4757 EXACTA": {
+    "direccion": "Guatemala 4757 Exacta",
+    "fila": 560,
+    "actualizado": "2026-08-10T15:48:45",
+    "arre": "408360733",
+    "arme": "408360734"
+  },
+  "GUATEMALA 5011 LA1": {
+    "direccion": "Guatemala 5011 LA1",
+    "fila": 561,
+    "actualizado": "2026-08-10T15:50:00",
+    "arre": "408360735",
+    "arme": "408360736"
+  },
+  "GUATEMALA 5042 EXACTA": {
+    "direccion": "Guatemala 5042 Exacta",
+    "fila": 562,
+    "actualizado": "2026-08-10T15:51:15",
+    "arre": "408360737",
+    "arme": "408360738"
+  },
+  "GUATEMALA 5150 EXACTA": {
+    "direccion": "Guatemala 5150 Exacta",
+    "fila": 563,
+    "actualizado": "2026-08-10T15:52:29",
+    "arre": "408360739",
+    "arme": "408360740"
+  },
+  "EL SALVADOR 5783 EXACTA": {
+    "direccion": "El Salvador 5783 Exacta",
+    "fila": 564,
+    "actualizado": "2026-08-10T15:53:44",
+    "arre": "408360741",
+    "arme": "408360742"
+  },
+  "EL SALVADOR 6091 EXACTA": {
+    "direccion": "El Salvador 6091 Exacta",
+    "fila": 565,
+    "actualizado": "2026-08-10T15:54:58",
+    "arre": "408360743",
+    "arme": "408360744"
+  },
+  "GUATEMALA 5511 EXACTA": {
+    "direccion": "Guatemala 5511 Exacta",
+    "fila": 566,
+    "actualizado": "2026-08-10T15:56:14",
+    "arre": "408360745",
+    "arme": "408360746"
+  },
+  "GUATEMALA 5427 EXACTA": {
+    "direccion": "Guatemala 5427 Exacta",
+    "fila": 567,
+    "actualizado": "2026-08-10T15:57:28",
+    "arre": "408360747",
+    "arme": "408360748"
+  },
+  "GODOY CRUZ 1818 EXACTA": {
+    "direccion": "Godoy Cruz 1818 Exacta",
+    "fila": 568,
+    "actualizado": "2026-08-10T15:58:42",
+    "arre": "408360749",
+    "arme": "408360750"
+  },
+  "GODOY CRUZ 2035 EXACTA": {
+    "direccion": "Godoy Cruz 2035 Exacta",
+    "fila": 569,
+    "actualizado": "2026-08-10T15:59:57",
+    "arre": "408360751",
+    "arme": "408360752"
+  },
+  "GODOY CRUZ 2725 LA1": {
+    "direccion": "Godoy Cruz 2725 LA1",
+    "fila": 570,
+    "actualizado": "2026-08-10T16:01:11",
+    "arre": "408360753",
+    "arme": "408360754"
+  },
+  "GODOY CRUZ 2861 EXACTA": {
+    "direccion": "Godoy Cruz 2861 Exacta",
+    "fila": 571,
+    "actualizado": "2026-08-10T16:02:25",
+    "arre": "408360755",
+    "arme": "408360756"
+  },
+  "GODOY CRUZ 2992 EXACTA": {
+    "direccion": "Godoy Cruz 2992 Exacta",
+    "fila": 572,
+    "actualizado": "2026-08-10T16:03:41",
+    "arre": "408360757",
+    "arme": "408360758"
+  },
+  "GODOY CRUZ 3001 LA6": {
+    "direccion": "Godoy Cruz 3001 LA6",
+    "fila": 573,
+    "actualizado": "2026-08-10T16:04:55",
+    "arre": "408360759",
+    "arme": "408360760"
+  },
+  "AV. SARMIENTO 2715 LD7": {
+    "direccion": "Av. Sarmiento 2715 LD7",
+    "fila": 574,
+    "actualizado": "2026-08-10T16:06:10",
+    "arre": "408360761",
+    "arme": "408360762"
+  },
+  "AV. SARMIENTO 2715 LD14": {
+    "direccion": "Av. Sarmiento 2715 LD14",
+    "fila": 575,
+    "actualizado": "2026-08-10T16:07:24",
+    "arre": "408360763",
+    "arme": "408360764"
+  },
+  "AV. SARMIENTO 2715 LA3": {
+    "direccion": "Av. Sarmiento 2715 LA3",
+    "fila": 576,
+    "actualizado": "2026-08-10T16:08:37",
+    "arre": "408360765",
+    "arme": "408360766"
+  },
+  "AV. SARMIENTO 2715 LA4": {
+    "direccion": "Av. Sarmiento 2715 LA4",
+    "fila": 577,
+    "actualizado": "2026-08-10T16:25:34",
+    "arre": "408360767",
+    "arme": "408360706"
+  },
+  "AV. SARMIENTO 2715 LD12": {
+    "direccion": "Av. Sarmiento 2715 LD12",
+    "fila": 578,
+    "actualizado": "2026-08-10T16:27:21",
+    "arre": "408360707",
+    "arme": "408360708"
+  },
+  "AV. SARMIENTO 2720 LA5": {
+    "direccion": "Av. Sarmiento 2720 LA5",
+    "fila": 579,
+    "actualizado": "2026-08-10T16:28:43",
+    "arre": "408360709",
+    "arme": "408360710"
+  },
+  "BORGES JORGE LUIS 2481 EXACTA": {
+    "direccion": "Borges Jorge Luis 2481 Exacta",
+    "fila": 580,
+    "actualizado": "2026-08-10T16:30:04",
+    "arre": "408360711",
+    "arme": "408360712"
+  },
+  "BORGES JORGE LUIS 2432 EXACTA": {
+    "direccion": "Borges Jorge Luis 2432 Exacta",
+    "fila": 581,
+    "actualizado": "2026-08-10T16:31:26",
+    "arre": "408360713",
+    "arme": "408360714"
+  },
+  "JUSTO JUAN BAUTISTA AV. 1101 LA6": {
+    "direccion": "Justo Juan Bautista Av. 1101 LA6",
+    "fila": 582,
+    "actualizado": "2026-08-10T16:32:49",
+    "arre": "408360715",
+    "arme": "408360716"
+  },
+  "JUSTO JUAN BAUTISTA AV. 1101 LA9": {
+    "direccion": "Justo Juan Bautista Av. 1101 LA9",
+    "fila": 583,
+    "actualizado": "2026-08-10T16:34:19",
+    "arre": "408360717",
+    "arme": "408360718"
+  },
+  "JUSTO JUAN BAUTISTA AV. 1101 LA10": {
+    "direccion": "Justo Juan Bautista Av. 1101 LA10",
+    "fila": 584,
+    "actualizado": "2026-08-10T16:35:40",
+    "arre": "408360719",
+    "arme": "408360780"
+  },
+  "CONVENCION 1985 LA1": {
+    "direccion": "Convención 1985 LA1",
+    "fila": 585,
+    "actualizado": "2026-08-10T16:37:02",
+    "arre": "408360781",
+    "arme": "408360782"
+  },
+  "SERRANO 1426 EXACTA": {
+    "direccion": "Serrano 1426 Exacta",
+    "fila": 586,
+    "actualizado": "2026-08-10T16:38:23",
+    "arre": "408360783",
+    "arme": "408360784"
+  },
+  "ARMENIA 1685 EXACTA": {
+    "direccion": "Armenia 1685 Exacta",
+    "fila": 587,
+    "actualizado": "2026-08-10T16:39:46",
+    "arre": "408360785",
+    "arme": "408360786"
+  },
+  "BORGES JORGE LUIS 1788 LA1": {
+    "direccion": "Borges Jorge Luis 1788 LA1",
+    "fila": 588,
+    "actualizado": "2026-08-10T16:41:08",
+    "arre": "408360787",
+    "arme": "408360788"
+  },
+  "ARMENIA 2154 EXACTA": {
+    "direccion": "Armenia 2154 Exacta",
+    "fila": 589,
+    "actualizado": "2026-08-10T16:42:30",
+    "arre": "408360789",
+    "arme": "408360790"
+  },
+  "DEL LIBERTADOR, AV 4520 EXACTA": {
+    "direccion": "Del Libertador, Av 4520 Exacta",
+    "fila": 590,
+    "actualizado": "2026-08-10T16:43:51",
+    "arre": "408360791",
+    "arme": "408360792"
+  },
+  "DEL LIBERTADOR, AV 3050 EXACTA": {
+    "direccion": "Del Libertador, Av 3050 Exacta",
+    "fila": 591,
+    "actualizado": "2026-08-10T16:45:13",
+    "arre": "408360793",
+    "arme": "408360794"
+  },
+  "DEL LIBERTADOR, AV 3000 LD1": {
+    "direccion": "Del Libertador, Av 3000 LD1",
+    "fila": 592,
+    "actualizado": "2026-08-10T16:46:34",
+    "arre": "408360795",
+    "arme": "408360796"
+  },
+  "SANTA FE AV. 3960 EXACTA": {
+    "direccion": "Santa Fe Av. 3960 Exacta",
+    "fila": 593,
+    "actualizado": "2026-08-10T16:47:57",
+    "arre": "408360797",
+    "arme": "408360798"
+  },
+  "JUSTO JUAN BAUTISTA AV. 1239 EXACTA": {
+    "direccion": "Justo Juan Bautista Av. 1239 Exacta",
+    "fila": 594,
+    "actualizado": "2026-08-10T16:49:19",
+    "arre": "408360799",
+    "arme": "408360800"
+  },
+  "AGUILAR 2340 EXACTA": {
+    "direccion": "Aguilar 2340 Exacta",
+    "fila": 595,
+    "actualizado": "2026-08-10T16:50:39",
+    "arre": "408360801",
+    "arme": "408360802"
+  },
+  "SANTA FE AV. 5193 EXACTA": {
+    "direccion": "Santa Fe Av. 5193 Exacta",
+    "fila": 596,
+    "actualizado": "2026-08-10T16:52:00",
+    "arre": "408360803",
+    "arme": "408360804"
+  },
+  "CLAY 3080 EXACTA": {
+    "direccion": "Clay 3080 Exacta",
+    "fila": 597,
+    "actualizado": "2026-08-10T16:53:20",
+    "arre": "408360805",
+    "arme": "408360806"
+  },
+  "REPUBLICA DE LA INDIA 2747 EXACTA": {
+    "direccion": "República de la India 2747 Exacta",
+    "fila": 598,
+    "actualizado": "2026-08-10T16:54:40",
+    "arre": "408360807",
+    "arme": "408360808"
+  },
+  "REPUBLICA DE LA INDIA 2825 FRENTE1": {
+    "direccion": "República de la India 2825 FRENTE1",
+    "fila": 599,
+    "actualizado": "2026-08-10T16:55:59",
+    "arre": "408360809",
+    "arme": "408360810"
+  },
+  "REPUBLICA DE LA INDIA 3089 EXACTA": {
+    "direccion": "República de la India 3089 Exacta",
+    "fila": 600,
+    "actualizado": "2026-08-10T16:57:18",
+    "arre": "408360811",
+    "arme": "408360812"
+  },
+  "SCALABRINI ORTIZ RAUL, AV 2114 EXACTA": {
+    "direccion": "Scalabrini Ortíz Raúl, Av 2114 Exacta",
+    "fila": 601,
+    "actualizado": "2026-08-10T16:58:39",
+    "arre": "408360813",
+    "arme": "408360814"
+  },
+  "GUISE 1936 EXACTA": {
+    "direccion": "Guise 1936 Exacta",
+    "fila": 602,
+    "actualizado": "2026-08-10T17:00:01",
+    "arre": "408360815",
+    "arme": "408360816"
+  },
+  "BONPLAND 1333 EXACTA": {
+    "direccion": "Bonpland 1333 Exacta",
+    "fila": 603,
+    "actualizado": "2026-08-10T17:01:24",
+    "arre": "408360817",
+    "arme": "408360818"
+  },
+  "BONPLAND 1643 EXACTA": {
+    "direccion": "Bonpland 1643 Exacta",
+    "fila": 604,
+    "actualizado": "2026-08-10T17:02:48",
+    "arre": "408360819",
+    "arme": "408360820"
+  },
+  "BONPLAND 2323 EXACTA": {
+    "direccion": "Bonpland 2323 Exacta",
+    "fila": 605,
+    "actualizado": "2026-08-10T17:04:13",
+    "arre": "408360821",
+    "arme": "408360822"
+  },
+  "BONPLAND 2385 EXACTA": {
+    "direccion": "Bonpland 2385 Exacta",
+    "fila": 606,
+    "actualizado": "2026-08-10T17:05:36",
+    "arre": "408360823",
+    "arme": "408360824"
+  },
+  "BONPLAND 2436 EXACTA": {
+    "direccion": "Bonpland 2436 Exacta",
+    "fila": 607,
+    "actualizado": "2026-08-10T17:06:59",
+    "arre": "408360825",
+    "arme": "408360826"
+  },
+  "FITZ ROY 2465 EXACTA": {
+    "direccion": "Fitz Roy 2465 Exacta",
+    "fila": 608,
+    "actualizado": "2026-08-10T17:08:21",
+    "arre": "408360827",
+    "arme": "408360828"
+  },
+  "FITZ ROY 2377 EXACTA": {
+    "direccion": "Fitz Roy 2377 Exacta",
+    "fila": 609,
+    "actualizado": "2026-08-10T17:09:52",
+    "arre": "408360829",
+    "arme": "408360830"
+  },
+  "FITZ ROY 2289 EXACTA": {
+    "direccion": "Fitz Roy 2289 Exacta",
+    "fila": 610,
+    "actualizado": "2026-08-10T17:11:18",
+    "arre": "408360831",
+    "arme": "408360832"
+  },
+  "FITZ ROY 2251 EXACTA": {
+    "direccion": "Fitz Roy 2251 Exacta",
+    "fila": 611,
+    "actualizado": "2026-08-10T17:12:44",
+    "arre": "408360833",
+    "arme": "408360834"
+  },
+  "FITZ ROY 1630 LA2": {
+    "direccion": "Fitz Roy 1630 LA2",
+    "fila": 612,
+    "actualizado": "2026-08-10T17:14:10",
+    "arre": "408360835",
+    "arme": "408360836"
+  },
+  "AREVALO 1780 EXACTA": {
+    "direccion": "Arévalo 1780 Exacta",
+    "fila": 613,
+    "actualizado": "2026-08-10T17:15:39",
+    "arre": "408360837",
+    "arme": "408360838"
+  },
+  "AREVALO 1772 EXACTA": {
+    "direccion": "Arévalo 1772 Exacta",
+    "fila": 614,
+    "actualizado": "2026-08-10T17:17:06",
+    "arre": "408360839",
+    "arme": "408360840"
+  },
+  "AREVALO 1950 EXACTA": {
+    "direccion": "Arévalo 1950 Exacta",
+    "fila": 615,
+    "actualizado": "2026-08-10T17:18:28",
+    "arre": "408360841",
+    "arme": "408360842"
+  },
+  "GARCIA TEODORO 2385 LA1": {
+    "direccion": "García Teodoro 2385 LA1",
+    "fila": 616,
+    "actualizado": "2026-08-10T17:19:49",
+    "arre": "408360843",
+    "arme": "408360844"
+  },
+  "MANSILLA LUCIO N. GRAL. 3774 EXACTA": {
+    "direccion": "Mansilla Lucio N. Gral. 3774 Exacta",
+    "fila": 617,
+    "actualizado": "2026-08-10T17:21:09",
+    "arre": "408360845",
+    "arme": "408360846"
+  },
+  "MANSILLA LUCIO N. GRAL. 3865 LA1": {
+    "direccion": "Mansilla Lucio N. Gral. 3865 LA1",
+    "fila": 618,
+    "actualizado": "2026-08-10T17:22:27",
+    "arre": "408360847",
+    "arme": "408360848"
+  },
+  "MANSILLA LUCIO N. GRAL. 4010 EXACTA": {
+    "direccion": "Mansilla Lucio N. Gral. 4010 Exacta",
+    "fila": 619,
+    "actualizado": "2026-08-10T17:23:47",
+    "arre": "408360849",
+    "arme": "408360850"
+  },
+  "MANSILLA LUCIO N. GRAL. 4093 LA1": {
+    "direccion": "Mansilla Lucio N. Gral. 4093 LA1",
+    "fila": 620,
+    "actualizado": "2026-08-10T17:25:11",
+    "arre": "408360851",
+    "arme": "408360852"
+  },
+  "GORRITI 3665 EXACTA": {
+    "direccion": "Gorriti 3665 Exacta",
+    "fila": 621,
+    "actualizado": "2026-08-10T17:26:31",
+    "arre": "408360853",
+    "arme": "408360854"
+  },
+  "JUSTO JUAN BAUTISTA AV. 1747 EXACTA": {
+    "direccion": "Justo Juan Bautista Av. 1747 Exacta",
+    "fila": 622,
+    "actualizado": "2026-08-10T17:27:52",
+    "arre": "408360855",
+    "arme": "408360856"
+  },
+  "JUSTO JUAN BAUTISTA AV. 1670 LD1": {
+    "direccion": "Justo Juan Bautista Av. 1670 LD1",
+    "fila": 623,
+    "actualizado": "2026-08-10T17:29:11",
+    "arre": "408360857",
+    "arme": "408360858"
+  },
+  "GORRITI 5296 EXACTA": {
+    "direccion": "Gorriti 5296 Exacta",
+    "fila": 624,
+    "actualizado": "2026-08-10T17:30:31",
+    "arre": "408360859",
+    "arme": "408360860"
+  },
+  "GORRITI 4713 LD1": {
+    "direccion": "Gorriti 4713 LD1",
+    "fila": 625,
+    "actualizado": "2026-08-10T17:31:50",
+    "arre": "408360861",
+    "arme": "408360862"
+  },
+  "GORRITI 4229 EXACTA": {
+    "direccion": "Gorriti 4229 Exacta",
+    "fila": 626,
+    "actualizado": "2026-08-10T17:33:11",
+    "arre": "408360863",
+    "arme": "408360864"
+  },
+  "GORRITI 3975 EXACTA": {
+    "direccion": "Gorriti 3975 Exacta",
+    "fila": 627,
+    "actualizado": "2026-08-10T17:34:34",
+    "arre": "408360865",
+    "arme": "408360866"
+  },
+  "GORRITI 3944 EXACTA": {
+    "direccion": "Gorriti 3944 Exacta",
+    "fila": 628,
+    "actualizado": "2026-08-10T17:35:55",
+    "arre": "408360867",
+    "arme": "408360868"
+  },
+  "GORRITI 6083 EXACTA": {
+    "direccion": "Gorriti 6083 Exacta",
+    "fila": 630,
+    "actualizado": "2026-08-10T17:37:24",
+    "arre": "408360869",
+    "arme": "408360870"
+  },
+  "GORRITI 5995 EXACTA": {
+    "direccion": "Gorriti 5995 Exacta",
+    "fila": 631,
+    "actualizado": "2026-08-10T17:38:49",
+    "arre": "408360871",
+    "arme": "408360872"
+  },
+  "GORRITI 5881 EXACTA": {
+    "direccion": "Gorriti 5881 Exacta",
+    "fila": 632,
+    "actualizado": "2026-08-10T17:40:10",
+    "arre": "408360873",
+    "arme": "408360874"
+  },
+  "GORRITI 5813 LD1": {
+    "direccion": "Gorriti 5813 LD1",
+    "fila": 633,
+    "actualizado": "2026-08-10T17:41:32",
+    "arre": "408360875",
+    "arme": "408360876"
+  },
+  "GORRITI 5778 EXACTA": {
+    "direccion": "Gorriti 5778 Exacta",
+    "fila": 634,
+    "actualizado": "2026-08-10T17:42:58",
+    "arre": "408360877",
+    "arme": "408360878"
+  },
+  "GORRITI 5718 EXACTA": {
+    "direccion": "Gorriti 5718 Exacta",
+    "fila": 635,
+    "actualizado": "2026-08-10T17:44:18",
+    "arre": "408360879",
+    "arme": "408360880"
+  },
+  "GORRITI 5678 EXACTA": {
+    "direccion": "Gorriti 5678 Exacta",
+    "fila": 636,
+    "actualizado": "2026-08-10T17:45:43",
+    "arre": "408360881",
+    "arme": "408360882"
+  },
+  "GORRITI 5464 LD1": {
+    "direccion": "Gorriti 5464 LD1",
+    "fila": 637,
+    "actualizado": "2026-08-10T17:47:13",
+    "arre": "408360883",
+    "arme": "408360884"
+  },
+  "DARREGUEYRA 2453 EXACTA": {
+    "direccion": "Darregueyra 2453 Exacta",
+    "fila": 638,
+    "actualizado": "2026-08-10T17:48:39",
+    "arre": "408360885",
+    "arme": "408360886"
+  },
+  "DARREGUEYRA 2467 LA1": {
+    "direccion": "Darregueyra 2467 LA1",
+    "fila": 639,
+    "actualizado": "2026-08-10T17:50:09",
+    "arre": "408360887",
+    "arme": "408360888"
+  },
+  "HONDURAS 5135 LA3": {
+    "direccion": "Honduras 5135 LA3",
+    "fila": 642,
+    "actualizado": "2026-08-10T17:51:39",
+    "arre": "408360889",
+    "arme": "408360890"
+  },
+  "HONDURAS 5624 EXACTA": {
+    "direccion": "Honduras 5624 Exacta",
+    "fila": 643,
+    "actualizado": "2026-08-10T17:53:10",
+    "arre": "408360891",
+    "arme": "408360892"
+  },
+  "HONDURAS 5625 LD1": {
+    "direccion": "Honduras 5625 LD1",
+    "fila": 644,
+    "actualizado": "2026-08-10T17:54:37",
+    "arre": "408360893",
+    "arme": "408360894"
+  },
+  "HUMBOLDT 2369 EXACTA": {
+    "direccion": "Humboldt 2369 Exacta",
+    "fila": 645,
+    "actualizado": "2026-08-10T17:55:58",
+    "arre": "408360895",
+    "arme": "408360896"
+  },
+  "MAURE 2345 LA1": {
+    "direccion": "Maure 2345 LA1",
+    "fila": 646,
+    "actualizado": "2026-08-10T17:57:20",
+    "arre": "408360897",
+    "arme": "408360898"
+  },
+  "MAURE 2381 LD1": {
+    "direccion": "Maure 2381 LD1",
+    "fila": 647,
+    "actualizado": "2026-08-10T17:58:43",
+    "arre": "408360899",
+    "arme": "408360900"
+  },
+  "BERUTI 3584 EXACTA": {
+    "direccion": "Beruti 3584 Exacta",
+    "fila": 649,
+    "actualizado": "2026-08-10T18:00:10",
+    "arre": "408360901",
+    "arme": "408360902"
+  },
+  "BERUTI 3621 LA1": {
+    "direccion": "Beruti 3621 LA1",
+    "fila": 650,
+    "actualizado": "2026-08-10T18:01:41",
+    "arre": "408360903",
+    "arme": "408360904"
+  },
+  "BERUTI 3766 EXACTA": {
+    "direccion": "Beruti 3766 Exacta",
+    "fila": 651,
+    "actualizado": "2026-08-10T18:03:04",
+    "arre": "408360905",
+    "arme": "408360906"
+  },
+  "PACHECO DE MELO, JOSE ANDRES 3102 LA1": {
+    "direccion": "Pacheco de Melo, Jose Andres 3102 LA1",
+    "fila": 652,
+    "actualizado": "2026-08-10T18:04:39",
+    "arre": "408360907",
+    "arme": "408360908"
+  },
+  "CERVINO AV. 4802 LA4": {
+    "direccion": "Cerviño Av. 4802 LA4",
+    "fila": 653,
+    "actualizado": "2026-08-10T18:06:02",
+    "arre": "408360909",
+    "arme": "408360910"
+  },
+  "GUEMES 4758 EXACTA": {
+    "direccion": "Güemes 4758 Exacta",
+    "fila": 654,
+    "actualizado": "2026-08-10T18:07:34",
+    "arre": "408360911",
+    "arme": "408360912"
+  },
+  "GUEMES 4730 EXACTA": {
+    "direccion": "Güemes 4730 Exacta",
+    "fila": 655,
+    "actualizado": "2026-08-10T18:09:09",
+    "arre": "408360913",
+    "arme": "408360914"
+  },
+  "GUEMES 4717 LD1": {
+    "direccion": "Güemes 4717 LD1",
+    "fila": 656,
+    "actualizado": "2026-08-10T18:10:56",
+    "arre": "408360915",
+    "arme": "408360916"
+  },
+  "GUEMES 4337 EXACTA": {
+    "direccion": "Güemes 4337 Exacta",
+    "fila": 657,
+    "actualizado": "2026-08-10T18:12:47",
+    "arre": "408360917",
+    "arme": "408360918"
+  },
+  "GUEMES 3927 EXACTA": {
+    "direccion": "Güemes 3927 Exacta",
+    "fila": 658,
+    "actualizado": "2026-08-10T18:14:42",
+    "arre": "408360919",
+    "arme": "408360920"
+  },
+  "GUEMES 3950 EXACTA": {
+    "direccion": "Güemes 3950 Exacta",
+    "fila": 659,
+    "actualizado": "2026-08-10T18:16:23",
+    "arre": "408360921",
+    "arme": "408360922"
+  },
+  "GUEMES 3795 EXACTA": {
+    "direccion": "Güemes 3795 Exacta",
+    "fila": 660,
+    "actualizado": "2026-08-10T18:17:57",
+    "arre": "408360923",
+    "arme": "408360924"
+  },
+  "CHARCAS 4148 EXACTA": {
+    "direccion": "Charcas 4148 Exacta",
+    "fila": 662,
+    "actualizado": "2026-08-10T18:19:46",
+    "arre": "408360925",
+    "arme": "408360926"
+  },
+  "CABRERA JOSE ANTONIO 5613 EXACTA": {
+    "direccion": "Cabrera José Antonio 5613 Exacta",
+    "fila": 663,
+    "actualizado": "2026-08-10T18:21:19",
+    "arre": "408360927",
+    "arme": "408360928"
+  },
+  "CABRERA JOSE ANTONIO 5755 EXACTA": {
+    "direccion": "Cabrera José Antonio 5755 Exacta",
+    "fila": 664,
+    "actualizado": "2026-08-10T18:22:47",
+    "arre": "408360929",
+    "arme": "408360930"
+  },
+  "MIGUELETES 1203 EXACTA": {
+    "direccion": "Migueletes 1203 Exacta",
+    "fila": 665,
+    "actualizado": "2026-08-10T18:24:12",
+    "arre": "408360931",
+    "arme": "408360932"
+  },
+  "MIGUELETES 567 EXACTA": {
+    "direccion": "Migueletes 567 Exacta",
+    "fila": 666,
+    "actualizado": "2026-08-10T18:25:49",
+    "arre": "408360933",
+    "arme": "408360934"
+  },
+  "MIGUELETES 560 EXACTA": {
+    "direccion": "Migueletes 560 Exacta",
+    "fila": 667,
+    "actualizado": "2026-08-10T18:27:09",
+    "arre": "408360935",
+    "arme": "408360936"
+  },
+  "MIGUELETES 550 EXACTA": {
+    "direccion": "Migueletes 550 Exacta",
+    "fila": 668,
+    "actualizado": "2026-08-10T18:28:31",
+    "arre": "408360937",
+    "arme": "408360938"
+  },
+  "MIGUELETES 550 LD1": {
+    "direccion": "Migueletes 550 LD1",
+    "fila": 669,
+    "actualizado": "2026-08-10T18:29:54",
+    "arre": "408360939",
+    "arme": "408360940"
+  },
+  "MIGUELETES 550 LD2": {
+    "direccion": "Migueletes 550 LD2",
+    "fila": 670,
+    "actualizado": "2026-08-10T18:31:15",
+    "arre": "408360941",
+    "arme": "408360942"
+  },
+  "MIGUELETES 550 LD3": {
+    "direccion": "Migueletes 550 LD3",
+    "fila": 671,
+    "actualizado": "2026-08-10T18:32:38",
+    "arre": "408360943",
+    "arme": "408360944"
+  },
+  "SANTA FE AV. 3307 LA1": {
+    "direccion": "Santa Fe Av. 3307 LA1",
+    "fila": 673,
+    "actualizado": "2026-08-10T18:34:01",
+    "arre": "408360945",
+    "arme": "408360946"
+  },
+  "SAVIO MANUEL NICOLAS CNEL. 258 LD1": {
+    "direccion": "Savio Manuel Nicolás Cnel. 258 LD1",
+    "fila": 674,
+    "actualizado": "2026-08-10T18:35:21",
+    "arre": "408360947",
+    "arme": "408360948"
+  },
+  "CABRERA JOSE ANTONIO 5282 LA1": {
+    "direccion": "Cabrera José Antonio 5282 LA1",
+    "fila": 675,
+    "actualizado": "2026-08-10T18:36:50",
+    "arre": "408360949",
+    "arme": "408360950"
+  },
+  "URIARTE 1755 EXACTA": {
+    "direccion": "Uriarte 1755 Exacta",
+    "fila": 676,
+    "actualizado": "2026-08-10T18:38:36",
+    "arre": "408360951",
+    "arme": "408360952"
+  },
+  "URIARTE 2142 LA1": {
+    "direccion": "Uriarte 2142 LA1",
+    "fila": 677,
+    "actualizado": "2026-08-10T18:40:16",
+    "arre": "408360953",
+    "arme": "408360954"
+  },
+  "CABRERA JOSE ANTONIO 4363 LA2": {
+    "direccion": "Cabrera José Antonio 4363 LA2",
+    "fila": 678,
+    "actualizado": "2026-08-10T18:41:41",
+    "arre": "408360955",
+    "arme": "408360956"
+  },
+  "CABRERA JOSE ANTONIO 3923 EXACTA": {
+    "direccion": "Cabrera José Antonio 3923 Exacta",
+    "fila": 679,
+    "actualizado": "2026-08-10T18:43:00",
+    "arre": "408360957",
+    "arme": "408360958"
+  },
+  "GUEMES 3328 EXACTA": {
+    "direccion": "Güemes 3328 Exacta",
+    "fila": 691,
+    "actualizado": "2026-08-10T18:44:22",
+    "arre": "408360959",
+    "arme": "408360960"
+  },
+  "GUEMES 3354 EXACTA": {
+    "direccion": "Güemes 3354 Exacta",
+    "fila": 692,
+    "actualizado": "2026-08-10T18:45:42",
+    "arre": "408360961",
+    "arme": "408360962"
+  },
+  "GUEMES 3602 EXACTA": {
+    "direccion": "Güemes 3602 Exacta",
+    "fila": 693,
+    "actualizado": "2026-08-10T18:47:00",
+    "arre": "408360963",
+    "arme": "408360964"
+  },
+  "RAVIGNANI EMILIO DR. 1680 EXACTA": {
+    "direccion": "Ravignani Emilio Dr. 1680 Exacta",
+    "fila": 694,
+    "actualizado": "2026-08-10T18:48:18",
+    "arre": "408360965",
+    "arme": "408360966"
+  },
+  "MAURE 1801 LA1": {
+    "direccion": "Maure 1801 LA1",
+    "fila": 695,
+    "actualizado": "2026-08-10T18:49:36",
+    "arre": "408360967",
+    "arme": "408360968"
+  },
+  "VEGA NICETO CNEL. AV. 5817 EXACTA": {
+    "direccion": "Vega Niceto Cnel. Av. 5817 Exacta",
+    "fila": 696,
+    "actualizado": "2026-08-10T18:50:56",
+    "arre": "408360969",
+    "arme": "408360970"
+  },
+  "HONDURAS 4505 EXACTA": {
+    "direccion": "Honduras 4505 Exacta",
+    "fila": 697,
+    "actualizado": "2026-08-10T18:52:15",
+    "arre": "408360971",
+    "arme": "408360972"
+  },
+  "LAS HERAS GRAL. AV. 3469 EXACTA": {
+    "direccion": "Las Heras Gral. Av. 3469 Exacta",
+    "fila": 698,
+    "actualizado": "2026-08-10T18:53:33",
+    "arre": "408360973",
+    "arme": "408360974"
+  },
+  "DEL LIBERTADOR, AV 2818 EXACTA": {
+    "direccion": "Del Libertador, Av 2818 Exacta",
+    "fila": 700,
+    "actualizado": "2026-08-10T18:54:50",
+    "arre": "408360975",
+    "arme": "408360976"
+  },
+  "DARWIN 1601 LA4": {
+    "direccion": "Darwin 1601 LA4",
+    "fila": 701,
+    "actualizado": "2026-08-10T18:56:14",
+    "arre": "408360977",
+    "arme": "408360978"
+  },
+  "DARWIN 1601 LA1": {
+    "direccion": "Darwin 1601 LA1",
+    "fila": 702,
+    "actualizado": "2026-08-10T18:57:34",
+    "arre": "408360979",
+    "arme": "408360980"
+  },
+  "SANTA FE AV. 3901 LA2": {
+    "direccion": "Santa Fe Av. 3901 LA2",
+    "fila": 704,
+    "actualizado": "2026-08-10T18:58:53",
+    "arre": "408360981",
+    "arme": "408360982"
+  },
+  "GOROSTIAGA 2010 EXACTA": {
+    "direccion": "Gorostiaga 2010 Exacta",
+    "fila": 713,
+    "actualizado": "2026-08-10T19:00:12",
+    "arre": "408360983",
+    "arme": "408360984"
+  },
+  "GORRITI 5641 EXACTA": {
+    "direccion": "Gorriti 5641 Exacta",
+    "fila": 714,
+    "actualizado": "2026-08-10T19:01:30",
+    "arre": "408360985",
+    "arme": "408360986"
+  }
+}

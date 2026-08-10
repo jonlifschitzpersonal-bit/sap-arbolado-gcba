@@ -16,6 +16,9 @@ quedan en esta carpeta.
 ## Índice
 
 ### Agosto 2026
+- [Sesión 44 — 10/08](sesion-44_2026-08-10.md) — **flujo nuevo REPOSICIONES, escrito y corrido el mismo día: 177/177**. `Observaciones` y `Clave Modelo` están **repetidos** en la solapa y se desambiguan por posición relativa, no por número de columna; **se cayó SAP en mitad del lote** y `reposiciones_ordenes.json` evitó que se duplicara la ARRE `408360767`, que había quedado sin ARME; se agregó un cortacircuitos de 3 fallas seguidas
+- [Sesión 43 — 10/08](sesion-43_2026-08-10.md) — dos renglones que no tenían que llegarle a Guido (el **503 del backup** y los **"especie truncada"**, que salen cuando la orden se cargó bien) + **el nº de fila no identifica un caso**: dirección/aviso/ppto en los 5 flujos, `clave_caso()` para que la cascada no re-alerte, y un **texto falso** que se le mandaba a Guido ("El campo Aviso dice 'S00782828'…")
+- [Sesión 42 — 08/08](sesion-42_2026-08-08.md) — **orden duplicada en EEVV** (`4709802`, confirmada por IW33): memoria propia de qué PDF ya generó qué orden + fusión de clusters por `file_id`; y el **OCR de Rubro B cargaba el precio como cantidad** (11148: 15.679 en vez de 7)
 - [Sesión 41 — 06/08](sesion-41_2026-08-06.md) — falso positivo de Telegram: **toda falla de Agrandar plantera se reportaba como Plantaciones** (ancla laxa en `HEADERS`) + flujo propio para el backup del Sheet
 - [Sesión 40 — 03/08](sesion-40_2026-08-03.md) — recuperación de las corridas perdidas (máquina apagada) + **alertas por Telegram** para los 3 proyectos + incidente con `--help` en Rubro B
 

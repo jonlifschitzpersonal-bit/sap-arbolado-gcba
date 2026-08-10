@@ -1,0 +1,1757 @@
+[
+  {
+    "inicio": "2026-08-10T14:19:03.468884",
+    "fin": "2026-08-10T14:20:23.109285",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 475,
+        "direccion": "Acuña de Figueroa Francisco 1785 Exacta",
+        "arre": "408360519",
+        "arme": "408360520"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-08-10T14:27:00.767762",
+    "fin": "2026-08-10T14:28:26.132665",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 476,
+        "direccion": "Guatemala 4391 Exacta",
+        "arre": "408360521",
+        "arme": "408360522"
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-08-10T14:48:19.425768",
+    "fin": "2026-08-10T16:22:32.906563",
+    "total_pendientes": 175,
+    "exitosos": [
+      {
+        "fila": 477,
+        "direccion": "Guatemala 4446 Exacta",
+        "arre": "408360530",
+        "arme": "408360532"
+      },
+      {
+        "fila": 478,
+        "direccion": "Aráoz 2356 Exacta",
+        "arre": "408360533",
+        "arme": "408360535"
+      },
+      {
+        "fila": 479,
+        "direccion": "Castex 3217 LA1",
+        "arre": "408360536",
+        "arme": "408360537"
+      },
+      {
+        "fila": 480,
+        "direccion": "Figueroa Alcorta Presidente Av 3446 FRENTE1",
+        "arre": "408360538",
+        "arme": "408360539"
+      },
+      {
+        "fila": 481,
+        "direccion": "Gelly 3425 Exacta",
+        "arre": "408360580",
+        "arme": "408360581"
+      },
+      {
+        "fila": 482,
+        "direccion": "Sinclair 3151 Exacta",
+        "arre": "408360584",
+        "arme": "408360586"
+      },
+      {
+        "fila": 483,
+        "direccion": "Córdoba Av. 4533 Exacta",
+        "arre": "408360587",
+        "arme": "408360588"
+      },
+      {
+        "fila": 484,
+        "direccion": "Campos Luis María Av. 0 LA4",
+        "arre": "408360589",
+        "arme": "408360590"
+      },
+      {
+        "fila": 485,
+        "direccion": "República de Eslovenia 1980 Exacta",
+        "arre": "408360591",
+        "arme": "408360592"
+      },
+      {
+        "fila": 486,
+        "direccion": "Báez 548 Exacta",
+        "arre": "408360593",
+        "arme": "408360595"
+      },
+      {
+        "fila": 487,
+        "direccion": "Soldado de La Independencia 537 Exacta",
+        "arre": "408360597",
+        "arme": "408360598"
+      },
+      {
+        "fila": 488,
+        "direccion": "Soldado de La Independencia 837 Exacta",
+        "arre": "408360599",
+        "arme": "408360600"
+      },
+      {
+        "fila": 489,
+        "direccion": "Cabildo Av. 651 Exacta",
+        "arre": "408360601",
+        "arme": "408360602"
+      },
+      {
+        "fila": 490,
+        "direccion": "Cabildo Av. 1139 Exacta",
+        "arre": "408360603",
+        "arme": "408360604"
+      },
+      {
+        "fila": 491,
+        "direccion": "Campos Luis María Av. 980 Exacta",
+        "arre": "408360605",
+        "arme": "408360606"
+      },
+      {
+        "fila": 492,
+        "direccion": "Campos Luis María Av. 600 LA1",
+        "arre": "408360607",
+        "arme": "408360609"
+      },
+      {
+        "fila": 526,
+        "direccion": "Arribeños 1232 LA3",
+        "arre": "408360611",
+        "arme": "408360612"
+      },
+      {
+        "fila": 527,
+        "direccion": "Villanueva 1175 Exacta",
+        "arre": "408360613",
+        "arme": "408360614"
+      },
+      {
+        "fila": 528,
+        "direccion": "Soldado de La Independencia 1080 Exacta",
+        "arre": "408360615",
+        "arme": "408360616"
+      },
+      {
+        "fila": 529,
+        "direccion": "Gorostiaga 1516 Exacta",
+        "arre": "408360617",
+        "arme": "408360618"
+      },
+      {
+        "fila": 530,
+        "direccion": "Céspedes 2280 Exacta",
+        "arre": "408360619",
+        "arme": "408360620"
+      },
+      {
+        "fila": 531,
+        "direccion": "Cabello 3019 Exacta",
+        "arre": "408360621",
+        "arme": "408360622"
+      },
+      {
+        "fila": 532,
+        "direccion": "Alvarez Julián 2456 Exacta",
+        "arre": "408360623",
+        "arme": "408360624"
+      },
+      {
+        "fila": 533,
+        "direccion": "Alvarez Julián 2617 Exacta",
+        "arre": "408360625",
+        "arme": "408360626"
+      },
+      {
+        "fila": 534,
+        "direccion": "Alvarez Julián 2666 Exacta",
+        "arre": "408360627",
+        "arme": "408360628"
+      },
+      {
+        "fila": 535,
+        "direccion": "Arenales 3504 LA1",
+        "arre": "408360629",
+        "arme": "408360630"
+      },
+      {
+        "fila": 536,
+        "direccion": "Arenales 3837 LD1",
+        "arre": "408360631",
+        "arme": "408360632"
+      },
+      {
+        "fila": 537,
+        "direccion": "Arenales 3359 LA3",
+        "arre": "408360633",
+        "arme": "408360634"
+      },
+      {
+        "fila": 538,
+        "direccion": "Bulnes 1479 Exacta",
+        "arre": "408360635",
+        "arme": "408360636"
+      },
+      {
+        "fila": 539,
+        "direccion": "Bulnes 1523 Exacta",
+        "arre": "408360637",
+        "arme": "408360638"
+      },
+      {
+        "fila": 540,
+        "direccion": "Darwin 1380 LD1",
+        "arre": "408360639",
+        "arme": "408360660"
+      },
+      {
+        "fila": 541,
+        "direccion": "Darwin 1402 LA1",
+        "arre": "408360661",
+        "arme": "408360662"
+      },
+      {
+        "fila": 542,
+        "direccion": "Dorrego Av. 2765 LD2",
+        "arre": "408360663",
+        "arme": "408360664"
+      },
+      {
+        "fila": 543,
+        "direccion": "Salguero Jerónimo 1453 Exacta",
+        "arre": "408360665",
+        "arme": "408360666"
+      },
+      {
+        "fila": 544,
+        "direccion": "Salguero Jerónimo 1469 Exacta",
+        "arre": "408360667",
+        "arme": "408360668"
+      },
+      {
+        "fila": 545,
+        "direccion": "Salguero Jerónimo 1471 Exacta",
+        "arre": "408360669",
+        "arme": "408360670"
+      },
+      {
+        "fila": 546,
+        "direccion": "Salguero Jerónimo 1521 Exacta",
+        "arre": "408360671",
+        "arme": "408360672"
+      },
+      {
+        "fila": 547,
+        "direccion": "Salguero Jerónimo 1575 Exacta",
+        "arre": "408360673",
+        "arme": "408360674"
+      },
+      {
+        "fila": 548,
+        "direccion": "Salguero Jerónimo 1581 Exacta",
+        "arre": "408360675",
+        "arme": "408360676"
+      },
+      {
+        "fila": 549,
+        "direccion": "Salguero Jerónimo 1587 Exacta",
+        "arre": "408360677",
+        "arme": "408360678"
+      },
+      {
+        "fila": 550,
+        "direccion": "Salguero Jerónimo 1733 Exacta",
+        "arre": "408360679",
+        "arme": "408360720"
+      },
+      {
+        "fila": 551,
+        "direccion": "Salguero Jerónimo 2301 LA3",
+        "arre": "408360721",
+        "arme": "408360722"
+      },
+      {
+        "fila": 552,
+        "direccion": "Salguero Jerónimo 2301 LA5",
+        "arre": "408360723",
+        "arme": "408360724"
+      },
+      {
+        "fila": 553,
+        "direccion": "Salguero Jerónimo 2301 LA7",
+        "arre": "408360725",
+        "arme": "408360726"
+      },
+      {
+        "fila": 557,
+        "direccion": "El Salvador 3819 Exacta",
+        "arre": "408360727",
+        "arme": "408360728"
+      },
+      {
+        "fila": 558,
+        "direccion": "El Salvador 4151 Exacta",
+        "arre": "408360729",
+        "arme": "408360730"
+      },
+      {
+        "fila": 559,
+        "direccion": "El Salvador 4185 Exacta",
+        "arre": "408360731",
+        "arme": "408360732"
+      },
+      {
+        "fila": 560,
+        "direccion": "Guatemala 4757 Exacta",
+        "arre": "408360733",
+        "arme": "408360734"
+      },
+      {
+        "fila": 561,
+        "direccion": "Guatemala 5011 LA1",
+        "arre": "408360735",
+        "arme": "408360736"
+      },
+      {
+        "fila": 562,
+        "direccion": "Guatemala 5042 Exacta",
+        "arre": "408360737",
+        "arme": "408360738"
+      },
+      {
+        "fila": 563,
+        "direccion": "Guatemala 5150 Exacta",
+        "arre": "408360739",
+        "arme": "408360740"
+      },
+      {
+        "fila": 564,
+        "direccion": "El Salvador 5783 Exacta",
+        "arre": "408360741",
+        "arme": "408360742"
+      },
+      {
+        "fila": 565,
+        "direccion": "El Salvador 6091 Exacta",
+        "arre": "408360743",
+        "arme": "408360744"
+      },
+      {
+        "fila": 566,
+        "direccion": "Guatemala 5511 Exacta",
+        "arre": "408360745",
+        "arme": "408360746"
+      },
+      {
+        "fila": 567,
+        "direccion": "Guatemala 5427 Exacta",
+        "arre": "408360747",
+        "arme": "408360748"
+      },
+      {
+        "fila": 568,
+        "direccion": "Godoy Cruz 1818 Exacta",
+        "arre": "408360749",
+        "arme": "408360750"
+      },
+      {
+        "fila": 569,
+        "direccion": "Godoy Cruz 2035 Exacta",
+        "arre": "408360751",
+        "arme": "408360752"
+      },
+      {
+        "fila": 570,
+        "direccion": "Godoy Cruz 2725 LA1",
+        "arre": "408360753",
+        "arme": "408360754"
+      },
+      {
+        "fila": 571,
+        "direccion": "Godoy Cruz 2861 Exacta",
+        "arre": "408360755",
+        "arme": "408360756"
+      },
+      {
+        "fila": 572,
+        "direccion": "Godoy Cruz 2992 Exacta",
+        "arre": "408360757",
+        "arme": "408360758"
+      },
+      {
+        "fila": 573,
+        "direccion": "Godoy Cruz 3001 LA6",
+        "arre": "408360759",
+        "arme": "408360760"
+      },
+      {
+        "fila": 574,
+        "direccion": "Av. Sarmiento 2715 LD7",
+        "arre": "408360761",
+        "arme": "408360762"
+      },
+      {
+        "fila": 575,
+        "direccion": "Av. Sarmiento 2715 LD14",
+        "arre": "408360763",
+        "arme": "408360764"
+      },
+      {
+        "fila": 576,
+        "direccion": "Av. Sarmiento 2715 LA3",
+        "arre": "408360765",
+        "arme": "408360766"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 577,
+        "direccion": "Av. Sarmiento 2715 LA4",
+        "arre": "",
+        "error": "(-2147417848, 'El objeto invocado ha desconectado de sus clientes.', None, None)"
+      },
+      {
+        "fila": 578,
+        "direccion": "Av. Sarmiento 2715 LD12",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 579,
+        "direccion": "Av. Sarmiento 2720 LA5",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 580,
+        "direccion": "Borges Jorge Luis 2481 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 581,
+        "direccion": "Borges Jorge Luis 2432 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 582,
+        "direccion": "Justo Juan Bautista Av. 1101 LA6",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 583,
+        "direccion": "Justo Juan Bautista Av. 1101 LA9",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 584,
+        "direccion": "Justo Juan Bautista Av. 1101 LA10",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 585,
+        "direccion": "Convención 1985 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 586,
+        "direccion": "Serrano 1426 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 587,
+        "direccion": "Armenia 1685 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 588,
+        "direccion": "Borges Jorge Luis 1788 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 589,
+        "direccion": "Armenia 2154 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 590,
+        "direccion": "Del Libertador, Av 4520 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 591,
+        "direccion": "Del Libertador, Av 3050 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 592,
+        "direccion": "Del Libertador, Av 3000 LD1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 593,
+        "direccion": "Santa Fe Av. 3960 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 594,
+        "direccion": "Justo Juan Bautista Av. 1239 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 595,
+        "direccion": "Aguilar 2340 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 596,
+        "direccion": "Santa Fe Av. 5193 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 597,
+        "direccion": "Clay 3080 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 598,
+        "direccion": "República de la India 2747 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 599,
+        "direccion": "República de la India 2825 FRENTE1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 600,
+        "direccion": "República de la India 3089 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 601,
+        "direccion": "Scalabrini Ortíz Raúl, Av 2114 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 602,
+        "direccion": "Guise 1936 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 603,
+        "direccion": "Bonpland 1333 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 604,
+        "direccion": "Bonpland 1643 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 605,
+        "direccion": "Bonpland 2323 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 606,
+        "direccion": "Bonpland 2385 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 607,
+        "direccion": "Bonpland 2436 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 608,
+        "direccion": "Fitz Roy 2465 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 609,
+        "direccion": "Fitz Roy 2377 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 610,
+        "direccion": "Fitz Roy 2289 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 611,
+        "direccion": "Fitz Roy 2251 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 612,
+        "direccion": "Fitz Roy 1630 LA2",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 613,
+        "direccion": "Arévalo 1780 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 614,
+        "direccion": "Arévalo 1772 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 615,
+        "direccion": "Arévalo 1950 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 616,
+        "direccion": "García Teodoro 2385 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 617,
+        "direccion": "Mansilla Lucio N. Gral. 3774 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 618,
+        "direccion": "Mansilla Lucio N. Gral. 3865 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 619,
+        "direccion": "Mansilla Lucio N. Gral. 4010 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 620,
+        "direccion": "Mansilla Lucio N. Gral. 4093 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 621,
+        "direccion": "Gorriti 3665 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 622,
+        "direccion": "Justo Juan Bautista Av. 1747 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 623,
+        "direccion": "Justo Juan Bautista Av. 1670 LD1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 624,
+        "direccion": "Gorriti 5296 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 625,
+        "direccion": "Gorriti 4713 LD1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 626,
+        "direccion": "Gorriti 4229 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 627,
+        "direccion": "Gorriti 3975 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 628,
+        "direccion": "Gorriti 3944 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 630,
+        "direccion": "Gorriti 6083 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 631,
+        "direccion": "Gorriti 5995 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 632,
+        "direccion": "Gorriti 5881 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 633,
+        "direccion": "Gorriti 5813 LD1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 634,
+        "direccion": "Gorriti 5778 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 635,
+        "direccion": "Gorriti 5718 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 636,
+        "direccion": "Gorriti 5678 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 637,
+        "direccion": "Gorriti 5464 LD1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 638,
+        "direccion": "Darregueyra 2453 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 639,
+        "direccion": "Darregueyra 2467 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 642,
+        "direccion": "Honduras 5135 LA3",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 643,
+        "direccion": "Honduras 5624 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 644,
+        "direccion": "Honduras 5625 LD1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 645,
+        "direccion": "Humboldt 2369 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 646,
+        "direccion": "Maure 2345 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 647,
+        "direccion": "Maure 2381 LD1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 649,
+        "direccion": "Beruti 3584 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 650,
+        "direccion": "Beruti 3621 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 651,
+        "direccion": "Beruti 3766 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 652,
+        "direccion": "Pacheco de Melo, Jose Andres 3102 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 653,
+        "direccion": "Cerviño Av. 4802 LA4",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 654,
+        "direccion": "Güemes 4758 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 655,
+        "direccion": "Güemes 4730 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 656,
+        "direccion": "Güemes 4717 LD1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 657,
+        "direccion": "Güemes 4337 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 658,
+        "direccion": "Güemes 3927 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 659,
+        "direccion": "Güemes 3950 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 660,
+        "direccion": "Güemes 3795 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 662,
+        "direccion": "Charcas 4148 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 663,
+        "direccion": "Cabrera José Antonio 5613 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 664,
+        "direccion": "Cabrera José Antonio 5755 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 665,
+        "direccion": "Migueletes 1203 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 666,
+        "direccion": "Migueletes 567 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 667,
+        "direccion": "Migueletes 560 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 668,
+        "direccion": "Migueletes 550 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 669,
+        "direccion": "Migueletes 550 LD1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 670,
+        "direccion": "Migueletes 550 LD2",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 671,
+        "direccion": "Migueletes 550 LD3",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 673,
+        "direccion": "Santa Fe Av. 3307 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 674,
+        "direccion": "Savio Manuel Nicolás Cnel. 258 LD1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 675,
+        "direccion": "Cabrera José Antonio 5282 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 676,
+        "direccion": "Uriarte 1755 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 677,
+        "direccion": "Uriarte 2142 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 678,
+        "direccion": "Cabrera José Antonio 4363 LA2",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 679,
+        "direccion": "Cabrera José Antonio 3923 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 691,
+        "direccion": "Güemes 3328 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 692,
+        "direccion": "Güemes 3354 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 693,
+        "direccion": "Güemes 3602 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 694,
+        "direccion": "Ravignani Emilio Dr. 1680 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 695,
+        "direccion": "Maure 1801 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 696,
+        "direccion": "Vega Niceto Cnel. Av. 5817 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 697,
+        "direccion": "Honduras 4505 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 698,
+        "direccion": "Las Heras Gral. Av. 3469 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 700,
+        "direccion": "Del Libertador, Av 2818 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 701,
+        "direccion": "Darwin 1601 LA4",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 702,
+        "direccion": "Darwin 1601 LA1",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 704,
+        "direccion": "Santa Fe Av. 3901 LA2",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 713,
+        "direccion": "Gorostiaga 2010 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 714,
+        "direccion": "Gorriti 5641 Exacta",
+        "arre": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (614, 'saplogon', 'The enumerator of the collection cannot find en element with the specified index.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\saplogon.HLP', 393215, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-08-10T16:25:57.619485",
+    "fin": "2026-08-10T19:01:31.981311",
+    "total_pendientes": 110,
+    "exitosos": [
+      {
+        "fila": 578,
+        "direccion": "Av. Sarmiento 2715 LD12",
+        "arre": "408360707",
+        "arme": "408360708"
+      },
+      {
+        "fila": 579,
+        "direccion": "Av. Sarmiento 2720 LA5",
+        "arre": "408360709",
+        "arme": "408360710"
+      },
+      {
+        "fila": 580,
+        "direccion": "Borges Jorge Luis 2481 Exacta",
+        "arre": "408360711",
+        "arme": "408360712"
+      },
+      {
+        "fila": 581,
+        "direccion": "Borges Jorge Luis 2432 Exacta",
+        "arre": "408360713",
+        "arme": "408360714"
+      },
+      {
+        "fila": 582,
+        "direccion": "Justo Juan Bautista Av. 1101 LA6",
+        "arre": "408360715",
+        "arme": "408360716"
+      },
+      {
+        "fila": 583,
+        "direccion": "Justo Juan Bautista Av. 1101 LA9",
+        "arre": "408360717",
+        "arme": "408360718"
+      },
+      {
+        "fila": 584,
+        "direccion": "Justo Juan Bautista Av. 1101 LA10",
+        "arre": "408360719",
+        "arme": "408360780"
+      },
+      {
+        "fila": 585,
+        "direccion": "Convención 1985 LA1",
+        "arre": "408360781",
+        "arme": "408360782"
+      },
+      {
+        "fila": 586,
+        "direccion": "Serrano 1426 Exacta",
+        "arre": "408360783",
+        "arme": "408360784"
+      },
+      {
+        "fila": 587,
+        "direccion": "Armenia 1685 Exacta",
+        "arre": "408360785",
+        "arme": "408360786"
+      },
+      {
+        "fila": 588,
+        "direccion": "Borges Jorge Luis 1788 LA1",
+        "arre": "408360787",
+        "arme": "408360788"
+      },
+      {
+        "fila": 589,
+        "direccion": "Armenia 2154 Exacta",
+        "arre": "408360789",
+        "arme": "408360790"
+      },
+      {
+        "fila": 590,
+        "direccion": "Del Libertador, Av 4520 Exacta",
+        "arre": "408360791",
+        "arme": "408360792"
+      },
+      {
+        "fila": 591,
+        "direccion": "Del Libertador, Av 3050 Exacta",
+        "arre": "408360793",
+        "arme": "408360794"
+      },
+      {
+        "fila": 592,
+        "direccion": "Del Libertador, Av 3000 LD1",
+        "arre": "408360795",
+        "arme": "408360796"
+      },
+      {
+        "fila": 593,
+        "direccion": "Santa Fe Av. 3960 Exacta",
+        "arre": "408360797",
+        "arme": "408360798"
+      },
+      {
+        "fila": 594,
+        "direccion": "Justo Juan Bautista Av. 1239 Exacta",
+        "arre": "408360799",
+        "arme": "408360800"
+      },
+      {
+        "fila": 595,
+        "direccion": "Aguilar 2340 Exacta",
+        "arre": "408360801",
+        "arme": "408360802"
+      },
+      {
+        "fila": 596,
+        "direccion": "Santa Fe Av. 5193 Exacta",
+        "arre": "408360803",
+        "arme": "408360804"
+      },
+      {
+        "fila": 597,
+        "direccion": "Clay 3080 Exacta",
+        "arre": "408360805",
+        "arme": "408360806"
+      },
+      {
+        "fila": 598,
+        "direccion": "República de la India 2747 Exacta",
+        "arre": "408360807",
+        "arme": "408360808"
+      },
+      {
+        "fila": 599,
+        "direccion": "República de la India 2825 FRENTE1",
+        "arre": "408360809",
+        "arme": "408360810"
+      },
+      {
+        "fila": 600,
+        "direccion": "República de la India 3089 Exacta",
+        "arre": "408360811",
+        "arme": "408360812"
+      },
+      {
+        "fila": 601,
+        "direccion": "Scalabrini Ortíz Raúl, Av 2114 Exacta",
+        "arre": "408360813",
+        "arme": "408360814"
+      },
+      {
+        "fila": 602,
+        "direccion": "Guise 1936 Exacta",
+        "arre": "408360815",
+        "arme": "408360816"
+      },
+      {
+        "fila": 603,
+        "direccion": "Bonpland 1333 Exacta",
+        "arre": "408360817",
+        "arme": "408360818"
+      },
+      {
+        "fila": 604,
+        "direccion": "Bonpland 1643 Exacta",
+        "arre": "408360819",
+        "arme": "408360820"
+      },
+      {
+        "fila": 605,
+        "direccion": "Bonpland 2323 Exacta",
+        "arre": "408360821",
+        "arme": "408360822"
+      },
+      {
+        "fila": 606,
+        "direccion": "Bonpland 2385 Exacta",
+        "arre": "408360823",
+        "arme": "408360824"
+      },
+      {
+        "fila": 607,
+        "direccion": "Bonpland 2436 Exacta",
+        "arre": "408360825",
+        "arme": "408360826"
+      },
+      {
+        "fila": 608,
+        "direccion": "Fitz Roy 2465 Exacta",
+        "arre": "408360827",
+        "arme": "408360828"
+      },
+      {
+        "fila": 609,
+        "direccion": "Fitz Roy 2377 Exacta",
+        "arre": "408360829",
+        "arme": "408360830"
+      },
+      {
+        "fila": 610,
+        "direccion": "Fitz Roy 2289 Exacta",
+        "arre": "408360831",
+        "arme": "408360832"
+      },
+      {
+        "fila": 611,
+        "direccion": "Fitz Roy 2251 Exacta",
+        "arre": "408360833",
+        "arme": "408360834"
+      },
+      {
+        "fila": 612,
+        "direccion": "Fitz Roy 1630 LA2",
+        "arre": "408360835",
+        "arme": "408360836"
+      },
+      {
+        "fila": 613,
+        "direccion": "Arévalo 1780 Exacta",
+        "arre": "408360837",
+        "arme": "408360838"
+      },
+      {
+        "fila": 614,
+        "direccion": "Arévalo 1772 Exacta",
+        "arre": "408360839",
+        "arme": "408360840"
+      },
+      {
+        "fila": 615,
+        "direccion": "Arévalo 1950 Exacta",
+        "arre": "408360841",
+        "arme": "408360842"
+      },
+      {
+        "fila": 616,
+        "direccion": "García Teodoro 2385 LA1",
+        "arre": "408360843",
+        "arme": "408360844"
+      },
+      {
+        "fila": 617,
+        "direccion": "Mansilla Lucio N. Gral. 3774 Exacta",
+        "arre": "408360845",
+        "arme": "408360846"
+      },
+      {
+        "fila": 618,
+        "direccion": "Mansilla Lucio N. Gral. 3865 LA1",
+        "arre": "408360847",
+        "arme": "408360848"
+      },
+      {
+        "fila": 619,
+        "direccion": "Mansilla Lucio N. Gral. 4010 Exacta",
+        "arre": "408360849",
+        "arme": "408360850"
+      },
+      {
+        "fila": 620,
+        "direccion": "Mansilla Lucio N. Gral. 4093 LA1",
+        "arre": "408360851",
+        "arme": "408360852"
+      },
+      {
+        "fila": 621,
+        "direccion": "Gorriti 3665 Exacta",
+        "arre": "408360853",
+        "arme": "408360854"
+      },
+      {
+        "fila": 622,
+        "direccion": "Justo Juan Bautista Av. 1747 Exacta",
+        "arre": "408360855",
+        "arme": "408360856"
+      },
+      {
+        "fila": 623,
+        "direccion": "Justo Juan Bautista Av. 1670 LD1",
+        "arre": "408360857",
+        "arme": "408360858"
+      },
+      {
+        "fila": 624,
+        "direccion": "Gorriti 5296 Exacta",
+        "arre": "408360859",
+        "arme": "408360860"
+      },
+      {
+        "fila": 625,
+        "direccion": "Gorriti 4713 LD1",
+        "arre": "408360861",
+        "arme": "408360862"
+      },
+      {
+        "fila": 626,
+        "direccion": "Gorriti 4229 Exacta",
+        "arre": "408360863",
+        "arme": "408360864"
+      },
+      {
+        "fila": 627,
+        "direccion": "Gorriti 3975 Exacta",
+        "arre": "408360865",
+        "arme": "408360866"
+      },
+      {
+        "fila": 628,
+        "direccion": "Gorriti 3944 Exacta",
+        "arre": "408360867",
+        "arme": "408360868"
+      },
+      {
+        "fila": 630,
+        "direccion": "Gorriti 6083 Exacta",
+        "arre": "408360869",
+        "arme": "408360870"
+      },
+      {
+        "fila": 631,
+        "direccion": "Gorriti 5995 Exacta",
+        "arre": "408360871",
+        "arme": "408360872"
+      },
+      {
+        "fila": 632,
+        "direccion": "Gorriti 5881 Exacta",
+        "arre": "408360873",
+        "arme": "408360874"
+      },
+      {
+        "fila": 633,
+        "direccion": "Gorriti 5813 LD1",
+        "arre": "408360875",
+        "arme": "408360876"
+      },
+      {
+        "fila": 634,
+        "direccion": "Gorriti 5778 Exacta",
+        "arre": "408360877",
+        "arme": "408360878"
+      },
+      {
+        "fila": 635,
+        "direccion": "Gorriti 5718 Exacta",
+        "arre": "408360879",
+        "arme": "408360880"
+      },
+      {
+        "fila": 636,
+        "direccion": "Gorriti 5678 Exacta",
+        "arre": "408360881",
+        "arme": "408360882"
+      },
+      {
+        "fila": 637,
+        "direccion": "Gorriti 5464 LD1",
+        "arre": "408360883",
+        "arme": "408360884"
+      },
+      {
+        "fila": 638,
+        "direccion": "Darregueyra 2453 Exacta",
+        "arre": "408360885",
+        "arme": "408360886"
+      },
+      {
+        "fila": 639,
+        "direccion": "Darregueyra 2467 LA1",
+        "arre": "408360887",
+        "arme": "408360888"
+      },
+      {
+        "fila": 642,
+        "direccion": "Honduras 5135 LA3",
+        "arre": "408360889",
+        "arme": "408360890"
+      },
+      {
+        "fila": 643,
+        "direccion": "Honduras 5624 Exacta",
+        "arre": "408360891",
+        "arme": "408360892"
+      },
+      {
+        "fila": 644,
+        "direccion": "Honduras 5625 LD1",
+        "arre": "408360893",
+        "arme": "408360894"
+      },
+      {
+        "fila": 645,
+        "direccion": "Humboldt 2369 Exacta",
+        "arre": "408360895",
+        "arme": "408360896"
+      },
+      {
+        "fila": 646,
+        "direccion": "Maure 2345 LA1",
+        "arre": "408360897",
+        "arme": "408360898"
+      },
+      {
+        "fila": 647,
+        "direccion": "Maure 2381 LD1",
+        "arre": "408360899",
+        "arme": "408360900"
+      },
+      {
+        "fila": 649,
+        "direccion": "Beruti 3584 Exacta",
+        "arre": "408360901",
+        "arme": "408360902"
+      },
+      {
+        "fila": 650,
+        "direccion": "Beruti 3621 LA1",
+        "arre": "408360903",
+        "arme": "408360904"
+      },
+      {
+        "fila": 651,
+        "direccion": "Beruti 3766 Exacta",
+        "arre": "408360905",
+        "arme": "408360906"
+      },
+      {
+        "fila": 652,
+        "direccion": "Pacheco de Melo, Jose Andres 3102 LA1",
+        "arre": "408360907",
+        "arme": "408360908"
+      },
+      {
+        "fila": 653,
+        "direccion": "Cerviño Av. 4802 LA4",
+        "arre": "408360909",
+        "arme": "408360910"
+      },
+      {
+        "fila": 654,
+        "direccion": "Güemes 4758 Exacta",
+        "arre": "408360911",
+        "arme": "408360912"
+      },
+      {
+        "fila": 655,
+        "direccion": "Güemes 4730 Exacta",
+        "arre": "408360913",
+        "arme": "408360914"
+      },
+      {
+        "fila": 656,
+        "direccion": "Güemes 4717 LD1",
+        "arre": "408360915",
+        "arme": "408360916"
+      },
+      {
+        "fila": 657,
+        "direccion": "Güemes 4337 Exacta",
+        "arre": "408360917",
+        "arme": "408360918"
+      },
+      {
+        "fila": 658,
+        "direccion": "Güemes 3927 Exacta",
+        "arre": "408360919",
+        "arme": "408360920"
+      },
+      {
+        "fila": 659,
+        "direccion": "Güemes 3950 Exacta",
+        "arre": "408360921",
+        "arme": "408360922"
+      },
+      {
+        "fila": 660,
+        "direccion": "Güemes 3795 Exacta",
+        "arre": "408360923",
+        "arme": "408360924"
+      },
+      {
+        "fila": 662,
+        "direccion": "Charcas 4148 Exacta",
+        "arre": "408360925",
+        "arme": "408360926"
+      },
+      {
+        "fila": 663,
+        "direccion": "Cabrera José Antonio 5613 Exacta",
+        "arre": "408360927",
+        "arme": "408360928"
+      },
+      {
+        "fila": 664,
+        "direccion": "Cabrera José Antonio 5755 Exacta",
+        "arre": "408360929",
+        "arme": "408360930"
+      },
+      {
+        "fila": 665,
+        "direccion": "Migueletes 1203 Exacta",
+        "arre": "408360931",
+        "arme": "408360932"
+      },
+      {
+        "fila": 666,
+        "direccion": "Migueletes 567 Exacta",
+        "arre": "408360933",
+        "arme": "408360934"
+      },
+      {
+        "fila": 667,
+        "direccion": "Migueletes 560 Exacta",
+        "arre": "408360935",
+        "arme": "408360936"
+      },
+      {
+        "fila": 668,
+        "direccion": "Migueletes 550 Exacta",
+        "arre": "408360937",
+        "arme": "408360938"
+      },
+      {
+        "fila": 669,
+        "direccion": "Migueletes 550 LD1",
+        "arre": "408360939",
+        "arme": "408360940"
+      },
+      {
+        "fila": 670,
+        "direccion": "Migueletes 550 LD2",
+        "arre": "408360941",
+        "arme": "408360942"
+      },
+      {
+        "fila": 671,
+        "direccion": "Migueletes 550 LD3",
+        "arre": "408360943",
+        "arme": "408360944"
+      },
+      {
+        "fila": 673,
+        "direccion": "Santa Fe Av. 3307 LA1",
+        "arre": "408360945",
+        "arme": "408360946"
+      },
+      {
+        "fila": 674,
+        "direccion": "Savio Manuel Nicolás Cnel. 258 LD1",
+        "arre": "408360947",
+        "arme": "408360948"
+      },
+      {
+        "fila": 675,
+        "direccion": "Cabrera José Antonio 5282 LA1",
+        "arre": "408360949",
+        "arme": "408360950"
+      },
+      {
+        "fila": 676,
+        "direccion": "Uriarte 1755 Exacta",
+        "arre": "408360951",
+        "arme": "408360952"
+      },
+      {
+        "fila": 677,
+        "direccion": "Uriarte 2142 LA1",
+        "arre": "408360953",
+        "arme": "408360954"
+      },
+      {
+        "fila": 678,
+        "direccion": "Cabrera José Antonio 4363 LA2",
+        "arre": "408360955",
+        "arme": "408360956"
+      },
+      {
+        "fila": 679,
+        "direccion": "Cabrera José Antonio 3923 Exacta",
+        "arre": "408360957",
+        "arme": "408360958"
+      },
+      {
+        "fila": 691,
+        "direccion": "Güemes 3328 Exacta",
+        "arre": "408360959",
+        "arme": "408360960"
+      },
+      {
+        "fila": 692,
+        "direccion": "Güemes 3354 Exacta",
+        "arre": "408360961",
+        "arme": "408360962"
+      },
+      {
+        "fila": 693,
+        "direccion": "Güemes 3602 Exacta",
+        "arre": "408360963",
+        "arme": "408360964"
+      },
+      {
+        "fila": 694,
+        "direccion": "Ravignani Emilio Dr. 1680 Exacta",
+        "arre": "408360965",
+        "arme": "408360966"
+      },
+      {
+        "fila": 695,
+        "direccion": "Maure 1801 LA1",
+        "arre": "408360967",
+        "arme": "408360968"
+      },
+      {
+        "fila": 696,
+        "direccion": "Vega Niceto Cnel. Av. 5817 Exacta",
+        "arre": "408360969",
+        "arme": "408360970"
+      },
+      {
+        "fila": 697,
+        "direccion": "Honduras 4505 Exacta",
+        "arre": "408360971",
+        "arme": "408360972"
+      },
+      {
+        "fila": 698,
+        "direccion": "Las Heras Gral. Av. 3469 Exacta",
+        "arre": "408360973",
+        "arme": "408360974"
+      },
+      {
+        "fila": 700,
+        "direccion": "Del Libertador, Av 2818 Exacta",
+        "arre": "408360975",
+        "arme": "408360976"
+      },
+      {
+        "fila": 701,
+        "direccion": "Darwin 1601 LA4",
+        "arre": "408360977",
+        "arme": "408360978"
+      },
+      {
+        "fila": 702,
+        "direccion": "Darwin 1601 LA1",
+        "arre": "408360979",
+        "arme": "408360980"
+      },
+      {
+        "fila": 704,
+        "direccion": "Santa Fe Av. 3901 LA2",
+        "arre": "408360981",
+        "arme": "408360982"
+      },
+      {
+        "fila": 713,
+        "direccion": "Gorostiaga 2010 Exacta",
+        "arre": "408360983",
+        "arme": "408360984"
+      },
+      {
+        "fila": 714,
+        "direccion": "Gorriti 5641 Exacta",
+        "arre": "408360985",
+        "arme": "408360986"
+      }
+    ],
+    "errores": []
+  }
+]
