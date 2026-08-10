@@ -102,32 +102,32 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 100,"DIAZ, CNEL. AV. 1700",S00868153/26,,,CANC,denegado no hay motivo de poda,,,,AR-RP01
 101,FITZ ROY 2109,S00867230/26,,,CANC,"denegado, la poda fue realizada por arbolado",,,,AR-RP01
 102,MALABIA 2224,S00868103/26,,,CANC,denegado ya se realizo la poda,,,,AR-RP01
-103,"REPUBLICA ARABE SIRIA Y GUTIERREZ, JUAN",S00639313/26,,,INIC,Denegado. No se observan inconvenientes con los arboles de la zona ya que no especifica direccion exacta,,,,AR-RP01
+103,"REPUBLICA ARABE SIRIA Y GUTIERREZ, JUAN",S00639313/26,,,CANC,Denegado. No se observan inconvenientes con los arboles de la zona ya que no especifica direccion exacta,,,,AR-RP01
 104,"DIAZ, CNEL. AV. 1794",S00740250/26,,,INIC,"ya se podo a pedido de la comuna, por 3 hojitas que tocaban",,,,AR-RP01
-105,"CASTILLA, RAMON, MARISCAL 3049",S00763777/26,,,INIC,aceptado,jacaranda,6,,AR-RP01
-106,"TEDIN, JUEZ 2890",S00763789/26,,,INIC,aceptado,fresno,8,,AR-RP01
-107,GORRITI 6060,S00847343/26,,,INIC,aceptado,jacaranda,9,,AR-RP01
-108,"FIGUEROA ALCORTA, PRES. AV. 3000",S00859283/26,,,INIC,Denegado. No da direccion exacta. En Fig Alcorta 3000 no hay arboles y sobre plaza chile no se observan inconvenientes,,,,AR-RP01
+105,"CASTILLA, RAMON, MARISCAL 3049",S00763777/26,408360376,408360377,PROG,aceptado,jacaranda,6,,AR-RP01
+106,"TEDIN, JUEZ 2890",S00763789/26,408360378,408360379,PROG,aceptado,fresno,8,,AR-RP01
+107,GORRITI 6060,S00847343/26,408360460,408360461,PROG,aceptado,jacaranda,9,,AR-RP01
+108,"FIGUEROA ALCORTA, PRES. AV. 3000",S00859283/26,,,CANC,Denegado. No da direccion exacta. En Fig Alcorta 3000 no hay arboles y sobre plaza chile no se observan inconvenientes,,,,AR-RP01
 109,CHARCAS 3321,S00870338/26,,,CANC,denegado no hay motivo de poda,,,,AR-RP01
 110,GUATEMALA 4295,S00870108/26,,,CANC,"denegado no hay motivo de poda, la chapa no existe, no nos pudimos comunicar a ver que quiere",,,,AR-RP01
 111,CHARCAS 4986,S00874181/26,,,INIC,asociar a S00730288/26,,,,AR-RP01
-112,GUATEMALA 6030,S00873796/26,,,INIC,aceptado,platano,24,,AR-RP03
-113,"SCALABRINI ORTIZ, RAUL AV. 2106",S00873977/26,,,INIC,aceptado,fresno,6,,AR-RP01
-114,ARMENIA 2319,S00872586/26,,,INIC,aceptado,ficus,18,,AR-RP02
+112,GUATEMALA 6030,S00873796/26,408360462,408360463,PROG,aceptado,platano,24,,AR-RP03
+113,"SCALABRINI ORTIZ, RAUL AV. 2106",S00873977/26,408360464,408360465,PROG,aceptado,fresno,6,,AR-RP01
+114,ARMENIA 2319,S00872586/26,408360466,408360467,PROG,aceptado,ficus,18,,AR-RP02
 115,"FIGUEROA ALCORTA, PRES. AV. 5100",S00872025/26,,,INIC,el reclamo lo hizo sitoski ver porque,,,,AR-RP01
-116,GUATEMALA 4989,S00872567/26,,,INIC,"denegado, no se observa motivo de poda",,,,AR-RP01
-117,COSTA RICA 4933,S00880867/26,,,INIC,,,,,AR-RP01
-118,ARAOZ 1847,S00880480/26,,,INIC,,,,,AR-RP01
+116,GUATEMALA 4989,S00872567/26,,,CANC,"denegado, no se observa motivo de poda",,,,AR-RP01
+117,COSTA RICA 4927 LD1,S00880867/26,,,INIC,aceptado,laurel,7,,AR-RP01
+118,ARAOZ 1847,S00880480/26,,,INIC,aceptado,photinia,5,,AR-RP01
 119,"NEWBERY, JORGE 2800",S00879043/26,,,INIC,nada que ver con arbolado,,,,AR-RP01
-120,"BORGES, JORGE LUIS 1667",S00878609/26,,,INIC,,,,,AR-RP01
+120,"BORGES, JORGE LUIS 1665",S00878609/26,,,INIC,aceptado,platano,22,,AR-RP03
 121,SOLER 5061,S00878083/26,,,INIC,no es para arbolado,,,,AR-RP01
-122,"CARRANZA, ANGEL JUSTINIANO 1455",S00875030/26,,,INIC,,,,,AR-RP01
-123,FITZ ROY 2266,S00876264/26,,,INIC,,,,,AR-RP01
-124,HONDURAS AV. 3846,S00874825/26,,,INIC,denegado no se poda por vision,,,,AR-RP01
-125,LAVALLEJA 1241,S00874434/26,,,INIC,denegado ya fue podado en dos oportunidades,,,,AR-RP01
-126,MIGUELETES 871,S00874771/26,,,INIC,,,,,AR-RP01
-127,"SCALABRINI ORTIZ, RAUL 3143",S00875045/26,,,INIC,,,,,AR-RP01
-128,URIARTE 1217,S00875777/26,,,INIC,"Denegado, no hay motivo para podar, las copas apenas se tocan sobre la calle",,,,AR-RP01
+122,"CARRANZA, ANGEL JUSTINIANO 1455",S00875030/26,,,INIC,aceptado,fresno,15,,AR-RP02
+123,FITZ ROY 2266,S00876264/26,,,INIC,Denegado. Se realizo poda lineal de corredor. Nose si se saco algo de ese arbol pero no se observa interferencias,,,,AR-RP01
+124,HONDURAS AV. 3846,S00874825/26,,,CANC,denegado no se poda por vision,,,,AR-RP01
+125,LAVALLEJA 1241,S00874434/26,,,CANC,denegado ya fue podado en dos oportunidades,,,,AR-RP01
+126,MIGUELETES 871,S00874771/26,,,INIC,denegado No observé ninguna anomalía. Árboles se habían podado en corredor poda invernal,,,,AR-RP01
+127,"SCALABRINI ORTIZ, RAUL 3143",S00875045/26,,,INIC,aceptado,fresno,10,,AR-RP01
+128,URIARTE 1217,S00875777/26,,,CANC,"Denegado, no hay motivo para podar, las copas apenas se tocan sobre la calle",,,,AR-RP01
 129,,,,,INIC,,,,,AR-RP01
 130,,,,,INIC,,,,,AR-RP01
 131,,,,,INIC,,,,,AR-RP01
