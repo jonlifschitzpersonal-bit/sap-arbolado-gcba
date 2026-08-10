@@ -54,6 +54,9 @@ FLUJOS_JSON = [
     ("Extracciones", "extracciones_historial"),
     ("Agrandar plantera", "plantaciones_historial"),
     ("Plantaciones", "aceptar_plantaciones_historial"),
+    # Corrida única (10/08/2026), sin horario fijo: los días que no corre
+    # simplemente no aparece, igual que cualquier otro flujo sin historial.
+    ("Reposiciones ejecutadas", "reposiciones_historial"),
 ]
 
 
@@ -118,6 +121,15 @@ def leer_flujo_json(prefijo: str, dia: date) -> dict:
             ok.append({"id": _ident(e), "orden": _orden(e), "arme": _arme(e)})
         for x in c.get("errores", []):
             err.append({"id": _ident(x), "motivo": x.get("error", "(sin detalle)")})
+
+    # Un caso que fallo en una corrida y cargo en otra del MISMO dia no es un
+    # error pendiente: ya esta cargado. Sin esto, el reporte le muestra a Guido
+    # casos para revisar que en realidad no tienen nada que revisar — el 10/08 se
+    # cayo SAP en mitad del lote de reposiciones y las 110 filas que quedaron a
+    # medio procesar cargaron bien al relanzar, pero figuraban como 111 errores.
+    ids_ok = {e["id"] for e in ok if e["id"] != "-"}
+    err = [x for x in err if x["id"] not in ids_ok]
+
     return {"corrio": True, "ok": ok, "err": err, "corridas": len(corridas), "nota": ""}
 
 

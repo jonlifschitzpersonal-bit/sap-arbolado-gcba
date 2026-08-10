@@ -1087,6 +1087,21 @@
     ]
   },
   {
+    "inicio": "2026-08-10T16:24:58",
+    "fin": "2026-08-10T16:25:36",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 577,
+        "direccion": "Av. Sarmiento 2715 LA4",
+        "arre": "408360767",
+        "arme": "408360706",
+        "nota": "ARME completado a mano: la ARRE habia quedado creada sin ARME al caerse SAP"
+      }
+    ],
+    "errores": []
+  },
+  {
     "inicio": "2026-08-10T16:25:57.619485",
     "fin": "2026-08-10T19:01:31.981311",
     "total_pendientes": 110,

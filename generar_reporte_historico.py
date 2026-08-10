@@ -11,6 +11,7 @@ Fuentes:
   - arbolado/reportes/extracciones_historial_*.json        -> Extracciones
   - arbolado/reportes/plantaciones_historial_*.json        -> Agrandar plantera
   - arbolado/reportes/aceptar_plantaciones_historial_*.json-> Plantaciones
+  - arbolado/reportes/reposiciones_historial_*.json        -> Reposiciones ejecutadas
   - espacios verdes/reportes/historial_*.json              -> Rubro B: Espacios Verdes
   - arbolado/arbolado.log  ('OK: {aviso} cancelado')       -> Cancelar denegados (puntuales)
 
@@ -53,6 +54,7 @@ FLUJOS_JSON = [
     ("Extracciones",              ARB_REP, "extracciones_historial_*.json",        "#DD8452"),
     ("Agrandar plantera",         ARB_REP, "plantaciones_historial_*.json",        "#55A868"),
     ("Plantaciones",              ARB_REP, "aceptar_plantaciones_historial_*.json","#C44E52"),
+    ("Reposiciones ejecutadas",   ARB_REP, "reposiciones_historial_*.json",        "#DA8BC3"),
     ("Rubro B: Espacios Verdes",  EV_REP,  "historial_*.json",                     "#8172B3"),
 ]
 COLOR_CANCELADOS = "#937860"
@@ -125,6 +127,26 @@ def _limpiar(texto) -> str:
     return texto.encode("latin-1", errors="replace").decode("latin-1")
 
 
+def _ident_caso(d: dict) -> str:
+    """
+    Identificador de un caso dentro de un historial, para poder cruzar exitosos
+    contra errores. Mismo criterio que el reporte diario: lo primero que
+    identifique al caso para una persona, y el nro de fila solo como ultimo
+    recurso. "" si no se puede identificar (entonces no se cruza con nada).
+    """
+    if not isinstance(d, dict):
+        return ""
+    for k in ("aviso", "direccion", "espacio"):
+        v = d.get(k)
+        if v:
+            return str(v).strip().lower()
+    for k in ("fila", "row"):
+        v = d.get(k)
+        if v not in (None, ""):
+            return f"fila {v}"
+    return ""
+
+
 def _fecha_de(iso_o_fecha: str) -> date | None:
     try:
         return datetime.fromisoformat(iso_o_fecha).date()
@@ -150,11 +172,25 @@ def recolectar() -> dict:
                 continue
             if not isinstance(corridas, list):
                 corridas = [corridas]
+
+            # Un caso que fallo en una corrida y cargo en otra del mismo dia no
+            # es un error: ya esta cargado. Se juntan primero todos los exitosos
+            # del archivo (= del dia) para poder descontarlos de los errores.
+            ids_ok_del_dia = {
+                _ident_caso(e)
+                for c in corridas if isinstance(c, dict)
+                for e in c.get("exitosos", [])
+                if _ident_caso(e)
+            }
+
             for c in corridas:
                 if not isinstance(c, dict):
                     continue
                 ok = len(c.get("exitosos", []))
-                err = len(c.get("errores", []))
+                err = len([
+                    x for x in c.get("errores", [])
+                    if _ident_caso(x) not in ids_ok_del_dia
+                ])
                 por_flujo_ok[nombre] += ok
                 por_flujo_err[nombre] += err
                 por_flujo_corridas[nombre] += 1

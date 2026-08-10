@@ -18,7 +18,7 @@ spec.** Nunca reusar código de un flujo en otro sin confirmarlo con Guido.
 | **Extracciones** | `main_extracciones.py` | `extracciones_drive` · `sap_extracciones` | `docs/flujo-extracciones.md` | `skip_extracciones.txt` | 10:00 | col E = `OPER` |
 | **Agrandar plantera** | `main_plantaciones.py` | `plantaciones_client` · `sap_plantaciones` | `docs/flujo-plantaciones.md` | `skip_plantaciones.txt` | 16:00 | col F = `OPER` |
 | **Plantaciones** (aceptación) | `main_aceptar_plantaciones.py` | `aceptar_plantaciones_client` · `sap_aceptar_plantaciones` | `docs/flujo-aceptar-plantaciones.md` | `skip_aceptar_plantaciones.txt` | 16:15 | col F = `REOK` |
-| **Reposiciones** (corrida única) | `main_reposiciones.py` | `reposiciones_client` · `sap_reposiciones` | `docs/flujo-reposiciones.md` | `skip_reposiciones.txt` | a mano | col D = nº **ARME**, col F = `REOK` |
+| **Reposiciones ejecutadas** (corrida única) | `main_reposiciones.py` | `reposiciones_client` · `sap_reposiciones` | `docs/flujo-reposiciones.md` | `skip_reposiciones.txt` | a mano | col D = nº **ARME**, col F = `REOK` |
 | **Arbolado en espacios verdes** | `main_eevv.py` | `eevv_drive` + motor SAP de `..\espacios verdes\` | `docs/flujo-eevv.md` | `skip_eevv.txt` | 14:30 | nº IW36 en col T |
 | **Cancelar denegados** (puntuales) | `_cancelar_denegados.py` | — | `docs/flujo-cancelaciones.md` | — | paso 4 de `run_main.bat` | col E = `CANC` |
 | **Cancelar denegados** (extracciones) | `_cancelar_denegados_extracciones.py` | — | `docs/flujo-cancelaciones.md` | — | paso 4 de `run_extracciones.bat` | col E = `CANC` |

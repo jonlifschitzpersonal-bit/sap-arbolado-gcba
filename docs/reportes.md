@@ -114,4 +114,14 @@ tareas).
 - Puntuales y extracciones se cuentan como **dos flujos de cancelación distintos**. El de
   extracciones tiene color propio `#B4876B`.
 - Los nombres que aparecen en los PDFs son los **de cara al cliente** ("Agrandar plantera",
-  "Plantaciones", "Arbolado en espacios verdes", "Rubro B: Espacios Verdes"), no los de archivo.
+  "Plantaciones", "Arbolado en espacios verdes", "Reposiciones ejecutadas", "Rubro B: Espacios
+  Verdes"), no los de archivo. **Reposiciones ejecutadas** = `main_reposiciones.py` /
+  `reposiciones_historial_*.json`: fue una corrida única (177 órdenes el 10/08/2026), aparece en los
+  tres reportes y en el resto de los días simplemente no figura, como cualquier flujo sin historial.
+- **Un caso que falló en una corrida y cargó en otra del mismo día NO cuenta como error.** Los tres
+  reportes cruzan los errores contra los exitosos del día (`_ident_caso`) y descuentan los que
+  terminaron cargados. Sin eso, una caída de SAP a mitad de un lote deja decenas de "errores" que ya
+  se resolvieron solos al relanzar, y el PDF le muestra a Guido casos para revisar que no tienen
+  nada que revisar (pasó el 10/08: 111 errores falsos). Ojo: esto **bajó los números de error de
+  todos los flujos** respecto de los PDFs generados antes del 10/08/2026 — los reportes viejos
+  contaban los reintentos como fallas.
