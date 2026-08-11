@@ -30,7 +30,7 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 29,Santa Fe Av.	4002 Frente Ld1	FRENTE1,s00739997/26,408350471,408350472,OPER,pedido comuna,Peltophorum dubium (Ibira pita),60,13,Muy alto,,AR-EA11
 30,URIARTE 1286,S00743309/26,408347486,408347487,OPER,,nn,40,8,Bajo,JULIO,AR-EA10
 31,"RUGGIERI, SILVIO L. 3045 LA1",S00753889/26,408347488,408347489,OPER,,fresno,20,5,Extremo,JULIO,AR-EA09
-32,SOLER 6063,S00756245/26,408347490,408347491,OPER,,fresno,3,20,Medio,JULIO,AR-EA07
+32,SOLER 6063,S00756245/26 S00883828/26,408347490,408347491,OPER,,fresno,3,20,Medio,JULIO,AR-EA07
 33,ARMENIA 1619 LD1,S00760305/26,408347492,408347493,OPER,,Litsea glaucescens (Laurel de la sierra - Falso laurel),10,3,Muy alto,JULIO,AR-EA08
 34,SOLER 5063,S00760293/26,408351157,408351158,OPER,,Acer saccharinum (Arce plateado - Arce blanco),35,7,Alto,JULIO,AR-EA10
 35,URIARTE 2237,S00759517/26,408347494,408347495,OPER,EXTRACCION DENTRO DEL COLEGIO  Coordinar antes que vayan a realizar la extraccion. El jardin se encuentra abierto de 8 a 16 hs ,Cupressus sempervirens (Cipres),65,16,Muy alto,JULIO,AR-EA12
@@ -59,9 +59,10 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 58,URIARTE 1359,S00738883/26,,,INIC,No se extraen arboles por garaje,,,,,,AR-EA07
 59,BONPLAND 1855,S00870152/26,,,INIC,entro como problemas de intervencion de arbolado se hizo un retiro de cepa el 7/8/2026,nn,15,,Extremo,,AR-EA09
 60,FITZ ROY 2266,S00876283/26,,,INIC,Extraccion denegada. Ejemplar en buen estado.,,,,,,AR-EA07
-61,,,,,INIC,,,,,,,AR-EA07
-62,,,,,INIC,,,,,,,AR-EA07
-63,,,,,INIC,,,,,,,AR-EA07
+61,EL SALVADOR 4180,S00882479/26,,,INIC,,,,,,,AR-EA07
+62,SOLER 6063,S00883828/26,,,INIC,cambiar prestacion,,,,,,AR-EA07
+63,Malabia 1550,"S00608660/26
+S00739866/26",,,INIC,Ejemplar descopado por riesgo. Pendiente retiro de cepa.,Acer,45,12,Extremo,AGOSTO,AR-EA11
 64,,,,,INIC,,,,,,,AR-EA07
 65,,,,,INIC,,,,,,,AR-EA07
 66,,,,,INIC,,,,,,,AR-EA07

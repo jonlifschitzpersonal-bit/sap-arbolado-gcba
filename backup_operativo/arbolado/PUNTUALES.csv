@@ -103,7 +103,7 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 101,FITZ ROY 2109,S00867230/26,,,CANC,"denegado, la poda fue realizada por arbolado",,,,AR-RP01
 102,MALABIA 2224,S00868103/26,,,CANC,denegado ya se realizo la poda,,,,AR-RP01
 103,"REPUBLICA ARABE SIRIA Y GUTIERREZ, JUAN",S00639313/26,,,CANC,Denegado. No se observan inconvenientes con los arboles de la zona ya que no especifica direccion exacta,,,,AR-RP01
-104,"DIAZ, CNEL. AV. 1794",S00740250/26,,,INIC,"ya se podo a pedido de la comuna, por 3 hojitas que tocaban",,,,AR-RP01
+104,"DIAZ, CNEL. AV. 1794",S00740250/26,,,CANC,"ya se podo a pedido de la comuna, por 3 hojitas que tocaban",,,,AR-RP01
 105,"CASTILLA, RAMON, MARISCAL 3049",S00763777/26,408360376,408360377,PROG,aceptado,jacaranda,6,,AR-RP01
 106,"TEDIN, JUEZ 2890",S00763789/26,408360378,408360379,PROG,aceptado,fresno,8,,AR-RP01
 107,GORRITI 6060,S00847343/26,408360460,408360461,PROG,aceptado,jacaranda,9,,AR-RP01
@@ -116,24 +116,24 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 114,ARMENIA 2319,S00872586/26,408360466,408360467,PROG,aceptado,ficus,18,,AR-RP02
 115,"FIGUEROA ALCORTA, PRES. AV. 5100",S00872025/26,,,INIC,el reclamo lo hizo sitoski ver porque,,,,AR-RP01
 116,GUATEMALA 4989,S00872567/26,,,CANC,"denegado, no se observa motivo de poda",,,,AR-RP01
-117,COSTA RICA 4927 LD1,S00880867/26,,,INIC,aceptado,laurel,7,,AR-RP01
-118,ARAOZ 1847,S00880480/26,,,INIC,aceptado,photinia,5,,AR-RP01
+117,COSTA RICA 4927 LD1,S00880867/26,408360987,408360988,PROG,aceptado,laurel,7,,AR-RP01
+118,ARAOZ 1847,S00880480/26,408360989,408360990,PROG,aceptado,photinia,5,,AR-RP01
 119,"NEWBERY, JORGE 2800",S00879043/26,,,INIC,nada que ver con arbolado,,,,AR-RP01
-120,"BORGES, JORGE LUIS 1665",S00878609/26,,,INIC,aceptado,platano,22,,AR-RP03
+120,"BORGES, JORGE LUIS 1665",S00878609/26,408360991,408360992,PROG,aceptado,platano,22,,AR-RP03
 121,SOLER 5061,S00878083/26,,,INIC,no es para arbolado,,,,AR-RP01
-122,"CARRANZA, ANGEL JUSTINIANO 1455",S00875030/26,,,INIC,aceptado,fresno,15,,AR-RP02
-123,FITZ ROY 2266,S00876264/26,,,INIC,Denegado. Se realizo poda lineal de corredor. Nose si se saco algo de ese arbol pero no se observa interferencias,,,,AR-RP01
+122,"CARRANZA, ANGEL JUSTINIANO 1455",S00875030/26,408360993,408360994,PROG,aceptado,fresno,15,,AR-RP02
+123,FITZ ROY 2266,S00876264/26,,,CANC,Denegado. Se realizo poda lineal de corredor. Nose si se saco algo de ese arbol pero no se observa interferencias,,,,AR-RP01
 124,HONDURAS AV. 3846,S00874825/26,,,CANC,denegado no se poda por vision,,,,AR-RP01
 125,LAVALLEJA 1241,S00874434/26,,,CANC,denegado ya fue podado en dos oportunidades,,,,AR-RP01
-126,MIGUELETES 871,S00874771/26,,,INIC,denegado No observé ninguna anomalía. Árboles se habían podado en corredor poda invernal,,,,AR-RP01
-127,"SCALABRINI ORTIZ, RAUL 3143",S00875045/26,,,INIC,aceptado,fresno,10,,AR-RP01
+126,MIGUELETES 871,S00874771/26,,,CANC,denegado No observé ninguna anomalía. Árboles se habían podado en corredor poda invernal,,,,AR-RP01
+127,"SCALABRINI ORTIZ, RAUL 3143",S00875045/26,408360995,408360996,PROG,aceptado,fresno,10,,AR-RP01
 128,URIARTE 1217,S00875777/26,,,CANC,"Denegado, no hay motivo para podar, las copas apenas se tocan sobre la calle",,,,AR-RP01
-129,,,,,INIC,,,,,AR-RP01
-130,,,,,INIC,,,,,AR-RP01
-131,,,,,INIC,,,,,AR-RP01
-132,,,,,INIC,,,,,AR-RP01
-133,,,,,INIC,,,,,AR-RP01
-134,,,,,INIC,,,,,AR-RP01
+129,CHARCAS 3321,S00883544/26,,,INIC,denegado no hay motivo de poda,,,,AR-RP01
+130,GUATEMALA 4589,S00883421/26,,,INIC,,,,,AR-RP01
+131,DEL LIBERTADOR AV. 5092,S00881228/26,,,INIC,,,,,AR-RP01
+132,"MATIENZO, BENJAMIN, TENIENTE 2489",S00881614/26,,,INIC,aceptado,robinia,14,,AR-RP02
+133,NICARAGUA 4716,S00882703/26,,,INIC,,,,,AR-RP01
+134,SOLER 6099,S00884709/26,,,INIC,,,,,AR-RP01
 135,,,,,INIC,,,,,AR-RP01
 136,,,,,INIC,,,,,AR-RP01
 137,,,,,INIC,,,,,AR-RP01
