@@ -22,7 +22,14 @@ tarea programada, y **ya se hizo** — 177/177 el 10/08/2026. No tiene trabajo p
 `flujo-reposiciones.md`.
 
 Alertas activas: watcher de Telegram en tiempo real a Jonathan + PDF semanal a Guido los lunes
-09:00. Ver `..\_alertas\README.md`.
+09:00 + **supervisor de entorno** (avisa y recupera caídas de VPN / SAP, desde `Startup`) y
+**watchdog de corridas** (avisa si una corrida no ocurrió, cada 3 h). Ver `..\_alertas\README.md`.
+
+> **Falta un paso manual para que la VPN se reconecte sola** (sesión 46, 11/08): abrir FortiClient,
+> tildar "Guardar contraseña" y "Always Up"/"Auto Connect" y conectar una vez tipeando la
+> contraseña. Los checkboxes ya se ven — estaban ocultos por registro. Hasta entonces
+> `py ..\_alertas\supervisor_entorno.py --diagnostico` dice `VPN auto: NO` y una caída de VPN se
+> avisa pero no se recupera sola.
 
 ## Trabado / en observación
 
@@ -32,6 +39,7 @@ Alertas activas: watcher de Telegram en tiempo real a Jonathan + PDF semanal a G
 | **EEVV — presupuesto 20.013 con 3 órdenes** | 11/06 | Las filas 25/26/27 se cargaron antes del clustering y quedaron con una orden cada una. Hay que consolidarlas a mano en SAP. El bug ya está arreglado. |
 | **EEVV — orden duplicada `4709802`** | 07/08 | **Confirmado por IW33 el 08/08**: las cuatro órdenes vivas, ninguna anulada, mismo título `EV-14-074 20,041`. La original `4707449` (30/07) está en **ACEP**; el par del 07/08 (`4709801`/`4709802`) está en EJEC y es **el que sobra**. Decidir la anulación con Guido. El bug ya está arreglado (sesión 42): memoria local + fusión de clusters por `file_id`. |
 | **Rubro B no resetea SAP al terminar** | 03/08 | El pipeline vecino deja SAP en IW36 en vez del menú principal. Molesta a la corrida siguiente. |
+| **El reporte histórico sigue contando errores por intento** | 10/08 | `generar_reporte_historico.py` tiene los cuatro defectos de conteo que se arreglaron en el mensual (sesión 45): `reporte_junio_2026-08-10.pdf` dice **1345 incidencias** con 159 con error. Si ese PDF también se le manda al cliente, aplicarle los mismos cambios. |
 
 ## Esperando de Guido / Ale
 

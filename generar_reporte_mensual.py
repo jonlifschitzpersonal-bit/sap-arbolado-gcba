@@ -52,6 +52,7 @@ EV_DIR = BASE / "espacios verdes"
 EV_REP = EV_DIR / "reportes"
 CR_REP = BASE / "corte-raiz" / "reportes"
 OUT_DIR = BASE / "reportes"
+FIRMA_SVG = BASE / "arbolado" / "assets" / "firma_jonathan.svg"
 
 MESES_ES = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio",
@@ -122,7 +123,10 @@ def _ident_caso(d: dict) -> str:
     """
     if not isinstance(d, dict):
         return ""
-    for k in ("aviso", "direccion", "espacio"):
+    # 'n_presupuesto' va primero: en Rubro B y EEVV el caso es el presupuesto, y
+    # 'espacio' agrupa varios pptos del mismo espacio verde (uno cargado tapaba
+    # a otro fallado del mismo parque).
+    for k in ("n_presupuesto", "presupuesto", "aviso", "direccion", "espacio"):
         v = d.get(k)
         if v:
             return str(v).strip().lower()
@@ -145,9 +149,16 @@ def _en_mes(f: date | None, mes_obj: tuple[int, int]) -> bool:
 
 
 def recolectar(mes_obj: tuple[int, int]) -> dict:
-    """Devuelve metricas por flujo y por dia, filtradas al mes objetivo."""
+    """Devuelve metricas por flujo y por dia, filtradas al mes objetivo.
+
+    Los errores se cuentan POR CASO, no por intento: un caso trabado que el
+    robot reintenta todos los dias es UN caso no cargado, no veinte errores.
+    Contarlos por intento inflaba el numero (julio 2026: 94 "errores" que eran
+    13 casos) y hundia la tasa de exito sin que hubiera nada mas roto.
+    """
     por_flujo_ok = defaultdict(int)
     por_flujo_err = defaultdict(int)
+    por_flujo_intentos_err = defaultdict(int)   # ocurrencias brutas, solo informativo
     por_flujo_corridas = defaultdict(int)
     por_dia_ok = defaultdict(int)
     fechas_corridas = set()
@@ -155,6 +166,12 @@ def recolectar(mes_obj: tuple[int, int]) -> dict:
     for nombre, carpeta, patron, _color in FLUJOS_JSON:
         if not carpeta.exists():
             continue
+        # Ids del MES entero (no del dia): un caso que fallo el lunes y cargo el
+        # jueves esta cargado, y uno que fallo diez dias seguidos es un caso.
+        ids_ok_mes: set[str] = set()
+        ids_err_mes: set[str] = set()
+        sin_ident = 0
+
         for archivo in sorted(carpeta.glob(patron)):
             try:
                 corridas = json.loads(archivo.read_text(encoding="utf-8"))
@@ -164,16 +181,6 @@ def recolectar(mes_obj: tuple[int, int]) -> dict:
                 corridas = [corridas]
             fecha_archivo = _fecha_de(archivo.stem.split("_")[-1])
 
-            # Un caso que fallo en una corrida y cargo en otra del mismo dia no
-            # es un error: ya esta cargado. Se juntan primero todos los exitosos
-            # del archivo (= del dia) para poder descontarlos de los errores.
-            ids_ok_del_dia = {
-                _ident_caso(e)
-                for c in corridas if isinstance(c, dict)
-                for e in c.get("exitosos", [])
-                if _ident_caso(e)
-            }
-
             for c in corridas:
                 if not isinstance(c, dict):
                     continue
@@ -181,22 +188,37 @@ def recolectar(mes_obj: tuple[int, int]) -> dict:
                 if not _en_mes(f, mes_obj):
                     continue
                 ok = len(c.get("exitosos", []))
-                err = len([
-                    x for x in c.get("errores", [])
-                    if _ident_caso(x) not in ids_ok_del_dia
-                ])
                 por_flujo_ok[nombre] += ok
-                por_flujo_err[nombre] += err
                 por_flujo_corridas[nombre] += 1
                 por_dia_ok[f] += ok
                 fechas_corridas.add(f)
+
+                for e in c.get("exitosos", []):
+                    if _ident_caso(e):
+                        ids_ok_mes.add(_ident_caso(e))
+                for x in c.get("errores", []):
+                    por_flujo_intentos_err[nombre] += 1
+                    ident = _ident_caso(x)
+                    if not ident:
+                        # Sin nada que lo identifique no se puede deduplicar:
+                        # cuenta de a uno para no subestimar.
+                        sin_ident += 1
+                        ident = f"__sin_ident__{sin_ident}"
+                    ids_err_mes.add(ident)
+
+        if ids_err_mes:
+            por_flujo_err[nombre] = len(ids_err_mes - ids_ok_mes)
 
     # Cancelar denegados + Arbolado en EEVV: del arbolado.log, filtrando por mes.
     # EEVV cambio de formato de log a lo largo del proyecto, asi que se cuentan
     # los IW36 unicos que aparecen en lineas de exito (dos variantes), deduplicando
     # por numero de orden para no contar dos veces por reintentos.
+    # Los errores del log tambien se cuentan por aviso y no por linea: el mismo
+    # aviso reintentado tres veces en la misma corrida es un caso, no tres.
     can_ok_por_dia = defaultdict(int)
-    can_err = 0
+    can_ok_avisos: set[str] = set()
+    can_err_avisos: set[str] = set()
+    can_intentos_err = 0
     eevv_ordenes: dict[str, date] = {}   # IW36 -> fecha (1ra aparicion en el mes)
     eevv_dias_corrida = set()
     re_eevv_nuevo = re.compile(r"Presupuesto\b.*\bOK\b.*IW36=(\d+)")
@@ -207,10 +229,14 @@ def recolectar(mes_obj: tuple[int, int]) -> dict:
             d = _fecha_de(mfecha.group(1)) if mfecha else None
             if not _en_mes(d, mes_obj):
                 continue
-            if re.search(r"OK:\s+\S+\s+cancelado", ln):
+            mok = re.search(r"OK:\s+(\S+)\s+cancelado", ln)
+            if mok:
                 can_ok_por_dia[d] += 1
-            if re.search(r"ERROR aviso\s+\S+:", ln):
-                can_err += 1
+                can_ok_avisos.add(mok.group(1).lower())
+            merr = re.search(r"ERROR aviso\s+(\S+):", ln)
+            if merr:
+                can_intentos_err += 1
+                can_err_avisos.add(merr.group(1).lower())
             if "ARBOLADO EEVV" in ln and "inicio" in ln:
                 eevv_dias_corrida.add(d)
             mev = re_eevv_nuevo.search(ln) or re_eevv_viejo.search(ln)
@@ -218,9 +244,11 @@ def recolectar(mes_obj: tuple[int, int]) -> dict:
                 eevv_ordenes.setdefault(mev.group(1), d)
 
     can_ok = sum(can_ok_por_dia.values())
+    can_err = len(can_err_avisos - can_ok_avisos)
     if can_ok or can_err:
         por_flujo_ok[LBL_CANCELADOS] = can_ok
         por_flujo_err[LBL_CANCELADOS] = can_err
+        por_flujo_intentos_err[LBL_CANCELADOS] = can_intentos_err
         por_flujo_corridas[LBL_CANCELADOS] = len(can_ok_por_dia)
         for d in can_ok_por_dia:
             fechas_corridas.add(d)
@@ -228,22 +256,31 @@ def recolectar(mes_obj: tuple[int, int]) -> dict:
     # Cancelar denegados de EXTRACCIONES: del extracciones.log (script
     # `_cancelar_denegados_extracciones.py`, marca '(extracciones)'), filtrando por mes.
     cane_ok_por_dia = defaultdict(int)
-    cane_err = 0
+    cane_ok_avisos: set[str] = set()
+    cane_err_avisos: set[str] = set()
+    cane_intentos_err = 0
     if EXT_LOG.exists():
         for ln in EXT_LOG.read_text(encoding="utf-8", errors="replace").splitlines():
             mfecha = re.match(r"(\d{4}-\d{2}-\d{2})", ln)
             d = _fecha_de(mfecha.group(1)) if mfecha else None
             if not _en_mes(d, mes_obj):
                 continue
-            if re.search(r"OK:\s+\S+\s+cancelado\s+\(extracciones\)", ln):
+            mok = re.search(r"OK:\s+(\S+)\s+cancelado\s+\(extracciones\)", ln)
+            if mok:
                 cane_ok_por_dia[d] += 1
-            elif re.search(r"ERROR aviso\s+\S+:", ln):
-                cane_err += 1
+                cane_ok_avisos.add(mok.group(1).lower())
+                continue
+            merr = re.search(r"ERROR aviso\s+(\S+):", ln)
+            if merr:
+                cane_intentos_err += 1
+                cane_err_avisos.add(merr.group(1).lower())
 
     cane_ok = sum(cane_ok_por_dia.values())
+    cane_err = len(cane_err_avisos - cane_ok_avisos)
     if cane_ok or cane_err:
         por_flujo_ok[LBL_CANCELADOS_EXT] = cane_ok
         por_flujo_err[LBL_CANCELADOS_EXT] = cane_err
+        por_flujo_intentos_err[LBL_CANCELADOS_EXT] = cane_intentos_err
         por_flujo_corridas[LBL_CANCELADOS_EXT] = len(cane_ok_por_dia)
         for d in cane_ok_por_dia:
             fechas_corridas.add(d)
@@ -258,6 +295,7 @@ def recolectar(mes_obj: tuple[int, int]) -> dict:
     return {
         "por_flujo_ok": dict(por_flujo_ok),
         "por_flujo_err": dict(por_flujo_err),
+        "por_flujo_intentos_err": dict(por_flujo_intentos_err),
         "por_flujo_corridas": dict(por_flujo_corridas),
         "por_dia_ok": dict(por_dia_ok),
         "can_ok_por_dia": dict(can_ok_por_dia),
@@ -280,42 +318,41 @@ def _color_flujo(nombre: str) -> str:
     return COLOR_CANCELADOS
 
 
-def torta_ordenes_por_flujo(m: dict, tmp: Path) -> Path:
-    datos = {k: v for k, v in m["por_flujo_ok"].items() if v > 0}
-    fig, ax = plt.subplots(figsize=(5.2, 4.2))
-    _torta_lbl = {LBL_CANCELADOS: "Canceladas", LBL_CANCELADOS_EXT: "Canceladas ext"}
-    labels = [_torta_lbl.get(k, k) for k in datos.keys()]
-    valores = list(datos.values())
-    colores = [_color_flujo(k) for k in datos.keys()]
-    ax.pie(
-        valores, colors=colores,
-        autopct=lambda p: f"{p:.0f}%\n({int(round(p*sum(valores)/100))})",
-        startangle=90, pctdistance=0.75,
-        wedgeprops=dict(width=0.42, edgecolor="white", linewidth=2),
-        textprops=dict(fontsize=8.5, color="#222222"),
+def barras_ordenes_por_flujo(m: dict, tmp: Path) -> Path:
+    """Barras horizontales, de mayor a menor.
+
+    Era una dona con el % adentro de cada porcion: con 9 flujos las etiquetas se
+    encimaban y no se leia (pedido de Guido, 10/08/2026). En barras el valor va
+    al final de cada barra y el nombre del flujo se lee entero.
+    """
+    _lbl_corto = {LBL_CANCELADOS: "Canceladas", LBL_CANCELADOS_EXT: "Canceladas ext"}
+    datos = sorted(
+        ((k, v) for k, v in m["por_flujo_ok"].items() if v > 0),
+        key=lambda kv: kv[1],
     )
-    wedges = ax.patches
-    ax.set_title("Ordenes cargadas y canceladas por flujo", fontsize=12.5, fontweight="bold", pad=14)
-    ax.legend(wedges, labels, loc="center left", bbox_to_anchor=(0.98, 0.5),
-              fontsize=8.5, frameon=False)
-    out = tmp / "torta_flujo.png"
-    fig.savefig(out, dpi=150, bbox_inches="tight")
-    plt.close(fig)
-    return out
+    labels = [_lbl_corto.get(k, k) for k, _v in datos]
+    valores = [v for _k, v in datos]
+    colores = [_color_flujo(k) for k, _v in datos]
 
-
-def torta_exito(m: dict, tmp: Path) -> Path:
-    ok = sum(v for k, v in m["por_flujo_ok"].items() if k not in LABELS_CANCEL)
-    err = sum(v for k, v in m["por_flujo_err"].items() if k not in LABELS_CANCEL)
-    if ok + err == 0:
-        ok = 1  # evita torta vacia
-    fig, ax = plt.subplots(figsize=(4.6, 4.2))
-    ax.pie([ok, err], labels=["OK", "Con error"], colors=["#55A868", "#C44E52"],
-           autopct=lambda p: f"{p:.1f}%", startangle=90,
-           wedgeprops=dict(edgecolor="white", linewidth=2),
-           textprops=dict(fontsize=10, fontweight="bold", color="#222222"))
-    ax.set_title("Tasa de exito de las cargas", fontsize=13, fontweight="bold", pad=14)
-    out = tmp / "torta_exito.png"
+    alto = max(2.6, 0.42 * len(datos) + 0.9)
+    fig, ax = plt.subplots(figsize=(6.4, alto))
+    y = range(len(datos))
+    ax.barh(list(y), valores, color=colores, height=0.68)
+    ax.set_yticks(list(y))
+    ax.set_yticklabels(labels, fontsize=9.5)
+    ax.set_xlim(0, max(valores) * 1.14)
+    for i, v in enumerate(valores):
+        ax.text(v + max(valores) * 0.015, i, str(v), va="center",
+                fontsize=9.5, fontweight="bold", color="#222222")
+    ax.set_title("Ordenes cargadas con IA",
+                 fontsize=12.5, fontweight="bold", pad=12, loc="left")
+    ax.tick_params(axis="x", labelsize=8.5, colors="#666666")
+    for lado in ("top", "right", "left"):
+        ax.spines[lado].set_visible(False)
+    ax.spines["bottom"].set_color("#CCCCCC")
+    ax.xaxis.grid(True, color="#EEEEEE", linewidth=0.8)
+    ax.set_axisbelow(True)
+    out = tmp / "barras_flujo.png"
     fig.savefig(out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     return out
@@ -335,13 +372,43 @@ def _kpi(pdf: FPDF, x, y, w, valor, etiqueta, color):
     pdf.set_font("Helvetica", "B", 20)
     pdf.cell(w, 10, str(valor), align="C")
     pdf.set_xy(x, y + 13)
-    pdf.set_font("Helvetica", "", 8.5)
+    # La etiqueta se achica hasta entrar en la caja: "Casos con falta de
+    # informacion" no entra a 8.5 y desbordaba sobre la caja de al lado.
+    size = 8.5
+    pdf.set_font("Helvetica", "", size)
+    while size > 5.5 and pdf.get_string_width(etiqueta) > w - 3:
+        size -= 0.5
+        pdf.set_font("Helvetica", "", size)
     pdf.cell(w, 6, etiqueta, align="C")
     pdf.set_text_color(0, 0, 0)
 
 
-def _seccion_beneficios(pdf: FPDF, nombre_mes, total_cargadas, total_cancel, total_err, tasa):
-    incidencias = total_cargadas + total_cancel + total_err
+def _firma(pdf: FPDF) -> None:
+    """Firma de Jonathan abajo a la derecha de la ultima pagina."""
+    if not FIRMA_SVG.exists():
+        return
+    ancho = 46          # mm; el SVG es 352.8 x 117.3 -> relacion 3.007
+    alto = ancho * 117.31703186035156 / 352.7929992675781
+    x = pdf.w - pdf.r_margin - ancho
+    y = pdf.h - pdf.b_margin - alto - 9
+    # No debe empujar contenido ni abrir una pagina nueva.
+    pdf.set_auto_page_break(auto=False)
+    pdf.image(str(FIRMA_SVG), x=x, y=y, w=ancho)
+    pdf.set_xy(pdf.w - pdf.r_margin - ancho, y + alto + 1)
+    pdf.set_font("Helvetica", "", 9.5)
+    pdf.set_text_color(60, 60, 60)
+    pdf.cell(ancho, 5, "Jonathan Lifschitz", align="C")
+    pdf.set_text_color(0, 0, 0)
+    pdf.set_auto_page_break(auto=True, margin=12)
+
+
+def _seccion_beneficios(pdf: FPDF, nombre_mes, total_ok):
+    # Incidencias procesadas = lo que efectivamente se cargo y se verifico en SAP,
+    # el mismo numero que el KPI de la portada y que la fila TOTAL de la tabla.
+    # Los casos que no llegaron a cargarse NO se suman aca (decision del 10/08/2026):
+    # el PDF va a rendicion de cuentas y contarlos infla el total con ordenes que no
+    # existen en SAP. Siguen saliendo por consola al correr el script.
+    incidencias = total_ok
     min_por_inc = 10
     horas = int(round(incidencias * min_por_inc / 60))
 
@@ -408,14 +475,6 @@ def _seccion_beneficios(pdf: FPDF, nombre_mes, total_cargadas, total_cancel, tot
         pdf.ln(1.5)
     pdf.set_text_color(0, 0, 0)
 
-    pdf.ln(1)
-    pdf.set_font("Helvetica", "I", 8)
-    pdf.set_text_color(120, 120, 120)
-    pdf.multi_cell(0, 4, _limpiar(
-        f"Estimacion de ahorro: {incidencias} incidencias procesadas en {nombre_mes} "
-        f"(cargas + cancelaciones + las que requirieron reintento por error, que igual "
-        f"demandan tiempo de trabajo) x {min_por_inc} min de carga manual promedio = "
-        f"~{horas} horas. Tasa de exito verificada en SAP: {tasa:.0f}%."))
     pdf.set_text_color(0, 0, 0)
 
 
@@ -430,12 +489,14 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
     dias_activos = len(fechas)
 
     total_cargadas = sum(v for k, v in m["por_flujo_ok"].items() if k not in LABELS_CANCEL)
-    total_err = sum(v for k, v in m["por_flujo_err"].items() if k not in LABELS_CANCEL)
     total_cancel = sum(m["por_flujo_ok"].get(lbl, 0) for lbl in LABELS_CANCEL)
+    # El PDF muestra un solo numero: lo cargado y verificado en SAP. Los casos que
+    # no llegaron a cargarse quedan fuera del reporte (no se suman ni se listan);
+    # `por_flujo_err` se sigue calculando y sale por consola para diagnostico.
+    total_ok = total_cargadas + total_cancel
     total_corridas = sum(v for v in m["por_flujo_corridas"].values() if v > 0)
 
-    g_flujo = torta_ordenes_por_flujo(m, tmp)
-    g_exito = torta_exito(m, tmp)
+    g_flujo = barras_ordenes_por_flujo(m, tmp)
 
     pdf = FPDF()
     pdf.set_auto_page_break(auto=True, margin=12)
@@ -462,23 +523,22 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
     pdf.ln(4)
 
     margen = 12
-    w = (pdf.w - 2 * margen - 3 * 4) / 4
+    w = (pdf.w - 2 * margen - 2 * 5) / 3
     y = pdf.get_y()
-    tasa = (100 * total_cargadas / (total_cargadas + total_err)) if (total_cargadas + total_err) else 0
-    _kpi(pdf, margen + 0 * (w + 4), y, w, total_corridas, "Corridas", (52, 73, 94))
-    _kpi(pdf, margen + 1 * (w + 4), y, w, total_cargadas + total_cancel, "Cargadas + canceladas", (76, 114, 176))
-    _kpi(pdf, margen + 2 * (w + 4), y, w, total_err, "Con error", (196, 78, 82))
-    _kpi(pdf, margen + 3 * (w + 4), y, w, f"{tasa:.0f}%", "Tasa de exito", (85, 168, 104))
+    _kpi(pdf, margen + 0 * (w + 5), y, w, total_corridas, "Corridas", (52, 73, 94))
+    _kpi(pdf, margen + 1 * (w + 5), y, w, total_ok, "Cargadas + canceladas", (76, 114, 176))
+    _kpi(pdf, margen + 2 * (w + 5), y, w, 7, "Flujos automatizados", (85, 168, 104))
     pdf.ln(30)
 
+    # El grafico de barras queda solo y centrado: la torta de tasa de exito se
+    # saco junto con el KPI de casos no cargados (10/08/2026).
     y2 = pdf.get_y()
-    pdf.image(str(g_flujo), x=10, y=y2, w=110)
-    pdf.image(str(g_exito), x=120, y=y2 + 4, w=80)
+    ancho_g = 165
+    pdf.image(str(g_flujo), x=(pdf.w - ancho_g) / 2, y=y2, w=ancho_g)
     pdf.ln(2)
 
     # ---------- Pagina 2: Beneficios ----------
-    total_err_global = sum(m["por_flujo_err"].values())
-    _seccion_beneficios(pdf, nombre_mes, total_cargadas, total_cancel, total_err_global, tasa)
+    _seccion_beneficios(pdf, nombre_mes, total_ok)
 
     # ---------- Pagina 3: Resumen por flujo ----------
     pdf.add_page()
@@ -487,10 +547,10 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
     pdf.ln(1)
     pdf.set_font("Helvetica", "B", 10)
     pdf.set_fill_color(210, 210, 210)
-    pdf.cell(70, 8, "Flujo", border=1, fill=True)
-    pdf.cell(56, 8, "Horario programado", border=1, fill=True, align="C")
-    pdf.cell(30, 8, "Corridas", border=1, fill=True, align="C")
-    pdf.cell(34, 8, "Cargadas/Cancel.", border=1, fill=True, align="C")
+    # 86+64+40 = 190 = ancho util (A4 menos los margenes de 10mm).
+    pdf.cell(86, 8, "Flujo", border=1, fill=True)
+    pdf.cell(64, 8, "Horario programado", border=1, fill=True, align="C")
+    pdf.cell(40, 8, "Cargadas/Cancel.", border=1, fill=True, align="C")
     pdf.ln()
     pdf.set_font("Helvetica", "", 10)
     orden_flujos = [
@@ -503,19 +563,44 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
         LBL_CANCELADOS_EXT,
         LBL_EEVV,
         "Plantaciones",
+        "Reposiciones ejecutadas",
     ]
+    # Cualquier flujo con datos que no este en la lista va igual al final: si no,
+    # la tabla no suma a los KPIs de la portada y volvemos al problema original.
+    con_datos = set(m["por_flujo_ok"]) | set(m["por_flujo_err"]) | set(m["por_flujo_corridas"])
+    orden_flujos += [n for n in sorted(con_datos) if n not in orden_flujos]
+
     for nombre in orden_flujos:
         ok = m["por_flujo_ok"].get(nombre, 0)
         err = m["por_flujo_err"].get(nombre, 0)
         cor = m["por_flujo_corridas"].get(nombre, 0)
         if not (ok or err or cor):
             continue
-        cor_txt = "s/d" if cor == -1 else str(cor)
-        pdf.cell(70, 7, _limpiar(nombre), border=1)
-        pdf.cell(56, 7, _limpiar(HORARIOS.get(nombre, "-")), border=1, align="C")
-        pdf.cell(30, 7, cor_txt, border=1, align="C")
-        pdf.cell(34, 7, str(ok), border=1, align="C")
+        pdf.cell(86, 7, _limpiar(nombre), border=1)
+        pdf.cell(64, 7, _limpiar(HORARIOS.get(nombre, "-")), border=1, align="C")
+        pdf.cell(40, 7, str(ok), border=1, align="C")
         pdf.ln()
+
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.set_fill_color(232, 232, 232)
+    pdf.cell(86, 7, "TOTAL", border=1, fill=True)
+    pdf.cell(64, 7, "", border=1, fill=True)
+    pdf.cell(40, 7, str(total_ok), border=1, align="C", fill=True)
+    pdf.ln()
+
+    # La cuenta, en texto normal y al lado de la tabla de la que sale: Guido no
+    # podia deducir de donde salia el total de incidencias (10/08/2026).
+    pdf.ln(3)
+    pdf.set_font("Helvetica", "", 10)
+    pdf.multi_cell(0, 5, _limpiar(
+        f"Incidencias procesadas = {total_ok} ordenes cargadas y canceladas, "
+        f"cada una verificada en SAP."))
+    # multi_cell deja el cursor a la derecha: sin esto el siguiente no tiene ancho.
+    pdf.set_x(pdf.l_margin)
+    pdf.multi_cell(0, 5, _limpiar(
+        f"Corridas = {total_corridas}: las veces que los flujos se ejecutaron y "
+        f"tuvieron trabajo que hacer. Las ejecuciones que no encontraron casos "
+        f"pendientes no se cuentan."))
 
     pdf.ln(5)
     pdf.set_font("Helvetica", "B", 12)
@@ -527,16 +612,7 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
         pdf.set_font("Helvetica", "", 10)
         pdf.cell(0, 6, _limpiar(desc), ln=True)
 
-    pdf.ln(6)
-    pdf.set_font("Helvetica", "I", 8)
-    pdf.set_text_color(120, 120, 120)
-    pdf.multi_cell(0, 4, _limpiar(
-        "Nota: las metricas salen de los historiales JSON de cada flujo y del log "
-        "de la corrida (cancelados y Arbolado en EEVV), imputando cada corrida al "
-        "mes por su fecha. 'Cancelar denegados' es parte del flujo de Puntuales "
-        "(avisos denegados que se cancelan en vez de cargarse). "
-        f"Generado el {datetime.now().strftime('%d/%m/%Y %H:%M')}."))
-    pdf.set_text_color(0, 0, 0)
+    _firma(pdf)
 
     out = OUT_DIR / f"reporte_mensual_{anio}-{mes:02d}.pdf"
     pdf.output(str(out))
@@ -569,7 +645,15 @@ def main() -> None:
     print(f"  Corridas del mes: {sum(v for v in m['por_flujo_corridas'].values() if v > 0)}")
     for k in sorted(m["por_flujo_ok"]):
         print(f"  {k:28s} OK={m['por_flujo_ok'][k]:4d} "
-              f"err={m['por_flujo_err'].get(k,0):3d} corridas={m['por_flujo_corridas'].get(k,0)}")
+              f"casos_err={m['por_flujo_err'].get(k,0):3d} "
+              f"(intentos={m['por_flujo_intentos_err'].get(k,0):3d}) "
+              f"corridas={m['por_flujo_corridas'].get(k,0)}")
+    ok_t = sum(m["por_flujo_ok"].values())
+    err_t = sum(m["por_flujo_err"].values())
+    print(f"  {'TOTAL':28s} OK={ok_t:4d} casos_err={err_t:3d}")
+    print(f"  En el PDF: {ok_t} incidencias procesadas (solo lo verificado en SAP).")
+    print(f"  Los {err_t} casos que no cargaron NO van al PDF; se ven aca y en el "
+          f"reporte semanal de Guido.")
 
 
 if __name__ == "__main__":

@@ -125,3 +125,54 @@ tareas).
   nada que revisar (pasó el 10/08: 111 errores falsos). Ojo: esto **bajó los números de error de
   todos los flujos** respecto de los PDFs generados antes del 10/08/2026 — los reportes viejos
   contaban los reintentos como fallas.
+
+### El mensual cuenta CASOS, no intentos (sesión 45, 10/08/2026)
+
+`generar_reporte_mensual.py` va un paso más allá que los otros dos, porque un mes acumula muchas
+corridas sobre los mismos casos trabados:
+
+- **Un caso que falla todos los días es UN caso no cargado, no veinte errores.** Los errores se
+  acumulan en sets de `_ident_caso()` por flujo y el descuento contra los exitosos es **por mes**, no
+  por día. Los 94 "errores" de julio 2026 eran 13 casos: `Gurruchaga 1801 LD1` aportaba 18 él solo.
+  Contarlos por intento hundía la tasa de éxito de julio a 77% cuando la real era 98%.
+- **`_ident_caso()` mira `n_presupuesto` antes que `espacio`.** En Rubro B y EEVV el caso es el
+  presupuesto; `espacio` agrupa varios pptos del mismo parque y uno cargado tapaba a otro fallado.
+- Los errores del `arbolado.log` se deduplican **por nº de aviso** y se descuentan contra los
+  `OK: <aviso> cancelado` del mismo mes.
+- Un error **sin nada que lo identifique** recibe una clave sintética única y cuenta de a uno: ante
+  la duda se cuenta de más, nunca de menos.
+- **Los casos que no cargaron NO van al PDF** (decisión de Jonathan, 10/08/2026). El mensual muestra
+  un solo número —lo que se cargó y se verificó en SAP— y `Incidencias procesadas = Cargadas y
+  canceladas`, que es la fila TOTAL de la tabla. No hay KPI de errores, ni columna, ni tasa de éxito.
+  **Los casos no cargados no se suman a las cargadas**: el PDF va a rendición de cuentas y dice
+  "cada carga se confirma realmente en SAP"; contarlos infla el total con órdenes que no existen en
+  SAP y no cerraría contra una auditoría. Se verificó caso por caso que los 10 de julio y los 15 de
+  junio **no** figuran cargados en ningún historial posterior (Gurruchaga 1801 LD1 seguía fallando en
+  agosto), así que "al final se cargaron" no aplica.
+- `recolectar()` **sigue calculando `por_flujo_err`**: sale por consola al correr el script y es la
+  vía para ver qué quedó trabado. Para el cliente, eso vive en el **reporte semanal de Guido**.
+- **La cuenta se muestra en el PDF**: fila TOTAL en la tabla de la pág. 3 y, debajo, en texto normal,
+  `Incidencias procesadas = N ordenes cargadas y canceladas, cada una verificada en SAP`. Nació de
+  que Guido preguntara de dónde salían las 536 incidencias de julio y no hubiera forma de deducirlo
+  mirando el PDF. **Si se agrega un KPI nuevo, tiene que poder reconstruirse desde la tabla.**
+- Cualquier flujo con datos que no esté en `orden_flujos` se agrega solo al final de la tabla, para
+  que las columnas nunca dejen de sumar (pasó con Reposiciones: 177 órdenes en los KPIs de agosto y
+  ninguna fila en la tabla).
+
+### Presentación del mensual (pedidos de Guido, 10/08/2026)
+
+- **Portada: 3 KPIs** — Corridas · Cargadas + canceladas · Flujos automatizados. Se sacaron el de
+  errores y el de tasa de éxito.
+- **Un solo gráfico, de barras horizontales** (`barras_ordenes_por_flujo`), centrado y a 165 mm,
+  ordenado de mayor a menor y con el valor al final de cada barra. Título: **"Ordenes cargadas con
+  IA"**. Era una dona: con 9 flujos los porcentajes se encimaban y no se leía. La torta de tasa de
+  éxito se eliminó junto con el KPI de errores.
+- **La tabla de la pág. 3 tiene 3 columnas**: Flujo · Horario programado · Cargadas/Cancel. Las de
+  "Corridas" y "Con falta info" se sacaron. El total de corridas sigue en el KPI de la portada.
+- **Sin notas al pie en itálica.** Se sacaron las dos (la de estimación de ahorro de la pág. 2 y la
+  de fuentes de la pág. 3). Lo único que quedó es el renglón de la cuenta, en texto normal.
+- **Firma de Jonathan abajo a la derecha de la última página**, con "Jonathan Lifschitz" debajo
+  (`_firma()`). El SVG está en `arbolado\assets\firma_jonathan.svg` — copiado al repo a propósito,
+  para que el reporte no dependa de la carpeta `Downloads`. fpdf2 2.8.7 lo inserta como vectores,
+  sin convertirlo a PNG. `_firma()` apaga el salto de página automático mientras dibuja, para no
+  abrir una página nueva. Si hay que cambiarle el tamaño, es la constante `ancho = 46` (mm).
