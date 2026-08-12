@@ -464,7 +464,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 462,498,CORDOBA AV. 3743,S00568742/26,408350936,408350937,OPER,17-07-2026,SI,"1,4",Agregado de sustrato,
 463,500,HUMBOLDT 1721,S00567765/26,408359698,408359749,REOK,,,,,
 464,501,CORDOBA AV. 5943,S00573692/26,408359750,408359751,REOK,,,,,
-465,502,GOROSTIAGA 1635,S00581029/26 S00534806/26,,,INIC,17-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+465,502,GOROSTIAGA 1635,S00581029/26 S00534806/26,408361344,,PROG,17-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 466,503,LAFINUR 3060,S00587778/26,,,INIC,,,,,
 467,504,LAFINUR 3058,S00589405/26,,,INIC,,,,,
 468,505,GUISE 1826,S00597779/26,408351367,408359752,REOK,,,,,
@@ -494,7 +494,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 492,540,BERUTI 3619,S00608307/26,408330432,,PROG,,,,,
 493,541,SANTA FE AV. 4910,S00665580/26,,,INIC,,si,"1,4",Agregado de sustrato,
 494,542,PARAGUAY 3433,"S00668677/26",,,INIC,,,,,
-495,543,Armenia	1201	LA2,,,,,,,,,
+495,543,Armenia	1201	LA2,,,,,,si,"1,4",Agregado de sustrato,"0,6"
 496,544,Sevilla	2961	Exacta,,408332999,408333027,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
 497,545,Ravignani Emilio Dr.	2273	LA4,,,,,,,,,
 498,547,Armenia	1744	Exacta,,408333090,408333091,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
@@ -510,7 +510,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 508,560,Thames        1939        LA1,,408333194,408333195,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
 509,561,Acuña de Figueroa Francisco	1722	Exacta,,,,,11-08-2026,,,,
 510,565,Paraguay	4787	Exacta,,,,,,,,,
-511,566,Armenia	2126	Exacta,,,,,,,,,
+511,566,Armenia	2126	Exacta,,,,,,si,"1,4",Agregado de sustrato,"0,6"
 512,567,"Scalabrini Ortíz Raúl, Av        1650        LD1",,408333198,408333199,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
 513,568,Honduras	5318	Exacta,,,,,,,,,
 514,570,Soler	4860	Exacta,,408333202,408333203,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
@@ -521,7 +521,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 519,577,GORRITI 4340,,,,INIC,,,,,
 520,578,PALPA 2318,,408350934,408350935,OPER,17-07-2026,SI,"1,4",Agregado de sustrato,"0,6"
 521,579,BONPLAND 1582 LD1,,408350938,408350939,OPER,17-07-2026,SI,"1,4",Agregado de sustrato,"0,6"
-522,580,CORDOBA 4683,,,,INIC,,,,,
+522,580,CORDOBA 4683,,,,INIC,,SI,"1,4",Agregado de sustrato,"0,6"
 523,581,PAUNERO 2765,S00693936/26 S00692814/26,408359763,408359765,REOK,,,,,
 524,582,Arribeños 1232 LA3,,408360612,,REOK,,,,,
 525,583,Villanueva 1175 Exacta,,408360614,,REOK,,,,,
@@ -678,16 +678,16 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 676,892,Cabrera José Antonio 4363 LA2,,408360956,,REOK,,,,,
 677,892,Cabrera José Antonio 3923 Exacta,,408360958,,REOK,,,,,
 678,892,PARAGUAY 4021,S00748513/26,408341602,408341606,OPER,29-06-2026,si,"1,4",Agregado de sustrato,
-679,892,Julian Alvarez 1283,Aperturas Sharon,,,INIC,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-680,892,gurruchaga 1974,Aperturas Sharon,,,INIC,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-681,892,Medrano 1659,Aperturas Sharon,,,INIC,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-682,892,Mansilla 3789 exacta,Aperturas Sharon,,,INIC,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-683,892,Mansilla 3789 LA1,Aperturas Sharon,,,INIC,22-07-2026,SI,"1,4",Agregado de sustrato,"0,6"
-684,892,Mansilla 3734,Aperturas Sharon,,,INIC,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-685,892,Vidt 1961,Aperturas Sharon,,,INIC,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-686,892,Vidt 1979,Aperturas Sharon,,,INIC,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-687,892,Vidt 2018,Aperturas Sharon,,,INIC,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-688,892,Vidt 2048,Aperturas Sharon,,,INIC,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+679,892,Julian Alvarez 1283,Aperturas Sharon,408361334,,PROG,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+680,892,gurruchaga 1974,Aperturas Sharon,408361335,,PROG,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+681,892,Medrano 1659,Aperturas Sharon,408361336,,PROG,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+682,892,Mansilla 3789 exacta,Aperturas Sharon,408361337,,PROG,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+683,892,Mansilla 3789 LA1,Aperturas Sharon,408361337,,PROG,22-07-2026,SI,"1,4",Agregado de sustrato,"0,6"
+684,892,Mansilla 3734,Aperturas Sharon,408361337,,PROG,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+685,892,Vidt 1961,Aperturas Sharon,408361338,,PROG,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+686,892,Vidt 1979,Aperturas Sharon,408361338,,PROG,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+687,892,Vidt 2018,Aperturas Sharon,408361339,,PROG,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+688,892,Vidt 2048,Aperturas Sharon,408361339,,PROG,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 689,892,Güemes 3328 Exacta,,408360960,,REOK,,,,,
 690,892,Güemes 3354 Exacta,,408360962,,REOK,,,,,
 691,892,Güemes 3602 Exacta,,408360964,,REOK,,,,,
@@ -713,17 +713,17 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 711,,Gorostiaga 2010 Exacta,,408360984,,REOK,,,,,
 712,,Gorriti 5641 Exacta,,408360986,,REOK,,,,,
 713,,ARMENIA 2394,S00792839/26,,,INIC,,,,,
-714,,BULNES 1604,S00803831/26,,,INIC,,si,"1,4",Agregado de sustrato,
+714,,BULNES 1604,S00803831/26,408361345,,PROG,11-08-2026,si,"1,4",Agregado de sustrato,"0,6"
 715,,ORTEGA Y GASSET 1871,S00803542/26,408359777,408359780,REOK,,,,,
 716,,GORRITI 4781,S00803471/26,408359887,408359888,REOK,,,,,
-717,,ORTEGA Y GASSET 1886,S00817733/26,,,INIC,,si,"1,4",Agregado de sustrato,
+717,,ORTEGA Y GASSET 1886,S00817733/26,408361332,,PROG,11-08-2026,,,Agregado de sustrato,
 718,,"SALGUERO, JERONIMO 1468",S00819749/26,,,INIC,,,,,
 719,,Campos Luis María Av. 1331 Exacta,,408352871,408352872,REOK,,,,,
-720,,campos 500 la1,,,,INIC,,si,"1,4",,
-721,,campos 500 la2,,,,INIC,,si,"1,4",,
+720,,campos 500 la1,,408361360,,INIC,11-08-2026,,,,
+721,,campos 500 la2,,408361360,,INIC,11-08-2026,,,,
 722,,PAUNERO 2874,S00832658/26,,,INIC,,,,,
 723,,"VEGA, NICETO, CNEL. 5012",S00840693/26,,,INIC,,,,,
-724,,NICARAGUA 4537 LD1,S00848888/26,,,INIC,,si,"1,4",Agregado de sustrato,
+724,,NICARAGUA 4537 LD1,S00848888/26,408361333,,PROG,11-08-2026,,,Agregado de sustrato,
 725,,"ALVAREZ, JULIAN 2360",S00848296/26,,,INIC,,,,,
 726,,PARAGUAY 3750,S00855825/26,,,INIC,,,,,
 727,,FRAY JUSTO SANTAMARIA DE ORO 2030,S00880250/26,,,INIC,,,,,
@@ -732,11 +732,11 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 730,,AMENABAR 350 LA2,S00882378/26,,,INIC,,,,,
 731,,SOLER 6063,S00883828/26,,,INIC,,,,,
 732,,CABRERA 4249,,,,INIC,,,,,
-733,,HUATEMALA 5557,,,,INIC,,si,"1,4",Agregado de sustrato,
+733,,GUATEMALA 5557,,408361361,,PROG,11-08-2026,si,"1,4",Agregado de sustrato,"0,6"
 734,,BONPLAND 2376,,,,INIC,11-08-2026,,,,
-735,,GURRUCHAGA 1350,,,,INIC,,SI,"1,4",Agregado de sustrato,
+735,,GURRUCHAGA 1350,,408361362,,PROG,11-08-2026,SI,"1,4",Agregado de sustrato,"0,6"
 736,,jorge newbery 1691 LA1,,,,INIC,,,,,
-737,,,,,,INIC,,,,,
+737,,MALABIA 2319,S00886154/26,,,INIC,,,,,
 738,,,,,,INIC,,,,,
 739,,,,,,INIC,,,,,
 740,,,,,,INIC,,,,,

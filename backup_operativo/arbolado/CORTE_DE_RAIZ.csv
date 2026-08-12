@@ -2,7 +2,7 @@ _fila,A,B,C,D,G,L,N,O,P,Q,S,T,Y
 1, ,,,,,,,,,,,,
 2,Direccion,Aviso,ARRE,ARME,Estado SAP,observaciones,Especie,Altura,Dap,Tipo de corte,"M 
 Lineal (AR-RV37)",m² Mosaico (AR-RV35),Mes planificada
-3,Armenia 1547,,408308628,408308629,OPER,"Reparar frente completo, está muy dañado y ampliar plantera. 
+3,Armenia 1547,,408308628,408308629,REOK,"Reparar frente completo, está muy dañado y ampliar plantera. 
 Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,22,110,Superficial,"7,4",20,abril
 4,Borges Jorge Luis 2232 Exacta,,408314124,,PROG,,Fraxinus pennsylvanica,12,45,Superficial,"4,8",8,
 5,Darwin 1302 LA2,,408314125,,PROG,,Jacaranda,6,35,Superficial,cv,8,
@@ -26,7 +26,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 23,Bulnes 1347 Exacta,,,,,,Fraxinus pennsylvanica,6,15,Sin corte - agrandar plantera,"4,4",20,
 24,Bulnes 1447 Exacta,,,,,,Lagerstroemia indica,3,9,Superficial,"3,6",25,
 25,Bulnes 1461 Exacta,,,,,,Platanus x acerifolia,16,65,Superficial,"6,2",25,
-26,Honduras 3750 Exacta,,,,,,Tipuana tipu,21,70,Superficial con poda,"7,.4",7,
+26,Honduras 3750 Exacta,,,,,,Tipuana tipu,21,70,Superficial con poda,"7,,4",7,
 27,Honduras 3714 Exacta,,,,,,Fraxinus pennsylvanica,12,30,Superficial con poda,"4,2",7,
 28,Pringles 1456 Exacta,,,,,,Fraxinus pennsylvanica,12,45,Superficial,"6,4",10,
 29,Gorriti 4257 Exacta,,,,,,Jacaranda mimosifolia,11,35,Superficial,"4,4",10,
@@ -205,7 +205,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 202,REPUBLICA DOMINICANA 3494,S00460787/26,408316358 ,408316359,OPER,PRIORITARIO,gomero,11,95,Superficial y profunda ,,,junio
 203,Julian Alvarez 1618,,,,,Ejemplar chico  seco  raíces en superficie Cerrar pn,nn,2,3,,-,2,
 204,niceto vega 5647,,,,,eliminar CE y plantar,,,,Agrandar Plantera,"4,8",,
-205,"ACUÑA DE FIGUEROA, FRANCISCO 1696",S00476899/26,408332319,408332320,OPER,arreglar entrada de autos,platano,18,70,Superficial,7,2,junio
+205,"ACUÑA DE FIGUEROA, FRANCISCO 1696",S00476899/26,408332319,408332320,REOK,arreglar entrada de autos,platano,18,70,Superficial,7,2,junio
 206,MAURE 1683,S00499569/26,408334924,408334925,OPER,,Fraxinus pennsylvanica,12,30,Agrandar Plantera,"5,2",,junio
 207,11 DE SEPTIEMBRE DE 1888 1236 LD1,S00512571/26,408322546,408322547,OPER,*,tipa,24,80,Superficial,"6,6",15,junio
 208,"VEGA, NICETO, CNEL. AV. 5508 LD1",S00515064/26 S00791060/24,408332327,408332328,OPER,,Alamo,14,70,Superficial con poda,"6,8",17,junio
@@ -213,12 +213,12 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 210,LAS HERAS GENERAL AV. 4078 LA29,S00950269/25,408332333,408332334,OPER,,Tipuana tipu,17,44,Superficial con poda,"5,2",8,junio
 211,GURRUCHAGA 2161,S00183423/26 S00837970/26,408333321,408333322,OPER,PRIORITARIO,Platanus x acerifolia,25,90,Superficial,"5,6",7,junio
 212,11 DE SEPTIEMBRE DE 1888 832,S00419038/26,408333445,408333446,OPER,,platano,23,80,Superficial,"6,2",23,junio
-213,THAMES 2127,S00547519/26,408333453,408333454,OPER,,platano,21,60,Superficial,"5,2",10,junio
+213,THAMES 2127,S00547519/26,408333453,408333454,REOK,,platano,21,60,Superficial,"5,2",10,junio
 214,"GUTIERREZ, JUAN MARIA 3960",S00595138/26,408334930,408334931,OPER,le tiraron brea a la plantera,jacaranda,15,55,Agrandar Plantera,"5,8",,junio
 215,VILLANUEVA 1016 LD1,S00686235/26,408345699,408345820,OPER,,Tipuana tipu,26,100,Superficial,"6,4",42,julio
 216,"SALGUERO, JERONIMO 2745",S00696736/26,408345821,408345822,OPER,,Fraxinus pennsylvanica,10,40,Superficial,"3,8",2,julio
 217,BULNES 1815,S00712521/26 S00712020/26,408347076,408347142,OPER,cambiar prestacion,platano,21,80,Superficial y profunda con poda,"6,4",10,julio
-218,ARRIBEÑOS 1360,S00868034/25,,,INIC,la chapa no existe no se observaron problemas con los arboles,,,,,,,Cancelado
+218,ARRIBEÑOS 1360,S00868034/25,,,CANC,la chapa no existe no se observaron problemas con los arboles,,,,,,,Cancelado
 219,OLLEROS 2087,S00721600/26,408345833,408345834,OPER,,ligustro,12,20,Superficial,"4,4",5,julio
 220,"DIAZ, CNEL. AV. 2834 LD1","S00725859/26
 S00725882/26
@@ -236,16 +236,16 @@ S00725882/26
 227,"SCALABRINI ORTIZ, RAUL 2751",S00749851/26,408345889,408345890,OPER,,fresno,9,20,Superficial,4,5,julio
 228,BAEZ 540,,408358120,408358121,OPER,,fresno,8,45,Agrandar Plantera,4,1,agosto
 229,THAMES 2159 LA1,S00763510/26,408358122,408358123,OPER,,platano,23,75,Agrandar Plantera,"5,4",,agosto
-230,THAMES 2159 LA2,S00763510/26,,,,,platano,23,85,Agrandar Plantera,"5,6",,agosto
-231,THAMES 2159 LD1,S00763510/26,,,,,platano,22,60,Agrandar Plantera,"5,4",,agosto
-232,THAMES 2159 LD2,S00763510/26,,,,,platano,22,65,Agrandar Plantera,"5,6",,agosto
-233,THAMES 2159 LD3,S00763510/26,,,,,platano,21,70,Agrandar Plantera,5,,agosto
+230,THAMES 2159 LA2,S00763510/26,,,OPER,,platano,23,85,Agrandar Plantera,"5,6",,agosto
+231,THAMES 2159 LD1,S00763510/26,,,OPER,,platano,22,60,Agrandar Plantera,"5,4",,agosto
+232,THAMES 2159 LD2,S00763510/26,,,OPER,,platano,22,65,Agrandar Plantera,"5,6",,agosto
+233,THAMES 2159 LD3,S00763510/26,,,OPER,,platano,21,70,Agrandar Plantera,5,,agosto
 234,"CABRERA, JOSE A. 3545",S00768316/26,408351120,408351121,OPER,hacer poda de BC,fresno,10,20,Superficial con poda,"4,8",3,julio
 235,LAFINUR 3215,S00773796/26,408351122,408351124,OPER,cambiar prestacion,platano,22,70,Agrandar Plantera,7,1,julio
 236,DEL LIBERTADOR AV. 4546,S00775910/26,408351126,408351128,OPER,cambiar prestacion,Tipuana tipu,19,85,Superficial,"8,6",57,julio
 237,LAFINUR 2955,S00787559/26,408351129,408351130,OPER,cambiar prestacion,fresno,9,20,Agrandar Plantera,"4,8",1,julio
 238,LAFINUR 3285,S00787570/26,408351131,408351132,OPER,cambiar prestacion,platano,21,80,Agrandar Plantera,6,4,julio
-239,LAFINUR 3287,S00787570/26,,,INIC,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,julio
+239,LAFINUR 3287,S00787570/26,,408351132,OPER,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,julio
 240,LAFINUR 3260,S00787568/26,408351133,408351134,OPER,cambiar prestacion,fresno,12,20,Agrandar Plantera,"4,8",1,julio
 241,SOLDADO DE LA INDEPENDENCIA 1216,S00789951/26,408351135,408351136,OPER,,tilo,16,40,Superficial,"6,8",15,julio
 242,GORRITI 3851,S00781254/26,408351137,408351138,OPER,,liquidambar,11,30,Superficial,"4,8",7,julio
@@ -267,11 +267,11 @@ S00725882/26
 258,BULNES 1331,S00838158/26,408359519,408359520,OPER,cambiar prestacion,fresno,5,15,Superficial,"4,8",5,agosto
 259,"RAVIGNANI, EMILIO, DR. 2526",S00839371/26,408359214,408359215,OPER,,Fraxinus pennsylvanica,9,35,Superficial,"3,4",16,agosto
 260,"DIAZ, CNEL. AV. 1876",S00846628/26,408358236,408358237,OPER,,Tipa,24,90,Agrandar Plantera,"5,4",3,agosto
-261,ARENALES 3588 LA1,S00859883/26,,,INIC,"Hay 2 arboles en el frente, es importante leer que se trata del arbol en lado ascendente 1. El arbol esta inclinado hacia la calle y hay un leve levantamiento  desde el lado opuesto a la inclinación del ejemplar, no obstante el ejemplar esta sano y no se justifica una extraccion. Hacer cr sup y prof con poda intensa de bajada de altura. Es muy importante que se haga la bajada de altura intensa, ANTES del corte de raices, de lo contrario el riesgo seria muy alto.",platano,24,90,Superficial con poda,6,4,agosto
+261,ARENALES 3588 LA1,S00859883/26,408361384,408361385,OPER,"Hay 2 arboles en el frente, es importante leer que se trata del arbol en lado ascendente 1. El arbol esta inclinado hacia la calle y hay un leve levantamiento  desde el lado opuesto a la inclinación del ejemplar, no obstante el ejemplar esta sano y no se justifica una extraccion. Hacer cr sup y prof con poda intensa de bajada de altura. Es muy importante que se haga la bajada de altura intensa, ANTES del corte de raices, de lo contrario el riesgo seria muy alto.",platano,24,90,Superficial con poda,6,4,agosto
 262,HUMBOLDT 2438,S00864150/26,408360088,408360089,OPER,cambiar prestacion,Fraxinus pennsylvanica,16,70,Agrandar Plantera,"6,4",55,agosto
 263,AREVALO 2021,S00864271/26,408360090,408360091,OPER,,Fraxinus pennsylvanica,16,90,Superficial,6,25,agosto
-264,GODOY CRUZ 1832,S00934405/25,408361036,408361037,OPER,Baldosas flojas y rotas ,Platanus x acerifolia,22,70,Agrandar Plantera,6.8,1,agosto
-265,GODOY CRUZ 1838,S00936236/25,,,CANC,denegado,,,,,,,
+264,GODOY CRUZ 1832,S00934405/25,408361036,408361037,OPER,Baldosas flojas y rotas ,Platanus x acerifolia,22,70,Agrandar Plantera,"6,8",1,agosto
+265,GODOY CRUZ 1838,S00936236/25,,,CANC,denegado,,,,,,,Cancelado
 266,"NEWBERY, JORGE 1979",S01002699/25,408360344,408360346,OPER,Reparar superficie de HA y primeras baldosas hacia local. Hacer corte superficial para nicelar la vereda,Tilia moltkei,10,40,Superficial,"4,2",12,agosto
 267,"CARRANZA, ANGEL JUSTINIANO 2046",S01078878/25,408360348,408360349,OPER,"Solicitamos la reparación de la vereda ya que se encuentra rota, en desnivel y con rajaduras en algunos lados, motivo por el cual al pasar la gente se tropieza. Gracias y aguardamos la reparación de la misma.",NN,7,15,Superficial,"5,2",8,agosto
 268,GUATEMALA 4150 - /G - C14  LA1,S00054291/26,408360350,408360351,OPER,Me confirmaron que la vereda de mi domicilio está en condiciones pero la foto que adjuntaron NO es de mi domicilio sino de la esquina de Guatemala y Medrano. Vuelvo a adjuntar las fotos correspondientes,Fraxinus pennsylvanica,16,45,Superficial,5,23,agosto
@@ -283,15 +283,15 @@ S00725882/26
 274,EL SALVADOR 4548,S00864417/26,,,INIC,ASOCIAR A S00440990/26,,,,,,,
 275,LAFINUR 3291,S00863469/26,408360360,408360361,OPER,Las raíces del Palo borracho levantaron la vereda.,Otros:,16,90,Superficial,6,11,agosto
 276,GOROSTIAGA 2035,S00867161/26,,,INIC,avisado al grupo de inspectores por tomas el 7/8/2026,,,,,,,
-277,"DUMONT, SANTOS 2502",S00870094/26,,,INIC,"literal un árbol creciendo en la cañería, ESO HACE QUE SE ME INUNDE LA CASA TODOS LOS DÍAS DE LLUVIA LES PIDO POR FAVOR AYUDA CON ESTO CON PRIORIDAD, tienen acceso para ver esto sobre Zapata al 200 al lado de la obra en construcción, desde ya muchas gracias",,,,,,,
-278,"SCALABRINI ORTIZ, RAUL AV. 2476",S00872508/26,408361119,408361160,OPER,Vereda rota por raices de arboles,fresno,16,50,Superficial,"6,2",22,agosto
+277,"DUMONT, SANTOS 2502",S00870094/26,,,INIC,,,,,,,,
+278,"SCALABRINI ORTIZ, RAUL AV. 2476",S00872508/26,408361119,408361160,OPER,,fresno,16,50,Superficial,"6,2",22,agosto
 279,BERUTI 3466,S00704921/26,408360362,408360363,OPER,cambiar prestacion,Platanus x acerifolia,25,90,Superficial,6,22,agosto
-280,MALABIA 1550,S00883274/26,,,CANC,"denegado, no se entiende el reclamo, hay un  tramo de 20 cm de pluvial que no tiene que estar en la plantera, se va a eliminar con el acondicionamiento de la misma",,,,,,,
+280,MALABIA 1550,S00883274/26,,,CANC,"denegado, no se entiende el reclamo, hay un  tramo de 20 cm de pluvial que no tiene que estar en la plantera, se va a eliminar con el acondicionamiento de la misma",,,,,,,Cancelado
 281,El salvador 5651 LA1,,,,INIC,,nn,6,30,Agrandar Plantera,"3,9",,
-282,,,,,INIC,,,,,,,,
-283,,,,,INIC,,,,,,,,
-284,,,,,INIC,,,,,,,,
-285,,,,,INIC,,,,,,,,
+282,ARAOZ 2943,S00881779/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
+283,REPUBLICA ARABE SIRIA 3141,S00884283/26,,,INIC,"El arreglo abarca los frentes 3141,3143 y 3145",Fraxinus pennsylvanica,10,45,Superficial,"5,2",24,
+284,CAVIA 3035,S00885741/26,,,INIC,,Platanus x acerifolia,23,100,Superficial,5,29,
+285,CAVIA 3017,S00885741/26,,,INIC,,PLatanus x acerifolia,17,75,Superficial,"4,6",,
 286,,,,,INIC,,,,,,,,
 287,,,,,INIC,,,,,,,,
 288,,,,,INIC,,,,,,,,
