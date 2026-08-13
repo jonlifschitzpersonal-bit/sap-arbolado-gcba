@@ -139,18 +139,18 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 137,GUATEMALA 4948,S00886067/26,,,CANC,denegado las ramas estan muy por encima de la propiedad,,,,AR-RP01
 138,DEL LIBERTADOR AV. 2202,S00887146/26,,,CANC,Denegado. Ya hicieron el trabajo ellos de cambiar y arreglar pluviales. Poda no es necesario.,,,,AR-RP01
 139,ARMENIA 1575,S00891424/26,,,INIC,,,,,AR-RP01
-140,CABILDO AV. 232,S00893021/26,,,INIC,,,,,AR-RP01
-141,CIUDAD DE LA PAZ 203,S00891474/26,,,INIC,,,,,AR-RP01
-142,CHARCAS 4963,S00892122/26,,,INIC,,,,,AR-RP01
-143,REPUBLICA DE ESLOVENIA 1752,S00892849/26,,,INIC,,,,,AR-RP01
-144,GURRUCHAGA 2336,S00891188/26,,,INIC,,,,,AR-RP01
-145,NICARAGUA 6045,S00891201/26,,,INIC,,,,,AR-RP01
-146,FRAY JUSTO SANTAMARIA DE ORO 2419,S00892433/26,,,INIC,"denegado Llamamos al número de teléfono que aparece en el reclamo y hablé con la señora, lo que ella pide es la poda en altura de todos los árboles de Desde Godoy Cruz hasta Scalabrini Ortiz y desde Santa fe hasta Guatemala al menos (al principio me dijo toda la comuna) dice que hace más de 20 años que no se hace esa poda y que es necesaria, tiene problemas con alergias y diferentes insectos que ingresan por su balcón porque los árboles están muy crecidos. Dice que es una prioridad el reclamo",,,,AR-RP01
-147,"RUGGIERI, SILVIO L. 2826",S00890606/26,,,INIC,denegado pide retiro,,,,AR-RP01
-148,URIARTE 1217,S00891494/26,,,INIC,"Denegado, no hay motivo para podar, las copas apenas se tocan sobre la calle",,,,AR-RP01
-149,URIARTE 1284,S00891328/26,,,INIC,ya se hizo como emergencia,,,,AR-RP01
-150,,,,,INIC,,,,,AR-RP01
-151,,,,,INIC,,,,,AR-RP01
+140,CABILDO AV. 232 ex,S00893021/26,,,INIC,aceptado,palmera,7,,AR-RP01
+141,CABILDO AV. 232 LD1,S00893021/26,,,,segunda posicion,palmera,8,,
+142,CIUDAD DE LA PAZ 203,S00891474/26,,,INIC,aceptado,platano,18,,AR-RP02
+143,CIUDAD DE LA PAZ 207,S00891474/26,,,,segunda posicion,platano,18,,
+144,CHARCAS 4963,S00892122/26,,,INIC,aceptado,platano,24,,AR-RP03
+145,REPUBLICA DE ESLOVENIA 1752,S00892849/26,,,INIC,aceptado,jacaranda,6,,AR-RP01
+146,GURRUCHAGA 2336,S00891188/26,,,INIC,lineal con hidro,,,,AR-RP01
+147,NICARAGUA 6045,S00891201/26,,,INIC,,,,,AR-RP01
+148,FRAY JUSTO SANTAMARIA DE ORO 2419,S00892433/26,,,CANC,"denegado Llamamos al número de teléfono que aparece en el reclamo y hablé con la señora, lo que ella pide es la poda en altura de todos los árboles de Desde Godoy Cruz hasta Scalabrini Ortiz y desde Santa fe hasta Guatemala al menos (al principio me dijo toda la comuna) dice que hace más de 20 años que no se hace esa poda y que es necesaria, tiene problemas con alergias y diferentes insectos que ingresan por su balcón porque los árboles están muy crecidos. Dice que es una prioridad el reclamo",,,,AR-RP01
+149,"RUGGIERI, SILVIO L. 2826",S00890606/26,,,CANC,denegado pide retiro,,,,AR-RP01
+150,URIARTE 1217,S00891494/26,,,CANC,"Denegado, no hay motivo para podar, las copas apenas se tocan sobre la calle",,,,AR-RP01
+151,URIARTE 1284,S00891328/26,,,INIC,ya se hizo como emergencia,,,,AR-RP01
 152,,,,,INIC,,,,,AR-RP01
 153,,,,,INIC,,,,,AR-RP01
 154,,,,,INIC,,,,,AR-RP01
@@ -344,3 +344,5 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 342,,,,,INIC,,,,,AR-RP01
 343,,,,,INIC,,,,,AR-RP01
 344,,,,,INIC,,,,,AR-RP01
+345,,,,,INIC,,,,,AR-RP01
+346,,,,,INIC,,,,,AR-RP01
