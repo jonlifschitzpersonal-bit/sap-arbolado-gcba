@@ -206,9 +206,9 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 203,Julian Alvarez 1618,,,,,Ejemplar chico  seco  raíces en superficie Cerrar pn,nn,2,3,,-,2,
 204,niceto vega 5647,,,,,eliminar CE y plantar,,,,Agrandar Plantera,"4,8",,
 205,"ACUÑA DE FIGUEROA, FRANCISCO 1696",S00476899/26,408332319,408332320,REOK,arreglar entrada de autos,platano,18,70,Superficial,7,2,junio
-206,MAURE 1683,S00499569/26,408334924,408334925,OPER,,Fraxinus pennsylvanica,12,30,Agrandar Plantera,"5,2",,junio
-207,11 DE SEPTIEMBRE DE 1888 1236 LD1,S00512571/26,408322546,408322547,OPER,*,tipa,24,80,Superficial,"6,6",15,junio
-208,"VEGA, NICETO, CNEL. AV. 5508 LD1",S00515064/26 S00791060/24,408332327,408332328,OPER,,Alamo,14,70,Superficial con poda,"6,8",17,junio
+206,MAURE 1683,S00499569/26,408334924,408334925,REOK,,Fraxinus pennsylvanica,12,30,Agrandar Plantera,"5,2",,junio
+207,11 DE SEPTIEMBRE DE 1888 1236 LD1,S00512571/26,408322546,408322547,REOK,*,tipa,24,80,Superficial,"6,6",15,junio
+208,"VEGA, NICETO, CNEL. AV. 5508 LD1",S00515064/26,408332327,408332328,REOK,,Alamo,14,70,Superficial con poda,"6,8",17,junio
 209,LAS HERAS GENERAL AV. 4078 LA30,S00950269/25,408332331,408332332,OPER,,Tipuana tipu,12,55,Superficial con poda,"5,2",6,junio
 210,LAS HERAS GENERAL AV. 4078 LA29,S00950269/25,408332333,408332334,OPER,,Tipuana tipu,17,44,Superficial con poda,"5,2",8,junio
 211,GURRUCHAGA 2161,S00183423/26 S00837970/26,408333321,408333322,OPER,PRIORITARIO,Platanus x acerifolia,25,90,Superficial,"5,6",7,junio
@@ -267,7 +267,7 @@ S00725882/26
 258,BULNES 1331,S00838158/26,408359519,408359520,OPER,cambiar prestacion,fresno,5,15,Superficial,"4,8",5,agosto
 259,"RAVIGNANI, EMILIO, DR. 2526",S00839371/26,408359214,408359215,OPER,,Fraxinus pennsylvanica,9,35,Superficial,"3,4",16,agosto
 260,"DIAZ, CNEL. AV. 1876",S00846628/26,408358236,408358237,OPER,,Tipa,24,90,Agrandar Plantera,"5,4",3,agosto
-261,ARENALES 3588 LA1,S00859883/26,408361384,,OPER,"Hay 2 arboles en el frente, es importante leer que se trata del arbol en lado ascendente 1. El arbol esta inclinado hacia la calle y hay un leve levantamiento  desde el lado opuesto a la inclinación del ejemplar, no obstante el ejemplar esta sano y no se justifica una extraccion. Hacer cr sup y prof con poda intensa de bajada de altura. Es muy importante que se haga la bajada de altura intensa, ANTES del corte de raices, de lo contrario el riesgo seria muy alto.",platano,24,90,Superficial con poda,6,4,agosto
+261,ARENALES 3588 LA1,S00859883/26,408361384,408361385,OPER,"Hay 2 arboles en el frente, es importante leer que se trata del arbol en lado ascendente 1. El arbol esta inclinado hacia la calle y hay un leve levantamiento  desde el lado opuesto a la inclinación del ejemplar, no obstante el ejemplar esta sano y no se justifica una extraccion. Hacer cr sup y prof con poda intensa de bajada de altura. Es muy importante que se haga la bajada de altura intensa, ANTES del corte de raices, de lo contrario el riesgo seria muy alto.",platano,24,90,Superficial con poda,6,4,agosto
 262,HUMBOLDT 2438,S00864150/26,408360088,408360089,OPER,cambiar prestacion,Fraxinus pennsylvanica,16,70,Agrandar Plantera,"6,4",55,agosto
 263,AREVALO 2021,S00864271/26,408360090,408360091,OPER,,Fraxinus pennsylvanica,16,90,Superficial,6,25,agosto
 264,GODOY CRUZ 1832,S00934405/25,408361036,408361037,OPER,Baldosas flojas y rotas ,Platanus x acerifolia,22,70,Agrandar Plantera,"6,8",1,agosto
@@ -289,10 +289,10 @@ S00725882/26
 280,MALABIA 1550,S00883274/26,,,CANC,"denegado, no se entiende el reclamo, hay un  tramo de 20 cm de pluvial que no tiene que estar en la plantera, se va a eliminar con el acondicionamiento de la misma",,,,,,,Cancelado
 281,El salvador 5651 LA1,,,,INIC,,nn,6,30,Agrandar Plantera,"3,9",,
 282,ARAOZ 2943,S00881779/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
-283,REPUBLICA ARABE SIRIA 3141,S00884283/26,,,INIC,"El arreglo abarca los frentes 3141,3143 y 3145",Fraxinus pennsylvanica,10,45,Superficial,"5,2",24,
-284,CAVIA 3035,S00885741/26,,,INIC,,Platanus x acerifolia,23,100,Superficial,5,29,
+283,REPUBLICA ARABE SIRIA 3141,S00884283/26,408361735,408361736,OPER,"El arreglo abarca los frentes 3141,3143 y 3145",Fraxinus pennsylvanica,10,45,Superficial,"5,2",24,agosto
+284,CAVIA 3035,S00885741/26,408361739,408361880,OPER,,Platanus x acerifolia,23,100,Superficial,5,29,agosto
 285,CAVIA 3017,S00885741/26,,,INIC,,PLatanus x acerifolia,17,75,Superficial,"4,6",,
-286,,,,,INIC,,,,,,,,
+286,11 DE SEPTIEMBRE DE 1888 1128,S00886428/26,,,INIC,,,,,,,,
 287,,,,,INIC,,,,,,,,
 288,,,,,INIC,,,,,,,,
 289,,,,,INIC,,,,,,,,
