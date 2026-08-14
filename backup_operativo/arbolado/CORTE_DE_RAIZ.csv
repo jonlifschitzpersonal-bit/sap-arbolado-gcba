@@ -232,7 +232,7 @@ S00725882/26
 ",408347064,408347181,REOK,,jacaranda,17,30,Superficial,"4,6",,julio
 224,SOLER 4612,S00736384/26,408345839,408345880,REOK,,tilo,7,20,Superficial,"4,4",3,julio
 225,AREVALO 2112,S00750511/26 S00750526/26,408347067,408347186,REOK,,fresno,15,40,Superficial,"4,2",5,julio
-226,"ARENAL, CONCEPCION 2774 LD1",S00662554/26,408346907,408346909,OPER,"Realizar otro arbol en Concepcion Arenal 2774 LD2, fresno 11*65, PN 2.4*1.6",Fraxinus pennsylvanica,10,45,Superficial,"5,6",44,julio
+226,"ARENAL, CONCEPCION 2774 LD1",S00662554/26,408346907,408346909,REOK,"Realizar otro arbol en Concepcion Arenal 2774 LD2, fresno 11*65, PN 2.4*1.6",Fraxinus pennsylvanica,10,45,Superficial,"5,6",44,julio
 227,"ARENAL, CONCEPCION 2774 LD2",,,,OPER,,fresno,11,65,,"5,6",,julio
 228,"SCALABRINI ORTIZ, RAUL 2751",S00749851/26,408345889,408345890,OPER,,fresno,9,20,Superficial,4,5,julio
 229,BAEZ 540,,408358120,408358121,OPER,,fresno,8,45,Agrandar Plantera,4,1,agosto
@@ -241,33 +241,33 @@ S00725882/26
 232,THAMES 2159 LD1,S00763510/26,,,OPER,,platano,22,60,Agrandar Plantera,"5,4",,agosto
 233,THAMES 2159 LD2,S00763510/26,,,OPER,,platano,22,65,Agrandar Plantera,"5,6",,agosto
 234,THAMES 2159 LD3,S00763510/26,,,OPER,,platano,21,70,Agrandar Plantera,5,,agosto
-235,"CABRERA, JOSE A. 3545",S00768316/26,408351120,408351121,OPER,hacer poda de BC,fresno,10,20,Superficial con poda,"4,8",3,julio
-236,LAFINUR 3215,S00773796/26,408351122,408351124,OPER,cambiar prestacion,platano,22,70,Agrandar Plantera,7,1,julio
+235,"CABRERA, JOSE A. 3545",S00768316/26,408351120,408351121,REOK,hacer poda de BC,fresno,10,20,Superficial con poda,"4,8",3,julio
+236,LAFINUR 3215,S00773796/26,408351122,408351124,REOK,cambiar prestacion,platano,22,70,Agrandar Plantera,7,1,julio
 237,DEL LIBERTADOR AV. 4546,S00775910/26,408351126,408351128,OPER,cambiar prestacion,Tipuana tipu,19,85,Superficial,"8,6",57,julio
-238,LAFINUR 2955,S00787559/26,408351129,408351130,OPER,cambiar prestacion,fresno,9,20,Agrandar Plantera,"4,8",1,julio
+238,LAFINUR 2955,S00787559/26,408351129,408351130,REOK,cambiar prestacion,fresno,9,20,Agrandar Plantera,"4,8",1,julio
 239,LAFINUR 3285,S00787570/26,408351131,408351132,OPER,cambiar prestacion,platano,21,80,Agrandar Plantera,6,4,julio
 240,LAFINUR 3287,S00787570/26,,408351132,OPER,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,julio
 241,LAFINUR 3260,S00787568/26,408351133,408351134,OPER,cambiar prestacion,fresno,12,20,Agrandar Plantera,"4,8",1,julio
-242,SOLDADO DE LA INDEPENDENCIA 1216,S00789951/26,408351135,408351136,OPER,,tilo,16,40,Superficial,"6,8",15,julio
-243,GORRITI 3851,S00781254/26,408351137,408351138,OPER,,liquidambar,11,30,Superficial,"4,8",7,julio
-244,GUEMES 3856,S00799167/26,408352992,408352993,OPER,,fresno,6,30,Superficial,"4,2",6,julio
-245,THAMES 1943,S00799450/26,408351139,408351140,OPER,,Platanus x acerifolia,18,120,Superficial,"7,2",12,julio
-246,DEL LIBERTADOR AV. 4510,S00801496/26,408351490,408351491,OPER,,Otros:,18,90,Superficial con poda,"5,2",24,julio
-247,THAMES 1555,S00808375/26,408351492,408351493,OPER,,platano,24,95,Superficial,8,6,julio
+242,SOLDADO DE LA INDEPENDENCIA 1216,S00789951/26,408351135,408351136,REOK,,tilo,16,40,Superficial,"6,8",15,julio
+243,GORRITI 3851,S00781254/26,408351137,408351138,REOK,,liquidambar,11,30,Superficial,"4,8",7,julio
+244,GUEMES 3856,S00799167/26,408352992,408352993,REOK,,fresno,6,30,Superficial,"4,2",6,julio
+245,THAMES 1943,S00799450/26,408351139,408351140,REOK,,Platanus x acerifolia,18,120,Superficial,"7,2",12,julio
+246,DEL LIBERTADOR AV. 4510,S00801496/26,408351490,408351491,REOK,,Otros:,18,90,Superficial con poda,"5,2",24,julio
+247,THAMES 1555,S00808375/26,408351492,408351493,REOK,,platano,24,95,Superficial,8,6,julio
 248,THAMES 2264,S00807024/26,408351495,408351497,OPER,,platano,24,80,Superficial,"4,2",8,julio
 249,Gurruchaga 1801 LD1,S00881984/26,408360342,408360347,OPER,PRIORITARIO,alcanfor,15,55,Superficial,"4,6",17,agosto
-250,Godoy Cruz	3046	LD1,S00817168/26,408352995,408352996,OPER,,Fraxinus pennsylvanica,12,40,Superficial,"5,2",4,julio
+250,Godoy Cruz	3046	LD1,S00817168/26,408352995,408352996,REOK,,Fraxinus pennsylvanica,12,40,Superficial,"5,2",4,julio
 251,UGARTECHE 2823,S00819893/26,408358124,408358125,OPER,,jacaranda,10,40,Superficial,"3,8",3,agosto
-252,"GARCIA, TEODORO 2234",S00823974/26,408358128,408358129,OPER,,platano,22,80,Superficial,"6,2",8,agosto
+252,"GARCIA, TEODORO 2234",S00823974/26,408358128,408358129,REOK,,platano,22,80,Superficial,"6,2",8,agosto
 253,DEL LIBERTADOR AV. 4592,S00824164/26,408358076,408358077,OPER,Hacer poda de bc sobre rama primaria hacia la calle,palo borracho,9,80,Superficial con poda,"7,2",13,agosto
-254,CERVIÑO AV. 3719,S00832667/26,408358139,408358221,OPER,cambiar prestacion,fresno,5,10,Agrandar Plantera,"4,8",1,agosto
-255,"RUGGIERI, SILVIO L. 2888",S00832654/26,408358223,408358224,OPER,cambiar prestacion,fresno,2,5,Agrandar Plantera,"4,8",,agosto
-256,SANTA FE AV. 5137 LA1,S00828135/26,408358226,408358227,OPER,,Otros:,12,80,Agrandar Plantera,"4,6",3,agosto
+254,CERVIÑO AV. 3719,S00832667/26,408358139,408358221,REOK,cambiar prestacion,fresno,5,10,Agrandar Plantera,"4,8",1,agosto
+255,"RUGGIERI, SILVIO L. 2888",S00832654/26,408358223,408358224,REOK,cambiar prestacion,fresno,2,5,Agrandar Plantera,"4,8",,agosto
+256,SANTA FE AV. 5137 LA1,S00828135/26,408358226,408358227,REOK,,Otros:,12,80,Agrandar Plantera,"4,6",3,agosto
 257,HONDURAS AV. 3882,S00828020/26,408358228,408358229,OPER,cambiar prestacion,gomero,12,110,Superficial con poda,6,,agosto
 258,"SCALABRINI ORTIZ, RAUL AV. 2092",S00835840/26,408358232,408358233,OPER,,fresno,15,50,Agrandar Plantera,"4,8",6,agosto
-259,BULNES 1331,S00838158/26,408359519,408359520,OPER,cambiar prestacion,fresno,5,15,Superficial,"4,8",5,agosto
+259,BULNES 1331,S00838158/26,408359519,408359520,REOK,cambiar prestacion,fresno,5,15,Superficial,"4,8",5,agosto
 260,"RAVIGNANI, EMILIO, DR. 2526",S00839371/26,408359214,408359215,OPER,,Fraxinus pennsylvanica,9,35,Superficial,"3,4",16,agosto
-261,"DIAZ, CNEL. AV. 1876",S00846628/26,408358236,408358237,OPER,,Tipa,24,90,Agrandar Plantera,"5,4",3,agosto
+261,"DIAZ, CNEL. AV. 1876",S00846628/26,408358236,408358237,REOK,,Tipa,24,90,Agrandar Plantera,"5,4",3,agosto
 262,ARENALES 3588 LA1,S00859883/26,408361384,408361385,OPER,"Hay 2 arboles en el frente, es importante leer que se trata del arbol en lado ascendente 1. El arbol esta inclinado hacia la calle y hay un leve levantamiento  desde el lado opuesto a la inclinación del ejemplar, no obstante el ejemplar esta sano y no se justifica una extraccion. Hacer cr sup y prof con poda intensa de bajada de altura. Es muy importante que se haga la bajada de altura intensa, ANTES del corte de raices, de lo contrario el riesgo seria muy alto.",platano,24,90,Superficial con poda,6,4,agosto
 263,HUMBOLDT 2438,S00864150/26,408360088,408360089,OPER,cambiar prestacion,Fraxinus pennsylvanica,16,70,Agrandar Plantera,"6,4",55,agosto
 264,AREVALO 2021,S00864271/26,408360090,408360091,OPER,,Fraxinus pennsylvanica,16,90,Superficial,6,25,agosto
@@ -295,9 +295,9 @@ S00725882/26
 286,CAVIA 3017,S00885741/26,,,INIC,,PLatanus x acerifolia,17,75,Superficial,"4,6",,
 287,11 DE SEPTIEMBRE DE 1888 1128 LD1,S00886428/26,,,INIC,,tipa,22,60,Superficial,"6,8",15,
 288,11 DE SEPTIEMBRE DE 1888 1128 LA1,S00886428/26,,,INIC,,tipa,19,45,Superficial,7,,
-289,,,,,INIC,,,,,,,,
-290,,,,,INIC,,,,,,,,
-291,,,,,INIC,,,,,,,,
+289,ARAOZ 2943,S00891296/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
+290,REPUBLICA DE LA INDIA 2789,S00893254/26,,,INIC,,platano,19,80,Superficial,"6,4",6,
+291,"CARRANZA, ANGEL JUSTINIANO 1531",S00875176/26,,,INIC,,,,,,,,
 292,,,,,INIC,,,,,,,,
 293,,,,,INIC,,,,,,,,
 294,,,,,INIC,,,,,,,,

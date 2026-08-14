@@ -6,7 +6,7 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 5,JUNCAL 3353 - EXT,S00176803/26,formulario ,408285898,OPER,al 6/8 ya se planto especie nueva pero no achicaron la plantera,Acer negundo (Arce negundo),40,13,Extremo,ABRIL,AR-EA10
 6,"FIGUEROA ALCORTA, PRES. AV. 4633",S00366967/26,408301974,408301975,OPER S/VISUALIZACION,,nn,90,"1,5",Nulo,ABRIL,AR-EA13
 7,"GARCIA, TEODORO 2215",S00483555/26,,408311556,OPER S/VISUALIZACION,,NN,40,"0,5",Muy alto,MAYO,AR-EA10
-8,ARAOZ 2129 LD1,S00539766/26,,408316094,OPER,,acer,35,7,Muy alto,JUNIO,AR-EA10
+8,ARAOZ 2129 LD1,S00539766/26,,408316094,REOK,,acer,35,7,Muy alto,JUNIO,AR-EA10
 9,ARMENIA 1828,S00547454/26,408318329,408318330,OPER,,Acer saccharinum (Arce plateado - Arce blanco),45,9,Alto,JUNIO,AR-EA11
 10,HONDURAS 5365 LA4,S00546852/26,,408318325,OPER,,Bauhinia forficata (Pata de vaca - Pezuña de vaca),30,4,Medio,JUNIO,AR-EA10
 11,cordoba 3743,SOS,408319868,408319869,OPER,SOS,fresno,15,35,Extremo,JUNIO,AR-EA09
@@ -23,7 +23,7 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 22,"SALGUERO, JERONIMO 1468",S00668032/26,408335157,408335159,OPER,,Liquidambar,50,10,Muy alto,JUNIO,AR-EA11
 23,MIGUELETES 1180,S00803593/26,408351152,408351154,OPER,noe,Fraxinus sp. (Fresno),20,2,Alto,JULIO,AR-EA09
 24,MIGUELETES 1276,s00803589/26,408351155,408351156,OPER,noe,Platanus x acerifolia (Platano),60,20,Extremo,JULIO,AR-EA11
-25,ARENALES 3819,S00719692/26,408349551,408349552,OPER,ejemplar para extraer por presentar inconveniente con obra de aysa. Acuerdo de compensacion,platano,80,20,Extremo,JULIO,AR-EA12
+25,ARENALES 3819,S00719692/26,408349551,408349552,REOK,ejemplar para extraer por presentar inconveniente con obra de aysa. Acuerdo de compensacion,platano,80,20,Extremo,JULIO,AR-EA12
 26,MIGUELETES 654,s00719483/26,,,INIC,,Fraxinus sp. (Fresno),25,8,Extremo,JULIO,AR-EA10
 27,MIGUELETES 778,s00719475/26,,,INIC,,Fraxinus sp. (Fresno),50,10,Muy alto,JULIO,AR-EA11
 28,"ALVAREZ, JULIAN 2360",S00729615/26,,,INIC,"se hizo informe hace 1 año, la obra lo mato",,,,,,AR-EA07
@@ -65,11 +65,11 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente retiro de cepa.,Acer,45,12,Extremo,AGOSTO,AR-EA11
 64,3 DE FEBRERO 855 LD3,S01292830/25,408281423,408281915,OPER,retiro cepa,nn,30,1,,AGOSTO,AR-EA10
 65,"ACUÑA DE FIGUEROA, FRANCISCO 1799",S00888226/26,,,CANC,denegado no se observa ningun arvbol para extraccion,,,,,,AR-EA07
-66,"FIGUEROA ALCORTA, PRES. AV. 3650",S00887529/26,,,INIC,,,,,,,AR-EA07
+66,"FIGUEROA ALCORTA, PRES. AV. 3650",S00887529/26,,,CANC,denegado  ,,,,,,AR-EA07
 67,Nicaragua 4361,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),30,13,Extremo,,AR-EA10
-68,BERUTI 3590,S00890497/26,,,INIC,denegado arbol joven vivo sin hojas,,,,,,AR-EA07
-69,FRAY JUSTO SANTAMARIA DE ORO 2105,S00892451/26,,,INIC,"Denegado, no hay riesgo de caída, no está ni inclinado hacia ningún lado",,,,,,AR-EA07
-70,,,,,INIC,,,,,,,AR-EA07
+68,BERUTI 3590,S00890497/26,,,CANC,denegado arbol joven vivo sin hojas,,,,,,AR-EA07
+69,FRAY JUSTO SANTAMARIA DE ORO 2105,S00892451/26,,,CANC,"Denegado, no hay riesgo de caída, no está ni inclinado hacia ningún lado",,,,,,AR-EA07
+70,GORRITI 5888,S00897518/26,,,INIC,,,,,,,AR-EA07
 71,,,,,INIC,,,,,,,AR-EA07
 72,,,,,INIC,,,,,,,AR-EA07
 73,,,,,INIC,,,,,,,AR-EA07
