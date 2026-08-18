@@ -66,33 +66,33 @@ S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente 
 64,3 DE FEBRERO 855 LD3,S01292830/25,408281423,408281915,OPER,retiro cepa,nn,30,1,,AGOSTO,AR-EA10
 65,"ACUÑA DE FIGUEROA, FRANCISCO 1799",S00888226/26,,,CANC,denegado no se observa ningun arvbol para extraccion,,,,,,AR-EA07
 66,"FIGUEROA ALCORTA, PRES. AV. 3650",S00887529/26,,,CANC,denegado  ,,,,,,AR-EA07
-67,Nicaragua 4361,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),30,13,Extremo,,AR-EA10
+67,Nicaragua 4361,S00900205/26,,,INIC,,Fraxinus pennsylvanica (Fresno americano),30,13,Extremo,,AR-EA10
 68,BERUTI 3590,S00890497/26,,,CANC,denegado arbol joven vivo sin hojas,,,,,,AR-EA07
 69,FRAY JUSTO SANTAMARIA DE ORO 2105,S00892451/26,,,CANC,"Denegado, no hay riesgo de caída, no está ni inclinado hacia ningún lado",,,,,,AR-EA07
-70,URIARTE 1284,S00891328/26,,,INIC,,,,,,,AR-EA07
-71,,,,,INIC,,,,,,,AR-EA07
-72,,,,,INIC,,,,,,,AR-EA07
-73,,,,,INIC,,,,,,,AR-EA07
-74,,,,,INIC,,,,,,,AR-EA07
-75,,,,,INIC,,,,,,,AR-EA07
-76,,,,,INIC,,,,,,,AR-EA07
-77,,,,,INIC,,,,,,,AR-EA07
-78,,,,,INIC,,,,,,,AR-EA07
-79,,,,,INIC,,,,,,,AR-EA07
-80,,,,,INIC,,,,,,,AR-EA07
-81,,,,,INIC,,,,,,,AR-EA07
-82,,,,,INIC,,,,,,,AR-EA07
-83,,,,,INIC,,,,,,,AR-EA07
-84,,,,,INIC,,,,,,,AR-EA07
-85,,,,,INIC,,,,,,,AR-EA07
-86,,,,,INIC,,,,,,,AR-EA07
-87,,,,,INIC,,,,,,,AR-EA07
-88,,,,,INIC,,,,,,,AR-EA07
-89,,,,,INIC,,,,,,,AR-EA07
-90,,,,,INIC,,,,,,,AR-EA07
-91,,,,,INIC,,,,,,,AR-EA07
-92,,,,,INIC,,,,,,,AR-EA07
-93,,,,,INIC,,,,,,,AR-EA07
+70,URIARTE 1284,S00891328/26,,,INIC,ale?,,,,,,AR-EA07
+71,BAEZ 430,S00900268/26,,,INIC,Reclamo hecho por sitoski,,,,,,AR-EA07
+72,COSTA RICA 4875,S00900465/26,,,INIC,,,,,,,AR-EA07
+73,DORREGO 2490,S00900202/26,,,INIC,Reclamo hecho por sitoski,NN,12,2,Medio,,AR-EA09
+74,GODOY CRUZ 2059,S00900049/26,,,CANC,denegado no se extrae por cochera,,,,,,AR-EA07
+75,GURRUCHAGA 1560 LD1,S00900242/26,,,INIC,Reclamo hecho por sitoski,NN,20,3,Nulo,,AR-EA09
+76,GURRUCHAGA 1901,S00900192/26,,,INIC,Reclamo hecho por sitoski,Citrus sp. (Citricos),20,4,Bajo,,AR-EA09
+77,"MATIENZO, BENJAMIN, TENIENTE 2489",S00900494/26,,,INIC,,,,,,,AR-EA07
+78,"Plaza, Parque Tres De Febrero, De La Shoa",,,,INIC,,NN,40,10,Alto,,AR-EA10
+79,"Plaza, Parque Tres De Febrero, De La Shoa",,,,INIC,,NN,4,3,Medio,,AR-EA07
+80,"Plaza, Parque Tres De Febrero, Serbia",,,,INIC,,NN,25,10,Muy alto,,AR-EA10
+81,"Parque, Parque Tres De Febrero, Pakistan",,,,INIC,,NN,20,5,Medio,,AR-EA09
+82,"Parque, Parque Tres De Febrero, Pakistan",,,,INIC,,Eucalyptus sp. (Eucalipto),40,7,Medio,,AR-EA10
+83,"Parque, Parque Tres De Febrero, Estado De Israel",,,,INIC,,NN,5,4,Bajo,,AR-EA07
+84,"Parque, Parque Tres De Febrero, Republica De Haiti",,,,INIC,,NN,60,12,Alto,,AR-EA11
+85,"Parque, Parque Tres De Febrero, Republica De Haiti",,,,INIC,,NN,12,3,Alto,,AR-EA09
+86,"Parque, Parque Tres De Febrero, Republica De Haiti",,,,INIC,,NN,12,6,Medio,,AR-EA09
+87,"Parque, Parque Tres De Febrero, Republica De Haiti",,,,INIC,,NN,-,-,Alto,,AR-EA14
+88,"Parque, Parque Tres De Febrero, Armenia",,,,INIC,,Platanus x acerifolia (Platano),10,4,Medio,,AR-EA08
+89,"Parque, Parque Tres De Febrero, Armenia",,,,INIC,,NN,20,3,Medio,,AR-EA09
+90,"Parque, Parque Tres De Febrero, Republica Arabe De Egipto",,,,INIC,,NN,4,2,Bajo,,AR-EA07
+91,"Parque, Parque Tres De Febrero, Republica Arabe De Egipto",,,,INIC,,NN,4,2,Bajo,,AR-EA07
+92,"Parque, Parque Tres De Febrero, Sicilia",,,,INIC,,NN,4,1,Medio,,AR-EA07
+93,"Parque, Parque Tres De Febrero, Sicilia",,,,INIC,,NN,4,1,Bajo,,AR-EA07
 94,,,,,INIC,,,,,,,AR-EA07
 95,,,,,INIC,,,,,,,AR-EA07
 96,,,,,INIC,,,,,,,AR-EA07
@@ -814,12 +814,3 @@ S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente 
 812,,,,,INIC,,,,,,,AR-EA07
 813,,,,,INIC,,,,,,,AR-EA07
 814,,,,,INIC,,,,,,,AR-EA07
-815,,,,,INIC,,,,,,,AR-EA07
-816,,,,,INIC,,,,,,,AR-EA07
-817,,,,,INIC,,,,,,,AR-EA07
-818,,,,,INIC,,,,,,,AR-EA07
-819,,,,,INIC,,,,,,,AR-EA07
-820,,,,,INIC,,,,,,,AR-EA07
-821,,,,,INIC,,,,,,,AR-EA07
-822,,,,,INIC,,,,,,,AR-EA07
-823,,,,,INIC,,,,,,,AR-EA07
