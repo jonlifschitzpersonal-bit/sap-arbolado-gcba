@@ -51,7 +51,7 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 50,GORRITI 4727,S00833710/26,408359526,408359527,OPER,,Tecoma stans (Guaran amarillo),45,10,Muy alto,AGOSTO,AR-EA11
 51,Gascón	1427	LA1,,408359528,408359529,OPER,,Albizia julibrissin (Acacia de constantinopla),40,9,Alto,AGOSTO,AR-EA10
 52,Ravignani Emilio Dr.	1460	Exacta,,408359530,408359531,OPER,,Acer negundo (Arce negundo),35,9,Alto,AGOSTO,AR-EA10
-53,LAFINUR 3291,S00863443/26,,,INIC,,,,,,AGOSTO,AR-EA07
+53,LAFINUR 3291,S00863443/26,,,INIC,,,,,,,AR-EA07
 54,ARENALES 3832,S00738346/26,,,CANC,denegado el 7/8,,,,,,AR-EA07
 55,ARENALES 3828,S00738361/26,,,CANC,denegado el 7/8,,,,,,AR-EA07
 56,FITZ ROY 2046,S00740010/26,,,INIC,,Fraxinus sp. (Fresno),15,8,Medio,,AR-EA09
@@ -76,22 +76,22 @@ S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente 
 74,GODOY CRUZ 2059,S00900049/26,,,CANC,denegado no se extrae por cochera,,,,,,AR-EA07
 75,GURRUCHAGA 1560 LD1,S00900242/26,,,INIC,Reclamo hecho por sitoski,NN,20,3,Nulo,,AR-EA09
 76,GURRUCHAGA 1901,S00900192/26,,,INIC,Reclamo hecho por sitoski,Citrus sp. (Citricos),20,4,Bajo,,AR-EA09
-77,"Plaza, Parque Tres De Febrero, De La Shoa",,,,INIC,,NN,40,10,Alto,,AR-EA10
-78,"Plaza, Parque Tres De Febrero, De La Shoa",,,,INIC,,NN,4,3,Medio,,AR-EA07
-79,"Plaza, Parque Tres De Febrero, Serbia",,,,INIC,,NN,25,10,Muy alto,,AR-EA10
-80,"Parque, Parque Tres De Febrero, Pakistan",,,,INIC,,NN,20,5,Medio,,AR-EA09
-81,"Parque, Parque Tres De Febrero, Pakistan",,,,INIC,,Eucalyptus sp. (Eucalipto),40,7,Medio,,AR-EA10
-82,"Parque, Parque Tres De Febrero, Estado De Israel",,,,INIC,,NN,5,4,Bajo,,AR-EA07
-83,"Parque, Parque Tres De Febrero, Republica De Haiti",,,,INIC,,NN,60,12,Alto,,AR-EA11
-84,"Parque, Parque Tres De Febrero, Republica De Haiti",,,,INIC,,NN,12,3,Alto,,AR-EA09
-85,"Parque, Parque Tres De Febrero, Republica De Haiti",,,,INIC,,NN,12,6,Medio,,AR-EA09
-86,"Parque, Parque Tres De Febrero, Republica De Haiti",,,,INIC,,NN,-,-,Alto,,AR-EA14
-87,"Parque, Parque Tres De Febrero, Armenia",,,,INIC,,Platanus x acerifolia (Platano),10,4,Medio,,AR-EA08
-88,"Parque, Parque Tres De Febrero, Armenia",,,,INIC,,NN,20,3,Medio,,AR-EA09
-89,"Parque, Parque Tres De Febrero, Republica Arabe De Egipto",,,,INIC,,NN,4,2,Bajo,,AR-EA07
-90,"Parque, Parque Tres De Febrero, Republica Arabe De Egipto",,,,INIC,,NN,4,2,Bajo,,AR-EA07
-91,"Parque, Parque Tres De Febrero, Sicilia",,,,INIC,,NN,4,1,Medio,,AR-EA07
-92,"Parque, Parque Tres De Febrero, Sicilia",,,,INIC,,NN,4,1,Bajo,,AR-EA07
+77,,,,,INIC,,,,,,,AR-EA07
+78,,,,,INIC,,,,,,,AR-EA07
+79,,,,,INIC,,,,,,,AR-EA07
+80,,,,,INIC,,,,,,,AR-EA07
+81,,,,,INIC,,,,,,,AR-EA07
+82,,,,,INIC,,,,,,,AR-EA07
+83,,,,,INIC,,,,,,,AR-EA07
+84,,,,,INIC,,,,,,,AR-EA07
+85,,,,,INIC,,,,,,,AR-EA07
+86,,,,,INIC,,,,,,,AR-EA07
+87,,,,,INIC,,,,,,,AR-EA07
+88,,,,,INIC,,,,,,,AR-EA07
+89,,,,,INIC,,,,,,,AR-EA07
+90,,,,,INIC,,,,,,,AR-EA07
+91,,,,,INIC,,,,,,,AR-EA07
+92,,,,,INIC,,,,,,,AR-EA07
 93,,,,,INIC,,,,,,,AR-EA07
 94,,,,,INIC,,,,,,,AR-EA07
 95,,,,,INIC,,,,,,,AR-EA07
@@ -797,19 +797,3 @@ S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente 
 795,,,,,INIC,,,,,,,AR-EA07
 796,,,,,INIC,,,,,,,AR-EA07
 797,,,,,INIC,,,,,,,AR-EA07
-798,,,,,INIC,,,,,,,AR-EA07
-799,,,,,INIC,,,,,,,AR-EA07
-800,,,,,INIC,,,,,,,AR-EA07
-801,,,,,INIC,,,,,,,AR-EA07
-802,,,,,INIC,,,,,,,AR-EA07
-803,,,,,INIC,,,,,,,AR-EA07
-804,,,,,INIC,,,,,,,AR-EA07
-805,,,,,INIC,,,,,,,AR-EA07
-806,,,,,INIC,,,,,,,AR-EA07
-807,,,,,INIC,,,,,,,AR-EA07
-808,,,,,INIC,,,,,,,AR-EA07
-809,,,,,INIC,,,,,,,AR-EA07
-810,,,,,INIC,,,,,,,AR-EA07
-811,,,,,INIC,,,,,,,AR-EA07
-812,,,,,INIC,,,,,,,AR-EA07
-813,,,,,INIC,,,,,,,AR-EA07
