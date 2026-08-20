@@ -43,7 +43,7 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 41,CHARCAS 4986 LA1,S00730288/26 S00874181/26,408340201,408340202,REOK,aceptado,fresno,15,AR-PP01,AR-RP02
 42,CHARCAS 4986 LA2,S00730288/26 S00874181/26,,,REOK,SEGunda posicion,FRESNO,18,AR-PP02,AR-RP02
 43,CHARCAS 4986 LA3,S00730288/26 S00874181/26,,,REOK,TERCER POSICION,FRESNO,18,AR-PP02,AR-RP02
-44,FRAY JUSTO SANTAMARIA DE ORO 2453,S00738476/26,408346253,408346254,PROG,aceptado,platano,25,,AR-RP03
+44,FRAY JUSTO SANTAMARIA DE ORO 2453,S00738476/26,408346253,408346254,REOK,aceptado,platano,25,AR-PP01,AR-RP03
 45,COSTA RICA 4840 LD1,S00739574/26,408346255,408346256,REOK,aceptado,paraiso,16,AR-PP01,AR-RP02
 46,COSTA RICA 4840 exacta,S00739574/26,,408346256,REOK,segunda posicion,pindo,15,AR-PP02,AR-RP02
 47,COSTA RICA 4840 LA1,S00739574/26,,408346256,REOK,tercera posicion,pindo,14,AR-PP02,AR-RP02
@@ -147,8 +147,8 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 145,REPUBLICA DE ESLOVENIA 1752,S00892849/26,408362385,408362386,REOK,aceptado,jacaranda,6,AR-PP01,AR-RP01
 146,GURRUCHAGA 2336,S00891188/26,,,INIC,lineal con hidro,,,,AR-RP01
 147,NICARAGUA 6045 ex,S00891201/26,408362575,408362576,PROG,aceptado,platano,18,,AR-RP02
-148,NICARAGUA 6045 LD2,S00891201/26,,,,segunda posicion,platano,18,,
-149,NICARAGUA 6045 LD3,S00891201/26,,,,tercera posicion,platano,18,,
+148,NICARAGUA 6045 LD2,S00891201/26,,,PROG,segunda posicion,platano,18,,
+149,NICARAGUA 6045 LD3,S00891201/26,,,PROG,tercera posicion,platano,18,,
 150,FRAY JUSTO SANTAMARIA DE ORO 2419,S00892433/26,,,CANC,"denegado Llamamos al número de teléfono que aparece en el reclamo y hablé con la señora, lo que ella pide es la poda en altura de todos los árboles de Desde Godoy Cruz hasta Scalabrini Ortiz y desde Santa fe hasta Guatemala al menos (al principio me dijo toda la comuna) dice que hace más de 20 años que no se hace esa poda y que es necesaria, tiene problemas con alergias y diferentes insectos que ingresan por su balcón porque los árboles están muy crecidos. Dice que es una prioridad el reclamo",,,,AR-RP01
 151,"RUGGIERI, SILVIO L. 2826",S00890606/26,,,CANC,denegado pide retiro,,,,AR-RP01
 152,URIARTE 1217,S00891494/26,,,CANC,"Denegado, no hay motivo para podar, las copas apenas se tocan sobre la calle",,,,AR-RP01
@@ -166,7 +166,7 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 164,SORIA 5008,S00905161/26,,,CANC,denegado no corresponde a arbolado,,,,AR-RP01
 165,DEL LIBERTADOR AV. 3552,S00903268/26,,,CANC,Denegado. No se ven ramas comprometidas de caida ni otros inconvenientes con el arbol correspondiente a dicha direccion,,,,AR-RP01
 166,"ACUÑA DE FIGUEROA, FRANCISCO 1799",S00899739/26,,,CANC,Denegado no hay invasión,,,,AR-RP01
-167,"DIAZ, CNEL. AV. 1466",S00899390/26,,,INIC,,,,,AR-RP01
+167,"DIAZ, CNEL. AV. 1466",S00899390/26,,,INIC,aceptado,tipa,17,,AR-RP02
 168,REPUBLICA DE LA INDIA 2903,S00899988/26,,,CANC,Denegado. No hay inconveniente con el arbol en la direccion mencionada,,,,AR-RP01
 169,SINCLAIR 2955 ex,S00899905/26,408363282,408363285,PROG,aceptado,platano,27,,AR-RP03
 170,SINCLAIR 2955 LA1,S00899905/26,,,,segunda posicion,platano,26,,
@@ -174,7 +174,7 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 172,ZABALA 2112 LD1,S00899053/26,408363281,408363284,REOK,aceptado,fresno,10,AR-PP01,AR-RP01
 173,ZABALA 2112 EX,S00899053/26,408363281,408363284,REOK,segunda posicion,fresno,7,AR-PP02,AR-RP01
 174,ZABALA 2136,S00899053/26,408363281,408363284,REOK,tercera posicion,fresno,12,AR-PP02,AR-RP01
-175,COSTA RICA 4875,S00900465/26,,,INIC,cambiar prestacion,paraiso,12,,AR-RP01
+175,COSTA RICA 4875,S00900465/26,408363736,408363737,REOK,cambiar prestacion,paraiso,12,AR-PP01,AR-RP01
 176,"MATIENZO, BENJAMIN, TENIENTE 2489",S00900494/26,,,INIC,cambiar prestacion,robinia,14,,AR-RP02
 177,GODOY CRUZ 2485,S00910878/26,,,CANC,"Denegado, no explica cuál es el motivo de la solicitud, y no se observa razón para podar",,,,AR-RP01
 178,LAVALLEJA 1328,S00910451/26,,,CANC,denegado poda domiciliaria,,,,AR-RP01
@@ -187,10 +187,10 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 185,"RAVIGNANI, EMILIO, DR. 2307",S00909229/26,408363740,408363741,PROG,aceptado,fresno,6,,AR-RP01
 186,paraguay 5499,S00909229/26,,,,segunda posicion,ficus,14,,
 187,SOLER 3847,S00908691/26,,,CANC,denegado,,,,AR-RP01
-188,,,,,INIC,,,,,AR-RP01
-189,,,,,INIC,,,,,AR-RP01
-190,,,,,INIC,,,,,AR-RP01
-191,,,,,INIC,,,,,AR-RP01
+188,CHARCAS 3666,S00912404/26,,,INIC,,,,,AR-RP01
+189,GODOY CRUZ 1687,S00912447/26,,,INIC,,,,,AR-RP01
+190,GODOY CRUZ 3220,S00911524/26,,,INIC,,,,,AR-RP01
+191,"TEDIN, JUEZ 3018",S00913651/26,,,INIC,,,,,AR-RP01
 192,,,,,INIC,,,,,AR-RP01
 193,,,,,INIC,,,,,AR-RP01
 194,,,,,INIC,,,,,AR-RP01
