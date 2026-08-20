@@ -424,7 +424,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 422,433,"CAMPOS, LUIS M. AV. 500",S00113479/26 S01426652/25,408281379,,PROG,,,,,
 423,435,Plaza Israel,,408281679,408281914,OPER,29-01-2026,,,,
 424,441,GUATEMALA 4395,S00131294/26,408288340,,PROG,,,,,
-425,442,PARAGUAY 3433,S00161182/26 S00681593/26,408288348,,PROG,,,,,
+425,442,PARAGUAY 3433,S00161182/26 S00681593/26 S00668677/26,408288348,,PROG,,,,,
 426,443,GUEMES 3848,S00156601/26,408288352,408359616,REOK,,,,,
 427,444,GUEMES 3550,S00170930/26,408288357,408359617,REOK,,,,,
 428,445,GUEMES 3772,S00170918/26,408288381,408359618,REOK,,,,,
@@ -439,7 +439,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 437,455,SOLER 4691,S00235674/26,408293248,408333145,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
 438,456,GUATEMALA 5916,S00217350/26,408291289,,PROG,,,,,
 439,458,"CABRERA, JOSE A. 3690 ",S00205376/26,408293247,,PROG,,si,"1,4",Agregado de sustrato,
-440,459,"CABRERA, JOSE A. 3660",S00205376/26,408293247,408333147,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
+440,459,"CABRERA, JOSE A. 3660 LA1",S00205376/26,408293247,408333147,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
 441,460,"CABRERA, JOSE A. 3626 LA1",S00205376/26,408293247,408333147,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
 442,461,"CABRERA, JOSE A. 3626 LA2",S00205376/26,408293247,408333147,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
 443,462,"CABRERA, JOSE A. 3626 LA3 ",S00205376/26,408293247,408333147,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
@@ -677,7 +677,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 675,892,Uriarte 2142 LA1,,408360954,,REOK,,,,,
 676,892,Cabrera José Antonio 4363 LA2,,408360956,,REOK,,,,,
 677,892,Cabrera José Antonio 3923 Exacta,,408360958,,REOK,,,,,
-678,892,PARAGUAY 4021,S00748513/26,408341602,408341606,OPER,29-06-2026,si,"1,4",Agregado de sustrato,
+678,892,PARAGUAY 4019,S00748513/26,408341602,408341606,OPER,29-06-2026,si,"1,4",Agregado de sustrato,
 679,892,Julian Alvarez 1283,Aperturas Sharon,408361334,408361818,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 680,892,gurruchaga 1974,Aperturas Sharon,408361335,408361817,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 681,892,Medrano 1659,Aperturas Sharon,408361336,408361816,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
@@ -758,14 +758,14 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 756,,Malabia 1632 EX,,,,INIC,,,,,
 757,,Malabia 1680 EX,,,,INIC,,,,,
 758,,  ,,,,INIC,,,,,
-759,,,,,,INIC,,,,,
-760,,,,,,INIC,,,,,
-761,,,,,,INIC,,,,,
-762,,,,,,INIC,,,,,
-763,,,,,,INIC,,,,,
-764,,,,,,INIC,,,,,
-765,,,,,,INIC,,,,,
-766,,,,,,INIC,,,,,
+759,,Cabrera José Antonio 4249 Exacta,,,,INIC,,,,,
+760,,Cabrera José Antonio 4741 Exacta,,,,INIC,,,,,
+761,,Paraguay 5357 Exacta,,,,INIC,,,,,
+762,,Paraguay 4508 LD1,,,,INIC,,,,,
+763,,Paraguay 4440 LA1,,,,INIC,,,,,
+764,,Paraguay 4399 Exacta,,,,INIC,,,,,
+765,,Paraguay 4208 LA2,,,,INIC,,,,,
+766,,Paraguay 3981 Exacta,,,,INIC,,,,,
 767,,,,,,INIC,,,,,
 768,,,,,,INIC,,,,,
 769,,,,,,INIC,,,,,
@@ -1791,12 +1791,3 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 1789,,,,,,INIC,,,,,
 1790,,,,,,INIC,,,,,
 1791,,,,,,INIC,,,,,
-1792,,,,,,INIC,,,,,
-1793,,,,,,INIC,,,,,
-1794,,,,,,INIC,,,,,
-1795,,,,,,INIC,,,,,
-1796,,,,,,INIC,,,,,
-1797,,,,,,INIC,,,,,
-1798,,,,,,INIC,,,,,
-1799,,,,,,INIC,,,,,
-1800,,,,,,INIC,,,,,
