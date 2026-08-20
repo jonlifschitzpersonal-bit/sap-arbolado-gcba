@@ -291,7 +291,7 @@ S00725882/26
 282,El salvador 5651 LA1,,,,INIC,,nn,6,30,Agrandar Plantera,"3,9",,
 283,ARAOZ 2943,S00881779/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
 284,REPUBLICA ARABE SIRIA 3141,S00884283/26,408361735,408361736,OPER,"El arreglo abarca los frentes 3141,3143 y 3145",Fraxinus pennsylvanica,10,45,Superficial,"5,2",24,agosto
-285,CAVIA 3035,S00885741/26,408361739,408361880,OPER,,Platanus x acerifolia,23,100,Superficial,5,29,agosto
+285,CAVIA 3035,S00885741/26 S00900546/26,408361739,408361880,OPER,,Platanus x acerifolia,23,100,Superficial,5,29,agosto
 286,CAVIA 3017,S00885741/26,,,INIC,,PLatanus x acerifolia,17,75,Superficial,"4,6",,agosto
 287,11 DE SEPTIEMBRE DE 1888 1128 LD1,S00886428/26,408362914,408362915,OPER,,tipa,22,60,Superficial,"6,8",15,agosto
 288,11 DE SEPTIEMBRE DE 1888 1128 LA1,S00886428/26,,,INIC,,tipa,19,45,Superficial,7,,agosto
@@ -300,7 +300,7 @@ S00725882/26
 291,"CARRANZA, ANGEL JUSTINIANO 1531",S00875176/26,408362918,408362919,OPER,,fresno,12,30,Superficial,"4,2",,agosto
 292,GORRITI 5888,S00897518/26,408362940,408362941,OPER,Cambiar prestacion,Platanus x acerifolia,18,90,Superficial,5,,agosto
 293,AMENABAR 142,S00910434/26,,,INIC,,Ficus,15,40,Superficial,5,23,
-294,CAVIA 3033,S00900546/26,,,INIC,,,,,,,,
+294,CAVIA 3033,S00900546/26,,,INIC,asociar a S00885741/26,,,,,,,
 295,,,,,INIC,,,,,,,,
 296,,,,,INIC,,,,,,,,
 297,,,,,INIC,,,,,,,,
