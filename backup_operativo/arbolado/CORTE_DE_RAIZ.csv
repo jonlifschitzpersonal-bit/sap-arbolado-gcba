@@ -212,7 +212,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 209,LAS HERAS GENERAL AV. 4078 LA30,S00950269/25,408332331,408332332,REOK,,Tipuana tipu,12,55,Superficial con poda,"5,2",6,junio
 210,LAS HERAS GENERAL AV. 4078 LA30,,,408332332,REOK,,,,,,,,
 211,LAS HERAS GENERAL AV. 4078 LA29,S00950269/25,408332333,408332334,REOK,,Tipuana tipu,17,44,Superficial con poda,"5,2",8,junio
-212,GURRUCHAGA 2161,S00183423/26 S00837970/26,408333321,408333322,OPER,PRIORITARIO,Platanus x acerifolia,25,90,Superficial,"5,6",7,junio
+212,GURRUCHAGA 2161,S00183423/26 S00837970/26,408333321,408333322,REOK,PRIORITARIO,Platanus x acerifolia,25,90,Superficial,"5,6",7,junio
 213,11 DE SEPTIEMBRE DE 1888 832,S00419038/26,408333445,408333446,REOK,,platano,23,80,Superficial,"6,2",23,junio
 214,THAMES 2127,S00547519/26,408333453,408333454,REOK,,platano,21,60,Superficial,"5,2",10,junio
 215,"GUTIERREZ, JUAN MARIA 3960",S00595138/26,408334930,408334931,OPER,le tiraron brea a la plantera,jacaranda,15,55,Agrandar Plantera,"5,8",,junio
@@ -292,16 +292,16 @@ S00725882/26
 283,ARAOZ 2943,S00881779/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
 284,REPUBLICA ARABE SIRIA 3141,S00884283/26,408361735,408361736,OPER,"El arreglo abarca los frentes 3141,3143 y 3145",Fraxinus pennsylvanica,10,45,Superficial,"5,2",24,agosto
 285,CAVIA 3035,S00885741/26 S00900546/26,408361739,408361880,OPER,,Platanus x acerifolia,23,100,Superficial,5,29,agosto
-286,CAVIA 3017,S00885741/26,,,INIC,,PLatanus x acerifolia,17,75,Superficial,"4,6",,agosto
-287,11 DE SEPTIEMBRE DE 1888 1128 LD1,S00886428/26,408362914,408362915,OPER,,tipa,22,60,Superficial,"6,8",15,agosto
-288,11 DE SEPTIEMBRE DE 1888 1128 LA1,S00886428/26,,,INIC,,tipa,19,45,Superficial,7,,agosto
-289,ARAOZ 2943,S00891296/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
-290,REPUBLICA DE LA INDIA 2789,S00893254/26 S00907799/26,408362916,408362917,OPER,,platano,19,80,Superficial,"6,4",6,agosto
-291,"CARRANZA, ANGEL JUSTINIANO 1531",S00875176/26,408362918,408362919,OPER,,fresno,12,30,Superficial,"4,2",,agosto
-292,GORRITI 5888,S00897518/26,408362940,408362941,OPER,Cambiar prestacion,Platanus x acerifolia,18,90,Superficial,5,,agosto
-293,AMENABAR 142,S00910434/26,408364342,408364343,OPER,,Ficus,15,40,Superficial,5,23,agosto
-294,CAVIA 3033,S00900546/26,,,INIC,asociar a S00885741/26,,,,,,,
-295,GUATEMALA 6027,S00916383/26,,,INIC,,,,,,,,
+286,11 DE SEPTIEMBRE DE 1888 1128 LD1,S00886428/26,408362914,408362915,OPER,,tipa,22,60,Superficial,"6,8",15,agosto
+287,11 DE SEPTIEMBRE DE 1888 1128 LA1,S00886428/26,,,INIC,,tipa,19,45,Superficial,7,,agosto
+288,ARAOZ 2943,S00891296/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
+289,REPUBLICA DE LA INDIA 2789,S00893254/26 S00907799/26,408362916,408362917,OPER,,platano,19,80,Superficial,"6,4",6,agosto
+290,"CARRANZA, ANGEL JUSTINIANO 1531",S00875176/26,408362918,408362919,OPER,,fresno,12,30,Superficial,"4,2",,agosto
+291,GORRITI 5888,S00897518/26,408362940,408362941,OPER,Cambiar prestacion,Platanus x acerifolia,18,90,Superficial,5,,agosto
+292,AMENABAR 142,S00910434/26,408364342,408364343,OPER,,Ficus,15,40,Superficial,5,23,agosto
+293,GUATEMALA 6027,S00916383/26,,,INIC,,,,,,,,
+294,,,,,INIC,,,,,,,,
+295,,,,,INIC,,,,,,,,
 296,,,,,INIC,,,,,,,,
 297,,,,,INIC,,,,,,,,
 298,,,,,INIC,,,,,,,,
@@ -711,5 +711,3 @@ S00725882/26
 702,,,,,INIC,,,,,,,,
 703,,,,,INIC,,,,,,,,
 704,,,,,INIC,,,,,,,,
-705,,,,,INIC,,,,,,,,
-706,,,,,INIC,,,,,,,,
