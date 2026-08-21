@@ -59,6 +59,12 @@ from sap_client import (
     _descartar_popup_cambios,
     _extraer_numero_orden,
     _fijar_status,           # status del AVISO (popup) — usado en Caso B
+    # Vinculación de avisos (Guido 21/08/2026): cuando la col C trae 2 o 3
+    # avisos, los extra se pegan en la pestaña Objetos de la orden. Se importan
+    # de sap_client igual que el resto de los helpers de pantalla de este módulo.
+    _preparar_aviso_secundario,
+    _vincular_avisos,
+    verificar_vinculacion,
     _fijar_status_orden,     # status de la ORDEN / ARME (pantalla completa)
     _manejar_popup_texto_estandar,
     _seleccionar_tab,
@@ -403,6 +409,26 @@ def crear_orden_desde_aviso(fila: FilaPlantacion) -> str:
     aviso = fila.aviso.strip()
 
     logger.info(f"PLANTACIONES IW22: creando orden desde aviso {aviso} (fila {fila.row_index})")
+
+    # Avisos extra de la col C (Guido 21/08/2026): se llevan a VERI ANTES de
+    # tocar el principal, así sabemos con cuáles contamos. Los que no lleguen a
+    # VERI no se vinculan y salen en el informe de Guido; la orden se crea igual
+    # con los que sí (decisión 21/08/2026).
+    crear_orden_desde_aviso._ultimos_vinculados = []      # type: ignore[attr-defined]
+    crear_orden_desde_aviso._ultimos_no_vinculados = []   # type: ignore[attr-defined]
+    a_vincular = []
+    for extra in getattr(fila, "avisos_secundarios", []):
+        estado_sec = _preparar_aviso_secundario(session, extra)
+        if estado_sec == "ok":
+            a_vincular.append(extra)
+        else:
+            motivo = ("ya tiene orden propia o está cerrado en SAP"
+                      if estado_sec == "skip"
+                      else "no se pudo llevar a VERI (ver el detalle arriba)")
+            crear_orden_desde_aviso._ultimos_no_vinculados.append(  # type: ignore[attr-defined]
+                (extra, motivo))
+            logger.warning(f"El aviso {extra} no se va a vincular: {motivo}")
+
     _reset_a_menu_principal(session)
     _ir_a_transaccion(session, "IW22")
 
@@ -462,6 +488,13 @@ def crear_orden_desde_aviso(fila: FilaPlantacion) -> str:
     _ir_a_pestana_oper(session)
     _cargar_operaciones_plantacion(session, fila)
     _completar_emplazamiento(session, periodo)
+    if a_vincular:
+        vinculados = _vincular_avisos(session, a_vincular)
+        crear_orden_desde_aviso._ultimos_vinculados = vinculados  # type: ignore[attr-defined]
+        for pendiente in [a for a in a_vincular if a not in vinculados]:
+            crear_orden_desde_aviso._ultimos_no_vinculados.append(  # type: ignore[attr-defined]
+                (pendiente, "SAP no lo aceptó en la lista de objetos de la orden"))
+
     _seleccionar_tab(session, "tabpIHKZ")
 
     _fijar_status_orden(session, "VERI")
@@ -471,6 +504,13 @@ def crear_orden_desde_aviso(fila: FilaPlantacion) -> str:
     _guardar(session)
     if not numero_orden or numero_orden.startswith("%"):
         numero_orden = _extraer_numero_orden(_barra_estado(session))
+
+    if a_vincular and numero_orden:
+        confirmados = verificar_vinculacion(session, numero_orden, a_vincular)
+        crear_orden_desde_aviso._ultimos_vinculados = confirmados  # type: ignore[attr-defined]
+        for perdido in [a for a in a_vincular if a not in confirmados]:
+            crear_orden_desde_aviso._ultimos_no_vinculados.append(  # type: ignore[attr-defined]
+                (perdido, "no quedó en la lista de objetos al releer la orden grabada"))
 
     logger.info(f"PLANTACIONES IW22: orden creada = {numero_orden}")
     return numero_orden
@@ -616,6 +656,22 @@ def procesar_fila(fila: FilaPlantacion) -> tuple[str, str]:
         numero_orden = crear_orden_desde_aviso(fila)
         if not numero_orden:
             return "", ""
+        # Avisos extra de la col C (Guido 21/08/2026). Los que no se pudieron
+        # vincular NO son falla del robot: es un dato que alguien tiene que
+        # resolver, así que van al informe semanal de Guido, no a Telegram.
+        for _num, _motivo in getattr(crear_orden_desde_aviso, "_ultimos_no_vinculados", []):
+            logger.warning(
+                f"Fila {fila.row_index} ({fila.direccion or 'sin direccion'}, aviso "
+                f"{fila.aviso}): el aviso {_num} no se pudo vincular a la orden "
+                f"{numero_orden} porque {_motivo}. Hay que vincularlo a mano en la "
+                f"pestaña Objetos, o dejarlo en una fila propia del Drive."
+            )
+        _vinc = getattr(crear_orden_desde_aviso, "_ultimos_vinculados", [])
+        if _vinc:
+            logger.info(
+                f"Fila {fila.row_index}: avisos vinculados a la orden "
+                f"{numero_orden}: {', '.join(_vinc)}"
+            )
         # En Caso B el título del ARME es el título de la orden (= título del
         # aviso, que NO modificamos). Como no lo leímos explícitamente, usamos
         # la dirección de col B como aproximación; SAP heredará igual.

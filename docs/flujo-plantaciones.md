@@ -304,3 +304,25 @@ las filas rotas reales pasaron a ser 481 y 722–731. **Follow-up pendiente.**
 
 Ojo también: el **multi-aviso en la col C** (varios avisos separados por espacio) se implementó
 **sólo** en aceptar-plantaciones. Este flujo sigue sin soportarlo.
+
+---
+
+### Varios avisos en la celda — se VINCULAN (Guido 21/08/2026)
+
+Una celda puede traer **dos o tres** avisos (separados por espacio o por salto de línea). **No es un
+error y no se saltea:**
+
+1. Todos los avisos tienen que estar en **VERI**. Al principal lo lleva el flujo de siempre; a los
+   demás los lleva `_preparar_aviso_secundario` (sólo el status — no les crea orden ni les toca el
+   título).
+2. La orden se crea desde el **primer** aviso, como siempre.
+3. Con la orden ya armada y **antes** de los status VERI/PROG, los demás avisos se pegan en la
+   columna *Aviso* de la pestaña **Objetos** (`_vincular_avisos`). SAP autocompleta ubicación técnica
+   y descripción.
+4. Después de grabar, `verificar_vinculacion` reabre la orden en **IW33** y confirma que quedaron.
+
+**Al aviso secundario no se le inventa la criticidad.** Si SAP la exige para grabarlo, ese aviso no
+se vincula y el caso va al PDF de Guido. Lo mismo si ya tiene orden propia o está cancelado: la orden
+se crea igual con los avisos que sí llegaron a VERI, y el que quedó afuera se informa.
+
+IDs de la pestaña: `docs/ids-sap-calibrados.md`. Evidencia: `docs/decisiones.md` (raíz).

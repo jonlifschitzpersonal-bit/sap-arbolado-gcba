@@ -40,6 +40,7 @@ from pathlib import Path
 
 from aceptar_plantaciones_client import (
     FilaAceptarPlantacion,
+    ident_caso,
     leer_filas_pendientes,
     escribir_resultado,
     get_sheet_instance,
@@ -329,7 +330,14 @@ def main() -> None:
     if errores:
         logger.warning(f"Errores ({len(errores)}):")
         for err in errores:
-            logger.warning(f"  fila {err['fila']} ({err.get('caso','?')}): {err['error']}")
+            # El ident lleva el dato del caso, no la letra del sub-caso: "fila 326 (D)"
+            # no le sirve a nadie para encontrar la fila después.
+            ident = ident_caso(err["fila"], err.get("direccion", ""),
+                               err.get("aviso", ""), err.get("orden", ""))
+            # El sub-caso va en el MOTIVO, no en un segundo paréntesis: el patrón de
+            # `incidencias.py` lee un solo "(dato)" pegado a los dos puntos, y con dos
+            # la línea no matchea y cae en la red de seguridad como "sin identificar".
+            logger.warning(f"  {ident}: caso {err.get('caso','?')} - {err['error']}")
 
     # 6. Reporte PDF separado
     try:

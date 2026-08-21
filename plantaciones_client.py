@@ -46,8 +46,9 @@ Al terminar: col D = orden ARRE, col E = ARME, col F = "OPER".
 
 import os
 import logging
+import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
 from typing import Optional
 
@@ -230,6 +231,11 @@ class FilaPlantacion:
     col_arre_letra: str = "D"
     col_arme_letra: str = "E"
     col_estado_letra: str = "F"
+    # La col C puede traer 2 o 3 avisos (Guido 21/08/2026): el primero es el
+    # principal —el que entra a IW22— y el resto se VINCULAN pegándolos en la
+    # pestaña Objetos de la orden ya creada. Antes la celda entera se mandaba
+    # como QMNUM y SAP la rechazaba (fila 502/481, en skip desde el 17/07/2026).
+    avisos_secundarios: list = field(default_factory=list)
 
     def caso(self) -> str:
         """Devuelve 'A' | 'B' | 'C' | 'INDEFINIDO' según el estado de las cols C/D/E."""
@@ -248,6 +254,31 @@ class FilaPlantacion:
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
+_PATRON_AVISO = re.compile(r"S\d{6,}/\d{2,}", re.IGNORECASE)
+
+
+def _parsear_avisos(texto: str) -> list:
+    """
+    TODOS los avisos de una celda, en el orden en que aparecen.
+
+    Una celda puede traer dos (a veces tres) avisos separados por espacio o por
+    salto de línea. El primero es el principal; el resto se vinculan en la
+    pestaña Objetos de la orden (Guido 21/08/2026).
+    """
+    if not texto:
+        return []
+    matches = _PATRON_AVISO.findall(texto)
+    if matches:
+        vistos, unicos = set(), []
+        for m in matches:
+            m = m.upper()
+            if m not in vistos:
+                vistos.add(m)
+                unicos.append(m)
+        return unicos
+    crudo = texto.strip()
+    return [crudo] if crudo else []
 
 def _normalizar(texto: str) -> str:
     """Quita tildes, lower, colapsa espacios — para comparar contra estados."""
@@ -370,10 +401,19 @@ def leer_filas_pendientes(
             )
             continue
 
+        avisos_celda = _parsear_avisos(col(cols.aviso))
+        secundarios = avisos_celda[1:]
+        if secundarios:
+            logger.info(
+                f"Fila {row_index} ({direccion or 'sin direccion'}): la col C trae "
+                f"{len(avisos_celda)} avisos ({col(cols.aviso)!r}) — principal "
+                f"{avisos_celda[0]}, a vincular en Objetos: {', '.join(secundarios)}"
+            )
+
         fila = FilaPlantacion(
             row_index=row_index,
             direccion=direccion,
-            aviso=col(cols.aviso),
+            aviso=avisos_celda[0] if avisos_celda else "",
             arre=col(cols.arre),
             arme=col(cols.arme),
             estado=estado,
@@ -382,6 +422,7 @@ def leer_filas_pendientes(
             cant_1=col(cols.cant_1),
             clave_2=col(cols.clave_2),
             cant_2=col(cols.cant_2),
+            avisos_secundarios=secundarios,
             col_arre_letra=col_arre_letra,
             col_arme_letra=col_arme_letra,
             col_estado_letra=col_estado_letra,

@@ -133,6 +133,38 @@ MESES_ES = [
 # Tipos de fila
 # ---------------------------------------------------------------------------
 
+def ident_caso(row_index: int, direccion: str = "", aviso: str = "",
+               arre: str = "", arme: str = "") -> str:
+    """'Fila 326 (SAN BENITO DE PALERMO 1569, orden 408216550)' para los logs.
+
+    El nº de fila solo NO identifica el caso: al Sheet le insertan y le reordenan
+    filas, y para cuando alguien lee el informe esa fila ya es otra. Todo mensaje
+    que después vaya a mirar una persona tiene que traer el dato distintivo acá
+    mismo — el informe del 18/08/2026 le mandó a Guido "Fila 326: col T (Especie)
+    vacía" y no había con qué saber de qué caso hablaba.
+
+    Se elige UN número, el más de negocio de los que haya (aviso > ARRE > ARME):
+    los tres juntos hacen un renglón ilegible. **La prioridad tiene que coincidir
+    con la de `ANCLAS_CASO` en `..\\_alertas\\incidencias.py`**, que arma el mismo
+    ident leyendo el encabezado del caso; si divergen, un mismo caso sale en dos
+    renglones distintos del informe.
+
+    Se toma sueltos y no una `FilaAceptarPlantacion` porque los filtros de
+    `leer_pendientes` loguean ANTES de construirla.
+    """
+    partes = []
+    if direccion.strip():
+        # Las direcciones del Sheet traen tabs adentro.
+        partes.append(" ".join(direccion.replace("\t", " ").split()))
+    if aviso.strip():
+        partes.append(f"aviso {aviso.strip()}")
+    elif arre.strip():
+        partes.append(f"orden {arre.strip()}")
+    elif arme.strip():
+        partes.append(f"ARME {arme.strip()}")
+    return f"Fila {row_index} ({', '.join(partes)})" if partes else f"Fila {row_index}"
+
+
 @dataclass
 class FilaAceptarPlantacion:
     """Una fila procesable de ACEPTAR PLANTACIONES (solapa PLANTACIONES)."""
@@ -146,6 +178,11 @@ class FilaAceptarPlantacion:
     especie: str            # col T — para la Ampliación (USR00)
     clave_1: str            # col V — 1ª clave de Oper
     clave_2: str            # col W — 2ª clave de Oper
+
+    def ident(self) -> str:
+        """Cómo se nombra esta fila en cualquier mensaje que lea una persona."""
+        return ident_caso(self.row_index, self.direccion, self.aviso,
+                          self.arre, self.arme)
 
     def caso(self) -> str:
         """Devuelve 'A' | 'B' | 'C' | 'D' | 'INDEFINIDO' según las cols C/D/E."""
@@ -277,8 +314,9 @@ def leer_filas_pendientes(
         direccion = col(COL_B_DIRECCION)
         if not direccion:
             logger.warning(
-                f"Fila {row_index}: estado='{estado}' y mes matchea, pero "
-                f"col B (Direccion) está vacía — se omite"
+                f"{ident_caso(row_index, aviso=col(COL_C_AVISO), arre=col(COL_D_ARRE), arme=col(COL_E_ARME))}: "
+                f"estado='{estado}' y mes matchea, pero col B (Direccion) está "
+                f"vacía — se omite"
             )
             continue
 
@@ -288,7 +326,7 @@ def leer_filas_pendientes(
         aviso = _primer_aviso(aviso_raw)
         if aviso and aviso != aviso_raw.strip():
             logger.info(
-                f"Fila {row_index}: col C trae varios avisos ('{aviso_raw}') -> "
+                f"{ident_caso(row_index, direccion=direccion)}: col C trae varios avisos ('{aviso_raw}') -> "
                 f"uso el primero '{aviso}' (Guido 24/07/2026: cualquiera sirve)"
             )
 
@@ -311,7 +349,10 @@ def leer_filas_pendientes(
         # Guido/Ale deben completarlas. En Caso C la col V no se usa (solo IW36).
         if fila.caso() in ("A", "B") and not _clave_valida(fila.clave_1):
             logger.warning(
-                f"Fila {row_index} (caso {fila.caso()}): clave_1 (col V) inválida "
+                # El sub-caso va en el MOTIVO: el patrón de `incidencias.py` lee un
+                # solo "(dato)" pegado a los dos puntos, y con dos paréntesis la línea
+                # cae en la red de seguridad como "sin identificar".
+                f"{fila.ident()}: caso {fila.caso()} - clave_1 (col V) inválida "
                 f"('{fila.clave_1}') — se omite (completar en el Drive)"
             )
             continue

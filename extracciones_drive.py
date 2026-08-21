@@ -22,7 +22,7 @@ import os
 import logging
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from typing import Optional
 
@@ -87,7 +87,7 @@ class FilaExtracciones:
     """Una fila del Drive lista para convertirse en una orden ARRE de extracciones."""
     row_index: int
     direccion: str            # col A (puede estar vacío si hay aviso)
-    aviso: str                # col B (normalmente cargado)
+    aviso: str                # col B — aviso PRINCIPAL (por el que se entra a IW22)
     especie: str              # col N
     dap: str                  # col O — Ampliación USR04
     altura: str               # col P — Ampliación USR05
@@ -96,6 +96,10 @@ class FilaExtracciones:
     clave_modelo: str         # col AF — clave única de Oper
     estado: str               # col E
     col_z: str                # col Z (para logging)
+    # Col B puede traer 2 o 3 avisos (Guido 21/08/2026): el primero es el
+    # principal —el que se lleva a VERI y desde el que se crea la orden— y el
+    # resto se VINCULAN pegándolos en la pestaña Objetos de la orden ya creada.
+    avisos_secundarios: list[str] = field(default_factory=list)
 
 
 def _normalizar(texto: str) -> str:
@@ -132,6 +136,33 @@ def _normalizar_criticidad(col_q: str) -> str:
 
 
 _PATRON_AVISO = re.compile(r"S\d{6,}/\d{2,}", re.IGNORECASE)
+
+
+def _parsear_avisos_col_b(texto: str) -> list[str]:
+    """
+    TODOS los avisos de la col B, en el orden en que aparecen.
+
+    Una celda puede traer dos (a veces tres) avisos separados por espacio o por
+    salto de línea — el caso real de la fila 63 los trae con '
+'. Hasta el
+    21/08/2026 esas filas se salteaban; desde que Guido explicó cómo se vinculan,
+    se procesan: el primero es el principal y el resto van a la pestaña Objetos.
+    """
+    if not texto:
+        return []
+    matches = _PATRON_AVISO.findall(texto)
+    if matches:
+        # Sin duplicados, conservando el orden: la misma celda a veces repite un
+        # aviso y pegarlo dos veces en Objetos crearía una fila duplicada.
+        vistos, unicos = set(), []
+        for m in matches:
+            m = m.upper()
+            if m not in vistos:
+                vistos.add(m)
+                unicos.append(m)
+        return unicos
+    crudo = texto.strip()
+    return [crudo] if crudo else []
 
 
 def _parsear_aviso_col_b(texto: str) -> tuple[str, int]:
@@ -191,7 +222,6 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaExtracciones]:
         "sin_clave_modelo": 0,
         "criticidad_no_reconocida": 0,
         "sin_datos_arbol": 0,
-        "multiples_avisos": 0,
     }
 
     mes_curr = _mes_actual_nombre()
@@ -207,7 +237,8 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaExtracciones]:
         estado = get(COL_E)
         direccion = get(COL_A)
         aviso_crudo = get(COL_B)
-        aviso, n_avisos = _parsear_aviso_col_b(aviso_crudo)
+        todos_los_avisos = _parsear_avisos_col_b(aviso_crudo)
+        aviso = todos_los_avisos[0] if todos_los_avisos else ""
         marca_l = _normalizar(get(COL_L))
         especie = get(COL_N)
         dap = get(COL_O)
@@ -260,15 +291,16 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaExtracciones]:
             )
             continue
 
-        # 7. múltiples avisos en col B
-        if n_avisos >= 2:
-            salteadas["multiples_avisos"] += 1
-            logger.warning(
-                f"{_ref_fila(row_index, direccion, aviso)}: col B tiene "
-                f"{n_avisos} avisos ({aviso_crudo!r}) "
-                f"— se saltea hasta que el equipo deje uno solo"
+        # 7. múltiples avisos en col B → se VINCULAN, ya no se saltean
+        # (Guido 21/08/2026). El primero es el principal: se le crea la orden
+        # como siempre. Los demás se pegan en la pestaña Objetos de esa orden.
+        secundarios = todos_los_avisos[1:]
+        if secundarios:
+            logger.info(
+                f"{_ref_fila(row_index, direccion, aviso)}: col B trae "
+                f"{len(todos_los_avisos)} avisos ({aviso_crudo!r}) — principal "
+                f"{aviso}, a vincular en Objetos: {', '.join(secundarios)}"
             )
-            continue
 
         resultado.append(FilaExtracciones(
             row_index=row_index,
@@ -282,6 +314,7 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaExtracciones]:
             clave_modelo=clave_modelo,
             estado=estado,
             col_z=col_z_val,
+            avisos_secundarios=secundarios,
         ))
 
     logger.info(

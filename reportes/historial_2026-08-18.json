@@ -1,0 +1,21 @@
+[
+  {
+    "inicio": "2026-08-18T15:01:43.338639",
+    "fin": "2026-08-18T15:05:44.003201",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "aviso": "S00899905/26",
+        "orden": "408363282",
+        "arme": "408363285",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S00899053/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  }
+]

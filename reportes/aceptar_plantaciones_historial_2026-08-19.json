@@ -1,0 +1,26 @@
+[
+  {
+    "inicio": "2026-08-19T16:15:04.024680",
+    "fin": "2026-08-19T16:20:26.964696",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "fila": 461,
+        "caso": "B",
+        "direccion": "MALABIA 1486 LD1",
+        "aviso": "S00552735/26",
+        "orden": "408363732",
+        "arme": "408363733"
+      },
+      {
+        "fila": 722,
+        "caso": "B",
+        "direccion": "PAUNERO 2874",
+        "aviso": "S00832658/26",
+        "orden": "408363734",
+        "arme": "408363735"
+      }
+    ],
+    "errores": []
+  }
+]

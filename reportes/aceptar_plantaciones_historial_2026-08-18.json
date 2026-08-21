@@ -1,0 +1,18 @@
+[
+  {
+    "inicio": "2026-08-18T16:15:04.223554",
+    "fin": "2026-08-18T16:15:56.384485",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 445,
+        "caso": "D",
+        "direccion": "CHARCAS 3910",
+        "aviso": "S00242141/26",
+        "orden": "408293250",
+        "arme": "408333094"
+      }
+    ],
+    "errores": []
+  }
+]

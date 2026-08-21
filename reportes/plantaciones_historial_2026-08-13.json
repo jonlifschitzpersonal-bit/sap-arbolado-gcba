@@ -1,0 +1,43 @@
+[
+  {
+    "inicio": "2026-08-13T11:30:04.471312",
+    "fin": "2026-08-13T11:35:08.804925",
+    "fecha_referencia": "2026-08-13",
+    "total_pendientes": 4,
+    "exitosos": [
+      {
+        "fila": 493,
+        "caso": "B",
+        "direccion": "SANTA FE AV. 4910",
+        "aviso": "S00665580/26",
+        "orden": "408362036",
+        "arme": "408362038"
+      },
+      {
+        "fila": 495,
+        "caso": "A",
+        "direccion": "Armenia\t1201\tLA2",
+        "aviso": "",
+        "orden": "408362039",
+        "arme": "408362060"
+      },
+      {
+        "fila": 511,
+        "caso": "A",
+        "direccion": "Armenia\t2126\tExacta",
+        "aviso": "",
+        "orden": "408362062",
+        "arme": "408362063"
+      },
+      {
+        "fila": 522,
+        "caso": "A",
+        "direccion": "CORDOBA 4683",
+        "aviso": "",
+        "orden": "408362065",
+        "arme": "408362066"
+      }
+    ],
+    "errores": []
+  }
+]

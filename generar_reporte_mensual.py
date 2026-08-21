@@ -29,6 +29,7 @@ Uso:
 import argparse
 import json
 import re
+import sys
 import tempfile
 import warnings
 from collections import defaultdict
@@ -53,6 +54,24 @@ EV_REP = EV_DIR / "reportes"
 CR_REP = BASE / "corte-raiz" / "reportes"
 OUT_DIR = BASE / "reportes"
 FIRMA_SVG = BASE / "arbolado" / "assets" / "firma_jonathan.svg"
+
+# --- Telegram y estado de envío (módulos compartidos en claude\_alertas) ------
+# Import defensivo, igual que en `_alertar.py`: si la carpeta no está, el PDF se
+# genera lo mismo y sólo se pierde el envío.
+#
+# Hasta el 18/08/2026 este reporte SÓLO dejaba el PDF en `reportes\` y no lo
+# mandaba a ningún lado: había que acordarse de ir a buscarlo. Ahora sale por
+# Telegram como el semanal.
+_DIR_ALERTAS = BASE / "_alertas"
+try:
+    if str(_DIR_ALERTAS) not in sys.path:
+        sys.path.insert(0, str(_DIR_ALERTAS))
+    from reportes_estado import marcar_enviado, ya_enviado
+    from telegram import enviar_documento
+except Exception as _e:  # pragma: no cover
+    enviar_documento = None
+    marcar_enviado = ya_enviado = None
+    print(f"(Telegram no disponible: {_e})")
 
 MESES_ES = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio",
@@ -630,19 +649,33 @@ def _parse_mes(s: str) -> tuple[int, int]:
     return (dt.year, dt.month)
 
 
-def main() -> None:
+def main() -> int:
     ap = argparse.ArgumentParser(description="Reporte mensual del proyecto (mes anterior por defecto).")
     ap.add_argument("--mes", help="Mes a reportar en formato YYYY-MM (default: mes anterior).")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="genera el PDF pero NO lo manda por Telegram")
+    ap.add_argument("--si-falta", action="store_true",
+                    help="no hace nada si el reporte de ese mes ya se mando "
+                         "(es como corre la tarea programada, todos los dias)")
     args = ap.parse_args()
 
     mes_obj = _parse_mes(args.mes) if args.mes else _mes_anterior(date.today())
     nombre_mes = f"{MESES_ES[mes_obj[1] - 1]} {mes_obj[0]}"
+    periodo = f"{mes_obj[0]}-{mes_obj[1]:02d}"
+
+    # Antes de recolectar: juntar los historiales de los 3 proyectos y dibujar
+    # los graficos para despues no mandar nada es trabajo al pedo casi todos los
+    # dias del mes.
+    if args.si_falta and ya_enviado and ya_enviado("mensual", periodo):
+        print(f"El reporte mensual de {nombre_mes} ya se envio - no hago nada.")
+        return 0
 
     m = recolectar(mes_obj)
     with tempfile.TemporaryDirectory() as td:
         out = generar_pdf(m, mes_obj, Path(td))
     print(f"Reporte mensual ({nombre_mes}) generado: {out}")
-    print(f"  Corridas del mes: {sum(v for v in m['por_flujo_corridas'].values() if v > 0)}")
+    corridas_mes = sum(v for v in m["por_flujo_corridas"].values() if v > 0)
+    print(f"  Corridas del mes: {corridas_mes}")
     for k in sorted(m["por_flujo_ok"]):
         print(f"  {k:28s} OK={m['por_flujo_ok'][k]:4d} "
               f"casos_err={m['por_flujo_err'].get(k,0):3d} "
@@ -655,6 +688,23 @@ def main() -> None:
     print(f"  Los {err_t} casos que no cargaron NO van al PDF; se ven aca y en el "
           f"reporte semanal de Guido.")
 
+    if args.dry_run:
+        print("DRY-RUN: no se manda por Telegram.")
+        return 0
+    if enviar_documento is None:
+        print("NO se pudo enviar: el modulo de Telegram no cargo.")
+        return 1
+
+    caption = (f"\U0001F4CA <b>Reporte mensual</b> - {nombre_mes}\n"
+               f"{ok_t} incidencia(s) procesada(s) en {corridas_mes} corrida(s).")
+    ok = enviar_documento(out, caption=caption)
+    print("Enviado por Telegram." if ok else "NO se pudo enviar (ver telegram.log).")
+    if ok and marcar_enviado:
+        # Solo si Telegram confirmo. Si fallo, el periodo queda sin marcar y el
+        # reintento de maniana lo manda solo.
+        marcar_enviado("mensual", periodo)
+    return 0 if ok else 1
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

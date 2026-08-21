@@ -29,7 +29,7 @@ def _cargar_skip() -> set[str]:
 
 from drive_client import leer_avisos_pendientes, escribir_resultados, get_sheet_instance, verificar_estructura
 import _estructura
-from sap_client import procesar_iw22, procesar_iw36
+from sap_client import procesar_iw22, procesar_iw36, OrdenYaExiste
 from report_pdf import registrar_corrida
 
 # ---------------------------------------------------------------------------
@@ -153,6 +153,26 @@ def main() -> None:
                 errores.append({"aviso": aviso.numero, "error": f"orden no creada en SAP (valor='{numero_orden}')"})
                 continue
 
+            # Avisos extra de la misma celda de col B (Guido 21/08/2026). Los que
+            # no se pudieron vincular NO son falla del robot: es un dato que
+            # alguien tiene que resolver, así que van al informe semanal de
+            # Guido, no a la alerta técnica de Telegram.
+            _direccion = aviso.posiciones[0].direccion if aviso.posiciones else ""
+            _fila = aviso.posiciones[0].row_index if aviso.posiciones else "?"
+            for _num, _motivo in getattr(procesar_iw22, "_ultimos_no_vinculados", []):
+                logger.warning(
+                    f"Fila {_fila} ({_direccion or 'sin direccion'}, aviso "
+                    f"{aviso.numero}): el aviso {_num} no se pudo vincular a la "
+                    f"orden {numero_orden} porque {_motivo}. Hay que vincularlo a "
+                    f"mano en la pestaña Objetos, o dejarlo en una fila propia."
+                )
+            _vinc = getattr(procesar_iw22, "_ultimos_vinculados", [])
+            if _vinc:
+                logger.info(
+                    f"Aviso {aviso.numero}: avisos vinculados a la orden "
+                    f"{numero_orden}: {', '.join(_vinc)}"
+                )
+
             # IW36: crear ARME
             numero_arme = procesar_iw36(numero_orden, titulo_con_ppu)
 
@@ -173,6 +193,13 @@ def main() -> None:
                 "posiciones": len(aviso.posiciones),
             })
             logger.info(f"Aviso {aviso.numero}: OK — orden={numero_orden} ARME={numero_arme}")
+
+        except OrdenYaExiste as e:
+            # Caso a destrabar del lado del dato, no falla del robot: se loguea como
+            # WARNING y en castellano para que salga por el PDF de Guido y no por la
+            # alerta técnica de Telegram (ver ..\_alertas\README.md).
+            logger.warning(str(e))
+            errores.append({"aviso": aviso.numero, "error": str(e)})
 
         except Exception as e:
             logger.error(f"Aviso {aviso.numero}: ERROR — {e}", exc_info=True)

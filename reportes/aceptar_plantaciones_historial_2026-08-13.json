@@ -1,0 +1,26 @@
+[
+  {
+    "inicio": "2026-08-13T16:15:03.785626",
+    "fin": "2026-08-13T16:16:07.859464",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "fila": 326,
+        "caso": "D",
+        "direccion": "SAN BENITO DE PALERMO 1569",
+        "aviso": "",
+        "orden": "408216550",
+        "arme": "408216551"
+      },
+      {
+        "fila": 327,
+        "caso": "D",
+        "direccion": "Santa fe 3901 LA7",
+        "aviso": "",
+        "orden": "408275246",
+        "arme": "408276962"
+      }
+    ],
+    "errores": []
+  }
+]

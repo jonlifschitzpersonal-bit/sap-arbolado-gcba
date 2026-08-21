@@ -276,17 +276,17 @@ def _cargar_operaciones(session, fila: FilaAceptarPlantacion) -> int:
         _escribir_operacion_fila(session, siguiente, fila.clave_1.strip(), DURACION_OPER)
         siguiente += 1
     else:
-        logger.warning(f"Fila {fila.row_index}: clave_1 (col V) vacía — omitida en Oper")
+        logger.warning(f"{fila.ident()}: clave_1 (col V) vacía — omitida en Oper")
 
     if fila.clave_2.strip():
         _escribir_operacion_fila(session, siguiente, fila.clave_2.strip(), DURACION_OPER)
         siguiente += 1
     else:
-        logger.info(f"Fila {fila.row_index}: clave_2 (col W) vacía — omitida en Oper")
+        logger.info(f"{fila.ident()}: clave_2 (col W) vacía — omitida en Oper")
 
     if siguiente == 0:
         logger.warning(
-            f"Fila {fila.row_index}: NINGUNA clave para cargar en Oper "
+            f"{fila.ident()}: NINGUNA clave para cargar en Oper "
             "— la orden quedará sin operaciones"
         )
         return 0
@@ -943,7 +943,7 @@ def aceptar_arme_existente(fila: FilaAceptarPlantacion) -> str:
         _cargar_ampliacion_primera_clave(session, fila.especie)
     else:
         logger.warning(
-            f"Fila {fila.row_index}: col T (Especie) vacía — no se puede cargar la "
+            f"{fila.ident()}: col T (Especie) vacía — no se puede cargar la "
             "ampliación ARB-DG. Si el ARME no la tiene ya, SAP va a rechazar el ACEP."
         )
 
@@ -1038,6 +1038,6 @@ def procesar_fila(fila: FilaAceptarPlantacion) -> tuple[str, str]:
         return fila.arre.strip(), numero_arme
 
     raise ValueError(
-        f"Fila {fila.row_index}: caso indefinido (aviso='{fila.aviso}', "
+        f"{fila.ident()}: caso indefinido (aviso='{fila.aviso}', "
         f"ARRE='{fila.arre}', ARME='{fila.arme}'). Revisar Drive."
     )

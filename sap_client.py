@@ -15,6 +15,16 @@ from drive_client import Aviso
 
 logger = logging.getLogger(__name__)
 
+
+class OrdenYaExiste(Exception):
+    r"""El aviso ya tiene una orden vinculada en SAP: no hay que crearle otra.
+
+    No es una falla del robot ni de SAP — es un caso a destrabar del lado del
+    dato — así que el motivo se redacta en castellano y va al PDF de Guido, no
+    a la alerta técnica de Telegram. Ver `..\_alertas\README.md`.
+    """
+
+
 PAUSA = 0.5   # pausa general entre acciones (segundos)
 PAUSA_L = 1.2  # pausa larga después de guardar / navegar
 
@@ -41,6 +51,11 @@ BTN_AMPLIACION = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:11
 # Pestaña Emplaz. de la orden (nivel de cabecera 1100) — se hace UNA vez por orden
 TAB_EMPLAZ = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1100"
                "/tabsTS_1100/tabpILOA")
+
+# Campo "Orden" de la cabecera del aviso en IW22: dice si el aviso YA tiene una
+# orden vinculada. Lo usan la guarda anti-duplicado y la lectura de último recurso
+# del número de orden.
+ID_AVISO_ORDEN = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/txtVIQMEL-AUFNR"
 
 # VKeys SAP
 VKEY_ENTER  = 0
@@ -375,6 +390,283 @@ def _listar_popup(session) -> None:
 # IW22 — Crear orden ARRE desde un aviso
 # ---------------------------------------------------------------------------
 
+def msg_orden_ya_en_sap(fila, direccion: str, aviso: str, orden: str) -> str:
+    """Texto del salteo por orden ya vinculada en SAP. Va al PDF de Guido."""
+    return (
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): en SAP ya tiene "
+        f"vinculada la orden {orden} — se OMITE para no duplicar la orden. Revisar con "
+        "Guido/Ale si corresponde copiar ese número a la col C y marcar la col E."
+    )
+
+
+# ---------------------------------------------------------------------------
+# Vinculación de avisos (Guido 21/08/2026)
+# ---------------------------------------------------------------------------
+# Cuando la col B trae dos o tres avisos, no es un error: se vinculan. Todos
+# tienen que estar en VERI, se le crea la orden al primero como siempre, y los
+# demás se pegan en la columna Aviso de la pestaña Objetos de esa orden.
+# IDs calibrados el 21/08/2026 — ver docs/ids-sap-calibrados.md.
+TAB_OBJETOS = "tabpIOLU"
+TBL_OBJETOS = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1107"
+               "/tabsTS_1100/tabpIOLU/ssubSUB_AUFTRAG:SAPLIWOL:0300"
+               "/tblSAPLIWOLOBJK_120")
+COL_OBJ_AVISO = 9      # ctxtRIWOL-IHNUM
+COL_OBJ_UBIC  = 7      # ctxtRIWOL-TPLNR — lo completa SAP
+COL_OBJ_DESC  = 10     # txtRIWOL-QMTXT  — lo completa SAP
+
+ID_AVISO_QMNUM_ACCESO = "wnd[0]/usr/ctxtRIWO00-QMNUM"
+ID_AVISO_ESTADO = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/txtRIWO00-ASTXT"
+
+
+def _celda_objetos(campo: str, col: int, fila: int) -> str:
+    return f"{TBL_OBJETOS}/{campo}[{col},{fila}]"
+
+
+def _texto_celda(session, campo: str, col: int, fila: int) -> str:
+    """Texto de una celda de la lista de objetos, ya sin el placeholder.
+
+    Una celda vacía NO devuelve '': devuelve subrayados ('____________'), así
+    que sin limpiarlos toda fila parecería ocupada.
+    """
+    try:
+        return (session.findById(_celda_objetos(campo, col, fila)).Text or "").replace("_", "").strip()
+    except Exception:
+        return ""
+
+
+def _barra_es_error(session) -> bool:
+    try:
+        return (session.findById("wnd[0]/sbar").MessageType or "").upper() in ("E", "A")
+    except Exception:
+        return False
+
+
+def _ir_a_objetos(session) -> bool:
+    """Activa la pestaña Objetos de la orden y espera a que la tabla exista."""
+    for _ in range(10):
+        try:
+            session.findById(_celda_objetos("ctxtRIWOL-IHNUM", COL_OBJ_AVISO, 0))
+            return True
+        except Exception:
+            pass
+        _seleccionar_tab(session, TAB_OBJETOS)
+        _confirmar_advertencias(session)
+        try:
+            session.findById(_celda_objetos("ctxtRIWOL-IHNUM", COL_OBJ_AVISO, 0))
+            return True
+        except Exception:
+            try:
+                session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+            except Exception:
+                pass
+            _pausa(PAUSA)
+    return False
+
+
+def _avisos_en_objetos(session) -> list:
+    """Los avisos que hoy figuran en la lista de objetos de la orden."""
+    presentes = []
+    try:
+        filas = session.findById(TBL_OBJETOS).VisibleRowCount
+    except Exception:
+        return presentes
+    for f in range(filas):
+        av = _texto_celda(session, "ctxtRIWOL-IHNUM", COL_OBJ_AVISO, f)
+        if av:
+            presentes.append(av.upper())
+    return presentes
+
+
+def _preparar_aviso_secundario(session, numero_aviso: str) -> str:
+    """
+    Lleva un aviso SECUNDARIO a VERI para poder vincularlo después.
+
+    No le crea orden ni le toca el título: sólo el status, que es lo que SAP pide
+    para aceptarlo en la lista de objetos. Devuelve "ok" / "skip" (ya tiene orden
+    propia o está cerrado) / "error".
+    """
+    logger.info(f"IW22: preparando aviso secundario {numero_aviso} (llevar a VERI)")
+    _reset_a_menu_principal(session)
+    _ir_a_transaccion(session, "IW22")
+    _escribir_campo(session, ID_AVISO_QMNUM_ACCESO, numero_aviso)
+    _enter(session, 1)
+
+    # Si ya tiene orden vinculada, no corresponde tocarlo: la misma guarda
+    # anti-duplicado que protege al aviso principal.
+    try:
+        orden_vinculada = _leer_campo(session, ID_AVISO_ORDEN).strip()
+    except Exception:
+        orden_vinculada = ""
+    if orden_vinculada:
+        logger.warning(
+            f"El aviso {numero_aviso} ya tiene la orden {orden_vinculada} — no se vincula."
+        )
+        return "skip"
+
+    estado_actual = _leer_campo(session, ID_AVISO_ESTADO)
+    logger.info(f"Estado del aviso secundario {numero_aviso} al abrir: '{estado_actual}'")
+    estado_norm = estado_actual.strip().upper()
+    if estado_norm and not any(e in estado_norm for e in ("INIC", "PLAN", "VERI")):
+        logger.warning(
+            f"El aviso {numero_aviso} está en estado '{estado_actual}': ya tiene orden "
+            f"propia o está cerrado/cancelado. No se vincula."
+        )
+        return "skip"
+
+    if "VERI" in estado_norm:
+        logger.info(f"El aviso {numero_aviso} ya estaba en VERI — listo para vincular")
+        return "ok"
+
+    try:
+        if "PLAN" not in estado_norm:
+            _fijar_status(session, "PLAN")
+        _fijar_status(session, "VERI")
+    except Exception as e:
+        logger.error(f"No se pudo avanzar el status del aviso {numero_aviso}: {e}")
+        return "error"
+
+    try:
+        session.findById("wnd[0]/mbar/menu[0]/menu[7]").Select()
+        _pausa(PAUSA_L)
+    except Exception as e:
+        logger.error(f"No se pudo grabar el aviso {numero_aviso}: {e}")
+        return "error"
+
+    if _barra_es_error(session):
+        logger.error(
+            f"SAP rechazó el grabar del aviso {numero_aviso}: '{_barra_estado(session)}'"
+        )
+        return "error"
+
+    # Verificar releyendo: el OK del log no es evidencia.
+    _enter(session, 1)
+    estado_post = _leer_campo(session, ID_AVISO_ESTADO)
+    if "VERI" not in estado_post.upper():
+        logger.error(
+            f"Releído el aviso {numero_aviso} después de grabar, quedó en "
+            f"'{estado_post}' y no en VERI: la grabación no llegó a completarse "
+            f"— no se vincula."
+        )
+        return "error"
+
+    logger.info(f"El aviso {numero_aviso} quedó en VERI ('{estado_post}')")
+    return "ok"
+
+
+def _vincular_avisos(session, avisos: list) -> list:
+    """
+    Pega los avisos secundarios en la pestaña Objetos de la orden abierta.
+
+    Devuelve los que quedaron en la lista, releídos de SAP. Nunca pisa una fila
+    ocupada: la orden creada desde un aviso ya trae el principal en la fila 0.
+    """
+    if not avisos:
+        return []
+    if not _ir_a_objetos(session):
+        logger.error(
+            f"No se pudo abrir la pestaña Objetos — quedan sin vincular: {', '.join(avisos)}"
+        )
+        return []
+
+    ya_presentes = _avisos_en_objetos(session)
+    logger.info(f"  Objetos: la lista ya trae {ya_presentes or 'nada'}")
+    try:
+        max_filas = session.findById(TBL_OBJETOS).VisibleRowCount
+    except Exception as e:
+        logger.error(f"No se pudo leer la lista de objetos: {e}")
+        return []
+
+    for aviso_extra in avisos:
+        if aviso_extra.upper() in ya_presentes:
+            logger.info(f"  Objetos: {aviso_extra} ya estaba vinculado — no se repite")
+            continue
+        destino = None
+        for f in range(max_filas):
+            if not _texto_celda(session, "ctxtRIWOL-IHNUM", COL_OBJ_AVISO, f):
+                destino = f
+                break
+        if destino is None:
+            logger.error(
+                f"  Objetos: no hay fila libre en la lista para {aviso_extra} — sin vincular"
+            )
+            continue
+        try:
+            session.findById(
+                _celda_objetos("ctxtRIWOL-IHNUM", COL_OBJ_AVISO, destino)
+            ).Text = aviso_extra
+            _pausa(0.2)
+            _enter(session, 1)
+            _confirmar_advertencias(session)
+        except Exception as e:
+            logger.error(f"  Objetos: error pegando {aviso_extra} en la fila {destino}: {e}")
+            continue
+        if _barra_es_error(session):
+            logger.error(f"  Objetos: SAP rechazó {aviso_extra}: '{_barra_estado(session)}'")
+            continue
+        ubic = _texto_celda(session, "ctxtRIWOL-TPLNR", COL_OBJ_UBIC, destino)
+        desc = _texto_celda(session, "txtRIWOL-QMTXT", COL_OBJ_DESC, destino)
+        logger.info(
+            f"  Objetos: {aviso_extra} pegado en la fila {destino} (ubic='{ubic}' desc='{desc}')"
+        )
+        ya_presentes = _avisos_en_objetos(session)
+
+    presentes_final = _avisos_en_objetos(session)
+    vinculados = [a for a in avisos if a.upper() in presentes_final]
+    faltan = [a for a in avisos if a not in vinculados]
+    if faltan:
+        logger.error(f"  Objetos: quedaron SIN vincular: {', '.join(faltan)}")
+    return vinculados
+
+
+def verificar_vinculacion(session, numero_orden: str, avisos: list) -> list:
+    """
+    Reabre la orden GRABADA en IW33 y confirma qué avisos quedaron vinculados.
+
+    El "OK" del log no es evidencia: con la sesión degradada las escrituras dejan
+    de persistir en silencio, así que la lista se relee del servidor después del
+    Grabar. IW33 es *visualizar*: no toma el bloqueo de la orden.
+    """
+    if not avisos or not numero_orden:
+        return []
+    logger.info(f"Verificando en IW33 la vinculación de la orden {numero_orden}")
+    presentes = []
+    try:
+        _ir_a_transaccion(session, "IW33")
+        _escribir_campo(session, "wnd[0]/usr/ctxtCAUFVD-AUFNR", numero_orden)
+        _enter(session, 1)
+        _confirmar_advertencias(session)
+        if not _ir_a_objetos(session):
+            logger.error(
+                f"No se pudo abrir Objetos en IW33 para verificar {numero_orden} — "
+                f"la vinculación queda SIN confirmar"
+            )
+            return []
+        presentes = _avisos_en_objetos(session)
+    except Exception as e:
+        logger.error(f"Error verificando la vinculación de {numero_orden}: {e}")
+        return []
+    finally:
+        try:
+            _reset_a_menu_principal(session)
+        except Exception:
+            pass
+
+    confirmados = [a for a in avisos if a.upper() in presentes]
+    faltan = [a for a in avisos if a not in confirmados]
+    if confirmados:
+        logger.info(
+            f"Verificado en SAP: la orden {numero_orden} tiene vinculado/s "
+            f"{', '.join(confirmados)} (lista completa: {presentes})"
+        )
+    if faltan:
+        logger.error(
+            f"Verificado en SAP: la orden {numero_orden} NO tiene vinculado/s "
+            f"{', '.join(faltan)}: la vinculación no llegó a completarse pese a "
+            f"que la escritura no dio error (lista leída: {presentes})"
+        )
+    return confirmados
+
+
 def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
     """
     Ejecuta el flujo completo de IW22 para un aviso.
@@ -394,6 +686,46 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
     # Campo aviso (pantalla de acceso inicial) — un solo Enter alcanza para entrar al detalle
     _escribir_campo(session, "wnd[0]/usr/ctxtRIWO00-QMNUM", numero_aviso)
     _enter(session, 1)
+
+    # GUARDA ANTI-DUPLICADO (18/08/2026): si el aviso ya tiene orden vinculada, no
+    # se le crea otra. Va acá, apenas se abre el detalle y ANTES de tocar título,
+    # grupo planificador o status, para que el aviso quede como estaba.
+    # Una orden de más se liquida y se paga.
+    orden_vinculada = _leer_campo(session, ID_AVISO_ORDEN).strip()
+    if orden_vinculada:
+        pos = aviso.posiciones[0] if aviso.posiciones else None
+        fila = pos.row_index if pos else "?"
+        direccion = pos.direccion if pos else ""
+        _reset_a_menu_principal(session)
+        raise OrdenYaExiste(
+            msg_orden_ya_en_sap(fila, direccion, numero_aviso, orden_vinculada))
+
+    # Avisos extra de la misma celda de col B (Guido 21/08/2026): se llevan a VERI
+    # ANTES de tocar el principal, así sabemos con cuáles contamos. Va DESPUÉS de
+    # la guarda anti-duplicado a propósito: si el principal ya tiene orden, la
+    # fila no se procesa y no queremos haber movido el status de ningún otro
+    # aviso. Los que no lleguen a VERI no se vinculan y salen en el informe de
+    # Guido; la orden se crea igual con los que sí.
+    procesar_iw22._ultimos_vinculados = []      # type: ignore[attr-defined]
+    procesar_iw22._ultimos_no_vinculados = []   # type: ignore[attr-defined]
+    a_vincular = []
+    if aviso.avisos_secundarios:
+        for extra in aviso.avisos_secundarios:
+            estado_sec = _preparar_aviso_secundario(session, extra)
+            if estado_sec == "ok":
+                a_vincular.append(extra)
+            else:
+                motivo = ("ya tiene orden propia o está cerrado en SAP"
+                          if estado_sec == "skip"
+                          else "no se pudo llevar a VERI (ver el detalle arriba)")
+                procesar_iw22._ultimos_no_vinculados.append(  # type: ignore[attr-defined]
+                    (extra, motivo))
+                logger.warning(f"El aviso {extra} no se va a vincular: {motivo}")
+        # Volver al aviso principal, que es donde sigue el flujo.
+        _reset_a_menu_principal(session)
+        _ir_a_transaccion(session, "IW22")
+        _escribir_campo(session, "wnd[0]/usr/ctxtRIWO00-QMNUM", numero_aviso)
+        _enter(session, 1)
 
     # Leer título actual (pantalla de detalle)
     ID_TITULO = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/subNOTIF_TYPE:SAPLIQS0:1051/txtVIQMEL-QMTXT"
@@ -470,6 +802,16 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
     # Volver a Datos cab. antes de fijar estados y guardar
     _seleccionar_tab(session, "tabpIHKZ")
 
+    # Vinculación de los avisos extra en la pestaña Objetos, antes de los status
+    # y del Grabar.
+    if a_vincular:
+        vinculados = _vincular_avisos(session, a_vincular)
+        procesar_iw22._ultimos_vinculados = vinculados  # type: ignore[attr-defined]
+        for pendiente in [a for a in a_vincular if a not in vinculados]:
+            procesar_iw22._ultimos_no_vinculados.append(  # type: ignore[attr-defined]
+                (pendiente, "SAP no lo aceptó en la lista de objetos de la orden"))
+        _seleccionar_tab(session, "tabpIHKZ")
+
     # Cambiar estados VERI y PROG (nivel 1100, botón btnBUTTON_STATUS calibrado)
     _fijar_status_orden(session, "VERI")
     _fijar_status_orden(session, "PROG")
@@ -494,7 +836,14 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
         _ir_a_transaccion(session, "IW22")
         _escribir_campo(session, "wnd[0]/usr/ctxtRIWO00-QMNUM", numero_aviso)
         _enter(session, 1)
-        numero_orden = _leer_campo(session, "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/txtVIQMEL-AUFNR").strip()
+        numero_orden = _leer_campo(session, ID_AVISO_ORDEN).strip()
+
+    if a_vincular and numero_orden:
+        confirmados = verificar_vinculacion(session, numero_orden, a_vincular)
+        procesar_iw22._ultimos_vinculados = confirmados  # type: ignore[attr-defined]
+        for perdido in [a for a in a_vincular if a not in confirmados]:
+            procesar_iw22._ultimos_no_vinculados.append(  # type: ignore[attr-defined]
+                (perdido, "no quedó en la lista de objetos al releer la orden grabada"))
 
     logger.info(f"IW22: orden creada = {numero_orden}")
     return numero_orden, titulo_con_ppu
@@ -515,8 +864,15 @@ def _completar_popup_crear_orden(session) -> None:
         session.findById("wnd[0]").sendVKey(VKEY_ENTER)
         _pausa(PAUSA_L)
     except Exception as e:
+        # No seguir: sin popup no estamos en la pantalla de la orden nueva, y todo lo
+        # que viene después opera contra otra pantalla. El 18/08/2026 eso arrastró 90 s
+        # de cascada (status, pestañas, guardado) sobre la orden YA existente del aviso.
         logger.error(f"Error completando popup de crear orden: {e}")
         _listar_popup(session)
+        raise RuntimeError(
+            "SAP no abrió el popup de clase de orden: es probable que ya exista una "
+            f"orden para este caso. No se sigue, para no tocar la orden existente ({e})"
+        ) from e
 
 
 def _completar_campos_orden(session, fecha_ini: str, fecha_fin: str) -> None:

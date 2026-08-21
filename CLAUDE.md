@@ -27,11 +27,10 @@ Ojo con los nombres: **"Agrandar plantera" = `main_plantaciones.py`** y **"Plant
 `main_aceptar_plantaciones.py`**. Junto con **Reposiciones** son **tres** flujos sobre la misma
 solapa `PLANTACIONES` del Drive, con filtros, constantes y estado final distintos.
 
-**Reposiciones fue una corrida única y YA SE HIZO** (177/177 el 10/08/2026, Guido: el lote acumulado,
-"ya esto no se hace más"). No tiene `.bat`, ni tarea programada, ni ancla en el watcher, ni entra al
-reporte diario, y hoy da 0 pendientes. Queda documentado por si aparece otro lote: si se vuelve a
-correr, **pausar las tareas que usan SAP y no tocar la sesión mientras corre** — el 10/08 se cayó a
-mitad del lote. Ver `docs/flujo-reposiciones.md`.
+**Reposiciones fue una corrida única y YA SE HIZO** (177/177 el 10/08/2026). No tiene `.bat`, ni
+tarea programada, ni ancla en el watcher, ni entra al reporte diario, y hoy da 0 pendientes. Si
+apareciera otro lote: **pausar las tareas que usan SAP y no tocar la sesión mientras corre**.
+Ver `docs/flujo-reposiciones.md`.
 
 Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.py`. El único sin
 `.bat` es Reposiciones, por lo de arriba.
@@ -39,41 +38,34 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
 ## Reglas del proyecto
 
 - **0 pendientes ⇒ verificar la estructura antes de decir "todo al día".** Cada flujo revalida los
-  headers del Sheet por nombre (`_estructura.py` + el `verificar_estructura()` de su cliente de
-  Drive). Si no coinciden: ERROR, `ALERTA_ESTRUCTURA_<flujo>_<fecha>.txt` en el Escritorio y exit
-  ≠ 0 — **no** decir "todo OK". Un "0 pendientes" falso es el modo de falla más caro que tuvo este
-  proyecto. Headers en fila 1 para EEVV, fila 2 para el resto.
-- **Extracciones filtra por mes en curso** (ídem corte de raíz). Si Ale no cargó la planificación del
-  mes, da 0 pendientes legítimamente y la verificación de estructura no lo detecta. Ante un 0
+  headers por nombre (`_estructura.py` + `verificar_estructura()` de su cliente de Drive). Si no
+  coinciden: ERROR, `ALERTA_ESTRUCTURA_<flujo>_<fecha>.txt` en el Escritorio y exit ≠ 0 — **no**
+  decir "todo OK". Un "0 pendientes" falso es el modo de falla más caro que tuvo este proyecto.
+  Headers en fila 1 para EEVV, fila 2 para el resto.
+- **Extracciones filtra por mes en curso** (ídem corte de raíz): si Ale no cargó la planificación del
+  mes da 0 pendientes **legítimamente**, y la verificación de estructura no lo detecta. Ante un 0
   sospechoso a principio de mes, mirar el Drive antes de dar el OK.
-- **EEVV: nunca cargar un PDF que ya tiene orden.** Tres barreras, y hacen falta las tres:
-  1. `leer_pendientes` compara el `file_id` contra las filas del Sheet que ya tienen nº en col T.
-  2. **`eevv_ordenes_por_pdf.json`** — memoria propia, escrita apenas la carga sale OK y **antes** de
-     tocar el Drive. El Sheet es hoja de respuestas de un Form: pierde filas, y cuando desaparece la
-     fila que tenía el nº, el Sheet solo no alcanza (duplicado del 07/08/2026, IW36 `4709802`).
-  3. **`fusionar_clusters_por_pdf`** — dos filas del mismo PDF caen en claves distintas si a una le
-     pusieron texto en la col K, y se cargarían dos veces *en la misma corrida*, cuando todavía no
-     hay nada anotado. La col K sirve como clave sólo si tiene algún dígito.
-
-  La guarda **frena, no avisa y sigue**: una orden de más se liquida y se paga. Para permitir una
-  recarga legítima (p. ej. la orden se anuló en SAP): `py _seed_eevv_ordenes.py --olvidar <file_id>`.
-  Ojo: `skip_eevv.txt` **no** sirve de override — saltea la fila, que es lo contrario.
-  Ver `docs/flujo-eevv.md` y la sesión 42.
-
-- **Los dos mensajes de la guarda de EEVV van a canales distintos — no unificarlos.** Si el Sheet
-  todavía tiene el nº en otra fila, es una fila trabada que destraba Ale → **PDF de Guido**, con su
-  texto original (hay un patrón que lo matchea en `_alertas\incidencias.py`). Si el Sheet ya no lo
-  recuerda y sólo lo frenó el registro local, es falla nuestra → **Telegram**, con el prefijo
-  `DUPLICADO: el PDF`. Fijado en `..\_alertas\test_canal_duplicado.py`.
+- **EEVV: nunca cargar un PDF que ya tiene orden.** Tres barreras y hacen falta las tres —
+  `leer_pendientes` (compara `file_id` contra col T), **`eevv_ordenes_por_pdf.json`** (memoria propia:
+  el Sheet es hoja de respuestas de un Form y pierde filas) y **`fusionar_clusters_por_pdf`** (dos
+  filas del mismo PDF en la misma corrida). La guarda **frena, no avisa y sigue**: una orden de más
+  se liquida y se paga. Recarga legítima: `py _seed_eevv_ordenes.py --olvidar <file_id>` — `skip_eevv.txt`
+  **no** sirve de override, saltea la fila. Ver `docs/flujo-eevv.md` y `docs/decisiones.md`.
+- **Los dos mensajes de la guarda de EEVV van a canales distintos — no unificarlos.** Fila trabada
+  que destraba Ale → **PDF de Guido**; falla nuestra → **Telegram** con prefijo `DUPLICADO: el PDF`.
+  Fijado en `..\_alertas\test_canal_duplicado.py`. Detalle: `docs/decisiones.md`.
 - **Popup "¿Está seguro asignar archivo?": el botón es `btnBUTTON_1`, no `btnSPOP-OPTION1`.** Vale
-  para los dos motores de anexo (`cargar_caso_eevv.vbs` y `..\espacios verdes\cargar_caso.vbs`).
-  Faltaba en el de EEVV y por eso ese popup se comía los 90 s del timeout mientras Rubro B lo cerraba
-  en 1 s con el mismo SAP. **Al tocar uno de los dos motores, revisar si el otro necesita lo mismo:
-  son gemelos y ya divergieron una vez.** Y en los VBS, loguear el **texto** del popup, no sólo el
-  índice del `wnd`: sin eso no se puede comparar un motor contra el otro.
-
-- **IW36: si el número de la orden hija es igual al de la madre, NO es OK.** Es el falso positivo
-  clásico de cuando IW36 no llegó a abrir. Verificar releyendo antes de escribir al Drive.
+  para los dos motores de anexo (`cargar_caso_eevv.vbs` y `..\espacios verdes\cargar_caso.vbs`):
+  **al tocar uno, revisar si el otro necesita lo mismo — son gemelos y ya divergieron una vez.** En
+  los VBS, loguear el **texto** del popup, no sólo el índice del `wnd`.
+- **IW36: si el número de la orden hija es igual al de la madre, NO es OK.** Falso positivo clásico
+  de cuando IW36 no llegó a abrir. Verificar releyendo antes de escribir al Drive.
+- **Puntuales: nunca cargar un aviso que ya tiene orden.** Dos barreras y hacen falta las dos —
+  `filtrar_ya_cargados()` (col C del Sheet: si cualquier fila del aviso trae orden, se omite el aviso
+  **entero**) y la lectura de `ID_AVISO_ORDEN` al abrir IW22, antes de tocar nada del aviso. Si SAP
+  **no** abre el popup de clase de orden, el flujo aborta: es señal de que ya existe una. Los dos
+  mensajes de guarda van al **PDF de Guido**; el del popup ausente, a **Telegram**
+  (`..\_alertas\test_canal_guarda_orden.py`). Ver `docs/decisiones.md`.
 - **Puntuales: el grupo planificador se fuerza a `ARP`** (SUACI a veces manda `ARS`), y las claves
   U/V vacías se autocompletan (`U=AR-PP01`, `V=AR-RP0X` según condición). Confirmado con Guido.
 - **Reset a menú principal entre avisos** (`_reset_a_menu_principal`): aísla cada aviso del estado
@@ -123,7 +115,8 @@ cómo se cuenta cada flujo: `docs/reportes.md`.
 | Cómo funciona un flujo | la spec de su fila en la tabla de arriba |
 | IDs y controles de SAP ya calibrados | `docs/ids-sap-calibrados.md` |
 | Qué corre bien y qué está trabado hoy | `docs/estado.md` |
-| Por qué se decidió algo así | `docs/sesiones/README.md` → la sesión puntual (buscar, **no** leer todas) |
+| Por qué una regla de acá es así | `docs/decisiones.md` (transversales: `..\docs\decisiones.md`) |
+| Cuándo se decidió algo | `docs/sesiones/README.md` → la sesión puntual (buscar, **no** leer todas) |
 | Una regla de negocio | `docs/transcripcion-videollamada-guido.md` — fuente de verdad |
 | Cambiar la prestación de un aviso mal clasificado | `docs/cambiar-prestacion.md` |
 | Cómo se reporta y cómo se alerta | `docs/reportes.md` · `..\_alertas\README.md` |
@@ -137,4 +130,5 @@ cómo se cuenta cada flujo: `docs/reportes.md`.
 2. Un renglón en `docs/sesiones/README.md`.
 3. `docs/estado.md`, si cambió el estado.
 4. Este archivo **sólo** si cambió una regla o apareció un flujo o archivo nuevo. Nunca para narrar
-   la sesión: así fue como llegó a 36 KB.
+   la sesión: así fue como llegó a 36 KB. Regla nueva ⇒ dos líneas acá, la evidencia a
+   `docs/decisiones.md`.

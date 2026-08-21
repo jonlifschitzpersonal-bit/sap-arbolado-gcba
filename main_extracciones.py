@@ -63,6 +63,18 @@ def setup_logging() -> None:
     )
 
 
+def _ident(fila: FilaExtracciones) -> str:
+    """Cómo se nombra un caso en lo que lee una persona.
+
+    Nunca sólo el nº de fila: para cuando Guido abre el informe esa fila ya es
+    otra. Va la dirección + el aviso, y el nº de fila como ayuda.
+    """
+    partes = [p for p in (fila.direccion.strip(),
+                          f"aviso {fila.aviso}" if fila.aviso else "") if p]
+    detalle = ", ".join(partes) if partes else "sin dirección ni aviso"
+    return f"Fila {fila.row_index} ({detalle})"
+
+
 def procesar_fila(session, fila: FilaExtracciones, guardar_sap: bool, dry_run_drive: bool) -> dict:
     log = logging.getLogger("extracciones.main")
     out = {
@@ -94,6 +106,22 @@ def procesar_fila(session, fila: FilaExtracciones, guardar_sap: bool, dry_run_dr
         log.error(f"[fila {fila.row_index}] {out['error']}")
         return out
     out["arre"] = arre
+
+    # Avisos extra de la fila (Guido 21/08/2026). Los que no se pudieron vincular
+    # NO son falla del robot: es un dato que alguien tiene que resolver, así que
+    # van al informe semanal de Guido, no a la alerta técnica de Telegram.
+    out["vinculados"] = list(getattr(crear_orden_arre, "_ultimos_vinculados", []))
+    for numero, motivo in getattr(crear_orden_arre, "_ultimos_no_vinculados", []):
+        log.warning(
+            f"{_ident(fila)}: el aviso {numero} no se pudo vincular a la orden "
+            f"{arre} porque {motivo}. Hay que vincularlo a mano en la pestaña "
+            f"Objetos, o dejarlo en una fila propia del Drive."
+        )
+    if out["vinculados"]:
+        log.info(
+            f"{_ident(fila)}: avisos vinculados a la orden {arre}: "
+            f"{', '.join(out['vinculados'])}"
+        )
 
     # Título para el ARME: el que quedó en la cabecera del ARRE recién creado
     # (lo guarda crear_orden_arre como atributo de función).

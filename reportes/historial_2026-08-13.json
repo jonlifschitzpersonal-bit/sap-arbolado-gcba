@@ -1,0 +1,47 @@
+[
+  {
+    "inicio": "2026-08-13T15:01:25.971626",
+    "fin": "2026-08-13T15:09:29.214823",
+    "total_pendientes": 4,
+    "exitosos": [
+      {
+        "aviso": "S00893021/26",
+        "orden": "408362352",
+        "arme": "408362353",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00891474/26",
+        "orden": "408362355",
+        "arme": "408362357",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S00892122/26",
+        "orden": "408362358",
+        "arme": "408362359",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S00892849/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-08-13T17:01:19.939963",
+    "fin": "2026-08-13T17:03:27.902849",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "aviso": "S00892849/26",
+        "orden": "408362385",
+        "arme": "408362386",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  }
+]

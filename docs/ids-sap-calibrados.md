@@ -331,3 +331,47 @@ Entries (key == value, texto literal con prefijo `Riesgo `):
 - `ctxtQMEL-ZZFECHADER` — *Fecha derivación*
 - `txtZAMPLIACION_AVI-ORIGEN` — *Origen*
 - `txtQMEL-ZZCANAL` — *Canal* (ej. `Operador`)
+
+---
+
+## Pestaña Objetos de la orden — vinculación de avisos — CALIBRADO 21/08/2026
+
+Guido (21/08/2026): cuando una fila trae **dos o tres avisos**, no es un error — se **vinculan**.
+Ambos avisos tienen que estar en **VERI**, se le crea la orden a cualquiera de ellos como siempre, y
+ya dentro de la orden se pegan los otros en la lista de objetos.
+
+Tab: **`tabpIOLU`** (texto `'Objetos'`). Con Objetos activa el nivel pasa a **1107**, igual que Oper.
+El `.Select()` funciona por el nivel **1100**; la tabla se lee por el **1107** (mismo patrón que
+`_ir_a_oper`, así que se prueban los dos).
+
+```
+wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1107/tabsTS_1100/tabpIOLU
+  /ssubSUB_AUFTRAG:SAPLIWOL:0300/tblSAPLIWOLOBJK_120     ← "Lista obj."
+```
+
+| Columna | idx | Campo (patrón `[col,fila]`) | Contenido |
+|---|---|---|---|
+| Ubic.técn. | 7 | `ctxtRIWOL-TPLNR[7,fila]` | lo autocompleta SAP |
+| Denom.ubic.técnica | 8 | `RIWOL-PLTXT` | lo autocompleta SAP |
+| **Aviso** | **9** | **`ctxtRIWOL-IHNUM[9,fila]`** | ← **acá va el aviso a vincular** |
+| Descripción | 10 | `txtRIWOL-QMTXT[10,fila]` | lo autocompleta SAP |
+
+Otras columnas: 0 `BEARB` · 1 `SORTF` · 2 `SERNR` · 3 `MATNR` · 4 `MATKTX` · 5 `EQUNR` ·
+6 `EQTXT` · 11 `BAUTL` · 12 `BAUTX`.
+
+**`GetCell(fila, col)` NO sirve en este control** — tira *"The method got an invalid argument"* para
+toda celda, y `tabla.Children.Count` da **0**. El único acceso que funciona es `findById` con el
+patrón `campo[col,fila]`, igual que en la tabla de Oper.
+
+**Toda orden creada desde un aviso (IW22) ya trae el aviso principal en la fila 0**, con su ubic.
+técnica y su descripción — verificado en los tres flujos: puntuales `408364111` (S00912447/26),
+corte de raíz `408362940` (S00897518/26), extracciones `408359524` (S00833733/26). **El aviso a
+vincular va entonces en la primera fila vacía, típicamente la 1.**
+
+En cambio, las órdenes creadas por **IW31 (sin aviso) tienen la lista vacía** — verificado en
+`408359530`. Ahí la primera fila libre es la 0.
+
+Una celda vacía **no** devuelve `''`: devuelve el placeholder de subrayados (`'____________'`). Para
+decidir si una fila está libre hay que limpiar los `_` antes de comparar.
+
+Calibrado con `_dump_objetos.py` (read-only, IW33) — ver también `_objetos_dump_IW33.txt`.
