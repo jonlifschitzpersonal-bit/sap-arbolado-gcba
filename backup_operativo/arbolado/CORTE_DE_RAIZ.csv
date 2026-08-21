@@ -243,7 +243,7 @@ S00725882/26
 234,THAMES 2159 LD3,S00763510/26,,,OPER,,platano,21,70,Agrandar Plantera,5,,agosto
 235,"CABRERA, JOSE A. 3545",S00768316/26,408351120,408351121,REOK,hacer poda de BC,fresno,10,20,Superficial con poda,"4,8",3,julio
 236,LAFINUR 3215,S00773796/26,408351122,408351124,REOK,cambiar prestacion,platano,22,70,Agrandar Plantera,7,1,julio
-237,DEL LIBERTADOR AV. 4546,S00775910/26,408351126,408351128,OPER,cambiar prestacion,Tipuana tipu,19,85,Superficial,"8,6",57,julio
+237,DEL LIBERTADOR AV. 4546,S00775910/26,408351126,408351128,REOK,cambiar prestacion,Tipuana tipu,19,85,Superficial,"8,6",57,julio
 238,LAFINUR 2955,S00787559/26,408351129,408351130,REOK,cambiar prestacion,fresno,9,20,Agrandar Plantera,"4,8",1,julio
 239,LAFINUR 3285,S00787570/26,408351131,408351132,OPER,cambiar prestacion,platano,21,80,Agrandar Plantera,6,4,julio
 240,LAFINUR 3287,S00787570/26,,408351132,OPER,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,julio
@@ -254,10 +254,10 @@ S00725882/26
 245,THAMES 1943,S00799450/26,408351139,408351140,REOK,,Platanus x acerifolia,18,120,Superficial,"7,2",12,julio
 246,DEL LIBERTADOR AV. 4510,S00801496/26,408351490,408351491,REOK,,Otros:,18,90,Superficial con poda,"5,2",24,julio
 247,THAMES 1555,S00808375/26,408351492,408351493,REOK,,platano,24,95,Superficial,8,6,julio
-248,THAMES 2264,S00807024/26,408351495,408351497,OPER,,platano,24,80,Superficial,"4,2",8,julio
-249,Gurruchaga 1801 LD1,S00881984/26,408360342,408360347,OPER,PRIORITARIO,alcanfor,15,55,Superficial,"4,6",17,agosto
+248,THAMES 2264,S00807024/26,408351495,408351497,REOK,,platano,24,80,Superficial,"4,2",8,julio
+249,Gurruchaga 1801 LD1,S00881984/26,408360342,408360347,REOK,PRIORITARIO,alcanfor,15,55,Superficial,"4,6",17,agosto
 250,Godoy Cruz	3046	LD1,S00817168/26,408352995,408352996,REOK,,Fraxinus pennsylvanica,12,40,Superficial,"5,2",4,julio
-251,UGARTECHE 2823,S00819893/26,408358124,408358125,OPER,,jacaranda,10,40,Superficial,"3,8",3,agosto
+251,UGARTECHE 2823,S00819893/26,408358124,408358125,REOK,,jacaranda,10,40,Superficial,"3,8",3,agosto
 252,"GARCIA, TEODORO 2234",S00823974/26,408358128,408358129,REOK,,platano,22,80,Superficial,"6,2",8,agosto
 253,DEL LIBERTADOR AV. 4592,S00824164/26,408358076,408358077,OPER,Hacer poda de bc sobre rama primaria hacia la calle,palo borracho,9,80,Superficial con poda,"7,2",13,agosto
 254,CERVIÑO AV. 3719,S00832667/26,408358139,408358221,REOK,cambiar prestacion,fresno,5,10,Agrandar Plantera,"4,8",1,agosto
@@ -273,9 +273,9 @@ S00725882/26
 264,AREVALO 2021,S00864271/26,408360090,408360091,OPER,,Fraxinus pennsylvanica,16,90,Superficial,6,25,agosto
 265,GODOY CRUZ 1832,S00934405/25,408361036,408361037,OPER,Baldosas flojas y rotas ,Platanus x acerifolia,22,70,Agrandar Plantera,"6,8",1,agosto
 266,GODOY CRUZ 1838,S00936236/25,,,CANC,denegado,,,,,,,Cancelado
-267,"NEWBERY, JORGE 1979",S01002699/25,408360344,408360346,OPER,Reparar superficie de HA y primeras baldosas hacia local. Hacer corte superficial para nicelar la vereda,Tilia moltkei,10,40,Superficial,"4,2",12,agosto
+267,"NEWBERY, JORGE 1979",S01002699/25,408360344,408360346,REOK,Reparar superficie de HA y primeras baldosas hacia local. Hacer corte superficial para nicelar la vereda,Tilia moltkei,10,40,Superficial,"4,2",12,agosto
 268,"CARRANZA, ANGEL JUSTINIANO 2046",S01078878/25,408360348,408360349,OPER,"Solicitamos la reparación de la vereda ya que se encuentra rota, en desnivel y con rajaduras en algunos lados, motivo por el cual al pasar la gente se tropieza. Gracias y aguardamos la reparación de la misma.",NN,7,15,Superficial,"5,2",8,agosto
-269,GUATEMALA 4150 - /G - C14  LA1,S00054291/26,408360350,408360351,OPER,Me confirmaron que la vereda de mi domicilio está en condiciones pero la foto que adjuntaron NO es de mi domicilio sino de la esquina de Guatemala y Medrano. Vuelvo a adjuntar las fotos correspondientes,Fraxinus pennsylvanica,16,45,Superficial,5,23,agosto
+269,GUATEMALA 4150 - /G - C14  LA1,S00054291/26,408360350,408360351,REOK,Me confirmaron que la vereda de mi domicilio está en condiciones pero la foto que adjuntaron NO es de mi domicilio sino de la esquina de Guatemala y Medrano. Vuelvo a adjuntar las fotos correspondientes,Fraxinus pennsylvanica,16,45,Superficial,5,23,agosto
 270,GUATEMALA 5402 ex,S00190004/26,408360352,408360353,OPER,"Vereda rota por raices de los arboles. Peligroso para transitar. Están reparando en Humboldt, a la vuelta. La pueden reparar a esta?",Otros:,9,40,Agrandar Plantera,"4,2",48,agosto
 271,GUATEMALA 5402 LA1,S00190004/26,,408360353,OPER,,Otros:,9,100,Agrandar Plantera,"4,2",,agosto
 272,GUATEMALA 5402 LA2,S00190004/26,,408360353,OPER,,Fraxinus pennsylvanica,9,40,Agrandar Plantera,"4,2",,agosto
@@ -286,7 +286,7 @@ S00725882/26
 277,GOROSTIAGA 2035,S00867161/26,,,INIC,avisado al grupo de inspectores por tomas el 7/8/2026,,,,,,,
 278,"DUMONT, SANTOS 2502",S00870094/26,,,INIC,creo que lo resolvio la cuadrilla de la comuna,,,,,,,
 279,"SCALABRINI ORTIZ, RAUL AV. 2476",S00872508/26,408361119,408361160,OPER,,fresno,16,50,Superficial,"6,2",22,agosto
-280,BERUTI 3466,S00704921/26,408360362,408360363,OPER,cambiar prestacion,Platanus x acerifolia,25,90,Superficial,6,22,agosto
+280,BERUTI 3466,S00704921/26,408360362,408360363,REOK,cambiar prestacion,Platanus x acerifolia,25,90,Superficial,6,22,agosto
 281,MALABIA 1550,S00883274/26,,,CANC,"denegado, no se entiende el reclamo, hay un  tramo de 20 cm de pluvial que no tiene que estar en la plantera, se va a eliminar con el acondicionamiento de la misma",,,,,,,Cancelado
 282,El salvador 5651 LA1,,,,INIC,,nn,6,30,Agrandar Plantera,"3,9",,
 283,ARAOZ 2943,S00881779/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
