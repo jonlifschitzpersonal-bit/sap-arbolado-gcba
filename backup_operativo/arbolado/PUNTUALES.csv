@@ -138,17 +138,17 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 136,"CARRANZA, ANGEL JUSTINIANO 1452",S00887825/26,,,CANC,Denegado No se observan daños en la vereda por raices,,,,AR-RP01
 137,GUATEMALA 4948,S00886067/26,,,CANC,denegado las ramas estan muy por encima de la propiedad,,,,AR-RP01
 138,DEL LIBERTADOR AV. 2202,S00887146/26,,,CANC,Denegado. Ya hicieron el trabajo ellos de cambiar y arreglar pluviales. Poda no es necesario.,,,,AR-RP01
-139,ARMENIA 1575,S00891424/26,408362573,408362574,PROG,aceptado,platano,22,,AR-RP03
+139,ARMENIA 1575,S00891424/26,408362573,408362574,REOK,aceptado,platano,22,AR-PP01,AR-RP03
 140,CABILDO AV. 232 ex,S00893021/26,408362352,408362353,REOK,aceptado,palmera,7,AR-PP01,AR-RP01
 141,CABILDO AV. 232 LD1,S00893021/26,,,REOK,segunda posicion,palmera,8,AR-PP02,AR-RP01
 142,CIUDAD DE LA PAZ 203,S00891474/26,408362355,408362357,REOK,aceptado,platano,18,AR-PP01,AR-RP02
 143,CIUDAD DE LA PAZ 207,S00891474/26,,408362357,REOK,segunda posicion,platano,18,AR-PP02,AR-RP02
-144,CHARCAS 4963,S00892122/26,408362358,408362359,PROG,aceptado,platano,24,,AR-RP03
+144,CHARCAS 4963,S00892122/26,408362358,408362359,REOK,aceptado,platano,24,AR-PP01,AR-RP03
 145,REPUBLICA DE ESLOVENIA 1752,S00892849/26,408362385,408362386,REOK,aceptado,jacaranda,6,AR-PP01,AR-RP01
 146,GURRUCHAGA 2336,S00891188/26,,,INIC,lineal con hidro,,,,AR-RP01
-147,NICARAGUA 6045 ex,S00891201/26,408362575,408362576,PROG,aceptado,platano,18,,AR-RP02
-148,NICARAGUA 6045 LD2,S00891201/26,,,PROG,segunda posicion,platano,18,,
-149,NICARAGUA 6045 LD3,S00891201/26,,,PROG,tercera posicion,platano,18,,
+147,NICARAGUA 6045 ex,S00891201/26,408362575,408362576,REOK,aceptado,platano,18,AR-PP01,AR-RP02
+148,NICARAGUA 6045 LD2,S00891201/26,,408362576,REOK,segunda posicion,platano,18,AR-PP02,AR-RP02
+149,NICARAGUA 6045 LD3,S00891201/26,,408362576,REOK,tercera posicion,platano,18,AR-PP02,AR-RP02
 150,FRAY JUSTO SANTAMARIA DE ORO 2419,S00892433/26,,,CANC,"denegado Llamamos al número de teléfono que aparece en el reclamo y hablé con la señora, lo que ella pide es la poda en altura de todos los árboles de Desde Godoy Cruz hasta Scalabrini Ortiz y desde Santa fe hasta Guatemala al menos (al principio me dijo toda la comuna) dice que hace más de 20 años que no se hace esa poda y que es necesaria, tiene problemas con alergias y diferentes insectos que ingresan por su balcón porque los árboles están muy crecidos. Dice que es una prioridad el reclamo",,,,AR-RP01
 151,"RUGGIERI, SILVIO L. 2826",S00890606/26,,,CANC,denegado pide retiro,,,,AR-RP01
 152,URIARTE 1217,S00891494/26,,,CANC,"Denegado, no hay motivo para podar, las copas apenas se tocan sobre la calle",,,,AR-RP01
@@ -188,14 +188,14 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 186,paraguay 5499,S00909229/26,,,,segunda posicion,ficus,14,,
 187,SOLER 3847,S00908691/26,,,CANC,denegado,,,,AR-RP01
 188,CHARCAS 3666,S00912404/26,,,CANC,denegado reclamo repetido no corresponde la poda,,,,AR-RP01
-189,GODOY CRUZ 1687 LA1,S00912447/26,408364111,408364112,PROG,aceptado,platano,20,,AR-RP02
-190,GODOY CRUZ 1687 LA2,S00912447/26,,,,segunda posicion,platano,23,,
-191,GODOY CRUZ 1687 EX,S00912447/26,,,,tercera posicion,platano,21,,
-192,GODOY CRUZ 3220,S00911524/26,,,INIC,denegado El arbol ests en godoy cruz 3232 ex. Y se encuentra en buen estad,,,,AR-RP01
-193,"TEDIN, JUEZ 3018",S00913651/26,,,INIC,Denegado. Si bien se nota un poco inclinado. No creo q el fierro lo sostenga. Ya se le realizo una poda de BC y es para mantener en observaciin,,,,AR-RP01
-194,,,,,INIC,,,,,AR-RP01
-195,,,,,INIC,,,,,AR-RP01
-196,,,,,INIC,,,,,AR-RP01
+189,GODOY CRUZ 1687 LA1,S00912447/26,408364111,408364112,OPER,aceptado,platano,20,,AR-RP02
+190,GODOY CRUZ 1687 LA2,S00912447/26,,408364112,OPER,segunda posicion,platano,23,,
+191,GODOY CRUZ 1687 EX,S00912447/26,,408364112,OPER,tercera posicion,platano,21,,
+192,GODOY CRUZ 3220,S00911524/26,,,CANC,denegado El arbol ests en godoy cruz 3232 ex. Y se encuentra en buen estad,,,,AR-RP01
+193,"TEDIN, JUEZ 3018",S00913651/26,,,CANC,Denegado. Si bien se nota un poco inclinado. No creo q el fierro lo sostenga. Ya se le realizo una poda de BC y es para mantener en observaciin,,,,AR-RP01
+194,CHARCAS 5126,S00918045/26,,,INIC,denegado ramas muy finas,,,,AR-RP01
+195,FRAY JUSTO SANTAMARIA DE ORO 2423,S00916628/26,,,INIC,,,,,AR-RP01
+196,FRAY JUSTO SANTAMARIA DE ORO 2563,S00916875/26,,,INIC,denegado no se observa motivo de poda,,,,AR-RP01
 197,,,,,INIC,,,,,AR-RP01
 198,,,,,INIC,,,,,AR-RP01
 199,,,,,INIC,,,,,AR-RP01

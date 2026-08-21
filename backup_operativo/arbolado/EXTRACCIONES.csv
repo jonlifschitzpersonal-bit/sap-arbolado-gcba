@@ -71,11 +71,11 @@ S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente 
 69,FRAY JUSTO SANTAMARIA DE ORO 2105,S00892451/26,,,CANC,"Denegado, no hay riesgo de caída, no está ni inclinado hacia ningún lado",,,,,,AR-EA07
 70,URIARTE 1284,S00891328/26,,,INIC,ale?,,,,,,AR-EA07
 71,BAEZ 430,S00900268/26,,,INIC,Reclamo hecho por sitoski,,,,,,AR-EA07
-72,COSTA RICA 4875,S00900465/26,,,INIC,,,,,,,AR-EA07
-73,DORREGO 2490,S00900202/26,,,INIC,Reclamo hecho por sitoski,NN,12,2,Medio,,AR-EA09
-74,GODOY CRUZ 2059,S00900049/26,,,CANC,denegado no se extrae por cochera,,,,,,AR-EA07
-75,GURRUCHAGA 1560 LD1,S00900242/26,,,INIC,Reclamo hecho por sitoski,NN,20,3,Nulo,,AR-EA09
-76,GURRUCHAGA 1901,S00900192/26,,,INIC,Reclamo hecho por sitoski,Citrus sp. (Citricos),20,4,Bajo,,AR-EA09
+72,DORREGO 2490,S00900202/26,,,INIC,,NN,12,2,Medio,,AR-EA09
+73,GODOY CRUZ 2059,S00900049/26,,,CANC,denegado no se extrae por cochera,,,,,,AR-EA07
+74,GURRUCHAGA 1560 LD1,S00900242/26,,,INIC,,NN,20,3,Nulo,,AR-EA09
+75,GURRUCHAGA 1901,S00900192/26,,,INIC,,Citrus sp. (Citricos),20,4,Bajo,,AR-EA09
+76,"NEWBERY, JORGE 1802",S00916685/26,,,CANC,"denegado arbol vivo sin hojas, plantacion reciente",,,,,,AR-EA07
 77,,,,,INIC,,,,,,,AR-EA07
 78,,,,,INIC,,,,,,,AR-EA07
 79,,,,,INIC,,,,,,,AR-EA07
@@ -796,4 +796,3 @@ S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente 
 794,,,,,INIC,,,,,,,AR-EA07
 795,,,,,INIC,,,,,,,AR-EA07
 796,,,,,INIC,,,,,,,AR-EA07
-797,,,,,INIC,,,,,,,AR-EA07

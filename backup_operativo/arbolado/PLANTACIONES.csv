@@ -452,7 +452,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 450,473,GUEMES 3602,S00291431/26,derivado de extraccion cambiar a plantacion ,,INIC,,,,,
 451,474,SOLER 4860,S00326747/26,408299269,408333150,OPER,09-06-2026,si,"1,4",Agregado de sustrato,"0,6"
 452,476,CERVIÑO AV. 3221,S00377850/26,,,INIC,,,,,
-453,479,"CAMPOS, LUIS M. AV. 355 LD1",S00415395/26,,,INIC,,,,,
+453,479,"CAMPOS, LUIS M. AV. 355 exacta",S00415395/26,,,INIC,,si,"1,4",Agregado de sustrato,
 454,483,GUATEMALA 5757,S00452224/26 S00455106/26,408359792,408359797,REOK,,,,,
 455,484,11 DE SEPTIEMBRE DE 1888 1399,S00465020/26,408359634,408359690,REOK,,,,,
 456,485,ESTADO DE PALESTINA 1143,S00473099/26,408359693,408359695,REOK,,,,,
@@ -471,7 +471,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 469,508,"VEGA, NICETO, CNEL. 5036 LD1",S00605875/26 S00700149/26,,,INIC,,,,,
 470,515,BULNES 1763,S00630874/26,408359753,408359754,REOK,,,,,
 471,517,"CARRANZA, ANGEL JUSTINIANO 1446",S00639869/26,408359757,408359760,REOK,,,,,
-472,519,ZABALA 2164,S00645113/26,408338580,408338582,OPER,,,,,
+472,519,ZABALA 2164,S00645113/26 S00915008/26,408338580,408338582,OPER,,,,,
 473,520,Acuña de Figueroa Francisco 1437 Exacta,,408360015,,REOK,,,,,
 474,521,Acuña de Figueroa Francisco 1785 Exacta,,408360520,,REOK,,,,,
 475,522,Guatemala 4391 Exacta,,408360522,,REOK,,,,,
@@ -686,8 +686,8 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 684,892,Mansilla 3734,Aperturas Sharon,408361337,408361815,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 685,892,Vidt 1961,Aperturas Sharon,408361338,408361814,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 686,892,Vidt 1979,Aperturas Sharon,408361338,408361814,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-687,892,Vidt 2018,Aperturas Sharon,408361339,408361813,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-688,892,Vidt 2048,Aperturas Sharon,408361339,408361813,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+687,892,Vidt 2018,Aperturas Sharon,408361339,408361813,OPER,22-07-2026,,,Agregado de sustrato,
+688,892,Vidt 2048,Aperturas Sharon,408361339,408361813,OPER,22-07-2026,,,Agregado de sustrato,
 689,892,Güemes 3328 Exacta,,408360960,,REOK,,,,,
 690,892,Güemes 3354 Exacta,,408360962,,REOK,,,,,
 691,892,Güemes 3602 Exacta,,408360964,,REOK,,,,,
@@ -766,8 +766,8 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 764,,Paraguay 4399 Exacta,,,,INIC,,,,,
 765,,Paraguay 4208 LA2,,,,INIC,,,,,
 766,,Paraguay 3981 Exacta,,,,INIC,,,,,
-767,,,,,,INIC,,,,,
-768,,,,,,INIC,,,,,
+767,,GUEMES 4099,S00914925/26,,,INIC,,,,,
+768,,FRAY JUSTO SANTAMARIA DE ORO 2247,S00916607/26,,,INIC,,,,,
 769,,,,,,INIC,,,,,
 770,,,,,,INIC,,,,,
 771,,,,,,INIC,,,,,
