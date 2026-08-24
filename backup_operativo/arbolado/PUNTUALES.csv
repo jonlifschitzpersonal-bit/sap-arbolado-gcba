@@ -175,7 +175,7 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 173,ZABALA 2112 EX,S00899053/26,408363281,408363284,REOK,segunda posicion,fresno,7,AR-PP02,AR-RP01
 174,ZABALA 2136,S00899053/26,408363281,408363284,REOK,tercera posicion,fresno,12,AR-PP02,AR-RP01
 175,COSTA RICA 4875,S00900465/26,408363736,408363737,REOK,cambiar prestacion,paraiso,12,AR-PP01,AR-RP01
-176,"MATIENZO, BENJAMIN, TENIENTE 2489",S00900494/26,,,INIC,cambiar prestacion,robinia,14,,AR-RP02
+176,"MATIENZO, BENJAMIN, TENIENTE 2489",S00900494/26,,,INIC,Aceptado,robinia,14,AR-PP01,AR-RP02
 177,GODOY CRUZ 2485,S00910878/26,,,CANC,"Denegado, no explica cuál es el motivo de la solicitud, y no se observa razón para podar",,,,AR-RP01
 178,LAVALLEJA 1328,S00910451/26,,,CANC,denegado poda domiciliaria,,,,AR-RP01
 179,"BRAVO, MARIO 1150",S00908319/26,,,INIC,poda ya realizada,,,,AR-RP01
@@ -194,20 +194,20 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 192,GODOY CRUZ 3220,S00911524/26,,,CANC,denegado El arbol ests en godoy cruz 3232 ex. Y se encuentra en buen estad,,,,AR-RP01
 193,"TEDIN, JUEZ 3018",S00913651/26,,,CANC,Denegado. Si bien se nota un poco inclinado. No creo q el fierro lo sostenga. Ya se le realizo una poda de BC y es para mantener en observaciin,,,,AR-RP01
 194,CHARCAS 5126,S00918045/26,,,CANC,denegado ramas muy finas,,,,AR-RP01
-195,FRAY JUSTO SANTAMARIA DE ORO 2423,S00916628/26,,,INIC,aceptado,platano,26,,AR-RP03
+195,FRAY JUSTO SANTAMARIA DE ORO 2423,S00916628/26,408365260,408365261,PROG,aceptado,platano,26,,AR-RP03
 196,FRAY JUSTO SANTAMARIA DE ORO 2563,S00916875/26,,,CANC,denegado no se observa motivo de poda,,,,AR-RP01
-197,GUATEMALA 4942,S00926542/26,,,INIC,denegado no hay motivo de poda,,,,AR-RP01
-198,CASARES AV. 3999,S00924688/26,,,INIC,denegado el reclamo no es para arbolado,,,,AR-RP01
-199,THAMES 1290 LA1,S00925755/26,,,INIC,aceptado,fresno,10,,AR-RP01
-200,GODOY CRUZ 2485,S00923685/26,,,INIC,denegado no hay motivo de poda,,,,AR-RP01
+197,GUATEMALA 4942,S00926542/26,,,CANC,denegado no hay motivo de poda,,,,AR-RP01
+198,CASARES AV. 3999,S00924688/26,,,CANC,denegado el reclamo no es para arbolado,,,,AR-RP01
+199,THAMES 1290 LA1,S00925755/26,408365262,408365263,PROG,aceptado,fresno,10,AR-PP01,AR-RP01
+200,GODOY CRUZ 2485,S00923685/26,,,CANC,denegado no hay motivo de poda,,,,AR-RP01
 201,HUERGO 210,S00924349/26,,,INIC,,,,,AR-RP01
 202,"SANTA FE AV. Y CARRANZA, ANGEL JUSTINIAN",S00919343/26,,,INIC,,,,,AR-RP01
-203,DEL LIBERTADOR AV. 2682,S00921680/26,,,INIC,denegado no hay motivo de poda,,,,AR-RP01
-204,MALABIA 2233,S00922178/26,,,INIC,"Denegado arbol de copa frondosa pero en buen estado, no hay motivo de poda",,,,AR-RP01
-205,MALABIA 2224,S00922163/26,,,INIC,Denegado no hay invasion,,,,AR-RP01
-206,MALABIA 2222 ex,S00922183/26,,,INIC,aceptado,fresno,15,,AR-RP02
+203,DEL LIBERTADOR AV. 2682,S00921680/26,,,CANC,denegado no hay motivo de poda,,,,AR-RP01
+204,MALABIA 2233,S00922178/26,,,CANC,"Denegado arbol de copa frondosa pero en buen estado, no hay motivo de poda",,,,AR-RP01
+205,MALABIA 2224,S00922163/26,,,CANC,Denegado no hay invasion,,,,AR-RP01
+206,MALABIA 2222 ex,S00922183/26,408365264,408365265,PROG,aceptado,fresno,15,,AR-RP02
 207,MALABIA 2222 LA1,S00922183/26,,,,segunda posicion,fresno,16,,
-208,URIARTE 1225,S00920249/26,,,INIC,denegado No se ve que haya invasión y ni el ejemplar se encuentre en malas condiciones o con defectos,,,,AR-RP01
+208,URIARTE 1225,S00920249/26,,,CANC,denegado No se ve que haya invasión y ni el ejemplar se encuentre en malas condiciones o con defectos,,,,AR-RP01
 209,,,,,INIC,,,,,AR-RP01
 210,,,,,INIC,,,,,AR-RP01
 211,,,,,INIC,,,,,AR-RP01
