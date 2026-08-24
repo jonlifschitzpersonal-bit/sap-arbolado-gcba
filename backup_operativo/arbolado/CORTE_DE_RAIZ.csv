@@ -245,9 +245,9 @@ S00725882/26
 236,LAFINUR 3215,S00773796/26,408351122,408351124,REOK,cambiar prestacion,platano,22,70,Agrandar Plantera,7,1,julio
 237,DEL LIBERTADOR AV. 4546,S00775910/26,408351126,408351128,REOK,cambiar prestacion,Tipuana tipu,19,85,Superficial,"8,6",57,julio
 238,LAFINUR 2955,S00787559/26,408351129,408351130,REOK,cambiar prestacion,fresno,9,20,Agrandar Plantera,"4,8",1,julio
-239,LAFINUR 3285,S00787570/26,408351131,408351132,OPER,cambiar prestacion,platano,21,80,Agrandar Plantera,6,4,julio
+239,LAFINUR 3285,S00787570/26,408351131,408351132,REOK,cambiar prestacion,platano,21,80,Agrandar Plantera,6,4,julio
 240,LAFINUR 3287,S00787570/26,,408351132,OPER,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,julio
-241,LAFINUR 3260,S00787568/26,408351133,408351134,OPER,cambiar prestacion,fresno,12,20,Agrandar Plantera,"4,8",1,julio
+241,LAFINUR 3260,S00787568/26,408351133,408351134,REOK,cambiar prestacion,fresno,12,20,Agrandar Plantera,"4,8",1,julio
 242,SOLDADO DE LA INDEPENDENCIA 1216,S00789951/26,408351135,408351136,REOK,,tilo,16,40,Superficial,"6,8",15,julio
 243,GORRITI 3851,S00781254/26,408351137,408351138,REOK,,liquidambar,11,30,Superficial,"4,8",7,julio
 244,GUEMES 3856,S00799167/26,408352992,408352993,REOK,,fresno,6,30,Superficial,"4,2",6,julio
@@ -293,13 +293,13 @@ S00725882/26
 284,REPUBLICA ARABE SIRIA 3141,S00884283/26,408361735,408361736,OPER,"El arreglo abarca los frentes 3141,3143 y 3145",Fraxinus pennsylvanica,10,45,Superficial,"5,2",24,agosto
 285,CAVIA 3035,S00885741/26 S00900546/26,408361739,408361880,OPER,,Platanus x acerifolia,23,100,Superficial,5,29,agosto
 286,11 DE SEPTIEMBRE DE 1888 1128 LD1,S00886428/26,408362914,408362915,OPER,,tipa,22,60,Superficial,"6,8",15,agosto
-287,11 DE SEPTIEMBRE DE 1888 1128 LA1,S00886428/26,,,INIC,,tipa,19,45,Superficial,7,,agosto
+287,11 DE SEPTIEMBRE DE 1888 1128 LA1,S00886428/26,,,OPER,,tipa,19,45,Superficial,7,,agosto
 288,ARAOZ 2943,S00891296/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
 289,REPUBLICA DE LA INDIA 2789,S00893254/26 S00907799/26,408362916,408362917,OPER,,platano,19,80,Superficial,"6,4",6,agosto
 290,"CARRANZA, ANGEL JUSTINIANO 1531",S00875176/26,408362918,408362919,OPER,,fresno,12,30,Superficial,"4,2",,agosto
 291,GORRITI 5888,S00897518/26,408362940,408362941,OPER,Cambiar prestacion,Platanus x acerifolia,18,90,Superficial,5,,agosto
 292,AMENABAR 142,S00910434/26,408364342,408364343,OPER,,Ficus,15,40,Superficial,5,23,agosto
-293,GUATEMALA 6027,S00916383/26,,,INIC,,,,,,,,
+293,GUATEMALA 6027,S00916383/26,,,INIC,,Platanus x acerifolia,28,100,Superficial,"6,8",26,
 294,,,,,INIC,,,,,,,,
 295,,,,,INIC,,,,,,,,
 296,,,,,INIC,,,,,,,,
