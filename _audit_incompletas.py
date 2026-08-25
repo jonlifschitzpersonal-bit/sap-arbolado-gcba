@@ -1,80 +1,77 @@
 """
-Read-only: identifica órdenes ARRE que se cargaron incompletas por el bug del filtro
-sin tildes (segunda/tercera posicion descartadas).
+Read-only: identifica órdenes ARRE que quedaron con menos posiciones de las que el
+aviso tenía relevadas.
 
-Para cada aviso en el Drive: agrupa todas sus filas, mira cuáles ya están en PROG
-(cargadas) y cuáles quedaron INIC (no cargadas). Si hay filas INIC para un aviso
-que ya tiene orden PROG, esa orden está INCOMPLETA.
+Nació por el bug del filtro sin tildes (sesión 8, 35 órdenes incompletas) y desde el
+25/08/2026 comparte la detección con el flujo: usa
+`drive_client.detectar_posiciones_huerfanas`, la misma que informa el caso al PDF de
+Guido durante la corrida. Antes tenía criterio propio —fila en `PROG` + hermana en
+`INIC`, y la col B entera como nº de aviso— y por eso no veía las hermanas con la
+**col E vacía**, que son justamente las de 2ª/3ª posición: 11 al 25/08/2026.
+
+Uso:  py _audit_incompletas.py
 """
 import logging
+import re
 from collections import defaultdict
 
-from drive_client import _get_sheet, COL_B, COL_C, COL_D, COL_E, COL_O
+from drive_client import (
+    _get_sheet, _primer_aviso, _normalizar, detectar_posiciones_huerfanas,
+    leer_filas_blancas, ESTADOS_VALIDOS, COL_B, COL_C, COL_D, COL_O,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 logger = logging.getLogger(__name__)
 
+RE_FILA = re.compile(r"^Fila (\d+) ")
+
 
 def main():
     sheet = _get_sheet()
-    rows = sheet.get_all_values()[1:]  # skip header
+    todas = sheet.get_all_values()
+    rows = todas[1:]  # skip header
 
-    # agrupar por aviso: lista de dicts {row, estado, condicion, orden, arme}
-    avisos = defaultdict(list)
+    blancas = leer_filas_blancas(sheet, len(todas))
+    if blancas is None:
+        print("No se pudo leer el color de fondo de la solapa — sin él no se puede")
+        print("distinguir una posicion que falta de una ya resuelta. Se corta.")
+        return
+    huerfanas = detectar_posiciones_huerfanas(rows, blancas)
+
+    # Contexto: cuántos avisos multi-posición hay y cuántos están completos.
+    por_aviso = defaultdict(list)
     for i, row in enumerate(rows):
-        row_index = i + 2
         def col(idx):
             return row[idx].strip() if idx < len(row) else ""
-        aviso = col(COL_B)
-        if not aviso:
+        aviso = _primer_aviso(col(COL_B))
+        if not aviso or _normalizar(col(COL_O)) not in ESTADOS_VALIDOS:
             continue
-        avisos[aviso].append({
-            "row": row_index,
-            "estado": col(COL_E),
-            "condicion": col(COL_O),
-            "orden": col(COL_C),
-            "arme": col(COL_D),
-        })
+        por_aviso[aviso].append({"row": i + 2, "condicion": col(COL_O),
+                                 "orden": col(COL_C), "arme": col(COL_D)})
 
-    incompletos = []
-    multiples_ok = []
-    for aviso, posiciones in avisos.items():
-        if len(posiciones) < 2:
-            continue
-        progs = [p for p in posiciones if p["estado"] == "PROG"]
-        inics = [p for p in posiciones if p["estado"] == "INIC"]
-        if progs and inics:
-            # orden ya creada pero hay filas pendientes del mismo aviso → INCOMPLETO
-            ordenes = set(p["orden"] for p in progs if p["orden"])
-            armes   = set(p["arme"]  for p in progs if p["arme"])
-            incompletos.append({
-                "aviso": aviso,
-                "ordenes": ordenes,
-                "armes": armes,
-                "filas_cargadas": [(p["row"], p["condicion"]) for p in progs],
-                "filas_faltantes": [(p["row"], p["condicion"]) for p in inics],
-            })
-        elif progs and not inics:
-            multiples_ok.append((aviso, len(posiciones)))
+    filas_huerfanas = {int(m.group(1)) for m in
+                       (RE_FILA.match(h) for h in huerfanas) if m}
+    multi = {a: p for a, p in por_aviso.items() if len(p) > 1}
+    completos = [a for a, p in multi.items()
+                 if not any(x["row"] in filas_huerfanas for x in p)]
 
     print()
     print("=" * 100)
-    print(f"AVISOS CON ORDENES INCOMPLETAS: {len(incompletos)}")
+    print(f"POSICIONES QUE LE FALTAN A UNA ORDEN YA CREADA: {len(huerfanas)}")
     print("=" * 100)
-    for inc in incompletos:
-        print(f"\nAviso {inc['aviso']}")
-        print(f"  Orden(es) ARRE creadas: {', '.join(sorted(inc['ordenes'])) or '(ninguna)'}")
-        print(f"  ARME(s) creados:       {', '.join(sorted(inc['armes'])) or '(ninguno)'}")
-        print(f"  Filas cargadas (PROG):")
-        for r, c in inc['filas_cargadas']:
-            print(f"    fila {r} - condicion: {c}")
-        print(f"  Filas que FALTAN cargar (INIC):")
-        for r, c in inc['filas_faltantes']:
-            print(f"    fila {r} - condicion: {c}")
+    if not huerfanas:
+        print("\n  (ninguna)")
+    for h in huerfanas:
+        print(f"\n  {h}")
 
     print()
-    print(f"\nAvisos multi-posicion cargados COMPLETOS: {len(multiples_ok)}")
-    print(f"(detalle no impreso para no inflar — son OK)")
+    print("=" * 100)
+    print(f"Avisos multi-posicion en la solapa : {len(multi)}")
+    print(f"  de esos, cargados COMPLETOS      : {len(completos)}")
+    print(f"  con alguna posicion sin cargar   : {len(multi) - len(completos)}")
+    print()
+    print("Las que faltan NO se cargan solas: crear una orden nueva la duplicaria.")
+    print("Se completan con `py _completar_ordenes.py`, fuera de la ventana de corridas.")
 
 
 if __name__ == "__main__":

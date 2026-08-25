@@ -1,0 +1,50 @@
+[
+  {
+    "inicio": "2026-08-25T18:17:14.146704",
+    "fin": "2026-08-25T18:17:52.894527",
+    "total_casos": 1,
+    "posiciones_agregadas": 2,
+    "exitosos": [
+      {
+        "aviso": "S00899905/26",
+        "orden": "408363282",
+        "arme": "408363285",
+        "posiciones": 2
+      }
+    ],
+    "errores": [],
+    "omitidos_por_status": []
+  },
+  {
+    "inicio": "2026-08-25T18:19:47.237955",
+    "fin": "2026-08-25T18:20:21.107006",
+    "total_casos": 1,
+    "posiciones_agregadas": 1,
+    "exitosos": [
+      {
+        "aviso": "S00909229/26",
+        "orden": "408363740",
+        "arme": "408363741",
+        "posiciones": 1
+      }
+    ],
+    "errores": [],
+    "omitidos_por_status": []
+  },
+  {
+    "inicio": "2026-08-25T18:22:16.666875",
+    "fin": "2026-08-25T18:22:51.873699",
+    "total_casos": 1,
+    "posiciones_agregadas": 1,
+    "exitosos": [
+      {
+        "aviso": "S00922183/26",
+        "orden": "408365264",
+        "arme": "408365265",
+        "posiciones": 1
+      }
+    ],
+    "errores": [],
+    "omitidos_por_status": []
+  }
+]

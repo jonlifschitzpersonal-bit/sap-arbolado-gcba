@@ -49,7 +49,15 @@ def verificar_estructura(sheet) -> list[str]:
     return _estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER)
 
 
-ESTADOS_VALIDOS = {"aceptado", "segunda posicion", "tercera posicion"}
+# Las condiciones de la col O que SÍ se cargan (Guido, videollamada del
+# 28/05/2026: "aceptado, o segunda posición, o tercera posición").
+# `tercer posicion` —sin la "a"— no es un typo aislado: es como está escrito en
+# el Sheet en varias filas (43, 51, 121 al 25/08/2026). Se compara normalizado
+# (sin tildes/mayúsculas), pero la falta de la "a" no la arregla `_normalizar`,
+# así que la variante va explícita. Cualquier OTRA redacción que aparezca NO se
+# agrega a ciegas: la avisa `msg_condicion_no_reconocida` y la decide Guido.
+ESTADOS_VALIDOS = {"aceptado", "segunda posicion", "tercera posicion",
+                   "tercer posicion"}
 
 # Regla confirmada por Guido (03/06/2026): si U/V vienen vacíos en el Drive,
 # rellenar según condición. U siempre AR-PP01; V según posición.
@@ -58,7 +66,91 @@ DEFAULT_V_POR_CONDICION = {
     "aceptado": "AR-RP01",
     "segunda posicion": "AR-RP02",
     "tercera posicion": "AR-RP03",
+    "tercer posicion": "AR-RP03",
 }
+
+# Las condiciones que NO se cargan acá a propósito: son terreno de
+# `_cancelar_denegados.py`. No hace falta avisarlas — no son un dato mal cargado.
+PREFIJOS_NO_SE_CARGAN = ("denegado", "cancelado")
+
+# Los valores de la col E que significan "esta fila todavía no se cargó".
+#
+# `INIC` es el que pone Ale al ingresar el reclamo. La col E **vacía** es el otro
+# caso, y no es un error: cuando un reclamo tiene varias posiciones, Ale marca
+# INIC sólo en la fila principal ("… ex") y deja vacías las de 2ª/3ª posición.
+# Esas filas son posiciones más de la MISMA orden y hay que cargarlas (Guido,
+# videollamada; `Flujo_Completo_Arbolado_Puntuales.md`). Mientras el filtro pidió
+# `INIC` literal, la orden nacía con una sola posición y la hermana no volvía
+# nunca más al lote — 11 posiciones perdidas al 25/08/2026. Ver `docs/decisiones.md`.
+#
+# La col E vacía NO alcanza por sí sola para procesar una fila: hace falta que
+# otra fila del MISMO aviso esté en INIC (ver `leer_avisos_pendientes`). Así una
+# fila suelta nunca puede hacer nacer una orden por su cuenta.
+ESTADO_INIC = "INIC"
+ESTADO_ACOMPANA = ""
+ESTADOS_SIN_PROCESAR = (ESTADO_INIC, ESTADO_ACOMPANA)
+
+
+# --------------------------------------------------------------- color de fondo
+#
+# El Sheet lleva su propio código de colores, puesto a mano por Ale/Guido, y es
+# MÁS confiable que las columnas para saber si una fila ya se resolvió:
+#
+#   blanco   -> nadie la tocó todavía   (es la única que hay que cargar)
+#   naranja  -> cargada en SAP  (col E = PROG)
+#   verde    -> ejecutada / planificada (col E = REOK)
+#   azul     -> col E = OPER
+#   rojo     -> denegada
+#
+# Regla de Guido (25/08/2026): *"siempre tenés que hacer las que veas que el Excel
+# tiene toda la fila de fondo blanco y en observaciones diga segunda posición o
+# tercera posición"*. Mirando sólo las columnas C/D daba **6 falsos positivos**:
+# filas en verde, sin nº de orden en el Sheet, cuyo trabajo ya estaba hecho. El
+# color lo dice y las columnas no.
+BLANCO = (1.0, 1.0, 1.0)
+
+
+def es_blanco(color: tuple[float, float, float] | None) -> bool:
+    """Sin color de fondo = fila que nadie tocó. `None` (celda sin formato) es blanco."""
+    if color is None:
+        return True
+    return all(abs(c - 1.0) < 0.02 for c in color)
+
+
+def leer_filas_blancas(sheet, hasta_fila: int) -> set[int] | None:
+    """
+    Nº de las filas cuyo fondo (col A) está en blanco. `None` si no se pudo leer.
+
+    `None` es distinto de `set()`: "no sé de qué color es" no es lo mismo que "no
+    hay ninguna blanca", y quien llama lo trata distinto — ante la duda NO se suma
+    una posición, porque cargar de más en SAP se liquida y se paga.
+    """
+    try:
+        meta = sheet.spreadsheet.fetch_sheet_metadata({
+            "includeGridData": True,
+            "ranges": [f"{sheet.title}!A1:A{hasta_fila}"],
+            "fields": "sheets.data.rowData.values.effectiveFormat.backgroundColor",
+        })
+        grid = meta["sheets"][0]["data"][0].get("rowData", [])
+    except Exception as e:
+        logger.warning(
+            f"No se pudo leer el color de fondo de la solapa ({e}). Las filas de 2ª/3ª "
+            f"posición NO se van a sumar en esta corrida — se informan para cargarlas "
+            f"a mano. Es a propósito: sin el color no se distingue una fila pendiente "
+            f"de una ya resuelta, y cargar de más en SAP se liquida y se paga.")
+        return None
+
+    blancas = set()
+    for i, fila in enumerate(grid, start=1):
+        vals = fila.get("values") or []
+        if not vals:
+            blancas.add(i)
+            continue
+        bg = (vals[0].get("effectiveFormat") or {}).get("backgroundColor") or {}
+        color = (bg.get("red", 1.0), bg.get("green", 1.0), bg.get("blue", 1.0))
+        if es_blanco(color):
+            blancas.add(i)
+    return blancas
 
 
 def _normalizar(texto: str) -> str:
@@ -146,16 +238,21 @@ def localizar_filas_para_escribir(
     if coincide:
         return cacheadas, True
 
-    # Desfase detectado → reubicar por nº de aviso + estado INIC (sin procesar).
+    # Desfase detectado → reubicar por nº de aviso + estado sin procesar.
+    # OJO: el estado sin procesar es INIC **o la col E vacía**, el mismo criterio
+    # con el que `leer_avisos_pendientes` armó las posiciones. Si acá se pidiera
+    # sólo INIC, un aviso con una fila de 2ª posición (col E vacía) reubicaría
+    # menos filas de las que tiene, no cerraría la cuenta y abortaría la
+    # escritura de una orden YA creada en SAP.
     logger.warning(
         f"Desfase de filas detectado para aviso {aviso}: la col B del row_index "
-        f"cacheado no coincide. Reubicando por nº de aviso + estado INIC."
+        f"cacheado no coincide. Reubicando por nº de aviso + estado sin procesar."
     )
     relocal: list[int] = []
     for i, r in enumerate(all_rows):
         b = _primer_aviso(r[COL_B]) if COL_B < len(r) else ""
         e = (r[COL_E].strip() if COL_E < len(r) else "")
-        if b == aviso and e == "INIC":
+        if b == aviso and e in ESTADOS_SIN_PROCESAR:
             relocal.append(i + 1)
 
     if relocal and len(relocal) == len(posiciones):
@@ -164,7 +261,7 @@ def localizar_filas_para_escribir(
 
     logger.error(
         f"Aviso {aviso}: NO se pudo reubicar con seguridad "
-        f"(esperaba {len(posiciones)} fila(s) INIC, encontró {len(relocal)}). "
+        f"(esperaba {len(posiciones)} fila(s) sin procesar, encontró {len(relocal)}). "
         f"NO se escribe en el Sheet para no corromper filas vecinas — revisar a mano."
     )
     return [], False
@@ -251,6 +348,90 @@ def msg_orden_ya_cargada(
     )
 
 
+def msg_condicion_no_reconocida(
+    fila: int, direccion: str, aviso: str, condicion: str
+) -> str:
+    r"""Texto del salteo por condición desconocida. Va al PDF de Guido: la col O la
+    escribe el inspector, así que la corrige él o Ale — no es una falla nuestra.
+
+    Se redacta con el formato `Fila N (dato del caso): motivo` porque es el que
+    `..\_alertas\incidencias.py` ya sabe convertir en una incidencia con el caso
+    identificado. Y sin `aviso ` en minúscula seguido de palabra: `RE_AVISO_INVALIDO`
+    lo leería como campo mal cargado y el caso dejaría de alertar por Telegram.
+    """
+    return (
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): la col O dice "
+        f"\"{condicion}\", que no es ninguna de las condiciones que el flujo carga "
+        f"(aceptado, segunda posición, tercera posición) — la fila se OMITE. "
+        f"Revisar con Guido/Ale cómo corresponde tratarla."
+    )
+
+
+def msg_posicion_huerfana(
+    fila: int, direccion: str, aviso: str, orden: str, condicion: str
+) -> str:
+    """Texto de la posición que quedó afuera de una orden ya creada.
+
+    NO se intenta cargarla: crear una orden nueva para el mismo reclamo la
+    duplicaría, y agregarle la posición a la orden existente es `_completar_ordenes.py`,
+    que no corre en la carga diaria. Va al PDF de Guido para que la completen.
+    """
+    return (
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): quedó sin cargar "
+        f"(col O = \"{condicion}\") y la orden {orden} del mismo reclamo ya existe en "
+        f"SAP — es una posición que le falta a esa orden, que se está liquidando por "
+        f"menos trabajo del relevado. Hay que agregársela a la {orden} en IW32."
+    )
+
+
+def detectar_posiciones_huerfanas(
+    data_rows: list[list[str]], filas_blancas: set[int] | None = None
+) -> list[str]:
+    """
+    Filas sin cargar cuyo aviso YA tiene orden: posiciones que le faltan a esa orden.
+
+    Existe porque estos casos son invisibles para todo lo demás. La fila principal
+    ya pasó a PROG, así que el aviso no vuelve a entrar al lote y
+    `filtrar_ya_cargados` nunca lo ve; y `_audit_incompletas.py` miraba sólo las
+    filas en INIC, con lo cual las de col E vacía tampoco aparecían. El resultado
+    era una orden liquidándose por menos árboles de los relevados, en silencio.
+
+    `filas_blancas` (de `leer_filas_blancas`) es lo que separa una posición que
+    falta de una que ya se resolvió: sin ese filtro esto daba **6 falsos positivos**
+    el 25/08/2026 —filas en verde, con el trabajo hecho, que en el Sheet no tienen
+    nº de orden. `None` = no se aplica el criterio (tests).
+
+    Se pide además col C **y** col D vacías: una fila con ARME pero sin ARRE ya se
+    cargó (quedó a medio escribir en el Drive), no es una posición faltante.
+
+    Devuelve los mensajes ya redactados, en orden de fila.
+    """
+    ordenes: dict[str, tuple[int, str]] = {}
+    for i, row in enumerate(data_rows):
+        aviso_num = _primer_aviso(row[COL_B] if COL_B < len(row) else "")
+        orden = (row[COL_C].strip() if COL_C < len(row) else "")
+        if aviso_num and orden and aviso_num not in ordenes:
+            ordenes[aviso_num] = (i + 2, orden)
+
+    mensajes: list[str] = []
+    for i, row in enumerate(data_rows):
+        def col(idx: int) -> str:
+            return row[idx].strip() if idx < len(row) else ""
+
+        aviso_num = _primer_aviso(col(COL_B))
+        if not aviso_num or aviso_num not in ordenes:
+            continue
+        if col(COL_C) or col(COL_D):
+            continue
+        if _normalizar(col(COL_O)) not in ESTADOS_VALIDOS:
+            continue
+        if filas_blancas is not None and (i + 2) not in filas_blancas:
+            continue
+        mensajes.append(msg_posicion_huerfana(
+            i + 2, col(COL_A), aviso_num, ordenes[aviso_num][1], col(COL_O)))
+    return mensajes
+
+
 def filtrar_ya_cargados(avisos: list[Aviso], data_rows: list[list[str]]) -> list[Aviso]:
     """Saca los avisos que ya tienen orden en la col C. Frena, no avisa y sigue."""
     ya_cargados = _avisos_que_ya_tienen_orden(data_rows)
@@ -266,10 +447,158 @@ def filtrar_ya_cargados(avisos: list[Aviso], data_rows: list[list[str]]) -> list
     return quedan
 
 
+def _condicion_alertable(condicion: str) -> bool:
+    """¿Vale la pena avisarle a Guido que esta condición no se pudo cargar?
+
+    NO se avisa la col O vacía (137 filas al 25/08/2026: son reclamos que los
+    inspectores todavía no relevaron, no hay nada que corregir) ni las denegadas
+    o canceladas (las procesa `_cancelar_denegados.py`). Sin este recorte serían
+    ~143 alertas por corrida y taparían las que sí importan.
+    """
+    return bool(condicion) and not condicion.startswith(PREFIJOS_NO_SE_CARGAN)
+
+
+def _parsear_fila(row: list[str], row_index: int) -> dict | None:
+    """Los datos de una fila ya parseados, o None si no tiene nº de aviso."""
+    def get_col(col_idx: int) -> str:
+        return row[col_idx].strip() if col_idx < len(row) else ""
+
+    # La col B puede traer 2 o 3 avisos en la misma celda. El primero es el
+    # PRINCIPAL (entra a IW22 y agrupa las posiciones); los demás se vinculan
+    # después en la pestaña Objetos de la orden (Guido 21/08/2026). Antes se
+    # usaba la celda entera como nº de aviso y SAP rechazaba el QMNUM.
+    avisos_celda = _parsear_avisos_col_b(get_col(COL_B))
+    if not avisos_celda:
+        return None
+    condicion_raw = get_col(COL_O)
+    return {
+        "row_index": row_index,
+        "aviso": avisos_celda[0],
+        "secundarios": avisos_celda[1:],
+        "estado": get_col(COL_E),
+        "condicion_raw": condicion_raw,
+        "condicion": _normalizar(condicion_raw),
+        "direccion": get_col(COL_A),
+        "especie": get_col(COL_Q),
+        "altura": get_col(COL_R),
+        "clave_poda": get_col(COL_U),
+        "clave_retiro": get_col(COL_V),
+    }
+
+
+def _construir_posicion(f: dict) -> Posicion:
+    """Posicion lista para cargar, con las claves U/V auto-rellenadas si venían vacías."""
+    clave_poda = f["clave_poda"]
+    clave_retiro = f["clave_retiro"]
+    if not clave_poda:
+        clave_poda = DEFAULT_U
+        logger.info(
+            f"Fila {f['row_index']} ({f['aviso']}): U vacia -> auto-rellenada con {DEFAULT_U}")
+    if not clave_retiro:
+        clave_retiro = DEFAULT_V_POR_CONDICION.get(f["condicion"], "AR-RP01")
+        logger.info(
+            f"Fila {f['row_index']} ({f['aviso']}): V vacia -> auto-rellenada con "
+            f"{clave_retiro} (condicion='{f['condicion']}')")
+    return Posicion(
+        row_index=f["row_index"],
+        aviso=f["aviso"],
+        direccion=f["direccion"],
+        especie=f["especie"],
+        altura=f["altura"],
+        clave_poda=clave_poda,
+        clave_retiro=clave_retiro,
+        condicion=f["condicion_raw"],
+        estado=f["estado"],
+    )
+
+
+def agrupar_pendientes(
+    data_rows: list[list[str]], filas_blancas: set[int] | None = None
+) -> list[Aviso]:
+    """
+    Agrupa las filas sin procesar en avisos, en DOS pasadas.
+
+    1ª pasada — las filas en `INIC` con condición válida. Son las que hacen que un
+       aviso entre al lote, igual que siempre.
+    2ª pasada — las filas con la **col E vacía**, condición válida y **fondo blanco**,
+       pero SÓLO si su aviso ya entró en la 1ª pasada. Son las posiciones 2ª/3ª del
+       mismo reclamo: Ale marca INIC nomás en la fila principal. Pidiendo `INIC`
+       literal la orden nacía con una sola posición.
+
+    El **fondo blanco** es la regla que dio Guido el 25/08/2026 y es la que manda:
+    una fila de 2ª posición en verde/naranja/azul ya se resolvió, aunque en el Sheet
+    no tenga nº de orden. `filas_blancas=None` no aplica el criterio (tests); si el
+    color no se pudo leer, quien llama pasa `set()` y la 2ª pasada no suma nada —
+    ante la duda, mejor una orden incompleta con alerta que una posición de más.
+
+    El orden importa dos veces: una fila con col E vacía nunca puede abrir un aviso
+    por su cuenta (si no, una fila a medio llenar dispararía una orden), y las
+    posiciones quedan ordenadas por nº de fila, que es el orden en que Guido las
+    espera en la pestaña Oper.
+
+    Sin separar de `leer_avisos_pendientes` para poder testearla sin tocar el Drive.
+    """
+    filas = [f for f in (_parsear_fila(r, i + 2) for i, r in enumerate(data_rows)) if f]
+    avisos: dict[str, Aviso] = {}
+
+    def sumar(f: dict) -> None:
+        av = avisos.setdefault(f["aviso"], Aviso(numero=f["aviso"]))
+        av.posiciones.append(_construir_posicion(f))
+        # Varias filas pueden compartir el aviso principal: los secundarios se
+        # acumulan sin repetir, porque se vinculan UNA vez a la orden del aviso.
+        for extra in f["secundarios"]:
+            if extra not in av.avisos_secundarios:
+                av.avisos_secundarios.append(extra)
+                logger.info(
+                    f"Fila {f['row_index']} ({f['direccion'] or 'sin direccion'}, aviso "
+                    f"{f['aviso']}): la col B trae además el aviso {extra} — se va a "
+                    f"vincular en la pestaña Objetos de la orden"
+                )
+
+    # 1ª pasada: las filas en INIC.
+    for f in filas:
+        if f["estado"] != ESTADO_INIC:
+            continue
+        if f["condicion"] not in ESTADOS_VALIDOS:
+            if _condicion_alertable(f["condicion"]):
+                logger.warning(msg_condicion_no_reconocida(
+                    f["row_index"], f["direccion"], f["aviso"], f["condicion_raw"]))
+            else:
+                logger.debug(
+                    f"Fila {f['row_index']}: aviso {f['aviso']} omitido "
+                    f"(condición '{f['condicion_raw']}')")
+            continue
+        sumar(f)
+
+    # 2ª pasada: las posiciones que acompañan (col E vacía) a un aviso ya abierto.
+    for f in filas:
+        if f["estado"] != ESTADO_ACOMPANA or f["aviso"] not in avisos:
+            continue
+        if f["condicion"] not in ESTADOS_VALIDOS:
+            continue
+        if filas_blancas is not None and f["row_index"] not in filas_blancas:
+            logger.info(
+                f"Fila {f['row_index']} ({f['direccion'] or 'sin direccion'} / "
+                f"{f['aviso']}): col O = '{f['condicion_raw']}' pero la fila NO está en "
+                f"blanco — ya se resolvió, no se suma")
+            continue
+        logger.info(
+            f"Fila {f['row_index']} ({f['direccion'] or 'sin direccion'} / {f['aviso']}): "
+            f"col E vacía y col O = '{f['condicion_raw']}' — se suma como posición del "
+            f"mismo reclamo, que ya tiene otra fila en INIC"
+        )
+        sumar(f)
+
+    # Ordenar por nº de fila: la 2ª pasada las agregó al final de cada aviso.
+    for av in avisos.values():
+        av.posiciones.sort(key=lambda p: p.row_index)
+    return list(avisos.values())
+
+
 def leer_avisos_pendientes(dry_run: bool = False) -> list[Aviso]:
     """
     Lee la planilla y devuelve una lista de Aviso con sus posiciones,
-    filtrando solo filas con estado INIC y condición válida.
+    filtrando las filas sin procesar con condición válida (ver `agrupar_pendientes`).
     """
     sheet = _get_sheet()
     all_rows = sheet.get_all_values()
@@ -279,72 +608,23 @@ def leer_avisos_pendientes(dry_run: bool = False) -> list[Aviso]:
     # Por seguridad, empezamos desde fila 2 (índice 1).
     data_rows = all_rows[1:]  # skip header
 
-    avisos: dict[str, Aviso] = {}
+    # El color de fondo es lo que distingue una fila pendiente de una ya resuelta
+    # (regla de Guido, 25/08/2026). Si no se pudo leer, `set()`: la 2ª pasada no
+    # suma nada y las huérfanas no se informan, pero la carga normal sigue igual.
+    blancas = leer_filas_blancas(sheet, len(all_rows))
+    if blancas is None:
+        blancas = set()
 
-    for i, row in enumerate(data_rows):
-        row_index = i + 2  # fila real en la hoja (base 1, con header en fila 1)
-
-        def get_col(col_idx: int) -> str:
-            return row[col_idx].strip() if col_idx < len(row) else ""
-
-        # La col B puede traer 2 o 3 avisos en la misma celda. El primero es el
-        # PRINCIPAL (entra a IW22 y agrupa las posiciones); los demás se vinculan
-        # después en la pestaña Objetos de la orden (Guido 21/08/2026). Antes se
-        # usaba la celda entera como nº de aviso y SAP rechazaba el QMNUM.
-        avisos_celda = _parsear_avisos_col_b(get_col(COL_B))
-        aviso_num = avisos_celda[0] if avisos_celda else ""
-        secundarios_celda = avisos_celda[1:]
-        estado = get_col(COL_E)
-        condicion_raw = get_col(COL_O)
-        condicion = _normalizar(condicion_raw)
-
-        if not aviso_num:
-            continue
-        if estado != "INIC":
-            continue
-        if condicion not in ESTADOS_VALIDOS:
-            logger.debug(f"Fila {row_index}: aviso {aviso_num} omitido (condición '{condicion_raw}')")
-            continue
-
-        clave_poda = get_col(COL_U)
-        clave_retiro = get_col(COL_V)
-        if not clave_poda:
-            clave_poda = DEFAULT_U
-            logger.info(f"Fila {row_index} ({aviso_num}): U vacia -> auto-rellenada con {DEFAULT_U}")
-        if not clave_retiro:
-            default_v = DEFAULT_V_POR_CONDICION.get(condicion, "AR-RP01")
-            clave_retiro = default_v
-            logger.info(f"Fila {row_index} ({aviso_num}): V vacia -> auto-rellenada con {default_v} (condicion='{condicion}')")
-
-        posicion = Posicion(
-            row_index=row_index,
-            aviso=aviso_num,
-            direccion=get_col(COL_A),
-            especie=get_col(COL_Q),
-            altura=get_col(COL_R),
-            clave_poda=clave_poda,
-            clave_retiro=clave_retiro,
-            condicion=get_col(COL_O),
-            estado=estado,
-        )
-
-        if aviso_num not in avisos:
-            avisos[aviso_num] = Aviso(numero=aviso_num)
-        avisos[aviso_num].posiciones.append(posicion)
-        # Varias filas pueden compartir el aviso principal: los secundarios se
-        # acumulan sin repetir, porque se vinculan UNA vez a la orden del aviso.
-        for extra in secundarios_celda:
-            if extra not in avisos[aviso_num].avisos_secundarios:
-                avisos[aviso_num].avisos_secundarios.append(extra)
-                logger.info(
-                    f"Fila {row_index} ({get_col(COL_A) or 'sin direccion'}, aviso "
-                    f"{aviso_num}): la col B trae además el aviso {extra} — se va a "
-                    f"vincular en la pestaña Objetos de la orden"
-                )
+    avisos = agrupar_pendientes(data_rows, blancas)
 
     # Guarda anti-duplicado: un aviso que ya tiene orden NO se vuelve a cargar,
     # aunque su col E siga en INIC.
-    result = filtrar_ya_cargados(list(avisos.values()), data_rows)
+    result = filtrar_ya_cargados(avisos, data_rows)
+
+    # Posiciones que le faltan a una orden ya creada: no las carga nadie y son
+    # invisibles para el resto del flujo. Se informan para que las completen.
+    for mensaje in detectar_posiciones_huerfanas(data_rows, blancas):
+        logger.warning(mensaje)
 
     logger.info(f"Avisos pendientes encontrados: {len(result)}")
     if dry_run:

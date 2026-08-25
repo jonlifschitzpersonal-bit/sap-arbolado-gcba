@@ -12,16 +12,21 @@ Uso:
   py _completar_ordenes.py --avisos N   # procesa las primeras N (para probar)
 """
 import argparse
+import json
 import logging
+import re
 import time
 from collections import defaultdict
 from datetime import datetime
+from pathlib import Path
 
 import win32com.client
 
 from drive_client import (
-    _get_sheet, get_sheet_instance, COL_B, COL_C, COL_D, COL_E,
-    COL_O, COL_Q, COL_R, COL_U, COL_V,
+    _get_sheet, get_sheet_instance, _primer_aviso, _normalizar,
+    detectar_posiciones_huerfanas, leer_filas_blancas,
+    DEFAULT_U, DEFAULT_V_POR_CONDICION,
+    COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V,
 )
 from sap_client import (
     _ir_a_transaccion, _confirmar_advertencias, _seleccionar_tab,
@@ -30,7 +35,12 @@ from sap_client import (
     TABLA_OPER, COL_CLAVE, COL_DURACION,
     PAUSA, PAUSA_L, VKEY_ENTER,
 )
-from report_pdf import registrar_corrida
+# OJO: NO se usa `report_pdf.registrar_corrida`. Ese historial es el de puntuales
+# y de él salen las "órdenes creadas" que ve el cliente; acá no se crea ninguna
+# orden, se le agregan posiciones a órdenes que ya existen. Desde que esto corre
+# todos los días (paso 4 de `run_main.bat`) mezclarlo inflaría la métrica, así que
+# lleva historial propio.
+HISTORIAL_PROPIO = Path("reportes") / "completar_historial_{fecha}.json"
 
 logging.basicConfig(
     level=logging.INFO,
@@ -38,6 +48,9 @@ logging.basicConfig(
     handlers=[logging.StreamHandler(), logging.FileHandler("arbolado.log", encoding="utf-8")],
 )
 logger = logging.getLogger(__name__)
+
+# El nº de fila que abre los mensajes de `detectar_posiciones_huerfanas`.
+RE_FILA_MSG = re.compile(r"^Fila (\d+) ")
 
 
 def _get_session():
@@ -49,51 +62,149 @@ def _get_session():
 # Lectura del Drive: identificar avisos con filas faltantes
 # ---------------------------------------------------------------------------
 
+# Status de usuario de la orden en el que SÍ se le agregan posiciones.
+# `EJEC` = en ejecución: el trabajo está en curso y completar la orden es lo correcto.
+# `TFIN` (técnicamente finalizada) NO está: es un status de USUARIO del GCBA —a nivel
+# sistema la orden sigue en `ABIE` y SAP dejaría grabar— pero agregarle trabajo a una
+# orden que el circuito ya dio por terminada cambia lo que se liquida de algo cerrado.
+# Esas se informan y las decide Guido. Ver `docs/decisiones.md`.
+ESTADOS_ORDEN_REPARABLES = ("EJEC",)
+
+_BASES_COIH = (
+    "wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1107",
+    "wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1100",
+)
+_KOPF = "subSUB_KOPF:SAPLCOIH:1102"
+
+
+def _leer_campo_cabecera(session, campo: str) -> str | None:
+    """Un campo de la cabecera de la orden, probando los dos niveles de SAPLCOIH."""
+    for base in _BASES_COIH:
+        try:
+            return session.findById(f"{base}/{_KOPF}/{campo}").Text
+        except Exception:
+            continue
+    return None
+
+
+def status_usuario_orden(session) -> str:
+    """Status de USUARIO de la orden abierta (EJEC / TFIN / ...). '' si no se pudo leer."""
+    return (_leer_campo_cabecera(session, "txtCAUFVD-ASTTX") or "").strip()
+
+
 def _leer_casos_incompletos():
-    """Devuelve lista de dicts:
-       { aviso, orden, arme, faltantes: [{row, especie, altura, U, V}], filas_inic: [rows] }
+    """
+    Devuelve [{aviso, orden, arme, faltantes: [{row, especie, altura, U, V, estado}]}].
+
+    Comparte la detección con el flujo (`drive_client.detectar_posiciones_huerfanas`):
+    una posición faltante es una fila sin ARRE **y** sin ARME, con condición válida,
+    cuyo aviso ya tiene orden en otra fila. El criterio viejo —fila en `PROG` +
+    hermana en `INIC`, con la col B entera como nº de aviso— no veía ninguno de los
+    11 casos del 25/08/2026: las hermanas de 2ª/3ª posición vienen con la col E
+    **vacía** o ya en `REOK`.
+
+    Las claves U/V se auto-rellenan con la misma regla que la carga normal
+    (`DEFAULT_U` / `DEFAULT_V_POR_CONDICION`): en el Drive suelen venir vacías y
+    `completar_orden` saltea la fila de Oper si la clave está vacía, con lo cual la
+    posición quedaría a medio agregar.
     """
     sheet = _get_sheet()
-    rows = sheet.get_all_values()[1:]
-    by_aviso = defaultdict(list)
+    todas = sheet.get_all_values()
+    rows = todas[1:]
+
+    # El fondo blanco es lo que separa una posición que falta de una ya resuelta
+    # (Guido, 25/08/2026). Sin él esto daba 6 falsos positivos. Si no se pudo leer
+    # el color, NO se repara nada: agregar una posición de más se liquida y se paga.
+    blancas = leer_filas_blancas(sheet, len(todas))
+    if blancas is None:
+        logger.error("No se pudo leer el color de fondo — no se repara nada.")
+        return []
+
+    filas_huerfanas = {int(m.group(1))
+                       for m in (RE_FILA_MSG.match(x)
+                                 for x in detectar_posiciones_huerfanas(rows, blancas))
+                       if m}
+    if not filas_huerfanas:
+        return []
+
+    # Nº de orden y ARME por aviso, del primer hallazgo con orden cargada.
+    datos_orden: dict[str, tuple[str, str]] = {}
+    for row in rows:
+        def col(c):
+            return row[c].strip() if c < len(row) else ""
+        av = _primer_aviso(col(COL_B))
+        if av and col(COL_C) and av not in datos_orden:
+            datos_orden[av] = (col(COL_C), col(COL_D))
+
+    por_aviso = defaultdict(list)
     for i, row in enumerate(rows):
         idx = i + 2
-        def col(c): return row[c].strip() if c < len(row) else ""
-        av = col(COL_B)
-        if not av:
+        if idx not in filas_huerfanas:
             continue
-        by_aviso[av].append({
+        def col(c):
+            return row[c].strip() if c < len(row) else ""
+        av = _primer_aviso(col(COL_B))
+        condicion = _normalizar(col(COL_O))
+        por_aviso[av].append({
             "row": idx,
             "estado": col(COL_E),
             "condicion": col(COL_O),
-            "orden": col(COL_C),
-            "arme":  col(COL_D),
+            "direccion": col(COL_A),
             "especie": col(COL_Q),
-            "altura":  col(COL_R),
-            "U": col(COL_U),
-            "V": col(COL_V),
+            "altura": col(COL_R),
+            "U": col(COL_U) or DEFAULT_U,
+            "V": col(COL_V) or DEFAULT_V_POR_CONDICION.get(condicion, "AR-RP01"),
         })
 
     casos = []
-    for av, posiciones in by_aviso.items():
-        if len(posiciones) < 2:
+    for av, faltantes in por_aviso.items():
+        orden, arme = datos_orden.get(av, ("", ""))
+        if not orden:
+            logger.warning(f"Aviso {av}: sin nº de orden en el Sheet — skip")
             continue
-        progs = [p for p in posiciones if p["estado"] == "PROG"]
-        inics = [p for p in posiciones if p["estado"] == "INIC"]
-        if not (progs and inics):
+        casos.append({"aviso": av, "orden": orden, "arme": arme,
+                      "faltantes": sorted(faltantes, key=lambda f: f["row"])})
+    return sorted(casos, key=lambda c: c["faltantes"][0]["row"])
+
+
+def verificar_posiciones_agregadas(session, orden: str, esperadas: int) -> list[str]:
+    """
+    Reabre la orden en IW32 y devuelve las claves de Oper que quedaron grabadas.
+
+    El "OK" del log no es evidencia: con la sesión degradada ("Memoria escasa") las
+    escrituras dejan de persistir EN SILENCIO. Se relee ANTES de escribir al Drive,
+    porque marcar la fila como cargada sin que la posición esté en SAP es peor que
+    no haber reparado nada — la fila deja de aparecer como faltante.
+    """
+    _ir_a_transaccion(session, "IW32")
+    session.findById("wnd[0]/usr/ctxtCAUFVD-AUFNR").Text = orden
+    session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+    time.sleep(PAUSA_L)
+    _confirmar_advertencias(session)
+    _ir_a_pestana_oper(session)
+    if not _tabla_oper_disponible(session):
+        raise RuntimeError(f"orden {orden}: no se pudo releer la pestaña Oper.")
+
+    claves = []
+    tabla = session.findById(TABLA_OPER)
+    fallos = 0
+    for i in range(max(tabla.RowCount, 30)):
+        try:
+            v = session.findById(f"{TABLA_OPER}/{COL_CLAVE.format(fila=i)}").Text.strip()
+            fallos = 0
+        except Exception:
+            fallos += 1
+            if fallos >= 3:
+                break
             continue
-        ordenes = {p["orden"] for p in progs if p["orden"]}
-        armes   = {p["arme"]  for p in progs if p["arme"]}
-        if len(ordenes) != 1:
-            logger.warning(f"Aviso {av}: {len(ordenes)} ordenes distintas en filas PROG — skip")
-            continue
-        casos.append({
-            "aviso": av,
-            "orden": next(iter(ordenes)),
-            "arme":  next(iter(armes)) if armes else "",
-            "faltantes": inics,
-        })
-    return casos
+        if v:
+            claves.append(v)
+
+    if len(claves) < esperadas:
+        raise RuntimeError(
+            f"orden {orden}: la relectura ve {len(claves)} operacion/es y se esperaban "
+            f"{esperadas} — la grabación NO persistió. NO se escribe al Drive.")
+    return claves
 
 
 # ---------------------------------------------------------------------------
@@ -221,6 +332,13 @@ def _seleccionar_fila_oper_local(session, idx: int):
 # Drive: marcar PROG las filas INIC con los mismos numeros de orden + ARME
 # ---------------------------------------------------------------------------
 
+# Estados de la col E que se pueden pisar con PROG al reparar. Los demás
+# (`REOK`, `OPER`, `CANC`…) son MÁS avanzados que PROG: escribirles PROG
+# retrocedería el seguimiento de Ale sobre un trabajo que ya avanzó. La fila se
+# completa igual con orden y ARME, que es lo que le faltaba.
+ESTADOS_PISABLES = ("", "INIC")
+
+
 def _marcar_filas_prog(sheet, filas: list[dict], orden: str, arme: str) -> None:
     updates = []
     bold = []
@@ -228,7 +346,11 @@ def _marcar_filas_prog(sheet, filas: list[dict], orden: str, arme: str) -> None:
         r = f["row"]
         updates.append({"range": f"C{r}", "values": [[orden]]})
         updates.append({"range": f"D{r}", "values": [[arme]]})
-        updates.append({"range": f"E{r}", "values": [["PROG"]]})
+        if (f.get("estado") or "").strip() in ESTADOS_PISABLES:
+            updates.append({"range": f"E{r}", "values": [["PROG"]]})
+        else:
+            logger.info(f"  fila {r}: col E queda en '{f['estado']}' "
+                        f"(mas avanzado que PROG, no se retrocede)")
         bold.append(f"C{r}:D{r}")
     sheet.batch_update(updates)
     fmt = {"textFormat": {"bold": True}}
@@ -240,14 +362,49 @@ def _marcar_filas_prog(sheet, filas: list[dict], orden: str, arme: str) -> None:
 # Main
 # ---------------------------------------------------------------------------
 
+def _registrar(exitosos, errores, omitidos, inicio, fin, total) -> None:
+    """Guarda la corrida en el historial propio. No fatal: si falla, sólo se loguea."""
+    try:
+        ruta = Path(str(HISTORIAL_PROPIO).format(fecha=inicio.date().isoformat()))
+        ruta.parent.mkdir(exist_ok=True)
+        historial = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else []
+        historial.append({
+            "inicio": inicio.isoformat(),
+            "fin": fin.isoformat(),
+            "total_casos": total,
+            "posiciones_agregadas": sum(e["posiciones"] for e in exitosos),
+            "exitosos": exitosos,
+            "errores": errores,
+            "omitidos_por_status": omitidos,
+        })
+        ruta.write_text(json.dumps(historial, ensure_ascii=False, indent=2),
+                        encoding="utf-8")
+        logger.info(f"Historial actualizado: {ruta}")
+    except Exception as e:
+        logger.error(f"No se pudo escribir el historial: {e}", exc_info=True)
+
+
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="Agrega a una orden ya creada las posiciones que le faltan.")
     parser.add_argument("--avisos", type=int, default=None,
                         help="Procesar como mucho N casos (para probar)")
+    parser.add_argument("--orden", action="append", default=None,
+                        help="Procesar SÓLO estas órdenes (repetible)")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Lista lo que haría, sin tocar SAP ni el Drive")
+    parser.add_argument("--cualquier-estado", action="store_true",
+                        help=f"Reparar aunque la orden no esté en "
+                             f"{'/'.join(ESTADOS_ORDEN_REPARABLES)} (ej. TFIN). "
+                             f"Decisión de negocio: confirmarla con Guido.")
     args = parser.parse_args()
 
     casos = _leer_casos_incompletos()
-    logger.info(f"Casos incompletos detectados: {len(casos)}")
+    logger.info(f"Casos con posiciones faltantes: {len(casos)}")
+    if args.orden:
+        pedidas = set(args.orden)
+        casos = [c for c in casos if c["orden"] in pedidas]
+        logger.info(f"--orden: quedan {len(casos)} caso(s)")
     if args.avisos:
         casos = casos[: args.avisos]
         logger.info(f"--avisos {args.avisos}: procesando {len(casos)}")
@@ -256,22 +413,58 @@ def main():
         logger.info("Nada que completar.")
         return
 
+    for c in casos:
+        for f in c["faltantes"]:
+            logger.info(f"  {c['orden']} <- fila {f['row']} ({f['direccion']}): "
+                        f"{f['condicion']} | {f['especie']} {f['altura']} | "
+                        f"U={f['U']} V={f['V']}")
+    if args.dry_run:
+        logger.info("DRY-RUN: no se tocó nada.")
+        return
+
     sheet = get_sheet_instance()
     session = _get_session()
 
     inicio = datetime.now()
-    exitosos = []
-    errores = []
+    exitosos, errores, omitidos = [], [], []
     for c in casos:
         try:
-            logger.info(f"--- {c['aviso']}: orden {c['orden']} + {len(c['faltantes'])} posicion(es) faltante(s) ---")
+            logger.info(f"--- {c['aviso']}: orden {c['orden']} + "
+                        f"{len(c['faltantes'])} posicion(es) faltante(s) ---")
+
+            # Guarda de estado: no tocar una orden que el circuito dio por cerrada.
+            _ir_a_transaccion(session, "IW32")
+            session.findById("wnd[0]/usr/ctxtCAUFVD-AUFNR").Text = c["orden"]
+            session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+            time.sleep(PAUSA_L)
+            _confirmar_advertencias(session)
+            status = status_usuario_orden(session)
+            if status not in ESTADOS_ORDEN_REPARABLES and not args.cualquier_estado:
+                logger.warning(
+                    f"Fila {c['faltantes'][0]['row']} ({c['faltantes'][0]['direccion'] or 'sin direccion'} "
+                    f"/ {c['aviso']}): la orden {c['orden']} está en status de usuario "
+                    f"'{status}' y no en {'/'.join(ESTADOS_ORDEN_REPARABLES)} — NO se le "
+                    f"agrega la posición faltante. Agregarle trabajo a una orden ya dada "
+                    f"por terminada cambia lo que se liquida: lo decide Guido.")
+                omitidos.append({"aviso": c["aviso"], "orden": c["orden"], "status": status})
+                continue
+            logger.info(f"  orden {c['orden']}: status de usuario '{status}' — se puede completar")
+
+            antes = _contar_filas_oper_de_orden(session, c["orden"])
             completar_orden(session, c["orden"], c["faltantes"])
+
+            # Verificar releyendo ANTES de escribir al Drive (el OK del log no alcanza).
+            esperadas = antes + 2 * len(c["faltantes"])
+            claves = verificar_posiciones_agregadas(session, c["orden"], esperadas)
+            logger.info(f"  orden {c['orden']}: relectura OK — {len(claves)} operacion/es "
+                        f"({', '.join(claves)})")
+
             _marcar_filas_prog(sheet, c["faltantes"], c["orden"], c["arme"])
             exitosos.append({
                 "aviso": c["aviso"],
                 "orden": c["orden"],
-                "arme":  c["arme"],
-                "posiciones": len(c["faltantes"]),  # las agregadas
+                "arme": c["arme"],
+                "posiciones": len(c["faltantes"]),
             })
             logger.info(f"OK {c['aviso']}: agregadas {len(c['faltantes'])} posicion(es)")
         except Exception as e:
@@ -279,12 +472,18 @@ def main():
             errores.append({"aviso": c["aviso"], "error": str(e)})
 
     fin = datetime.now()
-    try:
-        registrar_corrida(exitosos, errores, inicio, fin, total_pendientes=len(casos))
-    except Exception as e:
-        logger.error(f"No se pudo actualizar el PDF: {e}", exc_info=True)
+    _registrar(exitosos, errores, omitidos, inicio, fin, total=len(casos))
 
-    logger.info(f"Completar ordenes fin: {len(exitosos)} OK, {len(errores)} errores")
+    logger.info(f"Completar ordenes fin: {len(exitosos)} OK, {len(errores)} errores, "
+                f"{len(omitidos)} omitidas por status de la orden")
+
+
+def _contar_filas_oper_de_orden(session, orden: str) -> int:
+    """Operaciones que la orden ya tiene, con la orden YA abierta en IW32."""
+    _ir_a_pestana_oper(session)
+    if not _tabla_oper_disponible(session):
+        raise RuntimeError(f"orden {orden}: no se pudo activar pestana Oper.")
+    return _contar_filas_oper(session)
 
 
 if __name__ == "__main__":

@@ -153,3 +153,154 @@ popup ausente decía "el aviso probablemente ya tiene una orden" y dejaba de ale
 
 La col C entró a `HEADERS_ESPERADOS` porque de ella depende ahora una guarda de seguridad: si la
 movieran, la guarda dejaría de ver la orden ya cargada.
+
+---
+
+## Puntuales: la fila de 2ª/3ª posición viene con la col E vacía
+
+**25/08/2026.** Guido preguntó por qué había órdenes "que dicen segunda posición" sin cargar. La
+condición nunca fue el problema: `ESTADOS_VALIDOS` acepta `segunda posicion` y `tercera posicion`
+desde la sesión 8, y `DEFAULT_V_POR_CONDICION` les asigna `AR-RP02` / `AR-RP03`. Lo que fallaba era
+la **col E**.
+
+Cuando un reclamo tiene varias posiciones, **Ale marca `INIC` sólo en la fila principal** (la "… ex")
+y deja las de 2ª/3ª posición con la col E **vacía**. El filtro pedía `estado == "INIC"` literal, así
+que esas filas nunca entraban al lote: la orden nacía con una sola posición y, apenas la principal
+pasaba a `PROG`, el aviso dejaba de estar pendiente y la hermana no volvía nunca más.
+
+La evidencia está en el backup del Sheet del **24/08 13:01** —paso 0 de `run_main.bat`, tomado
+**antes** de la corrida (commit `1879355`)—:
+
+```
+206, MALABIA 2222 ex , S00922183/26, , , INIC, aceptado        , fresno, 15
+207, MALABIA 2222 LA1, S00922183/26, , ,     , segunda posicion, fresno, 16
+```
+
+Las dos filas estaban ahí al mismo tiempo. La corrida de las 13:01 creó la orden `408365264` con
+`"posiciones": 1` (`reportes/historial_2026-08-24.json`). **No es la "hermana tardía" de corte de
+raíz**, donde la segunda fila aparece días después: acá el dato estaba completo y el filtro lo
+descartó.
+
+**Daño medido al 25/08/2026: 11 posiciones en 9 avisos.** Se verificó una por una en SAP con IW32
+(read-only): las 9 órdenes tienen 2 operaciones —una U + una V, o sea **una** posición— salvo
+`408359910`, que tiene 3 (`AR-PP01`, `AR-RP03`, `AR-PP02`: le falta la V de su segunda posición).
+Ninguna era "sólo falta escribir el Drive": **faltan de verdad en SAP** y esas órdenes se están
+liquidando por menos árboles de los relevados.
+
+Es la segunda vez que pasa lo mismo por otra causa: el bug del filtro sin tildes de la sesión 8 dejó
+**35 órdenes incompletas**, reparadas con `_completar_ordenes.py`.
+
+**Lo que se hizo** (`drive_client.py`):
+
+- `agrupar_pendientes()` trabaja en **dos pasadas**: la 1ª toma las filas en `INIC` (lo de siempre);
+  la 2ª suma las de **col E vacía** con condición válida, **sólo si su aviso ya entró en la 1ª**. Una
+  fila con col E vacía nunca puede abrir un aviso por su cuenta. Con el snapshot del 24/08, MALABIA
+  carga con **2 posiciones**; los otros dos avisos de esa corrida siguen con 1 (sin falsos
+  positivos).
+- `localizar_filas_para_escribir()` reubicaba por `col B == aviso AND col E == "INIC"`. Había que
+  tocarlo **junto**: con una hermana de col E vacía, un desfase reubicaba menos filas de las
+  esperadas, no cerraba la cuenta y **abortaba la escritura de una orden ya creada en SAP**. Ahora
+  usa `ESTADOS_SIN_PROCESAR`, el mismo criterio con el que se armaron las posiciones.
+
+Riesgo del cambio, medido antes de hacerlo: en toda la solapa hay **exactamente 4 filas con la col E
+vacía, y las 4 son posiciones secundarias de avisos que ya tienen orden**. Ninguna es la primera
+posición de un aviso, así que la 2ª pasada no puede inventar una orden.
+
+Fijado en `test_posiciones_hermanas.py`, que reproduce las filas reales de MALABIA 2222, SINCLAIR
+2955 y el caso de ZABALA (guarda anti-duplicado) sin tocar SAP ni el Drive.
+
+## Puntuales: `tercer posicion`, y por qué el descarte por condición dejó de ser mudo
+
+Mismo día, mismo hilo. Dos cosas más que salieron al mirar el Sheet:
+
+**`tercer posicion`, sin la "a".** Así está escrito en las filas 43, 51 y 121. `_normalizar()` arregla
+tildes, mayúsculas y espacios, pero no una letra que falta, así que no matcheaba `tercera posicion` y
+la fila se descartaba. Se agregó la variante explícita a `ESTADOS_VALIDOS` y a
+`DEFAULT_V_POR_CONDICION` (`AR-RP03`). **Es lista blanca por texto y no escala**: la próxima
+redacción rara va a fallar igual, y por eso hace falta lo de abajo.
+
+**El descarte era `logger.debug` con el logger en `INFO`** (`main.py:47`): no quedaba ni en el log.
+No generaba incidencia, no salía por Telegram, no llegaba al PDF, y `_audit_incompletas.py` tampoco
+lo veía porque miraba sólo las filas en `INIC`. Una condición que el flujo no entiende se comía la
+fila **en silencio** — el mismo modo de falla que el "0 pendientes falso".
+
+Ahora `msg_condicion_no_reconocida()` lo emite en `WARNING`, pero **sólo** si la condición no está
+vacía y no empieza con `denegado`/`cancelado`: la col O vacía son 137 filas que los inspectores
+todavía no relevaron, y las denegadas las procesa `_cancelar_denegados.py`. Sin ese recorte serían
+~143 alertas por corrida y taparían lo que importa; con él, hoy son 3 casos reales.
+
+Y `detectar_posiciones_huerfanas()` informa las posiciones que le faltan a una orden ya creada — que
+no las miraba nadie, porque el aviso ya no está pendiente. `_audit_incompletas.py` fue reescrito para
+usar **esa misma función** en vez de tener criterio propio.
+
+Los dos mensajes se redactan con el formato `Fila N (dirección / aviso): motivo`, que
+`..\_alertas\incidencias.py` ya sabe convertir en incidencia con el caso identificado: **no hizo
+falta agregar ningún patrón**. Van al **PDF de Guido** (Canal B) porque son datos del Sheet, no
+fallas del robot, y llevan el nº de aviso dentro del paréntesis para no caer en `RE_AVISO_INVALIDO`.
+Fijado en `..\_alertas\test_canal_posicion_huerfana.py`.
+
+## Puntuales: el fondo blanco del Sheet manda sobre las columnas
+
+**25/08/2026, mismo día, después de reparar las primeras.** El criterio con el que se detectaban las
+posiciones faltantes —fila con col C **y** col D vacías, con condición válida, cuyo aviso ya tiene
+orden— daba **6 falsos positivos**: filas 42, 43, 51, 81, 83 y 141, todas en **verde** y en `REOK`.
+El trabajo ya estaba hecho; lo que no estaba era el nº de orden escrito en el Sheet.
+
+Guido lo dijo directo: *"siempre tenés que hacer las que veas que el Excel tiene toda la fila de
+fondo blanco y en observaciones diga segunda posición o tercera posición"*.
+
+El Sheet lleva un código de colores propio, puesto a mano, y es **más confiable que las columnas**:
+
+| Color | Significa | col E típica |
+|---|---|---|
+| **blanco** | nadie la tocó — **es la única que hay que cargar** | vacía |
+| naranja | cargada en SAP | `PROG` |
+| verde | ejecutada / planificada (fecha e inspector cargados) | `REOK` |
+| azul | | `OPER` |
+| rojo | denegada | `CANC` |
+
+Medido sobre la solapa entera ese día: de 22 filas con condición válida y sin nº de orden en la col
+C, **4 estaban en blanco** (170, 171, 186, 207) y las otras 18 en verde, naranja o azul. Las 4
+blancas se cargaron; las 18 no había que tocarlas.
+
+`leer_filas_blancas()` lo lee con `fetch_sheet_metadata` (una llamada por corrida, acotada a la col
+A). Lo aplican los tres: la 2ª pasada de `agrupar_pendientes()`, `detectar_posiciones_huerfanas()` y
+`_completar_ordenes.py`.
+
+**Si el color no se pudo leer, no se suma ni se repara nada.** `leer_filas_blancas` devuelve `None`
+—distinto de `set()`— y quien llama frena: sin el color no se distingue una fila pendiente de una ya
+resuelta, y una posición de más se liquida y se paga. La carga normal de órdenes nuevas (1ª pasada,
+filas en `INIC`) **no** mira el color y sigue igual: el criterio es sólo para las de 2ª/3ª posición.
+
+## Completar posiciones pasó a correr solo (paso 4 de `run_main.bat`)
+
+Pedido de Guido el 25/08/2026. `_completar_ordenes.py` es **lo único del flujo que modifica una orden
+que ya existe** —todo lo demás crea órdenes nuevas y tiene dos guardas para no tocar las existentes—
+así que va como **paso propio del `.bat`, no dentro de `main.py`**: si falla, no arrastra la carga de
+órdenes nuevas, y su exit no corta la corrida.
+
+Se reescribió para eso:
+
+- **El selector** compartía el defecto del auditor viejo: pedía fila en `PROG` + hermana en `INIC`, y
+  usaba la col B entera como nº de aviso. No veía **ninguno** de los 11 casos. Ahora usa
+  `detectar_posiciones_huerfanas` + `leer_filas_blancas`, los mismos que el flujo.
+- **Auto-rellena U/V** con `DEFAULT_U` / `DEFAULT_V_POR_CONDICION`: en el Drive suelen venir vacías y
+  `completar_orden` saltea la fila de Oper si la clave está vacía — la posición quedaba a medio poner.
+- **Verifica releyendo** (`verificar_posiciones_agregadas`) y sólo entonces escribe al Drive. Marcar
+  la fila como cargada sin que la posición esté en SAP es **peor** que no haber reparado: deja de
+  aparecer como faltante.
+- **No pisa con `PROG` una col E más avanzada** (`ESTADOS_PISABLES`). `REOK`/`OPER` son posteriores a
+  `PROG`: escribirles `PROG` retrocedería el seguimiento de Ale. La fila se completa igual con orden
+  y ARME, que es lo que le faltaba.
+- **Guarda por status de la orden** (`ESTADOS_ORDEN_REPARABLES = ("EJEC",)`). `TFIN` —técnicamente
+  finalizada— es un status de **usuario** del GCBA: a nivel sistema la orden sigue en `ABIE` y SAP
+  dejaría grabar, pero agregarle trabajo a una orden que el circuito dio por terminada cambia lo que
+  se liquida. Se informa al PDF y lo decide Guido. `--cualquier-estado` lo saltea a mano.
+- **Historial propio** (`reportes/completar_historial_*.json`), **no** `report_pdf.registrar_corrida`.
+  De ese historial salen las "órdenes creadas" que ve el cliente; acá no se crea ninguna orden, se le
+  agregan posiciones a órdenes que ya existen. Desde que esto corre tres veces por día, mezclarlo
+  inflaría la métrica.
+
+**Reparado el 25/08/2026:** 4 posiciones, todas verificadas releyendo la pestaña Oper y el Drive —
+`408363282` SINCLAIR 2955 LA1 y LD1 (2→6 operaciones), `408363740` paraguay 5499 (2→4) y `408365264`
+MALABIA 2222 LA1 (2→4), la que había arrancado todo. Las otras 18 ya estaban hechas.

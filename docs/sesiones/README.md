@@ -16,6 +16,9 @@ quedan en esta carpeta.
 ## Índice
 
 ### Agosto 2026
+- [Sesión 54 — 25/08](sesion-54_2026-08-25.md) — puntuales: la fila de 2ª/3ª posición viene con la col E vacía y el criterio bueno es el **fondo blanco**; 4 posiciones cargadas, filtro en dos pasadas, el descarte deja de ser mudo y `_completar_ordenes.py` pasa a correr solo (paso 4 del `.bat`)
+- [Sesión 53 — 25/08](sesion-53_2026-08-25.md) — pausa de un día de las 9 tareas de SAP + corrida manual de los 7 flujos (13 órdenes/ARMEs, 0 fallos técnicos); aceptar plantaciones recuperó los 7 casos del 24/08 y quedó destrabado; el WARNING del recorte de título llegaba al PDF de Guido — token nuevo en `LISTA_BLANCA`
+- [Sesión 52 — 21/08](sesion-52_2026-08-21.md) — corridas de la tarde adelantadas a mano; aceptar plantaciones cargó 20/30 filas y quedó trabado en IW31 (613/619) — sin confirmar si es regresión de la 51
 - [Sesión 51 — 21/08](sesion-51_2026-08-21.md) — dos avisos en una celda no son un error: se vinculan en la pestaña Objetos (los 4 flujos que crean orden)
 - [Sesión 50 — 18/08](sesion-50_2026-08-18.md) — las dos alertas de puntuales eran un solo caso: guarda anti-duplicado de orden en el Drive y en SAP
 - [Sesión 49 — 18/08](sesion-49_2026-08-18.md) — el informe decía que un caso falló sin decir cuál: el ident se toma del encabezado del caso

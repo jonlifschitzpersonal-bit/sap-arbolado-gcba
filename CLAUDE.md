@@ -20,7 +20,8 @@ spec.** Nunca reusar código de un flujo en otro sin confirmarlo con Guido.
 | **Plantaciones** (aceptación) | `main_aceptar_plantaciones.py` | `aceptar_plantaciones_client` · `sap_aceptar_plantaciones` | `docs/flujo-aceptar-plantaciones.md` | `skip_aceptar_plantaciones.txt` | 16:15 | col F = `REOK` |
 | **Reposiciones ejecutadas** (corrida única) | `main_reposiciones.py` | `reposiciones_client` · `sap_reposiciones` | `docs/flujo-reposiciones.md` | `skip_reposiciones.txt` | a mano | col D = nº **ARME**, col F = `REOK` |
 | **Arbolado en espacios verdes** | `main_eevv.py` | `eevv_drive` + motor SAP de `..\espacios verdes\` | `docs/flujo-eevv.md` | `skip_eevv.txt` | 14:30 | nº IW36 en col T |
-| **Cancelar denegados** (puntuales) | `_cancelar_denegados.py` | — | `docs/flujo-cancelaciones.md` | — | paso 4 de `run_main.bat` | col E = `CANC` |
+| **Completar posiciones faltantes** | `_completar_ordenes.py` | `drive_client` · `sap_client` | `docs/decisiones.md` | — | paso 4 de `run_main.bat` | posición agregada a la orden |
+| **Cancelar denegados** (puntuales) | `_cancelar_denegados.py` | — | `docs/flujo-cancelaciones.md` | — | paso 5 de `run_main.bat` | col E = `CANC` |
 | **Cancelar denegados** (extracciones) | `_cancelar_denegados_extracciones.py` | — | `docs/flujo-cancelaciones.md` | — | paso 4 de `run_extracciones.bat` | col E = `CANC` |
 
 Ojo con los nombres: **"Agrandar plantera" = `main_plantaciones.py`** y **"Plantaciones" =
@@ -66,8 +67,39 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   **no** abre el popup de clase de orden, el flujo aborta: es señal de que ya existe una. Los dos
   mensajes de guarda van al **PDF de Guido**; el del popup ausente, a **Telegram**
   (`..\_alertas\test_canal_guarda_orden.py`). Ver `docs/decisiones.md`.
+- **Puntuales: la fila de 2ª/3ª posición viene con la col E VACÍA — no es un error.** Ale marca
+  `INIC` sólo en la fila principal del reclamo. `agrupar_pendientes()` las suma en una 2ª pasada,
+  pero **sólo si otra fila del mismo aviso está en INIC**: una fila con col E vacía nunca abre un
+  aviso por su cuenta. Al tocar ese filtro, tocar **junto** `localizar_filas_para_escribir()`, que
+  reubica con el mismo criterio — si pide `INIC` literal, aborta la escritura de una orden ya creada.
+  Pidiendo `INIC` a secas se perdieron 11 posiciones. Fijado en `test_posiciones_hermanas.py`.
+- **El fondo BLANCO del Sheet es lo que dice si una fila de 2ª/3ª posición falta cargar.**
+  Regla de Guido (25/08/2026). Blanco = nadie la tocó; verde/naranja/azul = ya se resolvió, aunque
+  en el Sheet no tenga nº de orden. Mirando sólo las columnas C/D daba **6 falsos positivos**.
+  `leer_filas_blancas()` lo lee; si el color **no** se pudo leer, la 2ª pasada no suma nada y
+  `_completar_ordenes.py` no repara: ante la duda, mejor una orden incompleta con alerta que una
+  posición de más, que se liquida y se paga.
+- **`_completar_ordenes.py` es el paso 4 de `run_main.bat` y es lo ÚNICO del flujo que modifica una
+  orden que ya existe.** Va aparte de `main.py` para que su falla no arrastre la carga de órdenes
+  nuevas. Tres guardas: fondo blanco, status de usuario de la orden en `EJEC`
+  (`ESTADOS_ORDEN_REPARABLES` — una en `TFIN` se informa y la decide Guido) y **relectura de la
+  pestaña Oper antes de escribir al Drive**. No pisa con `PROG` una col E más avanzada, y lleva
+  **historial propio** (`completar_historial_*.json`): sus posiciones agregadas no son órdenes
+  nuevas y contarlas en el de puntuales inflaría la métrica del cliente.
+- **La condición de la col O que el flujo no entiende se avisa, no se descarta callada.**
+  `msg_condicion_no_reconocida` (WARNING → PDF de Guido), salvo col O vacía o `denegado`/`cancelado`
+  — sin ese recorte son ~143 alertas por corrida. Ídem `detectar_posiciones_huerfanas`, para la
+  posición que le falta a una orden ya creada: no la ve nadie más, porque el aviso ya no está
+  pendiente. **Agregar redacciones a `ESTADOS_VALIDOS` es el último recurso, no el primero**
+  (`tercer posicion` está por evidencia): la lista blanca por texto no escala.
 - **Puntuales: el grupo planificador se fuerza a `ARP`** (SUACI a veces manda `ARS`), y las claves
   U/V vacías se autocompletan (`U=AR-PP01`, `V=AR-RP0X` según condición). Confirmado con Guido.
+- **Títulos: los campos topan en 40 y el sufijo (` PPU`, ` PLAN`) NO se recorta — cede la base.**
+  Pasarse hace fallar el `.Text` con `invalid argument` (613) y aborta el aviso. Usar
+  `sap_client._escribir_titulo_con_sufijo` (puntuales, IW22 + IW36); truncar el texto entero deja el
+  título **sin la marca**, y el `endswith("PPU")` lo reprocesa en cada corrida. Ojo:
+  `sap_aceptar_plantaciones._set_ktext` sí trunca entero — ahí es correcto, el título no es marca.
+  Fijado en `test_titulo_ppu.py`; el caso completo en `..\docs\decisiones.md`.
 - **Reset a menú principal entre avisos** (`_reset_a_menu_principal`): aísla cada aviso del estado
   residual del anterior.
 - **Escritura al Drive por contenido** (`_localizar_fila_para_escribir`): verifica la col B antes de
@@ -89,7 +121,9 @@ Prefijo `_`. No corren en la carga diaria salvo donde se indique.
 | `_audit_cancelados_sap.py` | Read-only: audita las filas `CANC` del Drive contra SAP |
 | `_actualizar_cronograma_sheet.py` | Publica el cronograma en el Sheet `demo`, solapa `SAP` |
 | `_seed_eevv_ordenes.py` | Siembra/mantiene `eevv_ordenes_por_pdf.json` (memoria anti-duplicado de EEVV) y `eevv_duplicados.json` (los que tienen más de una orden, que van al PDF de Guido). `--olvidar <file_id>` permite recargar uno; `--resuelto <file_id>` lo saca del PDF. **Correrlo sin `--sin-sheet`**: con ese flag el registro queda incompleto |
-| `_reparar_*.py` · `_completar_ordenes.py` · `_audit_incompletas.py` · `_recancelar_falsos_positivos.py` | Reparaciones puntuales ya ejecutadas. Histórico |
+| `_completar_ordenes.py` | Agrega a una orden ya creada las posiciones que le faltan. **Corre en la carga diaria** (paso 4). `--dry-run`, `--orden N`, `--cualquier-estado` |
+| `_audit_incompletas.py` | Read-only: lista las posiciones que le faltan a una orden ya creada (mismo criterio que el flujo) |
+| `_reparar_*.py` · `_recancelar_falsos_positivos.py` | Reparaciones puntuales ya ejecutadas. Histórico |
 
 Diagnóstico read-only: `_inspect_reposiciones.py` (lote de reposiciones + headers repetidos de la
 solapa), `_inspect_avisos.py`, `_inspect_ordenes.py`, `_inspect_oper_iw32.py`,
