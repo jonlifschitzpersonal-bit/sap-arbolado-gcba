@@ -217,7 +217,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 216,625,ZONA N°4,"Z4 – Parque, María Teresa de Calcuta",EV-14-016,,,,,,,SOLICITADO
 217,626,ZONA N°4,"Z4 – Parque, María Teresa de Calcuta",EV-14-016,,11186,11.186 - Maria Teresa de Calcuta - Reparación de solado.pdf,"729.855,80",14/9/2026,16/09/2026,PENDIENTE DE EJECUCIÓN
 218,627,ZONA N°4,"Z4 – Parque, María Teresa de Calcuta",EV-14-016,,11163,11.163 - Maria Teresa de Calcuta - Plantación.pdf,"1.421.366,31",14/8/2026,16/08/2026,REALIZADO
-219,628,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
+219,628,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,11173,11.173 - Corredor Orsna - Provisión y colocación de tapa metalica.pdf,,,,PRESUPUESTO ENTREGADO
 220,629,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11150,11.150 - Inmigrantes de Armenia - Provisión de juego en canil.pdf,"3.694.750,23",24/8/2026,24/08/2026,REALIZADO
 221,630,ZONA N°5,"Z5 – Boulevard, Roberto Noble",EV-14-049,,11206,11.206 - Roberno Noble - Provisión y colocación solado de laja.pdf,"311.069,43",,,PENDIENTE DE EJECUCIÓN
 222,631,ZONA N°5,"Z5 – Plaza, Grand Bourg",EV-14-046,,11183,11.183 - Plaza Grand Burg - Plantación de dianella.pdf,"1.697.182,20",28/8/2026,29/08/2026,REALIZADO
@@ -276,7 +276,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 275,684,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 276,685,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,11212,11.212 - Parque del Golf - Rellenado de pozo.pdf,"225.212,40",,,PENDIENTE DE EJECUCIÓN
 277,686,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
-278,687,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
+278,687,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,11239,11.239 - Parque R. Gonzalez Fernandez - Drenaje del sector.pdf,,,,PRESUPUESTO ENTREGADO
 279,688,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Dr. Carlos A. Pueyrredón",EV-14-085,,4869,4869 - PLAZA PUEYRREDON - CORDÓN CUNETA Y ASFALTO EN CALIENTE EN CALZADA.pdf,"10.894.841,60$",13/8/2026,20/08/2026,REALIZADO
 280,689,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,4887,4887 - SEEBER - REPARACIONES (V3) (1).pdf,"882.589.075,32$",14/8/2026,03/09/2026,PENDIENTE DE EJECUCIÓN
 281,690,ZONA N°5,"Z5 – Veredón, Policía Federal",EV-14-036,,,,,,,SOLICITADO
@@ -337,27 +337,27 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 336,745,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,11238,11.238 - Parque Carrasco - provisión y colocación tapa de cemento.pdf,"495.467,28",,,PRESUPUESTO ENTREGADO
 337,746,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 338,747,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,,20070,20070 - Plaza Quiroga - Construcción solado caucho (PRECIARIO).xlsx - Preciario.pdf,"61.376.560,00",21/8/2026,30/08/2026,PENDIENTE DE EJECUCIÓN
-339,,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,,,,,,SOLICITADO
-340,,ZONA N°9,"Z9 – Boulevard, Parque Tres de Febrero - República de Croacia",EV-14-086,,,,,,,SOLICITADO
-341,,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,,,,,,,SOLICITADO
-342,14,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,OBRA,4853,4853 - CARRANZA - IMPERMEABILIZACIÓN.pdf,"23.432.338,95$",29/6/2026,27/07/2026,REALIZADO
-343,15,ZONA N°3,"Z3 – Patio Urbano, de la Identidad y la Memoria",EV-14-061,OBRA,4852,4852 - PATIO DE LA IDENTIDAD - IMPERMEABILIZACIÓN.pdf,"14.980.087,50$",29/6/2026,27/07/2026,REALIZADO
-344,571,Zona 9,Plaza Armenia,EV-14-077,OBRA,10779,10.779 - Plaza Armenia - Perforación de suelo.pdf,"15.517.618,91",21/6/2026,24/062026,PENDIENTE DE EJECUCIÓN
-345,455,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,BEBEDEROS,"falta de presion, corresponde a AYSA",,,,,SOLICITADO
-346,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
-347,335,Zona 1 ,Parque Alemania,EV-14-001,OBRA,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
-348,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,OBRA,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"208.072.289,76",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
-349,381,Zona 2,Plaza Unidad Latinoamericana,EV-14-035,BANCOS,10858,10.858 - Plaza Unidad Latinoamericana - Reparación de bancos.pdf,"387.962,40",30/6/2026,04/07/2026,PENDIENTE DE EJECUCIÓN
-350,504,Zona 4,Boulevard F. A. Rizzuto,EV-14-051,SOLADO RIGIDO,10740,10.740 - Boulevard Rizzuto - Reparación de cordon de adoquin.pdf,"438.488,40",30/6/2026,04/07/2026,REALIZADO
-351,401,Zona 6,Parque Benito J. Carrasco,EV-14-005,JUEGOS,10767,10.767 - Parque Benito Carrasco - Reparación de juego de resorte.pdf,"21.464.100,00",22/6/2026,26/06/2026,REALIZADO
-352,496,Zona 4,Boulevard Dr. Emir E. Mercader,EV-14-018,,10739,10.739 - Boulevard Mercader - Reparación de murete.pdf,"666.289,00",29/6/2026,03/07/2026,PENDIENTE DE EJECUCIÓN
-353,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-354,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-355,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-356,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",24/8/2026,24/10/2026,PRESUPUESTO ENTREGADO OBRA
-357,594,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,BEBEDEROS,falta de presion corresponde a AYSA,,,,,SOLICITADO
-358,674,Zona 3,Plazoleta Julio Cortazar,EV-14-008,,4825,4825 - CORTAZAR - INSTALACIÓN ELÉCTRICA.pdf,"1.145.109,00$",1/7/2026,5/7/2026,PENDIENTE DE EJECUCIÓN
-359,,,,,,,,,,,
+339,748,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,,,,,,SOLICITADO
+340,749,ZONA N°9,"Z9 – Boulevard, Parque Tres de Febrero - República de Croacia",EV-14-086,,,,,,,SOLICITADO
+341,750,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,,,,,,,SOLICITADO
+342,751,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,4910,4910 - Artigas - Vigilancia casa municipal (PRECIARIO).pdf,,,,PENDIENTE DE EJECUCIÓN
+343,14,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,OBRA,4853,4853 - CARRANZA - IMPERMEABILIZACIÓN.pdf,"23.432.338,95$",29/6/2026,27/07/2026,REALIZADO
+344,15,ZONA N°3,"Z3 – Patio Urbano, de la Identidad y la Memoria",EV-14-061,OBRA,4852,4852 - PATIO DE LA IDENTIDAD - IMPERMEABILIZACIÓN.pdf,"14.980.087,50$",29/6/2026,27/07/2026,REALIZADO
+345,571,Zona 9,Plaza Armenia,EV-14-077,OBRA,10779,10.779 - Plaza Armenia - Perforación de suelo.pdf,"15.517.618,91",21/6/2026,24/062026,PENDIENTE DE EJECUCIÓN
+346,455,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,BEBEDEROS,"falta de presion, corresponde a AYSA",,,,,SOLICITADO
+347,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
+348,335,Zona 1 ,Parque Alemania,EV-14-001,OBRA,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
+349,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,OBRA,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"208.072.289,76",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
+350,381,Zona 2,Plaza Unidad Latinoamericana,EV-14-035,BANCOS,10858,10.858 - Plaza Unidad Latinoamericana - Reparación de bancos.pdf,"387.962,40",30/6/2026,04/07/2026,PENDIENTE DE EJECUCIÓN
+351,504,Zona 4,Boulevard F. A. Rizzuto,EV-14-051,SOLADO RIGIDO,10740,10.740 - Boulevard Rizzuto - Reparación de cordon de adoquin.pdf,"438.488,40",30/6/2026,04/07/2026,REALIZADO
+352,401,Zona 6,Parque Benito J. Carrasco,EV-14-005,JUEGOS,10767,10.767 - Parque Benito Carrasco - Reparación de juego de resorte.pdf,"21.464.100,00",22/6/2026,26/06/2026,REALIZADO
+353,496,Zona 4,Boulevard Dr. Emir E. Mercader,EV-14-018,,10739,10.739 - Boulevard Mercader - Reparación de murete.pdf,"666.289,00",29/6/2026,03/07/2026,PENDIENTE DE EJECUCIÓN
+354,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+355,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+356,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+357,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",24/8/2026,24/10/2026,PRESUPUESTO ENTREGADO OBRA
+358,594,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,BEBEDEROS,falta de presion corresponde a AYSA,,,,,SOLICITADO
+359,674,Zona 3,Plazoleta Julio Cortazar,EV-14-008,,4825,4825 - CORTAZAR - INSTALACIÓN ELÉCTRICA.pdf,"1.145.109,00$",1/7/2026,5/7/2026,PENDIENTE DE EJECUCIÓN
 360,,,,,,,,,,,
 361,,,,,,,,,,,
 362,,,,,,,,,,,
@@ -1292,3 +1292,4 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 1291,,,,,,,,,,,
 1292,,,,,,,,,,,
 1293,,,,,,,,,,,
+1294,,,,,,,,,,,
