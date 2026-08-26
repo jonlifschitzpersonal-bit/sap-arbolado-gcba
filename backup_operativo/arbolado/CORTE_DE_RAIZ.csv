@@ -246,7 +246,7 @@ S00725882/26
 237,DEL LIBERTADOR AV. 4546,S00775910/26,408351126,408351128,REOK,cambiar prestacion,Tipuana tipu,19,85,Superficial,"8,6",57,julio
 238,LAFINUR 2955,S00787559/26,408351129,408351130,REOK,cambiar prestacion,fresno,9,20,Agrandar Plantera,"4,8",1,julio
 239,LAFINUR 3285,S00787570/26,408351131,408351132,REOK,cambiar prestacion,platano,21,80,Agrandar Plantera,6,4,julio
-240,LAFINUR 3287,S00787570/26,,408351132,OPER,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,julio
+240,LAFINUR 3287,S00787570/26,,408351132,REOK,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,julio
 241,LAFINUR 3260,S00787568/26,408351133,408351134,REOK,cambiar prestacion,fresno,12,20,Agrandar Plantera,"4,8",1,julio
 242,SOLDADO DE LA INDEPENDENCIA 1216,S00789951/26,408351135,408351136,REOK,,tilo,16,40,Superficial,"6,8",15,julio
 243,GORRITI 3851,S00781254/26,408351137,408351138,REOK,,liquidambar,11,30,Superficial,"4,8",7,julio
@@ -281,14 +281,14 @@ S00725882/26
 272,GUATEMALA 5402 LA2,S00190004/26,,408360353,OPER,,Fraxinus pennsylvanica,9,40,Agrandar Plantera,"4,2",,agosto
 273,"NEWBERY, JORGE 2436",S00853873/26,408360355,408360356,OPER,Veredas levantadas por raíces de árboles,Tipuana tipu,24,80,Agrandar Plantera,"6,4",18,agosto
 274,GUEMES 4181,S00858011/26,408360358,408360359,OPER,"Se requiere reparación de la vereda del Edificio de Calle Guemes 4181. Resulta que ya arreglaron la vereda lindera que da hacia la calle Mallabia y ahora están arreglando la vereda lindera que da a la calle Armenia, y la edificio 4181 nada. Si hay algún inconveniente con algún tema por el que no se pueda hacer (árboles, cañería, etc.) se solicita que lo informen y solucionen el problema para poder reparar la vereda, que aparte de estéticamente fea, es muy peligrosa para los transeúntes por los desniveles que tiene.",Fraxinus pennsylvanica,9,35,Superficial,4,18,agosto
-275,EL SALVADOR 4548,S00864417/26,,,INIC,ASOCIAR A S00440990/26,,,,,,,
+275,EL SALVADOR 4548,S00864417/26,,,REOK,RECLAMO ASOCIADO A OTRA ARME. ,,,,,,,
 276,LAFINUR 3291,S00863469/26,408360360,408360361,OPER,Las raíces del Palo borracho levantaron la vereda.,Otros:,16,90,Superficial,6,11,agosto
 277,GOROSTIAGA 2035,S00867161/26,,,INIC,avisado al grupo de inspectores por tomas el 7/8/2026,,,,,,,
 278,"DUMONT, SANTOS 2502",S00870094/26,,,INIC,creo que lo resolvio la cuadrilla de la comuna,,,,,,,
 279,"SCALABRINI ORTIZ, RAUL AV. 2476",S00872508/26,408361119,408361160,OPER,,fresno,16,50,Superficial,"6,2",22,agosto
 280,BERUTI 3466,S00704921/26,408360362,408360363,REOK,cambiar prestacion,Platanus x acerifolia,25,90,Superficial,6,22,agosto
 281,MALABIA 1550,S00883274/26,,,CANC,"denegado, no se entiende el reclamo, hay un  tramo de 20 cm de pluvial que no tiene que estar en la plantera, se va a eliminar con el acondicionamiento de la misma",,,,,,,Cancelado
-282,El salvador 5651 LA1,,,,INIC,,nn,6,30,Agrandar Plantera,"3,9",,
+282,El salvador 5651 LA1,,408366183,408366184,OPER,Agrandar plantera a 1.4x1.4 y desviar pluvial,nn,30,6,Agrandar Plantera,"4,2",3,agosto
 283,ARAOZ 2943,S00881779/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
 284,REPUBLICA ARABE SIRIA 3141,S00884283/26,408361735,408361736,OPER,"El arreglo abarca los frentes 3141,3143 y 3145",Fraxinus pennsylvanica,10,45,Superficial,"5,2",24,agosto
 285,CAVIA 3035,S00885741/26 S00900546/26,408361739,408361880,OPER,,Platanus x acerifolia,23,100,Superficial,5,29,agosto
@@ -299,31 +299,33 @@ S00725882/26
 290,"CARRANZA, ANGEL JUSTINIANO 1531",S00875176/26,408362918,408362919,OPER,,fresno,12,30,Superficial,"4,2",,agosto
 291,GORRITI 5888,S00897518/26,408362940,408362941,OPER,Cambiar prestacion,Platanus x acerifolia,18,90,Superficial,5,,agosto
 292,AMENABAR 142,S00910434/26,408364342,408364343,OPER,,Ficus,15,40,Superficial,5,23,agosto
-293,GUATEMALA 6027,S00916383/26,,,INIC,,Platanus x acerifolia,28,100,Superficial,"6,8",26,
-294,CHARCAS 5246,S00924965/26,,,INIC,,,,,,,,
-295,FRAY JUSTO SANTAMARIA DE ORO 2709,S00702747/26,,,INIC,,,,,,,,
+293,GUATEMALA 6027,S00916383/26,,,INIC,,Platanus x acerifolia,28,100,Superficial,"6,8",26,septiembre
+294,CHARCAS 5246,S00924965/26,,,CANC,denegado,,,,,,,
+295,FRAY JUSTO SANTAMARIA DE ORO 2711,S00702747/26,,,INIC,"Reparar baldosas levantadas, sueltas y faltantes. Ampliar plantera",platano,24,120,Superficial,"7,4",3,septiembre
 296,BONPLAND 1987,S00879236/26,,,CANC,denegado el cordon esta bien,,,,,,,
 297,BULNES 1291,S00832957/26,,,CANC,denegado hay baldosas flojas pero no es por el arbol,,,,,,,
-298,ARENALES 3417,S00826696/26,,,INIC,,platano,24,70,Superficial,7,22,
-299,SOLDADO DE LA INDEPENDENCIA 734,S00819857/26,,,INIC,,,,,,,,
-300,VUELTA DE OBLIGADO 1291,S00782479/26,,,INIC,,,,,,,,
-301,AREVALO 1951,S00731081/26,,,INIC,,,,,,,,
-302,DEL LIBERTADOR AV. 4798,S00659391/26,,,INIC,,,,,,,,
-303,MAURE 1998,S00615359/26,,,INIC,,,,,,,,
-304,EL SALVADOR 6074,S00610199/26,,,INIC,,,,,,,,
-305,SOLDADO DE LA INDEPENDENCIA 1336,S00482579/26,,,INIC,,,,,,,,
-306,MEDRANO 1342,S00398423/26,,,CANC,denegado el reclamo es de marzo ya esta solucionado,,,,,,,
-307,BERUTI 3474,S01122186/25,,,INIC,,,,,,,,
-308,GOROSTIAGA 1565,S01017131/25,,,INIC,,,,,,,,
-309,DORREGO 2277,S01010117/25,,,INIC,,,,,,,,
-310,"JUSTO, JUAN B. AV. 1151",S01006364/25,,,INIC,,,,,,,,
-311,"GUTIERREZ, JUAN MARIA 3915",S00968260/25,,,INIC,denegado no tiene nada que ver con arbolado,,,,,,,
-312,GUATEMALA 6008,S00963329/25,,,INIC,,,,,,,,
-313,URIARTE 2360,S00947858/25,,,INIC,denegado no tiene nada que ver con arbolado,,,,,,,
-314,"RAVIGNANI, EMILIO, DR. 2569",S00934378/25,,,INIC,,,,,,,,
-315,GUEMES 4573,S00888095/25,,,INIC,,,,,,,,
-316,,,,,INIC,,,,,,,,
-317,,,,,INIC,,,,,,,,
+298,ARENALES 3417,S00826696/26,,,INIC,,platano,24,70,Superficial,7,22,septiembre
+299,SOLDADO DE LA INDEPENDENCIA 734 LD1,S00819857/26,,,INIC,,platano,,,,,,
+300,VUELTA DE OBLIGADO 1291,S00782479/26,,,INIC,,platano,,,,,,
+301,AREVALO 1951,S00731081/26,,,CANC,denegado No amerita arreglo ni hay conflicto con el arbolado,,,,,,,
+302,DEL LIBERTADOR AV. 4800 ex,S00659391/26,,,INIC,,fresno,9,50,Superficial,,,
+303,Maure 1516 LD2,S00659391/26,,,,,,,,Superficial,,,
+304,MAURE 1998,S00615359/26,,,INIC,,,,,,,,
+305,EL SALVADOR 6074,S00610199/26,,,CANC,"denegado 	
+No se observa daño causado por el arbol y el pluvial atraviesa en diagonal la plantera. Debe moverse la bajada del caño",,,,,,,
+306,SOLDADO DE LA INDEPENDENCIA 1336,S00482579/26,,,INIC,"Hacer la parte de vereda donde está la plantera. La parte del garaje está bie Tener en cuenta que caño de desagote de edificio pasa por plantera, se debería desviar el mismo.",tilo,13,50,Superficial,,11,septiembre
+307,MEDRANO 1342,S00398423/26,,,CANC,denegado el reclamo es de marzo ya esta solucionado,,,,,,,
+308,BERUTI 3474,S01122186/25,,,CANC,denegado No se observa pozos,,,,,,,
+309,GOROSTIAGA 1565,S01017131/25,,,INIC,"	
+Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,40,Superficial con poda,,45,septiembre
+310,DORREGO 2277,S01010117/25,,,INIC,,Fraxinus pennsylvanica,15,50,Agrandar Plantera,"4,8",16,septiembre
+311,"JUSTO, JUAN B. AV. 1151",S01006364/25,,,CANC,denegado No sé observan daños en la vereda por raices,,,,,,,
+312,"GUTIERREZ, JUAN MARIA 3915",S00968260/25,,,CANC,denegado no tiene nada que ver con arbolado,,,,,,,
+313,GUATEMALA 6008,S00963329/25,,,INIC,,Platanus x acerifolia,20,80,Agrandar Plantera,5,36,septiembre
+314,URIARTE 2360,S00947858/25,,,CANC,denegado no tiene nada que ver con arbolado,,,,,,,
+315,"RAVIGNANI, EMILIO, DR. 2569",S00934378/25,,,INIC,,Tilia moltkei,8,20,Agrandar Plantera,"2,8",2,septiembre
+316,GUEMES 4573,S00888095/25,,,CANC,"denegado Vereda en buen estado, no hay problema con raices",,,,,,,
+317,GORRITI 5777,S00928502/26,,,INIC,,,,,,,,
 318,,,,,INIC,,,,,,,,
 319,,,,,INIC,,,,,,,,
 320,,,,,INIC,,,,,,,,
@@ -711,3 +713,4 @@ S00725882/26
 702,,,,,INIC,,,,,,,,
 703,,,,,INIC,,,,,,,,
 704,,,,,INIC,,,,,,,,
+705,,,,,INIC,,,,,,,,
