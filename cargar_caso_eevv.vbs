@@ -409,7 +409,26 @@ Function CrearIW36(numOrdenPrincipal)
     session.findById("wnd[0]/tbar[0]/btn[11]").press
     Pausa PAUSA_XL
     ManejarPopupsHasta 3
-    CrearIW36 = LeerNumeroSbar()
+
+    ' Leer el numero con reintentos y, si la sbar no lo da, BUSCAR la hija por
+    ' IW38 en vez de declarar el fallo. Verificar releyendo: la sbar no es
+    ' evidencia. Ver BuscarHijaDeOrden (caso 11191 de Rubro B, 27/08/2026).
+    Dim n36, intento36
+    n36 = ""
+    For intento36 = 1 To 6
+        n36 = LeerNumeroSbar()
+        If n36 <> "" Then Exit For
+        WScript.Sleep 800
+        ManejarPopupsHasta 2
+    Next
+    If n36 = "" Then
+        Log "  La sbar no dio el numero de la IW36. Busco la hija por IW38 (orden superior=" & numOrdenPrincipal & ")..."
+        n36 = BuscarHijaDeOrden(numOrdenPrincipal)
+        If n36 <> "" Then
+            Log "  IW36 RECUPERADA por IW38: " & n36 & " (ya existia; la sbar no la mostro)"
+        End If
+    End If
+    CrearIW36 = n36
 End Function
 
 ' ==============================================================================
@@ -856,12 +875,174 @@ Sub SeleccionarTabIHKZ()
     Next
 End Sub
 
-Function LeerNumeroSbar()
-    Dim texto, partes, p
+Function SbarTexto()
+    ' Texto crudo de la barra de estado ("" si no se pudo leer).
+    Dim t
     On Error Resume Next
-    texto = session.findById("wnd[0]/sbar").Text
+    t = session.findById("wnd[0]/sbar").Text
     On Error GoTo 0
-    Log "  sbar: " & texto
+    SbarTexto = t
+End Function
+
+Function TxActual()
+    On Error Resume Next
+    TxActual = session.Info.Transaction
+    If Err.Number <> 0 Then
+        TxActual = "?"
+        Err.Clear
+    End If
+    On Error GoTo 0
+End Function
+
+Function EnMenu()
+    Dim tx : tx = TxActual()
+    EnMenu = (tx = "S000" Or tx = "SESSION_MANAGER")
+End Function
+
+Sub DescartarPopupsSinGrabar(maxIntentos)
+    ' OJO: aca NO se usa ManejarPopupsHasta, que aprieta "Si" (btnSPOP-OPTION1).
+    ' Al salir de una orden a medio cargar el "Si" de datos no grabados GRABA, y
+    ' crearia una orden basura. Se elige explicitamente "No" (OPTION2).
+    Dim i, w1, btnNo
+    For i = 1 To maxIntentos
+        On Error Resume Next
+        Set w1 = Nothing
+        Set w1 = session.findById("wnd[1]")
+        If w1 Is Nothing Then
+            Err.Clear
+            On Error GoTo 0
+            Exit Sub
+        End If
+        Set btnNo = Nothing
+        Set btnNo = session.findById("wnd[1]/usr/btnSPOP-OPTION2")
+        If Not (btnNo Is Nothing) Then
+            btnNo.press
+        Else
+            session.findById("wnd[1]/tbar[0]/btn[12]").press   ' Cancelar
+        End If
+        Err.Clear
+        On Error GoTo 0
+        Pausa PAUSA_M
+    Next
+End Sub
+
+Sub ResetAMenuEEVV(etiqueta)
+    ' Deja SAP en el menu principal y VERIFICA que quedo ahi (un /N que no
+    ' proceso no avisa). Lo usa solo BuscarHijaDeOrden: el resto del flujo no
+    ' cambia.
+    '
+    ' OJO - por que NO usa Ir(): el Ir() de ESTE motor llama a
+    ' CerrarPopupSiAplica, que aprieta "Si" (btnSPOP-OPTION1), y sobre el popup
+    ' "datos no grabados" de una orden a medio cargar el "Si" GRABA: crearia una
+    ' orden basura. El Ir() del motor gemelo (..\espacios verdes\cargar_caso.vbs)
+    ' es okcd simple y no toca popups, asi que alla el reset si puede usarlo.
+    ' Son gemelos y ya divergieron: ver el CLAUDE.md de este proyecto.
+    ' Aca se descarta SIEMPRE con "No" (OPTION2) y se navega con okcd directo.
+    Dim intento
+    For intento = 1 To 3
+        If EnMenu() Then Exit Sub
+        DescartarPopupsSinGrabar 3
+        On Error Resume Next
+        session.findById("wnd[0]/tbar[0]/okcd").text = "/N"
+        session.findById("wnd[0]/tbar[0]/btn[0]").press
+        On Error GoTo 0
+        Pausa PAUSA_M
+        DescartarPopupsSinGrabar 2
+        Pausa PAUSA_M
+    Next
+    Log "  WARN reset " & etiqueta & ": SAP no volvio al menu principal (tx=" & TxActual() & ")"
+End Sub
+
+Function BuscarValorPorNombre(obj, nombreCampo)
+    ' Recorre el arbol de controles y devuelve el .Text del primer campo cuyo
+    ' .Name coincida. Buscar por NOMBRE y no por ID completo evita depender de
+    ' la base del subscreen, que cambia.
+    BuscarValorPorNombre = ""
+    On Error Resume Next
+    Dim c, t, r
+    For Each c In obj.Children
+        t = c.Type
+        If t = "GuiTextField" Or t = "GuiCTextField" Then
+            If c.Name = nombreCampo Then
+                BuscarValorPorNombre = c.Text
+                Exit Function
+            End If
+        End If
+        r = BuscarValorPorNombre(c, nombreCampo)
+        If r <> "" Then
+            BuscarValorPorNombre = r
+            Exit Function
+        End If
+    Next
+    On Error GoTo 0
+End Function
+
+Function BuscarHijaDeOrden(padre)
+    ' SOLO LECTURA. Via IW38 filtra por orden superior = padre y devuelve el
+    ' numero de la IW36 hija, o "" si no hay ninguna. No graba nada.
+    '
+    ' Por que existe: el 27/08/2026, en Rubro B, la sesion degradada puso
+    ' "Memoria escasa" en la sbar y tapo el "Orden ha sido actualizada con el
+    ' numero NNNN". El motor declaro "no se creo la orden IW36" sobre una IW36
+    ' que SI existia, y el caso quedo sin numero: la barrida del dia siguiente
+    ' lo habria reprocesado y duplicado la orden. Este motor es gemelo del de
+    ' Rubro B y tenia el mismo bug. La sbar no es evidencia; la orden se busca.
+    BuscarHijaDeOrden = ""
+
+    ResetAMenuEEVV "previo a buscar hija IW38"
+    Ir "IW38"
+    Pausa PAUSA_M
+
+    On Error Resume Next
+    session.findById("wnd[0]/usr/ctxtAUFNR-LOW").text = ""
+    session.findById("wnd[0]/usr/ctxtMAUFNR-LOW").text = padre
+    session.findById("wnd[0]/tbar[1]/btn[8]").press   ' F8 = ejecutar
+    On Error GoTo 0
+    Pausa PAUSA_XL
+
+    Dim txt : txt = SbarTexto()
+    If InStr(1, txt, "no se ha seleccionado", vbTextCompare) > 0 Then
+        Log "  IW38: el padre " & padre & " no tiene hija (sbar: " & txt & ")"
+        ResetAMenuEEVV "tras buscar hija IW38"
+        Exit Function
+    End If
+
+    Dim cont : Set cont = Nothing
+    On Error Resume Next
+    Set cont = session.findById("wnd[0]/usr")
+    On Error GoTo 0
+    If cont Is Nothing Then
+        Log "  IW38: no cai en la pantalla de la orden (sbar: " & txt & ")"
+        ResetAMenuEEVV "tras buscar hija IW38"
+        Exit Function
+    End If
+
+    Dim hija  : hija  = Trim(BuscarValorPorNombre(cont, "CAUFVD-AUFNR"))
+    Dim madre : madre = Trim(BuscarValorPorNombre(cont, "CAUFVD-MAUFNR"))
+
+    ' Solo se acepta si la pantalla confirma que cuelga del padre buscado y que
+    ' no es el padre mismo: nro de hija igual al de la madre es el falso
+    ' positivo clasico de cuando IW36 no llego a abrir.
+    If hija <> "" And hija <> Trim(padre) And madre = Trim(padre) Then
+        BuscarHijaDeOrden = hija
+    Else
+        Log "  IW38: lectura no concluyente (hija='" & hija & "' madre='" & madre & "' padre='" & padre & "')"
+    End If
+
+    ResetAMenuEEVV "tras buscar hija IW38"
+End Function
+
+Function LeerNumeroSbar()
+    ' Distinguir "la sbar no dijo nada" de "la sbar dijo otra cosa": son dos
+    ' fallas distintas. El 27/08/2026 el log de Rubro B decia "sbar vacio"
+    ' cuando en realidad tenia "Memoria escasa".
+    Dim texto, partes, p
+    texto = SbarTexto()
+    If texto = "" Then
+        Log "  sbar: (vacia)"
+    Else
+        Log "  sbar: " & texto
+    End If
     partes = Split(texto, " ")
     For Each p In partes
         If IsNumeric(Trim(p)) And Len(Trim(p)) >= 7 Then
