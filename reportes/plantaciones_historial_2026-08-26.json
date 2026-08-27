@@ -1,0 +1,19 @@
+[
+  {
+    "inicio": "2026-08-26T11:30:04.410329",
+    "fin": "2026-08-26T11:30:37.869850",
+    "fecha_referencia": "2026-08-26",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 153,
+        "caso": "C",
+        "direccion": "FRAY JUSTO SANTAMARIA DE ORO 2168",
+        "aviso": "S00902344/24",
+        "orden": "408128444",
+        "arme": "408366269"
+      }
+    ],
+    "errores": []
+  }
+]

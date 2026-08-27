@@ -1,0 +1,234 @@
+[
+  {
+    "inicio": "2026-08-24T16:15:04.462272",
+    "fin": "2026-08-24T16:45:45.362610",
+    "total_pendientes": 28,
+    "exitosos": [
+      {
+        "fila": 742,
+        "caso": "A",
+        "direccion": "Malabia 1550 LD1",
+        "aviso": "",
+        "orden": "408365437",
+        "arme": "408365438"
+      },
+      {
+        "fila": 743,
+        "caso": "A",
+        "direccion": "Malabia 1802 LA1",
+        "aviso": "",
+        "orden": "408365439",
+        "arme": "408365480"
+      },
+      {
+        "fila": 747,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 4249 Exacta",
+        "aviso": "",
+        "orden": "408365481",
+        "arme": "408365482"
+      },
+      {
+        "fila": 748,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 4741 Exacta",
+        "aviso": "",
+        "orden": "408365484",
+        "arme": "408365485"
+      },
+      {
+        "fila": 749,
+        "caso": "A",
+        "direccion": "Paraguay 5357 Exacta",
+        "aviso": "",
+        "orden": "408365486",
+        "arme": "408365487"
+      },
+      {
+        "fila": 750,
+        "caso": "A",
+        "direccion": "Paraguay 4508 LD1",
+        "aviso": "",
+        "orden": "408365488",
+        "arme": "408365489"
+      },
+      {
+        "fila": 753,
+        "caso": "A",
+        "direccion": "Paraguay 4208 LA2",
+        "aviso": "",
+        "orden": "408365491",
+        "arme": "408365492"
+      },
+      {
+        "fila": 754,
+        "caso": "A",
+        "direccion": "Paraguay 3981 Exacta",
+        "aviso": "",
+        "orden": "408365493",
+        "arme": "408365494"
+      },
+      {
+        "fila": 757,
+        "caso": "A",
+        "direccion": "Nicaragua 4361 Exacta",
+        "aviso": "",
+        "orden": "408365495",
+        "arme": "408365496"
+      },
+      {
+        "fila": 759,
+        "caso": "A",
+        "direccion": "Medrano Av. 1690 LA1",
+        "aviso": "",
+        "orden": "408365497",
+        "arme": "408365498"
+      },
+      {
+        "fila": 760,
+        "caso": "A",
+        "direccion": "Medrano Av. 1690 LA2",
+        "aviso": "",
+        "orden": "408365499",
+        "arme": "408365500"
+      },
+      {
+        "fila": 761,
+        "caso": "A",
+        "direccion": "Medrano Av. 1670 Exacta",
+        "aviso": "",
+        "orden": "408365501",
+        "arme": "408365502"
+      },
+      {
+        "fila": 764,
+        "caso": "A",
+        "direccion": "Vega Niceto Cnel. Av. 4942 Exacta",
+        "aviso": "",
+        "orden": "408365503",
+        "arme": "408365504"
+      },
+      {
+        "fila": 765,
+        "caso": "A",
+        "direccion": "Gurruchaga 1969 LA1",
+        "aviso": "",
+        "orden": "408365505",
+        "arme": "408365506"
+      },
+      {
+        "fila": 766,
+        "caso": "A",
+        "direccion": "Gurruchaga 1560 LD1",
+        "aviso": "",
+        "orden": "408365507",
+        "arme": "408365508"
+      },
+      {
+        "fila": 767,
+        "caso": "A",
+        "direccion": "Gurruchaga 2440 Exacta",
+        "aviso": "",
+        "orden": "408365509",
+        "arme": "408365510"
+      },
+      {
+        "fila": 768,
+        "caso": "A",
+        "direccion": "Av. Sarmiento 2720 LA13",
+        "aviso": "",
+        "orden": "408365511",
+        "arme": "408365512"
+      },
+      {
+        "fila": 769,
+        "caso": "A",
+        "direccion": "3 de Febrero 1235 Exacta",
+        "aviso": "",
+        "orden": "408365513",
+        "arme": "408365514"
+      },
+      {
+        "fila": 777,
+        "caso": "A",
+        "direccion": "Soler 5063 Exacta",
+        "aviso": "",
+        "orden": "408365515",
+        "arme": "408365517"
+      },
+      {
+        "fila": 780,
+        "caso": "A",
+        "direccion": "Uriarte 1286 Exacta",
+        "aviso": "",
+        "orden": "408365519",
+        "arme": "408365520"
+      },
+      {
+        "fila": 783,
+        "caso": "A",
+        "direccion": "Güemes 4664 LA2",
+        "aviso": "",
+        "orden": "408365521",
+        "arme": "408365522"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 491,
+        "caso": "D",
+        "direccion": "República de la India\t3155\tExacta",
+        "aviso": "",
+        "orden": "408333182",
+        "error": "ARME 408333183 no quedó en ACEP (Drive intacto)"
+      },
+      {
+        "fila": 498,
+        "caso": "D",
+        "direccion": "Thames        1939        LA1",
+        "aviso": "",
+        "orden": "408333194",
+        "error": "ARME 408333195 no quedó en ACEP (Drive intacto)"
+      },
+      {
+        "fila": 693,
+        "caso": "D",
+        "direccion": "ARAOZ 2396",
+        "aviso": "S00768312/26",
+        "orden": "408350947",
+        "error": "ARME 408350948 no quedó en ACEP (Drive intacto)"
+      },
+      {
+        "fila": 695,
+        "caso": "D",
+        "direccion": "PARAGUAY 3997",
+        "aviso": "S00768286/26",
+        "orden": "408350951",
+        "error": "ARME 408350952 no quedó en ACEP (Drive intacto)"
+      },
+      {
+        "fila": 696,
+        "caso": "D",
+        "direccion": "ARAOZ 2193",
+        "aviso": "S00777787/26",
+        "orden": "408350953",
+        "error": "ARME 408350954 no quedó en ACEP (Drive intacto)"
+      },
+      {
+        "fila": 697,
+        "caso": "D",
+        "direccion": "ARAOZ 2132 LD1",
+        "aviso": "S00777790/26",
+        "orden": "408350956",
+        "error": "ARME 408350957 no quedó en ACEP (Drive intacto)"
+      },
+      {
+        "fila": 741,
+        "caso": "A",
+        "direccion": "Malabia 1515 LA2",
+        "aviso": "",
+        "error": "orden no creada / no leída en SAP"
+      }
+    ]
+  }
+]

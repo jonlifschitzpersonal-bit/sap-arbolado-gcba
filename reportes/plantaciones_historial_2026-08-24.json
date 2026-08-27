@@ -1,0 +1,19 @@
+[
+  {
+    "inicio": "2026-08-24T11:30:05.221144",
+    "fin": "2026-08-24T11:30:39.403689",
+    "fecha_referencia": "2026-08-24",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 410,
+        "caso": "C",
+        "direccion": "LAS HERAS GENERAL AV. 3789",
+        "aviso": "S01126201/25",
+        "orden": "408281422",
+        "arme": "408365080"
+      }
+    ],
+    "errores": []
+  }
+]

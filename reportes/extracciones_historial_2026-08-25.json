@@ -1,0 +1,22 @@
+[
+  {
+    "inicio": "2026-08-25T09:02:42.324768",
+    "fin": "2026-08-25T09:04:40.850783",
+    "total_elegibles": 1,
+    "exitosos": [
+      {
+        "row": 67,
+        "aviso": "S00900205/26",
+        "direccion": "Nicaragua 4361",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "408365552",
+        "arme": "408365553",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

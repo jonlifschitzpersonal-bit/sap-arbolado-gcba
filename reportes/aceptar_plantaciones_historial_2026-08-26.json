@@ -1,0 +1,34 @@
+[
+  {
+    "inicio": "2026-08-26T16:33:56.154581",
+    "fin": "2026-08-26T16:35:43.422178",
+    "total_pendientes": 3,
+    "exitosos": [
+      {
+        "fila": 6,
+        "caso": "D",
+        "direccion": "3 DE febrero 1279",
+        "aviso": "",
+        "orden": "408227478",
+        "arme": "408227520"
+      },
+      {
+        "fila": 331,
+        "caso": "D",
+        "direccion": "SANTA FE AV. 3960",
+        "aviso": "",
+        "orden": "408194229",
+        "arme": "408194230"
+      },
+      {
+        "fila": 462,
+        "caso": "D",
+        "direccion": "ZABALA 2164",
+        "aviso": "S00645113/26",
+        "orden": "408338580",
+        "arme": "408338582"
+      }
+    ],
+    "errores": []
+  }
+]

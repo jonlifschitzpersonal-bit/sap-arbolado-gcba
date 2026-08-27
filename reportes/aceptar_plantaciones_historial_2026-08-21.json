@@ -1,0 +1,334 @@
+[
+  {
+    "inicio": "2026-08-21T13:33:02",
+    "fin": "2026-08-21T13:50:05",
+    "total_pendientes": 30,
+    "exitosos": [
+      {
+        "fila": 412,
+        "caso": "D",
+        "direccion": "ALVAREZ, JULIAN 1644",
+        "aviso": "S00052055/26",
+        "orden": "408277057",
+        "arme": "408288819"
+      },
+      {
+        "fila": 425,
+        "caso": "C",
+        "direccion": "PARAGUAY 3433",
+        "aviso": "S00161182/26",
+        "orden": "408288348",
+        "arme": "408364447"
+      },
+      {
+        "fila": 440,
+        "caso": "D",
+        "direccion": "CABRERA, JOSE A. 3660 LA1",
+        "aviso": "S00205376/26",
+        "orden": "408293247",
+        "arme": "408333147"
+      },
+      {
+        "fila": 442,
+        "caso": "D",
+        "direccion": "CABRERA, JOSE A. 3626 LA2",
+        "aviso": "S00205376/26",
+        "orden": "408293247",
+        "arme": "408333147"
+      },
+      {
+        "fila": 443,
+        "caso": "D",
+        "direccion": "CABRERA, JOSE A. 3626 LA3",
+        "aviso": "S00205376/26",
+        "orden": "408293247",
+        "arme": "408333147"
+      },
+      {
+        "fila": 444,
+        "caso": "D",
+        "direccion": "CABRERA, JOSE A. 3626 LA4",
+        "aviso": "S00205376/26",
+        "orden": "408293247",
+        "arme": "408333147"
+      },
+      {
+        "fila": 451,
+        "caso": "D",
+        "direccion": "SOLER 4860",
+        "aviso": "S00326747/26",
+        "orden": "408299269",
+        "arme": "408333150"
+      },
+      {
+        "fila": 458,
+        "caso": "B",
+        "direccion": "PARAGUAY 4149",
+        "aviso": "S00525386/26",
+        "orden": "408364449",
+        "arme": "408364450"
+      },
+      {
+        "fila": 459,
+        "caso": "D",
+        "direccion": "SOLDADO DE LA INDEPENDENCIA 1009",
+        "aviso": "S00534790/26",
+        "orden": "408333092",
+        "arme": "408333093"
+      },
+      {
+        "fila": 498,
+        "caso": "D",
+        "direccion": "Armenia\t1744\tExacta",
+        "aviso": "",
+        "orden": "408333090",
+        "arme": "408333091"
+      },
+      {
+        "fila": 512,
+        "caso": "D",
+        "direccion": "Scalabrini Ortíz Raúl, Av        1650        LD1",
+        "aviso": "",
+        "orden": "408333198",
+        "arme": "408333199"
+      },
+      {
+        "fila": 515,
+        "caso": "D",
+        "direccion": "Soler\t4691\tLD1",
+        "aviso": "",
+        "orden": "408333204",
+        "arme": "408333205"
+      },
+      {
+        "fila": 678,
+        "caso": "D",
+        "direccion": "PARAGUAY 4019",
+        "aviso": "S00748513/26",
+        "orden": "408341602",
+        "arme": "408341606"
+      },
+      {
+        "fila": 687,
+        "caso": "D",
+        "direccion": "Vidt 2018",
+        "aviso": "",
+        "orden": "408361339",
+        "arme": "408361813"
+      },
+      {
+        "fila": 688,
+        "caso": "D",
+        "direccion": "Vidt 2048",
+        "aviso": "",
+        "orden": "408361339",
+        "arme": "408361813"
+      },
+      {
+        "fila": 743,
+        "caso": "A",
+        "direccion": "Honduras 5365 LA4",
+        "aviso": "",
+        "orden": "408364451",
+        "arme": "408364452"
+      },
+      {
+        "fila": 747,
+        "caso": "A",
+        "direccion": "Soldado de La Independencia 811 Exacta",
+        "aviso": "",
+        "orden": "408364453",
+        "arme": "408364454"
+      },
+      {
+        "fila": 748,
+        "caso": "A",
+        "direccion": "Migueletes 825 Exacta",
+        "aviso": "",
+        "orden": "408364456",
+        "arme": "408364457"
+      },
+      {
+        "fila": 749,
+        "caso": "A",
+        "direccion": "Newbery Jorge 1691 LA1",
+        "aviso": "",
+        "orden": "408364458",
+        "arme": "408364459"
+      },
+      {
+        "fila": 750,
+        "caso": "A",
+        "direccion": "Sevilla 2961 Exacta",
+        "aviso": "",
+        "orden": "408364480",
+        "arme": "408364481"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 752,
+        "caso": "A",
+        "direccion": "Thames 1939 LA1",
+        "aviso": "",
+        "error": "nro de orden vacio - IW31 no acepto el titulo ni la cabecera (SAP Frontend 613/619). Cluster abortado sin tocar el Drive."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-08-21T16:15:04.880151",
+    "fin": "2026-08-21T16:16:09.996912",
+    "total_pendientes": 21,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 501,
+        "caso": "D",
+        "direccion": "República de la India\t3155\tExacta",
+        "aviso": "",
+        "orden": "408333182",
+        "error": "ARME 408333183 no quedó en ACEP (Drive intacto)"
+      },
+      {
+        "fila": 752,
+        "caso": "A",
+        "direccion": "Thames 1939 LA1",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 753,
+        "caso": "A",
+        "direccion": "Malabia 1515 LA2",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 754,
+        "caso": "A",
+        "direccion": "Malabia 1550 LD1",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 755,
+        "caso": "A",
+        "direccion": "Malabia 1802 LA1",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 759,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 4249 Exacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 760,
+        "caso": "A",
+        "direccion": "Cabrera José Antonio 4741 Exacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 761,
+        "caso": "A",
+        "direccion": "Paraguay 5357 Exacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 762,
+        "caso": "A",
+        "direccion": "Paraguay 4508 LD1",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 765,
+        "caso": "A",
+        "direccion": "Paraguay 4208 LA2",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 766,
+        "caso": "A",
+        "direccion": "Paraguay 3981 Exacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 770,
+        "caso": "A",
+        "direccion": "Nicaragua 4361 Exacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 772,
+        "caso": "A",
+        "direccion": "Medrano Av. 1690 LA1",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 773,
+        "caso": "A",
+        "direccion": "Medrano Av. 1690 LA2",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 774,
+        "caso": "A",
+        "direccion": "Medrano Av. 1670 Exacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 777,
+        "caso": "A",
+        "direccion": "Vega Niceto Cnel. Av. 4942 Exacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 778,
+        "caso": "A",
+        "direccion": "Gurruchaga 1969 LA1",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 779,
+        "caso": "A",
+        "direccion": "Gurruchaga 1560 LD1",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 780,
+        "caso": "A",
+        "direccion": "Gurruchaga 2440 Exacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 781,
+        "caso": "A",
+        "direccion": "Av. Sarmiento 2720 LA13",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "fila": 782,
+        "caso": "A",
+        "direccion": "3 de Febrero 1235 Exacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  }
+]
