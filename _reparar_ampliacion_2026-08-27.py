@@ -172,6 +172,15 @@ def main() -> int:
             logger.warning(f"  orden {orden}: falló — {e}")
             resultados[orden] = f"error: {e}"
 
+    # Dejar SAP en el menú principal: si queda en IW32, la corrida siguiente
+    # arranca sobre el estado residual de la última orden abierta.
+    if not args.dry_run:
+        try:
+            sc._reset_a_menu_principal(session)
+        except Exception as e:
+            logger.warning(f"No pude volver al menú principal: {e} "
+                           f"— correr `py _reset_sap.py` antes de la próxima corrida")
+
     logger.info("-" * 60)
     for orden, r in resultados.items():
         logger.info(f"  {orden}: {r}")
