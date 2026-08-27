@@ -350,10 +350,18 @@ Además, ahora se **verifica releyendo** los dos campos y, si algo no quedó, sa
 `no se pudo completar la ampliacion` (sin acentos, para no depender de `_tolerante_token`). Es
 técnico y no operativo: el dato del Sheet es legítimo, la falla era nuestra.
 
-**Lo que queda abierto:** recortar parte la palabra — `Platanus x acerifolia (Platano)` queda como
-`Platanus x acerifoli`. Es lo que hacen los otros dos motores, pero si Guido prefiere `Platano`
-hace falta un mapeo de nombre científico a común, no un truncado. Y conviene preguntar si el cambio
-de formato en el Sheet es deliberado y permanente.
+**Decidido por Guido el 27/08/2026, con la captura de la orden `408366782` a la vista: se recorta
+lo que entre, hasta 20 caracteres, y no se avisa nada.** Se le mostró cómo queda —
+`Platanus x acerifoli`, cortado a mitad de palabra — y lo aprobó así. O sea que **no hay que mapear
+el nombre científico al común ni "arreglar" el truncado**: es el comportamiento acordado. Si alguien
+lo ve en el log y le parece un bug, es esto.
 
-Las 9 órdenes de ese día se reparan con `_reparar_ampliacion_2026-08-27.py` (idempotente,
-`--dry-run`), **fuera de las ventanas de corrida**.
+Fijado en `..\_alertas\test_lista_blanca_truncados.py`, que además cubre el caso con los acentos
+mutilados del `.bat`. Ahí apareció un agujero que venía de antes: `"supera el máx del campo"` y su
+gemelo ASCII no cubren la línea cuando el `.bat` la escribe como `"m?x"`, así que el truncado
+**volvía a alertar**. El token bueno es **`"se trunca a"`** — el fragmento sin acentos de esa misma
+frase, que dicen los tres motores y no aparece en ningún otro mensaje. Es la regla de siempre:
+elegir el pedazo que no depende de `_tolerante_token`.
+
+Las 9 órdenes de ese día se repararon con `_reparar_ampliacion_2026-08-27.py` (idempotente,
+`--dry-run`), a las 14:19, **9/9 verificadas releyendo con la orden reabierta**.

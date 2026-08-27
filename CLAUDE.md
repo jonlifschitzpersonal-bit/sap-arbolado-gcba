@@ -107,7 +107,9 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   `sap_client._escribir_campo_ampliacion`, con la misma redacción que los gemelos
   (`sap_aceptar_plantaciones`, `sap_reposiciones`): ya está en `LISTA_BLANCA`, el truncado no es
   incidencia. **Los tres motores tienen que recortar igual — ya divergieron tres veces.**
-  9 órdenes el 27/08/2026; evidencia en `docs/decisiones.md`.
+  **Guido confirmó el 27/08/2026: se recorta lo que entre y no se avisa nada** — es lo acordado, no
+  un problema a resolver, así que no hay que "arreglarlo" ni mapear a nombre común. 9 órdenes ese
+  día; evidencia en `docs/decisiones.md`.
 - **Reset a menú principal entre avisos** (`_reset_a_menu_principal`): aísla cada aviso del estado
   residual del anterior.
 - **Escritura al Drive por contenido** (`_localizar_fila_para_escribir`): verifica la col B antes de
