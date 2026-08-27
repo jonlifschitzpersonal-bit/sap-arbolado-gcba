@@ -181,6 +181,44 @@ def _escribir_campo(session, id_: str, valor: str) -> None:
     _pausa(0.2)
 
 
+def _escribir_titulo_con_sufijo(session, id_: str, base: str, sufijo: str) -> str:
+    """Escribe `base + sufijo` recortando la BASE, nunca el sufijo. Devuelve lo escrito.
+
+    Los títulos de SAP topan en 40 (QMTXT del aviso, KTEXT de la orden) y pasarse
+    hace fallar el `.Text` con "invalid argument" (error 613). El 24/08/2026 el
+    aviso S00919343/26 venía con el título ya en 40/40 —'SANTA FE AV. Y CARRANZA,
+    ANGEL JUSTINIAN', que SUACI ya había cortado— y agregarle ' PPU' lo dejaba en
+    44: la corrida de puntuales de las 17:00 murió ahí, 0/1 avisos.
+
+    Truncar el resultado entero, que es lo que hace `_set_ktext` en plantaciones,
+    acá NO sirve y es peor que no hacer nada: cortar 'SANTA FE ... JUSTINIAN PPU'
+    a 40 devuelve exactamente el título original, sin el sufijo. Como el flujo
+    decide si ya procesó un aviso con `endswith("PPU")`, ese aviso volvería a
+    procesarse en cada corrida, para siempre. Por eso se recorta la base y el
+    sufijo se preserva entero.
+
+    Si no se puede leer el `MaxLength` del campo, se escribe sin recortar: es el
+    comportamiento de antes, y un `.Text` que falla avisa, mientras que un
+    truncado inventado sobre un largo adivinado corrompe el dato en silencio.
+    """
+    base = base.strip()
+    campo = session.findById(id_)
+    valor = base + sufijo
+    try:
+        maxlen = int(campo.MaxLength)
+    except Exception:
+        maxlen = 0
+    if maxlen and len(valor) > maxlen and maxlen > len(sufijo):
+        valor = base[:maxlen - len(sufijo)].strip() + sufijo
+        logger.warning(
+            f"Título '{base}' ({len(base)}) + '{sufijo}' no entra en el campo "
+            f"({maxlen}) — se recorta la base y queda '{valor}'"
+        )
+    campo.Text = valor
+    _pausa(0.2)
+    return valor
+
+
 def _presionar_boton(session, id_: str) -> None:
     session.findById(id_).Press()
     _pausa(PAUSA)
@@ -730,15 +768,16 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
     # Leer título actual (pantalla de detalle)
     ID_TITULO = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/subNOTIF_TYPE:SAPLIQS0:1051/txtVIQMEL-QMTXT"
     titulo_original = _leer_campo(session, ID_TITULO)
-    logger.debug(f"Título original: '{titulo_original}'")
+    logger.info(f"IW22: título original ({len(titulo_original.strip())}) "
+                f"'{titulo_original.strip()}'")
 
     # Agregar PPU al título si no está ya
     if titulo_original.strip().upper().endswith("PPU"):
         titulo_con_ppu = titulo_original.strip()
         logger.debug("Título ya termina en PPU, no se modifica")
     else:
-        titulo_con_ppu = titulo_original.strip() + " PPU"
-        _escribir_campo(session, ID_TITULO, titulo_con_ppu)
+        titulo_con_ppu = _escribir_titulo_con_sufijo(
+            session, ID_TITULO, titulo_original, " PPU")
 
     # Forzar Grupo planif. = ARP si viene distinto. Defensivo: solo actúa cuando
     # hay anomalía. Ver sesión 13 (05/06/2026): avisos con INGRP=ARS hacen que
@@ -1218,10 +1257,13 @@ def procesar_iw36(numero_orden: str, titulo_con_ppu: str) -> str:
     HEADER = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1100"
               "/tabsTS_1100/tabpIHKZ/ssubSUB_AUFTRAG:SAPLCOIH:1120/subHEADER:SAPLCOIH:0154")
 
-    # Título (con PPU)
+    # Título (con PPU). KTEXT de la orden topa en 40 igual que el QMTXT del aviso,
+    # así que se recorta con el mismo criterio: la base cede, el ' PPU' se preserva.
     try:
-        session.findById(f"{KOPF}/txtCAUFVD-KTEXT").Text = titulo_con_ppu
-        _pausa(0.2)
+        _base, _suf = titulo_con_ppu, ""
+        if titulo_con_ppu.upper().endswith(" PPU"):
+            _base, _suf = titulo_con_ppu[:-4], " PPU"
+        _escribir_titulo_con_sufijo(session, f"{KOPF}/txtCAUFVD-KTEXT", _base, _suf)
     except Exception as e:
         logger.warning(f"No se pudo escribir título en IW36: {e}")
 
