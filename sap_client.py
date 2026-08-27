@@ -1110,7 +1110,7 @@ def _procesar_ampliacion_emplazamiento(session, aviso: Aviso, periodo: str) -> N
         _ir_a_pestana_oper(session)          # asegurar que estamos en Oper. antes de seleccionar
         _seleccionar_fila_oper(session, idx)
         _abrir_ampliacion(session)
-        _completar_ampliacion(session, pos.especie, pos.altura)
+        _completar_ampliacion(session, pos.especie, pos.altura, pos)
         _volver(session)   # F3 desde Ampliación vuelve a la pestaña Oper.
 
     # Emplazamiento: navegar a la pestaña Emplaz. de la orden (una sola vez)
@@ -1159,10 +1159,78 @@ def _abrir_ampliacion(session) -> None:
         logger.warning("Ampliación NO abrió tras btnBTN_VGD5 (sigue en Oper)")
 
 
-def _completar_ampliacion(session, especie: str, altura: str) -> None:
-    """Completa la pantalla 'Datos de usuario' de la ampliación de una operación."""
+def _msg_ampliacion_incompleta(pos, motivo: str) -> str:
+    r"""Texto del fallo al cargar la Ampliación de una operación.
+
+    Es TÉCNICO: la orden se crea igual, así que nadie lo ve del lado del negocio
+    —el resumen de la corrida la cuenta como OK— y la especie y la altura quedan
+    vacías en una orden que después se liquida y se paga.
+
+    Formato `Fila N (dato del caso): motivo`, el que `..\_alertas\incidencias.py`
+    sabe convertir en una incidencia con el caso identificado. Nunca sólo el nº de
+    fila: para cuando alguien lee el informe esa fila ya es otra. Y sin `aviso `
+    en minúscula seguido de palabra, que `RE_AVISO_INVALIDO` leería como campo mal
+    cargado, dejando de alertar por Telegram.
+
+    El token técnico es "no se pudo completar la ampliacion", sin acentos a
+    propósito para no depender de `_tolerante_token`.
+    """
+    if pos is None:
+        ident = "Caso sin identificar"
+    else:
+        ident = (f"Fila {pos.row_index} "
+                 f"({pos.direccion or 'sin direccion'} / {pos.aviso})")
+    return (f"{ident}: no se pudo completar la ampliacion de la orden — {motivo}. "
+            f"La orden se creó igual pero le faltan especie y/o altura de copa: "
+            f"hay que completarla a mano.")
+
+
+def _escribir_campo_ampliacion(session, path: str, valor: str, etiqueta: str) -> str:
+    """Escribe un campo de la Ampliación recortándolo al `MaxLength` de SAP.
+
+    USR00 ("Especie común") admite 20 caracteres: mandarle la especie entera hace
+    que SAP rechace el `.Text` con `invalid argument` (613). Y como USR05 se
+    escribe DESPUÉS, dentro del mismo `try`, la orden se quedaba además sin la
+    altura de copa.
+
+    Pasó el 27/08/2026 en 9 de 12 avisos, el día que el Sheet empezó a traer el
+    nombre científico ('Platanus x acerifolia (Platano)', 31 chars) en vez de
+    'platano'. Las órdenes se crearon igual y la corrida informó 12/12 OK.
+    `sap_aceptar_plantaciones` y `sap_reposiciones` ya recortaban; este motor, el
+    de puntuales, nunca lo recibió — son gemelos y ya habían divergido antes.
+
+    La redacción del truncado es la misma de esos dos a propósito: ya está en la
+    `LISTA_BLANCA` de `..\\_alertas\\incidencias.py`, así que no genera incidencia.
+    Truncar es el comportamiento correcto, no una falla.
+
+    Devuelve el valor que quedó escrito, para poder verificarlo releyendo.
+    """
+    campo = session.findById(path)
+    valor_final = valor
+    try:
+        maxlen = int(campo.MaxLength)
+        if maxlen and len(valor_final) > maxlen:
+            logger.warning(
+                f"{etiqueta} '{valor}' ({len(valor)}) supera el máx del campo "
+                f"({maxlen}) — se trunca a '{valor[:maxlen]}'"
+            )
+            valor_final = valor_final[:maxlen]
+    except Exception:
+        pass
+    campo.Text = valor_final
+    return valor_final
+
+
+def _completar_ampliacion(session, especie: str, altura: str, pos=None) -> None:
+    """Completa la pantalla 'Datos de usuario' de la ampliación de una operación.
+
+    `pos` (la `Posicion` del Drive) es opcional y sólo se usa para identificar el
+    caso si algo falla: sin ella el aviso saldría con el nº de fila pelado, que
+    para cuando alguien lee el informe ya apunta a otra fila.
+    """
     base = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1200"
             "/subSUB_AVO_TABSTRIP:SAPLCOIH:1205/tabsTS_1205/tabpVGD5/ssubSUB_AVO_DETAIL:SAPLCOIH:1250")
+    esperados = {}
     try:
         # Clave de campo (suele venir precargada con ARB-DG)
         clave_actual = session.findById(f"{base}/ctxtAFVGD-SLWID").Text
@@ -1171,12 +1239,30 @@ def _completar_ampliacion(session, especie: str, altura: str) -> None:
             session.findById("wnd[0]").sendVKey(VKEY_ENTER)
             _pausa(PAUSA_L)
         # Especie (Comun) = USR00, Altura Copa (poda) = USR05
-        session.findById(f"{base}/ctxtAFVGD-USR00").Text = especie
+        esperados["USR00"] = _escribir_campo_ampliacion(
+            session, f"{base}/ctxtAFVGD-USR00", especie, "Especie")
         _pausa(0.2)
-        session.findById(f"{base}/ctxtAFVGD-USR05").Text = altura
+        esperados["USR05"] = _escribir_campo_ampliacion(
+            session, f"{base}/ctxtAFVGD-USR05", altura, "Altura de copa")
         _pausa(0.2)
     except Exception as e:
-        logger.warning(f"Error completando Ampliación: {e}")
+        logger.warning(_msg_ampliacion_incompleta(pos, f"SAP rechazó el valor: {e}"))
+        return
+
+    # Verificar releyendo: el "OK" del log no es evidencia. Con la sesión
+    # degradada las escrituras dejan de persistir en silencio, y acá el costo es
+    # una orden que se liquida sin especie ni altura.
+    for campo_id, esperado in esperados.items():
+        try:
+            leido = session.findById(f"{base}/ctxtAFVGD-{campo_id}").Text
+        except Exception as e:
+            logger.warning(_msg_ampliacion_incompleta(
+                pos, f"no se pudo releer {campo_id} para verificarlo: {e}"))
+            return
+        if leido.strip().upper() != esperado.strip().upper():
+            logger.warning(_msg_ampliacion_incompleta(
+                pos, f"{campo_id} quedó en '{leido}' y se había escrito '{esperado}'"))
+            return
 
 
 def _abrir_emplazamiento(session) -> None:

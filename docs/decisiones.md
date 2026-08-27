@@ -304,3 +304,56 @@ Se reescribió para eso:
 **Reparado el 25/08/2026:** 4 posiciones, todas verificadas releyendo la pestaña Oper y el Drive —
 `408363282` SINCLAIR 2955 LA1 y LD1 (2→6 operaciones), `408363740` paraguay 5499 (2→4) y `408365264`
 MALABIA 2222 LA1 (2→4), la que había arrancado todo. Las otras 18 ya estaban hechas.
+
+## Puntuales: la especie con nombre científico no entra en `USR00` (27/08/2026)
+
+El 27/08 la corrida de las 13:00 informó `Resumen: 12/12 avisos procesados correctamente`, y **9 de
+esas 12 órdenes quedaron sin especie y sin altura de copa**. Cada una había dejado esta línea:
+
+```
+[WARNING] Error completando Ampliación: (-2147352567, 'Ocurrió una excepción.',
+  (613, 'SAP Frontend Server', 'The method got an invalid argument.', None, 0, 0), None)
+```
+
+`USR00` ("Especie común") admite **20 caracteres**. Ese día el Sheet empezó a traer el nombre
+científico en vez del común, y la correlación con las filas que fallaron es exacta:
+
+```
+fila 230  platano                            7   OK
+fila 233  fresno                             6   OK
+fila 240  fresno                             6   OK
+fila 241  Fraxinus sp. (Fresno)             21   613
+fila 244  Platanus x acerifolia (Platano)   31   613
+…
+```
+
+Dos cosas lo volvieron caro:
+
+1. **`_completar_ampliacion` capturaba la excepción, logueaba WARNING y seguía.** La orden se creaba
+   igual, el Drive se actualizaba y el resumen la contaba como OK. Nadie del lado del negocio veía
+   nada — y una orden sin especie ni altura se liquida y se paga igual.
+2. **`USR05` (altura) se escribe después, en el mismo `try`.** Al fallar la especie, la altura
+   tampoco se escribía. Un solo dato largo dejaba los dos campos vacíos.
+
+**El recorte ya existía en los motores gemelos.** `sap_aceptar_plantaciones._cargar_ampliacion` y
+`sap_reposiciones` truncan al `MaxLength` desde el 24/06/2026, con el comentario "si la especie lo
+supera, SAP rechaza el `.Text` con invalid argument". El motor de puntuales nunca lo recibió: es la
+tercera vez que estos motores divergen (antes fue el popup `btnBUTTON_1` y el sufijo de los
+títulos). **Al tocar la Ampliación de uno, revisar los otros dos.**
+
+`_escribir_campo_ampliacion` usa la **misma redacción** que ellos —"supera el máx del campo"— y eso
+no es cosmético: ese fragmento ya está en la `LISTA_BLANCA` de `..\_alertas\incidencias.py`, así que
+el truncado no genera incidencia. Truncar es el comportamiento correcto.
+
+Además, ahora se **verifica releyendo** los dos campos y, si algo no quedó, sale
+`_msg_ampliacion_incompleta` con `Fila N (dirección / aviso)` y el token técnico
+`no se pudo completar la ampliacion` (sin acentos, para no depender de `_tolerante_token`). Es
+técnico y no operativo: el dato del Sheet es legítimo, la falla era nuestra.
+
+**Lo que queda abierto:** recortar parte la palabra — `Platanus x acerifolia (Platano)` queda como
+`Platanus x acerifoli`. Es lo que hacen los otros dos motores, pero si Guido prefiere `Platano`
+hace falta un mapeo de nombre científico a común, no un truncado. Y conviene preguntar si el cambio
+de formato en el Sheet es deliberado y permanente.
+
+Las 9 órdenes de ese día se reparan con `_reparar_ampliacion_2026-08-27.py` (idempotente,
+`--dry-run`), **fuera de las ventanas de corrida**.

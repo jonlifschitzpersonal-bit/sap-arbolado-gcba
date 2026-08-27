@@ -16,6 +16,7 @@ quedan en esta carpeta.
 ## Índice
 
 ### Agosto 2026
+- [Sesión 55 — 27/08](sesion-55_2026-08-27.md) — tres incidentes en uno: la **especie con nombre científico** no entra en `USR00` (20 chars) y 9 órdenes quedaron sin especie ni altura con la corrida informando 12/12 OK; el **keep-alive pingeó en el hueco `S000` entre pasos** del `.bat` y trabó SAP; y una **corrida colgada dejó el semáforo en rojo 25 min** porque sólo se miraba que el proceso existiera
 - [Sesión 54 — 25/08](sesion-54_2026-08-25.md) — puntuales: la fila de 2ª/3ª posición viene con la col E vacía y el criterio bueno es el **fondo blanco**; 4 posiciones cargadas, filtro en dos pasadas, el descarte deja de ser mudo y `_completar_ordenes.py` pasa a correr solo (paso 4 del `.bat`)
 - [Sesión 53 — 25/08](sesion-53_2026-08-25.md) — pausa de un día de las 9 tareas de SAP + corrida manual de los 7 flujos (13 órdenes/ARMEs, 0 fallos técnicos); aceptar plantaciones recuperó los 7 casos del 24/08 y quedó destrabado; el WARNING del recorte de título llegaba al PDF de Guido — token nuevo en `LISTA_BLANCA`
 - [Sesión 52 — 21/08](sesion-52_2026-08-21.md) — corridas de la tarde adelantadas a mano; aceptar plantaciones cargó 20/30 filas y quedó trabado en IW31 (613/619) — sin confirmar si es regresión de la 51

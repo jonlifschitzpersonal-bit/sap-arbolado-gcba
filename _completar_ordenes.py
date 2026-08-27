@@ -19,6 +19,7 @@ import time
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 import win32com.client
 
@@ -260,8 +261,12 @@ def _escribir_fila_oper(session, fila: int, clave: str, duracion: str = "1") -> 
     return True
 
 
-def completar_orden(session, orden: str, faltantes: list[dict]) -> None:
-    """Abre la orden en IW32 y agrega las posiciones faltantes."""
+def completar_orden(session, orden: str, faltantes: list[dict], aviso: str = "") -> None:
+    """Abre la orden en IW32 y agrega las posiciones faltantes.
+
+    `aviso` sólo se usa para identificar el caso si falla la Ampliación: sin él el
+    mensaje sale sin el dato con el que una persona encuentra la fila.
+    """
     logger.info(f"IW32: abriendo orden {orden} (faltan {len(faltantes)} posicion/es)")
     _ir_a_transaccion(session, "IW32")
     session.findById("wnd[0]/usr/ctxtCAUFVD-AUFNR").Text = orden
@@ -305,7 +310,9 @@ def completar_orden(session, orden: str, faltantes: list[dict]) -> None:
     for idx, f in indices_u_creadas:
         _seleccionar_fila_oper_local(session, idx)
         _abrir_ampliacion(session)
-        _completar_ampliacion(session, f["especie"], f["altura"])
+        _completar_ampliacion(session, f["especie"], f["altura"],
+                              SimpleNamespace(row_index=f["row"], aviso=aviso,
+                                              direccion=f.get("direccion", "")))
         _volver(session)
         _confirmar_advertencias(session)
 
@@ -451,7 +458,7 @@ def main():
             logger.info(f"  orden {c['orden']}: status de usuario '{status}' — se puede completar")
 
             antes = _contar_filas_oper_de_orden(session, c["orden"])
-            completar_orden(session, c["orden"], c["faltantes"])
+            completar_orden(session, c["orden"], c["faltantes"], c["aviso"])
 
             # Verificar releyendo ANTES de escribir al Drive (el OK del log no alcanza).
             esperadas = antes + 2 * len(c["faltantes"])

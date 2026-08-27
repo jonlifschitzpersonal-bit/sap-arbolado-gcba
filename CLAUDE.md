@@ -100,6 +100,14 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   título **sin la marca**, y el `endswith("PPU")` lo reprocesa en cada corrida. Ojo:
   `sap_aceptar_plantaciones._set_ktext` sí trunca entero — ahí es correcto, el título no es marca.
   Fijado en `test_titulo_ppu.py`; el caso completo en `..\docs\decisiones.md`.
+- **Ampliación: los campos se recortan al `MaxLength` ANTES de escribirlos.** `USR00` (especie)
+  admite 20: mandarle el nombre científico (`Platanus x acerifolia (Platano)`, 31) hace fallar el
+  `.Text` con `invalid argument` (613) y, como `USR05` (altura) va después en el mismo `try`, la
+  orden queda sin **los dos** — creada igual y contada como OK. Usar
+  `sap_client._escribir_campo_ampliacion`, con la misma redacción que los gemelos
+  (`sap_aceptar_plantaciones`, `sap_reposiciones`): ya está en `LISTA_BLANCA`, el truncado no es
+  incidencia. **Los tres motores tienen que recortar igual — ya divergieron tres veces.**
+  9 órdenes el 27/08/2026; evidencia en `docs/decisiones.md`.
 - **Reset a menú principal entre avisos** (`_reset_a_menu_principal`): aísla cada aviso del estado
   residual del anterior.
 - **Escritura al Drive por contenido** (`_localizar_fila_para_escribir`): verifica la col B antes de

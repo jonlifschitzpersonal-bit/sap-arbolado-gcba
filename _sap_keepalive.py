@@ -13,9 +13,11 @@ Mecánica:
         manda un Enter inofensivo (`sendVKey 0`) para generar tráfico al
         servidor y resetear el contador de inactividad.
       - Si está en cualquier OTRA pantalla (IW22, IW31, IW36, popups, etc.)
-        → NO toca nada. Esto garantiza que el keep-alive NUNCA interfiera
-        con una corrida de `main.py` / `main_plantaciones.py` /
-        `_cancelar_denegados.py` / `_campana_a_poda.py` que esté en curso.
+        → NO toca nada.
+      - Y antes que todo eso: si hay una corrida en curso (por proceso, no por
+        pantalla) → NO toca nada. La pantalla sola NO alcanza, porque los `.bat`
+        dejan SAP en `S000` entre pasos y eso se ve igual que "libre".
+        Ver `_corrida_en_curso()`: el 27/08/2026 un ping en ese hueco trabó SAP.
 
 Uso:
     py _sap_keepalive.py
@@ -32,8 +34,23 @@ import logging
 import sys
 import time
 from datetime import datetime
+from pathlib import Path
 
 import win32com.client
+
+_DIR_ALERTAS = Path(r"C:\Users\GCBA\Desktop\claude\_alertas")
+
+# Import defensivo, igual que en `_preflight.py`: si la carpeta compartida no
+# está, el keep-alive tiene que seguir funcionando con el chequeo de pantalla de
+# siempre. Quedarse sin pingear es el `WSAECONNRESET` que este script existe
+# para evitar, así que acá nunca se aborta.
+try:
+    if str(_DIR_ALERTAS) not in sys.path:
+        sys.path.insert(0, str(_DIR_ALERTAS))
+    import entorno
+except Exception as _e:
+    entorno = None
+    print(f"(chequeo de corridas no disponible: {_e})")
 
 LOG_FILE = "keepalive.log"
 INTERVALO_SEG = 7 * 60     # 7 minutos entre intentos
@@ -113,6 +130,38 @@ def _en_menu_principal(session) -> tuple[bool, str]:
         return False, f"titulo='{titulo}' info=fallo"
 
 
+def _corrida_en_curso() -> str | None:
+    """Motivo por el que NO hay que pingear, o None si no hay corrida tocando SAP.
+
+    Por qué existe (27/08/2026): mirar la pantalla no alcanza. Los `.bat` resetean
+    SAP a `S000` ENTRE pasos, y `S000` está en `TX_SAFE_PARA_PING` justamente
+    porque es donde queda la sesión entre flujos. O sea que el hueco entre dos
+    pasos de una corrida en curso se ve idéntico a "SAP libre". Ese día el ping de
+    las 13:27:00 cayó en el hueco que dejó el paso 4 y dos segundos después
+    `_cancelar_denegados.py` abrió IW22 y quedó clavado: SAP dejó de contestar y
+    hubo que matar la corrida a mano.
+
+    Se consulta sólo `procesos_de_carga()`, NO `se_puede_tocar_sap()`: las otras
+    dos guardas del semáforo (ventana de corrida, SAP ocupado) callarían el
+    keep-alive durante casi toda la jornada, que es exactamente cuando tiene que
+    pingear para que la sesión no muera por inactividad.
+    """
+    if entorno is None:
+        return None
+    try:
+        procesos = entorno.procesos_de_carga()
+    except Exception as e:
+        # No se pudo averiguar. "No sé" no es "está libre": el ping es barato de
+        # postergar (7 min) y carísimo si cae en el hueco de una corrida.
+        # Va como WARNING a propósito: si esto aparece seguido es un bug, no una
+        # precaución, y en el supervisor el mismo camino pasó inadvertido.
+        logger.warning(f"No pude enumerar corridas, no pingeo por las dudas: {e}")
+        return "no pude enumerar corridas"
+    if procesos:
+        return f"corrida en curso: {procesos[0][:100]}"
+    return None
+
+
 def _ping(session) -> bool:
     """Manda Enter en el menú principal. Devuelve True si lo logró."""
     try:
@@ -136,6 +185,14 @@ def _ciclo() -> bool:
     if session is None:
         logger.info("CICLO: SAP no abierto / sin sesión — me quedo esperando")
         return False
+
+    # Antes que la pantalla: una corrida puede estar entre dos pasos, con SAP
+    # en `S000` y pareciendo libre. Se loguea distinto que el salteo por
+    # transacción para poder separarlos después en el log.
+    corrida = _corrida_en_curso()
+    if corrida:
+        logger.info(f"CICLO: hay una corrida, NO toco nada ({corrida})")
+        return True
 
     en_menu, motivo = _en_menu_principal(session)
     if en_menu:
