@@ -365,3 +365,52 @@ elegir el pedazo que no depende de `_tolerante_token`.
 
 Las 9 órdenes de ese día se repararon con `_reparar_ampliacion_2026-08-27.py` (idempotente,
 `--dry-run`), a las 14:19, **9/9 verificadas releyendo con la orden reabierta**.
+
+## Puntuales: la col O mal escrita, y las 4 posiciones que nadie veía (31/08/2026)
+
+Salió de una lectura del PDF semanal del 24-28/08. Jonathan marcó dos redacciones de la col O que el
+filtro no reconocía. Las dos terminaron siendo el mismo modo de falla de siempre —una condición que
+el flujo no entiende se come la fila— pero con desenlaces distintos.
+
+**`denegaod no hay motivos de poda`** (ACUÑA DE FIGUEROA 1637 / S00930072/26). La `od` transpuesta
+alcanzaba para que no matcheara el prefijo `denegado`, y ahí la fila caía **entre las dos sillas**:
+`drive_client` no la cargaba porque no está en `ESTADOS_VALIDOS`, y `_cancelar_denegados` no la
+cancelaba porque no arranca con `denegado`. Resultado: reaparecía en el PDF de Guido corrida tras
+corrida —5x, 3x, 1x en la misma semana— pidiendo que se revisara algo que nadie podía resolver desde
+el Sheet.
+
+Ahora los dos módulos comparan con **`es_condicion_no_se_carga()`**, que vive en `drive_client` y
+tolera **un** paso de edición (Damerau-Levenshtein restringida, o sea contando la transposición de
+dos letras contiguas como un paso) sobre la **primera palabra sola**. El resto del texto es el motivo
+y es libre. Que la use también `_cancelar_denegados` es el punto: mientras cada uno tenía su propio
+criterio, podían discrepar, y discrepar significa exactamente esta fila en el limbo.
+
+**Riesgo medido antes de tocar nada**, sobre las 357 filas del Sheet: `denegaod` es el **único** typo
+—las otras ~30 denegadas están bien escritas— y ninguna condición que SÍ se carga se le acerca
+(`aceptado` está a distancia 5). O sea que el fuzzy no puede robarle una fila al flujo de carga. El
+falso positivo concebible es una primera palabra ajena a distancia 1, tipo `delegado`; no aparece en
+el Sheet, y si apareciera el caso hoy termina en el PDF igual. Y cuando no matchea nada, la fila no
+se pierde: la sigue reportando `msg_condicion_no_reconocida`.
+
+**`2da posicion` / `3ra posicion`**, con el número en vez de la palabra. Acá lo importante no fue lo
+que Jonathan marcó, sino lo que apareció al censar la col O entera. De las 9 filas así, las 4 del
+informe (Nicaragua 6028, 6042, 6045 LA4 y LA5) **ya estaban cargadas**: `REOK`, con ARME, y la fila
+coloreada. Cargarlas habría **duplicado posiciones que se liquidan y se pagan** — el fondo blanco
+otra vez diciendo lo que las columnas no dicen. Van a `..\_alertas\casos_resueltos.txt`.
+
+Las otras 4 sí estaban perdidas, y **no las estaba mirando nadie**: filas 229, 230, 232 y 233 —FITZ
+ROY 2406 LD1/EX y GASCON 1744 EX/1750—, en blanco, col E vacía, C y D vacías, con la orden del
+reclamo ya creada. `detectar_posiciones_huerfanas()` filtra por `ESTADOS_VALIDOS`, así que la
+redacción con número las hacía invisibles **para las dos vías a la vez**: no se cargaban y tampoco
+se reportaban como huérfanas. Dos órdenes —408366725 y 408366728— liquidándose por menos árboles de
+los relevados, en silencio. Es lo mismo que las 11 posiciones perdidas del 25/08, con otra máscara.
+
+Se agregaron las dos variantes a `ESTADOS_VALIDOS` y a `DEFAULT_V_POR_CONDICION` (`AR-RP02` /
+`AR-RP03`), igual que se hizo con `tercer posicion`. **Sigue siendo lista blanca por texto y sigue
+sin escalar**, pero desde que el descarte dejó de ser mudo la próxima redacción rara al menos avisa.
+
+Resuelto el mismo día, a mano y fuera de la ventana de corridas: el aviso cancelado con
+`_cancelar_denegados.py` (verificado releyendo, `CANC`) y las 4 posiciones agregadas con
+`_completar_ordenes.py` (relectura OK, 6 operaciones en cada orden). Fijado en
+`test_condiciones_mal_escritas.py`, que reproduce las filas reales de las tres direcciones —incluida
+la guarda de que las de Nicaragua **no** vuelvan al lote— sin tocar SAP ni el Drive.

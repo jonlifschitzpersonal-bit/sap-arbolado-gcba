@@ -1,0 +1,174 @@
+# -*- coding: utf-8 -*-
+"""
+La col O la escribe a mano el inspector: typos y variantes de la misma condición.
+
+    py test_condiciones_mal_escritas.py
+
+No toca SAP ni el Drive: arma las filas a mano.
+
+Dos cosas se fijan acá, las dos del 31/08/2026 (Jonathan), las dos con el mismo
+modo de falla — una redacción que el filtro no reconoce se come la fila:
+
+1. `denegaod no hay motivos de poda` (ACUÑA DE FIGUEROA 1637 / S00930072/26).
+   No matcheaba el prefijo `denegado`, así que `drive_client` no la cargaba y
+   `_cancelar_denegados` tampoco la cancelaba: quedaba en un limbo, reapareciendo
+   en el PDF de Guido corrida tras corrida sin que nadie pudiera resolverla.
+   Los DOS módulos comparan ahora con `es_condicion_no_se_carga`, así que no
+   pueden volver a contradecirse.
+
+2. `2da posicion` / `3ra posicion` — la misma condición que `segunda`/`tercera`,
+   con el número. Al 31/08 había 4 filas así (229, 230, 232 y 233: FITZ ROY
+   2406 y GASCON 1744/1750) en blanco, col E vacía y con la orden del reclamo ya
+   creada. `detectar_posiciones_huerfanas` filtra por `ESTADOS_VALIDOS`, así que
+   no se cargaban NI se reportaban: dos órdenes liquidándose por menos árboles
+   de los relevados, en silencio.
+"""
+from __future__ import annotations
+
+import sys
+
+from drive_client import (
+    agrupar_pendientes, detectar_posiciones_huerfanas,
+    es_condicion_no_se_carga, _condicion_alertable, _normalizar,
+    ESTADOS_VALIDOS, DEFAULT_V_POR_CONDICION,
+    COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V,
+)
+
+ANCHO = 22
+fallos = 0
+
+
+def fila(direccion: str, aviso: str, estado: str, condicion: str,
+         orden: str = "", arme: str = "", u: str = "", v: str = "") -> list[str]:
+    r = [""] * ANCHO
+    r[COL_A], r[COL_B], r[COL_C], r[COL_D], r[COL_E] = direccion, aviso, orden, arme, estado
+    r[COL_O], r[COL_Q], r[COL_R], r[COL_U], r[COL_V] = condicion, "platano", "20", u, v
+    return r
+
+
+def check(nombre: str, obtenido, esperado) -> None:
+    global fallos
+    ok = obtenido == esperado
+    if not ok:
+        fallos += 1
+    print(f"  {'OK  ' if ok else 'FAIL'} {nombre}")
+    if not ok:
+        print(f"       esperado={esperado}")
+        print(f"       obtenido={obtenido}")
+
+
+def filas_de(avisos, numero):
+    for a in avisos:
+        if a.numero == numero:
+            return [p.row_index for p in a.posiciones]
+    return None
+
+
+# --------------------------------------------------------------------------
+print("=" * 78)
+print("1. `denegaod` — el typo real de la fila 209 (31/08/2026)")
+print("=" * 78)
+check("el typo cuenta como denegado",
+      es_condicion_no_se_carga(_normalizar("denegaod no hay motivos de poda")), True)
+check("y por lo tanto NO se alerta como condición rara",
+      _condicion_alertable(_normalizar("denegaod no hay motivos de poda")), False)
+check("el bien escrito sigue contando",
+      es_condicion_no_se_carga(_normalizar("Denegado. No se observa conflicto")), True)
+check("con tilde y mayúsculas también",
+      es_condicion_no_se_carga(_normalizar("DENEGADO ya se realizó la poda")), True)
+check("cancelado, igual",
+      es_condicion_no_se_carga(_normalizar("cancelado por el vecino")), True)
+
+print()
+print("  -- otros typos de una sola edición --")
+for variante in ("denegao", "dnegado", "denegadoo", "deneagdo", "denegada",
+                 "cancelado", "cancelaod"):
+    check(f"{variante!r} cuenta como denegado/cancelado",
+          es_condicion_no_se_carga(_normalizar(f"{variante} sin motivo")), True)
+
+print()
+print("  -- lo que NO tiene que agarrar --")
+# Si el fuzzy se comiera una de estas, una fila que hay que CARGAR se cancelaría.
+for condicion in ("aceptado", "segunda posicion", "tercera posicion",
+                  "tercer posicion", "2da posicion", "3ra posicion"):
+    check(f"{condicion!r} NO es denegado",
+          es_condicion_no_se_carga(condicion), False)
+# Las redacciones libres reales que hoy quedan en limbo y las decide Guido:
+# tienen que seguir llegando al PDF, no cancelarse solas.
+for condicion in ("cambiar prestacion", "lineal con hidro",
+                  "asociar a s00336339/26 es la misma que reclama",
+                  "ya fue realizado con otro reclamo", "nada que ver con arbolado"):
+    check(f"{condicion!r} NO es denegado",
+          es_condicion_no_se_carga(condicion), False)
+    check(f"{condicion!r} sigue alertándose",
+          _condicion_alertable(condicion), True)
+check("la col O vacía no alerta (137 filas sin relevar)",
+      _condicion_alertable(""), False)
+
+# --------------------------------------------------------------------------
+print()
+print("=" * 78)
+print("2. `2da posicion` / `3ra posicion` — FITZ ROY y GASCON (31/08/2026)")
+print("=" * 78)
+check("2da posicion es una condición que se carga",
+      "2da posicion" in ESTADOS_VALIDOS, True)
+check("3ra posicion también",
+      "3ra posicion" in ESTADOS_VALIDOS, True)
+check("y a 2da le corresponde AR-RP02",
+      DEFAULT_V_POR_CONDICION["2da posicion"], "AR-RP02")
+check("y a 3ra, AR-RP03",
+      DEFAULT_V_POR_CONDICION["3ra posicion"], "AR-RP03")
+
+print()
+print("  -- entran igual que las escritas con palabra --")
+fitzroy = [
+    fila("FITZ ROY 2456 LA1", "S00938693/26", "INIC", "aceptado", v="AR-RP03"),
+    fila("FITZ ROY 2406 LD1", "S00938693/26", "", "2da posicion"),
+    fila("FITZ ROY 2406 EX", "S00938693/26", "", "3ra posicion"),
+]
+av = agrupar_pendientes(fitzroy)
+check("las 3 filas del aviso entran juntas",
+      filas_de(av, "S00938693/26"), [2, 3, 4])
+check("la 2da lleva AR-RP02", av[0].posiciones[1].clave_retiro, "AR-RP02")
+check("la 3ra lleva AR-RP03", av[0].posiciones[2].clave_retiro, "AR-RP03")
+
+# --------------------------------------------------------------------------
+print()
+print("=" * 78)
+print("3. El caso real: la orden YA existe -> posición huérfana, no carga nueva")
+print("=" * 78)
+# Así estaban FITZ ROY y GASCON en el Sheet al 31/08: la principal en PROG con su
+# orden, las hermanas en blanco y sin C/D. No hay que crear una orden nueva —eso
+# la duplicaría—, hay que reportarlas para que `_completar_ordenes` las agregue.
+huerfanas = [
+    fila("FITZ ROY 2456 LA1", "S00938693/26", "PROG", "aceptado",
+         orden="408366725", arme="408366726"),
+    fila("FITZ ROY 2406 LD1", "S00938693/26", "", "2da posicion"),
+    fila("FITZ ROY 2406 EX", "S00938693/26", "", "3ra posicion"),
+]
+msgs = detectar_posiciones_huerfanas(huerfanas, filas_blancas={3, 4})
+check("se detectan las 2 posiciones que le faltan a la orden", len(msgs), 2)
+check("y nombran la orden a completar",
+      all("408366725" in m for m in msgs), True)
+check("identificadas por dirección + aviso, no sólo por nº de fila",
+      "FITZ ROY 2406 LD1" in msgs[0] and "S00938693/26" in msgs[0], True)
+
+# El fondo manda: si la fila está coloreada, ya se resolvió (Guido, 25/08/2026).
+# Es el caso de las 4 de Nicaragua, que YA estaban cargadas al 31/08.
+nicaragua = [
+    fila("Nicaragua 6022", "S00940900/26", "REOK", "aceptado",
+         orden="408366789", arme="408366790"),
+    fila("Nicaragua 6028", "S00940900/26", "REOK", "2da posicion", arme="408366790"),
+    fila("Nicaragua 6042", "S00940900/26", "REOK", "3ra posicion", arme="408366790"),
+]
+check("las de Nicaragua NO se reportan: tienen ARME y no están en blanco",
+      detectar_posiciones_huerfanas(nicaragua, filas_blancas=set()), [])
+check("y tampoco vuelven al lote de carga (REOK, no INIC ni vacía)",
+      agrupar_pendientes(nicaragua), [])
+
+# --------------------------------------------------------------------------
+print()
+print("=" * 78)
+print(f"{'TODO OK' if not fallos else f'*** {fallos} FALLO(S) ***'}")
+print("=" * 78)
+sys.exit(1 if fallos else 0)

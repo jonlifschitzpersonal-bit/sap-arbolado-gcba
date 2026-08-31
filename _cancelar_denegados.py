@@ -36,6 +36,7 @@ from drive_client import (
     Posicion,
     _get_sheet,
     _normalizar,
+    es_condicion_no_se_carga,
     get_sheet_instance,
     localizar_filas_para_escribir,
     COL_B,
@@ -89,8 +90,8 @@ logger = logging.getLogger(__name__)
 
 def leer_denegados_pendientes() -> list[Aviso]:
     """
-    Lee la planilla y devuelve avisos con col E=INIC y col O que empiece
-    con 'denegado' o 'cancelado' (insensible a tildes y mayúsculas).
+    Lee la planilla y devuelve avisos con col E=INIC y col O que diga
+    'denegado' o 'cancelado' (insensible a tildes, mayúsculas y a un typo).
     """
     sheet = _get_sheet()
     all_rows = sheet.get_all_values()
@@ -113,7 +114,10 @@ def leer_denegados_pendientes() -> list[Aviso]:
             continue
         if estado != "INIC":
             continue
-        if not (condicion.startswith("denegado") or condicion.startswith("cancelado")):
+        # El MISMO criterio que usa `drive_client` para descartarlas de la carga:
+        # si los dos no coinciden, una fila se cae entre las dos sillas (no se
+        # carga y no se cancela). Tolera un typo — ver `es_condicion_no_se_carga`.
+        if not es_condicion_no_se_carga(condicion):
             continue
 
         posicion = Posicion(

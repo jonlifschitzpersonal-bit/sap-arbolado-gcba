@@ -56,8 +56,17 @@ def verificar_estructura(sheet) -> list[str]:
 # (sin tildes/mayúsculas), pero la falta de la "a" no la arregla `_normalizar`,
 # así que la variante va explícita. Cualquier OTRA redacción que aparezca NO se
 # agrega a ciegas: la avisa `msg_condicion_no_reconocida` y la decide Guido.
+#
+# `2da posicion` / `3ra posicion` —con el número en vez de la palabra— son la
+# misma condición escrita distinto (Jonathan, 31/08/2026). Al 31/08 hay 9 filas
+# así en el Sheet; 4 de ellas (229, 230, 232 y 233: FITZ ROY y GASCON) estaban en
+# blanco, con col E vacía y su orden ya creada, o sea posiciones que le faltaban
+# a una orden que se estaba liquidando por menos árboles de los relevados. No se
+# cargaban NI se reportaban, porque `detectar_posiciones_huerfanas` también
+# filtra por este set: eran invisibles. Mismo modo de falla que las 11 posiciones
+# perdidas del 25/08. Ver `docs/decisiones.md`.
 ESTADOS_VALIDOS = {"aceptado", "segunda posicion", "tercera posicion",
-                   "tercer posicion"}
+                   "tercer posicion", "2da posicion", "3ra posicion"}
 
 # Regla confirmada por Guido (03/06/2026): si U/V vienen vacíos en el Drive,
 # rellenar según condición. U siempre AR-PP01; V según posición.
@@ -67,10 +76,15 @@ DEFAULT_V_POR_CONDICION = {
     "segunda posicion": "AR-RP02",
     "tercera posicion": "AR-RP03",
     "tercer posicion": "AR-RP03",
+    "2da posicion": "AR-RP02",
+    "3ra posicion": "AR-RP03",
 }
 
 # Las condiciones que NO se cargan acá a propósito: son terreno de
 # `_cancelar_denegados.py`. No hace falta avisarlas — no son un dato mal cargado.
+#
+# Se comparan con `es_condicion_no_se_carga()`, que tolera un typo: la col O la
+# escribe a mano el inspector. Ver el porqué y el riesgo medido allá abajo.
 PREFIJOS_NO_SE_CARGAN = ("denegado", "cancelado")
 
 # Los valores de la col E que significan "esta fila todavía no se cargó".
@@ -162,6 +176,63 @@ def _normalizar(texto: str) -> str:
     nfkd = unicodedata.normalize("NFKD", texto)
     sin_tildes = "".join(c for c in nfkd if not unicodedata.combining(c))
     return " ".join(sin_tildes.lower().split())
+
+
+def _distancia_osa(a: str, b: str) -> int:
+    """Damerau-Levenshtein restringida (optimal string alignment).
+
+    Cuenta inserción, borrado, sustitución y **transposición de dos letras
+    contiguas** como un solo paso. Esa última es la que importa acá: `denegaod`
+    está a distancia 1 de `denegado`, pero a 2 de la Levenshtein clásica.
+    """
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:          # con un solo paso no se salva esa diferencia
+        return 2
+    prev2: list[int] = []
+    prev = list(range(lb + 1))
+    for i in range(1, la + 1):
+        cur = [i] + [0] * lb
+        for j in range(1, lb + 1):
+            costo = 0 if a[i - 1] == b[j - 1] else 1
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + costo)
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                cur[j] = min(cur[j], prev2[j - 2] + costo)
+        prev2, prev = prev, cur
+    return prev[lb]
+
+
+def es_condicion_no_se_carga(condicion: str) -> bool:
+    """¿La col O dice "denegado"/"cancelado", aunque esté mal escrito?
+
+    Recibe la condición YA normalizada por `_normalizar`.
+
+    La col O la escribe a mano el inspector y el typo se paga caro: `denegaod no
+    hay motivos de poda` (ACUÑA DE FIGUEROA 1637 / S00930072/26) no matcheaba el
+    prefijo, así que la fila no se cargaba **ni** se cancelaba — quedaba en un
+    limbo, reapareciendo en el PDF de Guido corrida tras corrida sin que nadie
+    pudiera hacer nada con ella. Regla de Jonathan (31/08/2026): si la primera
+    palabra se parece a "denegado", lo más probable es que la hayan escrito mal.
+
+    Se tolera **un** paso de edición sobre la primera palabra sola, no sobre la
+    frase entera: el resto del texto es el motivo, y es libre.
+
+    Riesgo medido antes de hacerlo, sobre las 357 filas del Sheet al 31/08: hay
+    una sola condición a distancia ≤1 (`denegaod`) y ninguna palabra de las que
+    SÍ se cargan se le acerca —`aceptado` está a 5, `2da`/`3ra`/`segunda`/
+    `tercera` a más—, así que no puede robarle una fila al flujo de carga. El
+    falso positivo concebible es una primera palabra ajena a distancia 1, tipo
+    `delegado`; no aparece en el Sheet y, si apareciera, el caso hoy termina en
+    el PDF igual. Cuando NO matchea nada, la fila no se pierde: la reporta
+    `msg_condicion_no_reconocida`.
+    """
+    if not condicion:
+        return False
+    if condicion.startswith(PREFIJOS_NO_SE_CARGAN):
+        return True
+    # Sólo la primera palabra, sin la puntuación que la suele seguir
+    # ("denegado. no hay ...", "denegado, no explica ...").
+    primera = condicion.split()[0].strip(".,;:()-")
+    return any(_distancia_osa(primera, p) <= 1 for p in PREFIJOS_NO_SE_CARGAN)
 
 
 _PATRON_AVISO = re.compile(r"S\d{6,}/\d{2,}", re.IGNORECASE)
@@ -455,7 +526,7 @@ def _condicion_alertable(condicion: str) -> bool:
     o canceladas (las procesa `_cancelar_denegados.py`). Sin este recorte serían
     ~143 alertas por corrida y taparían las que sí importan.
     """
-    return bool(condicion) and not condicion.startswith(PREFIJOS_NO_SE_CARGAN)
+    return bool(condicion) and not es_condicion_no_se_carga(condicion)
 
 
 def _parsear_fila(row: list[str], row_index: int) -> dict | None:

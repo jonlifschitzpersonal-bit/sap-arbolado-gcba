@@ -91,7 +91,12 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   — sin ese recorte son ~143 alertas por corrida. Ídem `detectar_posiciones_huerfanas`, para la
   posición que le falta a una orden ya creada: no la ve nadie más, porque el aviso ya no está
   pendiente. **Agregar redacciones a `ESTADOS_VALIDOS` es el último recurso, no el primero**
-  (`tercer posicion` está por evidencia): la lista blanca por texto no escala.
+  (`tercer posicion`, `2da posicion` y `3ra posicion` están por evidencia): la lista blanca por
+  texto no escala.
+- **`denegado`/`cancelado` se comparan con `es_condicion_no_se_carga`, que tolera un typo** en la
+  primera palabra, y **la usan `drive_client` y `_cancelar_denegados` los dos**. Si cada uno vuelve
+  a tener criterio propio, la fila que uno descarta y el otro no reconoce queda en un limbo: no se
+  carga, no se cancela y reaparece en el PDF para siempre (`denegaod`, 31/08/2026).
 - **Puntuales: el grupo planificador se fuerza a `ARP`** (SUACI a veces manda `ARS`), y las claves
   U/V vacías se autocompletan (`U=AR-PP01`, `V=AR-RP0X` según condición). Confirmado con Guido.
 - **Títulos: los campos topan en 40 y el sufijo (` PPU`, ` PLAN`) NO se recorta — cede la base.**
