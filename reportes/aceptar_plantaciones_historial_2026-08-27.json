@@ -1,0 +1,122 @@
+[
+  {
+    "inicio": "2026-08-27T16:15:03.129878",
+    "fin": "2026-08-27T16:28:41.619303",
+    "total_pendientes": 14,
+    "exitosos": [
+      {
+        "fila": 452,
+        "caso": "D",
+        "direccion": "CORDOBA AV. 3743",
+        "aviso": "S00568742/26",
+        "orden": "408350936",
+        "arme": "408350937"
+      },
+      {
+        "fila": 455,
+        "caso": "D",
+        "direccion": "GOROSTIAGA 1635",
+        "aviso": "S00581029/26",
+        "orden": "408361344",
+        "arme": "408361819"
+      },
+      {
+        "fila": 668,
+        "caso": "D",
+        "direccion": "Julian Alvarez 1283",
+        "aviso": "S00933781/26",
+        "orden": "408361334",
+        "arme": "408361818"
+      },
+      {
+        "fila": 669,
+        "caso": "D",
+        "direccion": "gurruchaga 1974",
+        "aviso": "Aperturas",
+        "orden": "408361335",
+        "arme": "408361817"
+      },
+      {
+        "fila": 674,
+        "caso": "D",
+        "direccion": "Vidt 1961",
+        "aviso": "Aperturas",
+        "orden": "408361338",
+        "arme": "408361814"
+      },
+      {
+        "fila": 675,
+        "caso": "D",
+        "direccion": "Vidt 1979",
+        "aviso": "Aperturas",
+        "orden": "408361338",
+        "arme": "408361814"
+      },
+      {
+        "fila": 698,
+        "caso": "D",
+        "direccion": "PARAGUAY 4226",
+        "aviso": "S00780334/26",
+        "orden": "408350959",
+        "arme": "408350980"
+      },
+      {
+        "fila": 703,
+        "caso": "D",
+        "direccion": "BULNES 1604",
+        "aviso": "S00803831/26",
+        "orden": "408361345",
+        "arme": "408361812"
+      },
+      {
+        "fila": 707,
+        "caso": "B",
+        "direccion": "SALGUERO, JERONIMO 1468",
+        "aviso": "S00819749/26",
+        "orden": "408366938",
+        "arme": "408366939"
+      },
+      {
+        "fila": 787,
+        "caso": "A",
+        "direccion": "Córdoba Av. 4793 Exacta",
+        "aviso": "",
+        "orden": "408366960",
+        "arme": "408366961"
+      },
+      {
+        "fila": 788,
+        "caso": "A",
+        "direccion": "Darwin 1302 LA6",
+        "aviso": "",
+        "orden": "408366962",
+        "arme": "408366963"
+      },
+      {
+        "fila": 790,
+        "caso": "A",
+        "direccion": "Bonpland 1855 Exacta",
+        "aviso": "",
+        "orden": "408366964",
+        "arme": "408366965"
+      },
+      {
+        "fila": 791,
+        "caso": "A",
+        "direccion": "Paraguay 4445 LA1",
+        "aviso": "",
+        "orden": "408366966",
+        "arme": "408366967"
+      },
+      {
+        "fila": 792,
+        "caso": "A",
+        "direccion": "Alvarez Julián 1105 Exacta",
+        "aviso": "",
+        "orden": "408366968",
+        "arme": "408366969"
+      }
+    ],
+    "errores": []
+  }
+]
