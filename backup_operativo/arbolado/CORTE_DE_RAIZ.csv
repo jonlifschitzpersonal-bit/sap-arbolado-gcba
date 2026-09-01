@@ -217,7 +217,7 @@ Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,2
 214,THAMES 2127,S00547519/26,408333453,408333454,REOK,,platano,21,60,Superficial,"5,2",10,junio
 215,"GUTIERREZ, JUAN MARIA 3960",S00595138/26,408334930,408334931,OPER,le tiraron brea a la plantera,jacaranda,15,55,Agrandar Plantera,"5,8",,junio
 216,VILLANUEVA 1016 LD1,S00686235/26,408345699,408345820,REOK,,Tipuana tipu,26,100,Superficial,"6,4",42,julio
-217,"SALGUERO, JERONIMO 2745",S00696736/26,408345821,408345822,OPER,,Fraxinus pennsylvanica,10,40,Superficial,"3,8",2,julio
+217,"SALGUERO, JERONIMO 2745",S00696736/26,408345821,408345822,REOK,,Fraxinus pennsylvanica,10,40,Superficial,"3,8",2,julio
 218,BULNES 1815,S00712521/26 S00712020/26,408347076,408347142,REOK,cambiar prestacion,platano,21,80,Superficial y profunda con poda,"6,4",10,julio
 219,ARRIBEÑOS 1360,S00868034/25,,,CANC,la chapa no existe no se observaron problemas con los arboles,,,,,,,Cancelado
 220,OLLEROS 2087,S00721600/26,408345833,408345834,REOK,,ligustro,12,20,Superficial,"4,4",5,julio
@@ -289,72 +289,72 @@ S00725882/26
 280,BERUTI 3466,S00704921/26,408360362,408360363,REOK,cambiar prestacion,Platanus x acerifolia,25,90,Superficial,6,22,agosto
 281,MALABIA 1550,S00883274/26,,,CANC,"denegado, no se entiende el reclamo, hay un  tramo de 20 cm de pluvial que no tiene que estar en la plantera, se va a eliminar con el acondicionamiento de la misma",,,,,,,Cancelado
 282,El salvador 5651 LA1,,408366183,408366184,OPER,Agrandar plantera a 1.4x1.4 y desviar pluvial,nn,30,6,Agrandar Plantera,"4,2",3,agosto
-283,ARAOZ 2943,S00881779/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
+283,ARAOZ 2943,S00881779/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,Cancelado
 284,REPUBLICA ARABE SIRIA 3141,S00884283/26,408361735,408361736,OPER,"El arreglo abarca los frentes 3141,3143 y 3145",Fraxinus pennsylvanica,10,45,Superficial,"5,2",24,agosto
 285,CAVIA 3035,S00885741/26 S00900546/26,408361739,408361880,OPER,,Platanus x acerifolia,23,100,Superficial,5,29,agosto
 286,11 DE SEPTIEMBRE DE 1888 1128 LD1,S00886428/26,408362914,408362915,OPER,,tipa,22,60,Superficial,"6,8",15,agosto
 287,11 DE SEPTIEMBRE DE 1888 1128 LA1,S00886428/26,,,OPER,,tipa,19,45,Superficial,7,,agosto
-288,ARAOZ 2943,S00891296/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,
+288,ARAOZ 2943,S00891296/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,Cancelado
 289,REPUBLICA DE LA INDIA 2789,S00893254/26 S00907799/26,408362916,408362917,OPER,,platano,19,80,Superficial,"6,4",6,agosto
 290,"CARRANZA, ANGEL JUSTINIANO 1531",S00875176/26,408362918,408362919,OPER,,fresno,12,30,Superficial,"4,2",,agosto
 291,GORRITI 5888,S00897518/26,408362940,408362941,OPER,Cambiar prestacion,Platanus x acerifolia,18,90,Superficial,5,,agosto
 292,AMENABAR 142,S00910434/26,408364342,408364343,OPER,,Ficus,15,40,Superficial,5,23,agosto
-293,GUATEMALA 6027,S00916383/26,,,INIC,,Platanus x acerifolia,28,100,Superficial,"6,8",26,septiembre
-294,CHARCAS 5246,S00924965/26,,,CANC,denegado,,,,,,,
+293,GUATEMALA 6027,S00916383/26,408368318,408368319,OPER,,Platanus x acerifolia,28,100,Superficial,"6,8",26,septiembre
+294,CHARCAS 5246,S00924965/26,,,CANC,denegado,,,,,,,Cancelado
 295,FRAY JUSTO SANTAMARIA DE ORO 2711,S00702747/26,,,INIC,"Reparar baldosas levantadas, sueltas y faltantes. Ampliar plantera",platano,24,120,Superficial,"7,4",3,septiembre
-296,BONPLAND 1987,S00879236/26,,,CANC,denegado el cordon esta bien,,,,,,,
-297,BULNES 1291,S00832957/26,,,CANC,denegado hay baldosas flojas pero no es por el arbol,,,,,,,
-298,ARENALES 3417,S00826696/26,,,INIC,,platano,24,70,Superficial,7,22,septiembre
-299,SOLDADO DE LA INDEPENDENCIA 734 LA1,S00819857/26,,,INIC,"S00819857/26.Vereda rota con bajada cordón, hay 2 planteras ambas con plátanos, no observo que haya que realizar corte de raices. Sacar escombros de plantera ",Platanus x acerifolia,18,90,Superficial,"5,4",3,septiembre
+296,BONPLAND 1987,S00879236/26,,,CANC,denegado el cordon esta bien,,,,,,,Cancelado
+297,BULNES 1291,S00832957/26,,,CANC,denegado hay baldosas flojas pero no es por el arbol,,,,,,,Cancelado
+298,ARENALES 3417,S00826696/26,408368321,408368322,OPER,,platano,24,70,Superficial,7,22,septiembre
+299,SOLDADO DE LA INDEPENDENCIA 734 LA1,S00819857/26,408368324,408368325,OPER,"S00819857/26.Vereda rota con bajada cordón, hay 2 planteras ambas con plátanos, no observo que haya que realizar corte de raices. Sacar escombros de plantera ",Platanus x acerifolia,18,90,Superficial,"5,4",3,septiembre
 300,SOLDADO DE LA INDEPENDENCIA 734 LD1,S00819857/26,,,,"S00819857/26.Vereda rota con bajada cordón, hay 2 planteras ambas con plátanos, no observo que haya que realizar corte de raices. Sacar escombros de plantera ",Platanus x acerifolia,18,90,Superficial,"5,4",,septiembre
 301,VUELTA DE OBLIGADO 1291,S00782479/26,,,INIC,,platano,,,,,,
-302,AREVALO 1951,S00731081/26,,,CANC,denegado No amerita arreglo ni hay conflicto con el arbolado,,,,,,,
+302,AREVALO 1951,S00731081/26,,,CANC,denegado No amerita arreglo ni hay conflicto con el arbolado,,,,,,,Cancelado
 303,DEL LIBERTADOR AV. 4800,S00659391/26,,,,,Fraxinus pennsylvanica,9,50,Superficial,"4,8",,
 304,Maure 1516 LD2,S00659391/26,,,,,Fraxinus pennsylvanica,9,50,Superficial,"4,8",,septiembre
-305,Maure	1944	LA6,S00615359/26,,,INIC,"Hay bajada a cordón. Casilla de gas, medidor de agua. A tener en cuenta desagote pasa por plantera",Platanus x acerifolia,20,100,Superficial,"54,2",173,septiembre
-306,Maure	1944	LA4,S00615359/26,,,,Corte superficial de raices,Platanus x acerifolia,20,90,Superficial,"6,4",,septiembre
-307,Maure	1944	LA3,S00615359/26,,,,Al lado de plantera hay poste de material,Platanus x acerifolia,20,120,Superficial,"6,8",,septiembre
-308,Maure	1944	LA2,S00615359/26,,,,A tener en cuenta hay medidores de aysa,Platanus x acerifolia,20,95,Superficial,"6,4",,septiembre
-309,Maure	1944	Exacta,S00615359/26,,,,Hay caño de sostén de cables al lado de plantera como columna de material,Fraxinus pennsylvanica,5,10,Superficial,"4,8",,septiembre
-310,Maure	1944	LD1,S00615359/26,,,,"Corte superficial de raices, parte de la vereda está hundida, se debe rellenar",Platanus x acerifolia,20,80,Superficial,"5,2",,septiembre
-311,Maure	1944	LD2,S00615359/26,,,,Agrandar plantera,Platanus x acerifolia,20,70,Superficial,6,,septiembre
-312,Maure	1944	LD3,S00615359/26,,,,Agrandar plantera,Platanus x acerifolia,20,80,Superficial,6,,septiembre
-313,Maure	1944	LD4,S00615359/26,,,,Agrandar plantera,Platanus x acerifolia,20,100,Superficial,"5,6",,septiembre
+305,Maure	1944	LA6,S00615359/26,408368327,408368328,OPER,"Hay bajada a cordón. Casilla de gas, medidor de agua. A tener en cuenta desagote pasa por plantera",Platanus x acerifolia,20,100,Superficial,"54,2",173,septiembre
+306,Maure	1944	LA4,S00615359/26,,,OPER,Corte superficial de raices,Platanus x acerifolia,20,90,Superficial,"6,4",,septiembre
+307,Maure	1944	LA3,S00615359/26,,,OPER,Al lado de plantera hay poste de material,Platanus x acerifolia,20,120,Superficial,"6,8",,septiembre
+308,Maure	1944	LA2,S00615359/26,,,OPER,A tener en cuenta hay medidores de aysa,Platanus x acerifolia,20,95,Superficial,"6,4",,septiembre
+309,Maure	1944	Exacta,S00615359/26,,,OPER,Hay caño de sostén de cables al lado de plantera como columna de material,Fraxinus pennsylvanica,5,10,Superficial,"4,8",,septiembre
+310,Maure	1944	LD1,S00615359/26,,,OPER,"Corte superficial de raices, parte de la vereda está hundida, se debe rellenar",Platanus x acerifolia,20,80,Superficial,"5,2",,septiembre
+311,Maure	1944	LD2,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,70,Superficial,6,,septiembre
+312,Maure	1944	LD3,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,80,Superficial,6,,septiembre
+313,Maure	1944	LD4,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,100,Superficial,"5,6",,septiembre
 314,EL SALVADOR 6074,S00610199/26,,,CANC,"denegado 	
-No se observa daño causado por el arbol y el pluvial atraviesa en diagonal la plantera. Debe moverse la bajada del caño",,,,,,,
-315,SOLDADO DE LA INDEPENDENCIA 1336,S00482579/26,,,INIC,"Hacer la parte de vereda donde está la plantera. La parte del garaje está bie Tener en cuenta que caño de desagote de edificio pasa por plantera, se debería desviar el mismo.",tilo,13,50,Superficial,6,4,septiembre
-316,MEDRANO 1342,S00398423/26,,,CANC,denegado el reclamo es de marzo ya esta solucionado,,,,,,,
-317,BERUTI 3474,S01122186/25,,,CANC,denegado No se observa pozos,,,,,,,
-318,GOROSTIAGA 1565,S01017131/25,,,INIC,"	
+No se observa daño causado por el arbol y el pluvial atraviesa en diagonal la plantera. Debe moverse la bajada del caño",,,,,,,Cancelado
+315,SOLDADO DE LA INDEPENDENCIA 1336,S00482579/26,408368329,408368330,OPER,"Hacer la parte de vereda donde está la plantera. La parte del garaje está bie Tener en cuenta que caño de desagote de edificio pasa por plantera, se debería desviar el mismo.",tilo,13,50,Superficial,6,4,septiembre
+316,MEDRANO 1342,S00398423/26,,,CANC,denegado el reclamo es de marzo ya esta solucionado,,,,,,,Cancelado
+317,BERUTI 3474,S01122186/25,,,CANC,denegado No se observa pozos,,,,,,,Cancelado
+318,GOROSTIAGA 1565,S01017131/25,408368333,408368334,OPER,"	
 Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,40,Superficial con poda,"5,2",3,septiembre
-319,DORREGO 2277,S01010117/25,,,INIC,,Fraxinus pennsylvanica,15,50,Agrandar Plantera,"4,8",16,septiembre
-320,"JUSTO, JUAN B. AV. 1151",S01006364/25,,,CANC,denegado No sé observan daños en la vereda por raices,,,,,,,
-321,"GUTIERREZ, JUAN MARIA 3915",S00968260/25,,,CANC,denegado no tiene nada que ver con arbolado,,,,,,,
-322,GUATEMALA 6008,S00963329/25,,,INIC,,Platanus x acerifolia,20,80,Agrandar Plantera,5,36,septiembre
-323,URIARTE 2360,S00947858/25,,,CANC,denegado no tiene nada que ver con arbolado,,,,,,,
-324,"RAVIGNANI, EMILIO, DR. 2569",S00934378/25,,,INIC,,Tilia moltkei,8,20,Agrandar Plantera,"2,8",2,septiembre
-325,GUEMES 4573,S00888095/25,,,CANC,"denegado Vereda en buen estado, no hay problema con raices",,,,,,,
-326,GORRITI 5777,S00928502/26,,,INIC,,Tilia moltkei,9,40,Superficial,"4,8",10,
+319,DORREGO 2277,S01010117/25,408368335,408368336,OPER,,Fraxinus pennsylvanica,15,50,Agrandar Plantera,"4,8",16,septiembre
+320,"JUSTO, JUAN B. AV. 1151",S01006364/25,,,CANC,denegado No sé observan daños en la vereda por raices,,,,,,,Cancelado
+321,"GUTIERREZ, JUAN MARIA 3915",S00968260/25,,,CANC,denegado no tiene nada que ver con arbolado,,,,,,,Cancelado
+322,GUATEMALA 6008,S00963329/25,408368337,408368338,OPER,,Platanus x acerifolia,20,80,Agrandar Plantera,5,36,septiembre
+323,URIARTE 2360,S00947858/25,,,CANC,denegado no tiene nada que ver con arbolado,,,,,,,Cancelado
+324,"RAVIGNANI, EMILIO, DR. 2569",S00934378/25,408368339,408368360,OPER,,Tilia moltkei,8,20,Agrandar Plantera,"2,8",2,septiembre
+325,GUEMES 4573,S00888095/25,,,CANC,"denegado Vereda en buen estado, no hay problema con raices",,,,,,,Cancelado
+326,GORRITI 5777,S00928502/26,408368361,408368362,OPER,,Tilia moltkei,9,40,Superficial,"4,8",10,septiembre
 327,"VEGA, NICETO, CNEL. AV. 5510 - CDR",S01011171/25,,,INIC,ES DE 2025 EL RECLAMO!  YA SE HIZO CHEQUEAR,,,,,,,
 328,paraguay  4401,11038946,,,CANC,denegado no hay info No se observan inconvenientes,,,,,,,
-329,soler 5104,11038869,,,INIC,,platano,12,50,Superficial,"4,8",4,
-330,borges 2129,11040955,,,INIC,Reparar baldosas levantadas y sueltas alrededor de 2129 y ampliar ambas planteras.,fresno,9,45,Agrandar Plantera,"4,6",3,
-331,borges 2135,11040955,,,,,fresno,5,15,Agrandar Plantera,"4,8",,
-332,"CARRANZA, ANGEL JUSTINIANO 2081",S00871488/26,,,INIC,,Fraxinus pennsylvanica,12,50,Superficial con poda,"4,8",6,
+329,soler 5104,11038869,408368363,408368364,OPER,,platano,12,50,Superficial,"4,8",4,septiembre
+330,borges 2129,11040955,408368365,408368366,OPER,Reparar baldosas levantadas y sueltas alrededor de 2129 y ampliar ambas planteras.,fresno,9,45,Agrandar Plantera,"4,6",3,septiembre
+331,borges 2135,11040955,,,OPER,,fresno,5,15,Agrandar Plantera,"4,8",,septiembre
+332,"CARRANZA, ANGEL JUSTINIANO 2081",S00871488/26,408368367,408368368,OPER,,Fraxinus pennsylvanica,12,50,Superficial con poda,"4,8",6,septiembre
 333,URIARTE 1583,S00871874/26,,,CANC,"Denegado. Vereda en buen estado, solo falta una baldosa en la esquina de la pn pero en esa zona no hay raíces",,,,,,,
 334,Fitz Roy 1885 LD1,900009957110,408333234,408333235,REOK,,Tilia moltkei,9,50,Sin corte - agrandar plantera,"4,8",6,junio
-335,BULNES 2540,S00943707/26,,,INIC,cambiar prestacipn,tilo,9,20,Agrandar Plantera,"4,2",3,
-336,Migueletes	560	LD1,,,,INIC,,Otros:,8,40,Superficial,"5,2",13,
-337,PARAGUAY 3732,S00951981/26,,,INIC,"denegado No hay espacio apto. Hay conflicto con pluviales, cocheras y servicios",,,,,,,
+335,BULNES 2540,S00943707/26,408368369,408368370,OPER,cambiar prestacipn,tilo,9,20,Agrandar Plantera,"4,2",3,septiembre
+336,Migueletes	560	LD1,,408368371,408368372,OPER,,Otros:,8,40,Superficial,"5,2",13,septiembre
+337,PARAGUAY 3732,S00951981/26,,,CANC,"denegado No hay espacio apto. Hay conflicto con pluviales, cocheras y servicios",,,,,,,
 338,REPUBLICA ARABE SIRIA 2985,S00944187/26,,,CANC,"denegado, ningun problema de raices en la vereda",,,,,,,
-339,"CABRERA, JOSE A. 5918",S00943735/26,,,INIC,,Tilia moltkei,14,40,Agrandar Plantera,"4,8",4,
-340,,,,,INIC,,,,,,,,
-341,,,,,INIC,,,,,,,,
-342,,,,,INIC,,,,,,,,
-343,,,,,INIC,,,,,,,,
-344,,,,,INIC,,,,,,,,
-345,,,,,INIC,,,,,,,,
-346,,,,,INIC,,,,,,,,
+339,"CABRERA, JOSE A. 5918",S00943735/26,408368373,408368374,OPER,,Tilia moltkei,14,40,Agrandar Plantera,"4,8",4,septiembre
+340,MIGUELETES 550,S00945234/26,,,INIC,,ligustro,8,40,Superficial,"7,2",4,
+341,3 de febrero  824 LA2,"9,0001E+11",,,INIC,,Tilia moltkei,17,120,Superficial,8,62,
+342,3 de febrero  824 LA3,"9,0001E+11",,,,,tilo,15,55,Superficial,6,,
+343,3 de febrero  824 LA4,"9,0001E+11",,,,,tilo,17,85,Superficial,"6,8",,
+344,GUEMES 3355 LA1,S00943347/26,,,INIC,,Tilia moltkei,8,50,Agrandar Plantera,4,,
+345,GUEMES 3355 EX,S00943347/26,,,INIC,,Tilia moltkei,8,25,Agrandar Plantera,4,,
+346,GUEMES 3355 LD1,S00943347/26,,,INIC,,Tilia moltkei,9,30,Agrandar Plantera,4,,
 347,,,,,INIC,,,,,,,,
 348,,,,,INIC,,,,,,,,
 349,,,,,INIC,,,,,,,,
