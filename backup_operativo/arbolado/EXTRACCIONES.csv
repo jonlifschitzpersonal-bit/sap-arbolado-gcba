@@ -35,7 +35,7 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 34,SOLER 5063,S00760293/26,408351157,408351158,OPER,,Acer saccharinum (Arce plateado - Arce blanco),35,7,Alto,JULIO,AR-EA10
 35,URIARTE 2237,S00759517/26,408347494,408347495,OPER,EXTRACCION DENTRO DEL COLEGIO  Coordinar antes que vayan a realizar la extraccion. El jardin se encuentra abierto de 8 a 16 hs ,Cupressus sempervirens (Cipres),65,16,Muy alto,JULIO,AR-EA12
 36,ARMENIA 2093 LA1,S00765598/26,408347496,408347497,OPER,,Buganvilias sp. (Santa Rita),30,4,Muy alto,JULIO,AR-EA10
-37,"CHENAUT, INDALESIO, GRAL. AV. 1905",S00765603/26,408347498,408347499,OPER,,NN,45,2,Bajo,JULIO,AR-EA11
+37,"CHENAUT, INDALESIO, GRAL. AV. 1905",S00765603/26 S00900268/26,408347498,408347499,OPER,,NN,45,2,Bajo,JULIO,AR-EA11
 38,FITZ ROY 1544,S00765606/26,408347500,408347501,OPER,,NN,20,8,Medio,JULIO,AR-EA09
 39,LAS HERAS GENERAL AV. 2921,S00788245/26,408351159,408351160,OPER,,nn,45,3,Alto,JULIO,AR-RC11
 40,CORDOBA 4793,,408350696,408350697,REOK,,Fresno,50,12,Muy bajo,JULIO,AR-EA11
@@ -50,52 +50,52 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 49,GORRITI 4727,S00833710/26,408359526,408359527,OPER,,Tecoma stans (Guaran amarillo),45,10,Muy alto,AGOSTO,AR-EA11
 50,Gascón	1427	LA1,S00871923/26,408359528,408359529,OPER,,Albizia julibrissin (Acacia de constantinopla),40,9,Alto,AGOSTO,AR-EA10
 51,Ravignani Emilio Dr.	1460	Exacta,S00871926/26,408359530,408359531,OPER,,Acer negundo (Arce negundo),35,9,Alto,AGOSTO,AR-EA10
-52,LAFINUR 3291,S00863443/26,,,INIC,,,,,,,AR-EA07
-53,ARENALES 3832,S00738346/26,,,CANC,denegado el 7/8,,,,,,AR-EA07
-54,ARENALES 3828,S00738361/26,,,CANC,denegado el 7/8,,,,,,AR-EA07
-55,FITZ ROY 2046,S00740010/26,408368375,408368376,OPER,,Fraxinus sp. (Fresno),15,8,Medio,SEPTIEMBRE,AR-EA09
-56,FITZ ROY 2311,S00740004/26,408368377,408368378,OPER,,Fraxinus sp. (Fresno),20,9,Bajo,SEPTIEMBRE,AR-EA09
-57,URIARTE 1359,S00738883/26,,,CANC,No se extraen arboles por garaje,,,,,,AR-EA07
-58,BONPLAND 1855,S00870152/26,,,INIC,entro como problemas de intervencion de arbolado se hizo un retiro de cepa el 7/8/2026,nn,15,,Extremo,,AR-EA09
-59,FITZ ROY 2266,S00876283/26,,,CANC,Extraccion denegada. Ejemplar en buen estado.,,,,,,AR-EA07
-60,EL SALVADOR 4180,S00882479/26,,,CANC,Extraccion Denegada. No se observan inconvenientes con el arbol,,,,,,AR-EA07
-61,Malabia 1550,"S00608660/26
+52,ARENALES 3832,S00738346/26,,,CANC,denegado el 7/8,,,,,,AR-EA07
+53,ARENALES 3828,S00738361/26,,,CANC,denegado el 7/8,,,,,,AR-EA07
+54,FITZ ROY 2046,S00740010/26,408368375,408368376,OPER,,Fraxinus sp. (Fresno),15,8,Medio,SEPTIEMBRE,AR-EA09
+55,FITZ ROY 2311,S00740004/26,408368377,408368378,OPER,,Fraxinus sp. (Fresno),20,9,Bajo,SEPTIEMBRE,AR-EA09
+56,URIARTE 1359,S00738883/26,,,CANC,No se extraen arboles por garaje,,,,,,AR-EA07
+57,BONPLAND 1855,S00870152/26,,,INIC,entro como problemas de intervencion de arbolado se hizo un retiro de cepa el 7/8/2026,nn,15,,Extremo,SEPTIEMBRE,AR-RC09
+58,FITZ ROY 2266,S00876283/26,,,CANC,Extraccion denegada. Ejemplar en buen estado.,,,,,,AR-EA07
+59,EL SALVADOR 4180,S00882479/26,,,CANC,Extraccion Denegada. No se observan inconvenientes con el arbol,,,,,,AR-EA07
+60,Malabia 1550,"S00608660/26
 S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente retiro de cepa.,Acer,45,12,Extremo,AGOSTO,AR-EA11
-62,3 DE FEBRERO 855 LD3,S01292830/25,408281423,408281915,OPER,retiro cepa,nn,30,1,,AGOSTO,AR-EA10
-63,"ACUÑA DE FIGUEROA, FRANCISCO 1799",S00888226/26,,,CANC,denegado no se observa ningun arvbol para extraccion,,,,,,AR-EA07
-64,"FIGUEROA ALCORTA, PRES. AV. 3650",S00887529/26,,,CANC,denegado  ,,,,,,AR-EA07
-65,Nicaragua 4361,S00900205/26,408365552,408365553,OPER,,Fraxinus pennsylvanica (Fresno americano),30,13,Extremo,AGOSTO,AR-EA10
-66,BERUTI 3590,S00890497/26,,,CANC,denegado arbol joven vivo sin hojas,,,,,,AR-EA07
-67,FRAY JUSTO SANTAMARIA DE ORO 2105,S00892451/26,,,CANC,"Denegado, no hay riesgo de caída, no está ni inclinado hacia ningún lado",,,,,,AR-EA07
-68,URIARTE 1284,S00891328/26,,,INIC,ale?,,,,,,AR-EA07
-69,BAEZ 430,S00900268/26,,,INIC,"en las respuestas del forms, este reclamo pertenece a chenaut 1905. Chenaut 1905 ya esta cargado en esta misma hoja",,,,,,AR-EA07
-70,DORREGO 2490,S00900202/26,408368379,408368380,OPER,,NN,12,2,Medio,SEPTIEMBRE,AR-RC09
-71,GODOY CRUZ 2059,S00900049/26,,,CANC,denegado no se extrae por cochera,,,,,,AR-EA07
-72,GURRUCHAGA 1560 LD1,S00900242/26,408366815,408366816,OPER,,NN,10,3,Nulo,,AR-EA08
-73,GURRUCHAGA 1901,S00900192/26,408368381,408368382,OPER,,Citrus sp. (Citricos),20,4,Bajo,SEPTIEMBRE,AR-EA09
-74,"NEWBERY, JORGE 1802",S00916685/26,,,CANC,"denegado arbol vivo sin hojas, plantacion reciente",,,,,,AR-EA07
-75,VIDT 2180,,408366934,408366817,OPER,SOS 16/8,BAHUINIA,15,5,Extremo,,AR-EA09
-76,BILLINGHURST 2507,,408366935,408366936,REOK,SOS 16/7,FICUS,50,10,Extremo,,AR-EA11
-77,ANASAGASTI 2075,S00929645/26,,,CANC,denegado arbol joven en buen estado,,,,,,AR-EA07
-78,"SALGUERO, JERONIMO 1636",S00928408/26,,,CANC,denegado arbol en buen estado,,,,,,AR-EA07
-79,FRAY JUSTO SANTAMARIA DE ORO 1893 LD1,S00510507/26,,,INIC,reclamo hecho en abril por noelia,NN,15,4,Medio,,AR-EA09
-80,11 DE SEPTIEMBRE DE 1888 1213,S00933352/26,,,CANC,denegado ya se podo,,,,,,AR-EA07
-81,BULNES 1439,S00691185/26,,,INIC,ESTA EN HISTORIAL DE CR S00673756/26 ,,,,,,AR-EA07
-82,Borges Jorge Luis	1951	Exacta,S00871920/26,408368383,408368384,OPER,,Elaeagnus angustifolia (Olivo de Bohemia),40,6,Muy alto,SEPTIEMBRE,AR-EA10
-83,Gurruchaga	2167	Exacta,S00871930/26,408368386,408368387,OPER,,Fraxinus americana (Fresno blanco americano),10,6,Medio,SEPTIEMBRE,AR-EA08
-84,FITZ ROY 1978,S00938110/26,,,CANC,denegado no se extraen arboes por cochera,,,,,,AR-EA07
-85,GODOY CRUZ 1757,S00938379/26,,,CANC,denegado arbol sano,,,,,,AR-EA07
-86,GUATEMALA 5455,S00938412/26,408368389,408368390,OPER,,Populus deltoides (Alamo carolina),90,12,Medio,SEPTIEMBRE,AR-EA13
-87,MIGUELETES 1178,S00938404/26,408368391,408368392,OPER,,Dracaena marginata (Dracena marginata),55,8,Medio,SEPTIEMBRE,AR-EA11
-88,SANTA FE AV. 4372,S00937997/26,,,CANC,denegado No sé observan problemas por raices en la vereda,,,,,,AR-EA07
-89,URIARTE 1888,S00938406/26,,,INIC,,NN,10,2,Bajo,SEPTIEMBRE,AR-EA08
-90,GUATEMALA 4672,S00952197/26,,,CANC,Denegado arbol en buen estado,,,,,,AR-EA07
-91,FRAY JUSTO SANTAMARIA DE ORO 2563,S00947079/26,,,CANC,Denegado arbol en buen estado,,,,,,AR-EA07
-92,Cabrera José Antonio	3523	Exacta,,,,INIC,pedido de legales,Lagerstroemia indica (Crespon - Arbol de Jupiter),10,4,Alto,SEPTIEMBRE,AR-EA08
-93,campos 1021,SOS,,,INIC,,,,,,SEPTIEMBRE,AR-EA07
-94,BERUTI 3325 LD3,S00958901/26,,,INIC,,Fraxinus pennsylvanica (Fresno americano),25,8,Extremo,,AR-EA10
-95,"CABRERA, JOSE A. 3523",S00958740/26,,,INIC,,Lagerstroemia indica (Crespon - Arbol de Jupiter),10,4,Alto,,AR-EA08
-96,Marchi María Catalina	298	LD1,s00953424/26,,,INIC,sacar arbol arbustos rejas y rearmar plantera,NN,25,5,Medio,,AR-EA10
+61,3 DE FEBRERO 855 LD3,S01292830/25,408281423,408281915,OPER,retiro cepa,nn,30,1,,AGOSTO,AR-EA10
+62,"ACUÑA DE FIGUEROA, FRANCISCO 1799",S00888226/26,,,CANC,denegado no se observa ningun arvbol para extraccion,,,,,,AR-EA07
+63,"FIGUEROA ALCORTA, PRES. AV. 3650",S00887529/26,,,CANC,denegado  ,,,,,,AR-EA07
+64,Nicaragua 4361,S00900205/26,408365552,408365553,OPER,,Fraxinus pennsylvanica (Fresno americano),30,13,Extremo,AGOSTO,AR-EA10
+65,BERUTI 3590,S00890497/26,,,CANC,denegado arbol joven vivo sin hojas,,,,,,AR-EA07
+66,FRAY JUSTO SANTAMARIA DE ORO 2105,S00892451/26,,,CANC,"Denegado, no hay riesgo de caída, no está ni inclinado hacia ningún lado",,,,,,AR-EA07
+67,URIARTE 1284,S00891328/26,,,INIC,ale?,NN,20,5,,SEPTIEMBRE,AR-EA09
+68,DORREGO 2490,S00900202/26,408368379,408368380,OPER,,NN,12,2,Medio,SEPTIEMBRE,AR-RC09
+69,GODOY CRUZ 2059,S00900049/26,,,CANC,denegado no se extrae por cochera,,,,,,AR-EA07
+70,GURRUCHAGA 1560 LD1,S00900242/26,408366815,408366816,OPER,,NN,10,3,Nulo,,AR-EA08
+71,GURRUCHAGA 1901,S00900192/26,408368381,408368382,OPER,,Citrus sp. (Citricos),20,4,Bajo,SEPTIEMBRE,AR-EA09
+72,"NEWBERY, JORGE 1802",S00916685/26,,,CANC,"denegado arbol vivo sin hojas, plantacion reciente",,,,,,AR-EA07
+73,VIDT 2180,,408366934,408366817,OPER,SOS 16/8,BAHUINIA,15,5,Extremo,,AR-EA09
+74,BILLINGHURST 2507,,408366935,408366936,REOK,SOS 16/7,FICUS,50,10,Extremo,,AR-EA11
+75,ANASAGASTI 2075,S00929645/26,,,CANC,denegado arbol joven en buen estado,,,,,,AR-EA07
+76,"SALGUERO, JERONIMO 1636",S00928408/26,,,CANC,denegado arbol en buen estado,,,,,,AR-EA07
+77,FRAY JUSTO SANTAMARIA DE ORO 1893 LD1,S00510507/26,,,INIC,reclamo hecho en abril por noelia,NN,15,4,Medio,,AR-EA09
+78,11 DE SEPTIEMBRE DE 1888 1213,S00933352/26,,,CANC,denegado ya se podo,,,,,,AR-EA07
+79,BULNES 1439,S00691185/26,,,REOK,ESTA EN HISTORIAL DE CR S00673756/26 ,,,,,,AR-EA07
+80,Borges Jorge Luis	1951	Exacta,S00871920/26,408368383,408368384,OPER,,Elaeagnus angustifolia (Olivo de Bohemia),40,6,Muy alto,SEPTIEMBRE,AR-EA10
+81,Gurruchaga	2167	Exacta,S00871930/26,408368386,408368387,OPER,,Fraxinus americana (Fresno blanco americano),10,6,Medio,SEPTIEMBRE,AR-EA08
+82,FITZ ROY 1978,S00938110/26,,,CANC,denegado no se extraen arboes por cochera,,,,,,AR-EA07
+83,GODOY CRUZ 1757,S00938379/26,,,CANC,denegado arbol sano,,,,,,AR-EA07
+84,GUATEMALA 5455,S00938412/26,408368389,408368390,OPER,,Populus deltoides (Alamo carolina),90,12,Medio,SEPTIEMBRE,AR-EA13
+85,MIGUELETES 1178,S00938404/26,408368391,408368392,OPER,,Dracaena marginata (Dracena marginata),55,8,Medio,SEPTIEMBRE,AR-EA11
+86,SANTA FE AV. 4372,S00937997/26,,,CANC,denegado No sé observan problemas por raices en la vereda,,,,,,AR-EA07
+87,URIARTE 1888,S00938406/26,,,INIC,,NN,10,2,Bajo,SEPTIEMBRE,AR-EA08
+88,GUATEMALA 4672,S00952197/26,,,CANC,Denegado arbol en buen estado,,,,,,AR-EA07
+89,FRAY JUSTO SANTAMARIA DE ORO 2563,S00947079/26,,,CANC,Denegado arbol en buen estado,,,,,,AR-EA07
+90,Cabrera José Antonio	3523	Exacta,,,,INIC,pedido de legales,Lagerstroemia indica (Crespon - Arbol de Jupiter),10,4,Alto,SEPTIEMBRE,AR-EA08
+91,campos 1021,SOS,,,INIC,,,,,,SEPTIEMBRE,AR-EA07
+92,BERUTI 3325 LD3,S00958901/26,,,INIC,,Fraxinus pennsylvanica (Fresno americano),25,8,Extremo,SEPTIEMBRE,AR-EA10
+93,"CABRERA, JOSE A. 3523",S00958740/26,,,INIC,,Lagerstroemia indica (Crespon - Arbol de Jupiter),10,4,Alto,SEPTIEMBRE,AR-EA08
+94,Marchi María Catalina	298	LD1,s00953424/26,,,INIC,sacar arbol arbustos rejas y rearmar plantera,NN,25,5,Medio,SEPTIEMBRE,AR-EA10
+95,,,,,INIC,,,,,,,AR-EA07
+96,,,,,INIC,,,,,,,AR-EA07
 97,,,,,INIC,,,,,,,AR-EA07
 98,,,,,INIC,,,,,,,AR-EA07
 99,,,,,INIC,,,,,,,AR-EA07
@@ -783,5 +783,3 @@ S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente 
 781,,,,,INIC,,,,,,,AR-EA07
 782,,,,,INIC,,,,,,,AR-EA07
 783,,,,,INIC,,,,,,,AR-EA07
-784,,,,,INIC,,,,,,,AR-EA07
-785,,,,,INIC,,,,,,,AR-EA07
