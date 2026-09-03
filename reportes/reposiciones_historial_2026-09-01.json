@@ -1,0 +1,94 @@
+[
+  {
+    "inicio": "2026-09-01T12:01:13.056418",
+    "fin": "2026-09-01T12:19:27.161867",
+    "total_pendientes": 14,
+    "exitosos": [
+      {
+        "fila": 450,
+        "direccion": "VEGA, NICETO, CNEL. 5032 LD2",
+        "arre": "408368457",
+        "arme": "408368458"
+      },
+      {
+        "fila": 719,
+        "direccion": "AMENABAR 350 LA2",
+        "arre": "408368459",
+        "arme": "408368560"
+      },
+      {
+        "fila": 725,
+        "direccion": "MALABIA 2319",
+        "arre": "408368561",
+        "arme": "408368562"
+      },
+      {
+        "fila": 730,
+        "direccion": "Darregueyra 2196 LD1",
+        "arre": "408368563",
+        "arme": "408368565"
+      },
+      {
+        "fila": 732,
+        "direccion": "Gorriti 5543 Exacta",
+        "arre": "408368566",
+        "arme": "408368567"
+      },
+      {
+        "fila": 733,
+        "direccion": "Humboldt 1656 LA1",
+        "arre": "408368568",
+        "arme": "408368569"
+      },
+      {
+        "fila": 734,
+        "direccion": "Humboldt 2356 Exacta",
+        "arre": "408368571",
+        "arme": "408368572"
+      },
+      {
+        "fila": 743,
+        "direccion": "Malabia 1632 EX",
+        "arre": "408368574",
+        "arme": "408368575"
+      },
+      {
+        "fila": 744,
+        "direccion": "Malabia 1680 EX",
+        "arre": "408368576",
+        "arme": "408368577"
+      },
+      {
+        "fila": 750,
+        "direccion": "Paraguay 4440 LA1",
+        "arre": "408368578",
+        "arme": "408368579"
+      },
+      {
+        "fila": 751,
+        "direccion": "Paraguay 4399 Exacta",
+        "arre": "408368600",
+        "arme": "408368602"
+      },
+      {
+        "fila": 757,
+        "direccion": "Medrano Av. 1632 Exacta",
+        "arre": "408368603",
+        "arme": "408368604"
+      },
+      {
+        "fila": 761,
+        "direccion": "Medrano Av. 1371 Exacta",
+        "arre": "408368605",
+        "arme": "408368606"
+      },
+      {
+        "fila": 762,
+        "direccion": "Medrano Av. 1020 Exacta",
+        "arre": "408368607",
+        "arme": "408368608"
+      }
+    ],
+    "errores": []
+  }
+]

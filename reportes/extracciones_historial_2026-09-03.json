@@ -1,0 +1,70 @@
+[
+  {
+    "inicio": "2026-09-03T10:00:07.480352",
+    "fin": "2026-09-03T10:11:22.914784",
+    "total_elegibles": 5,
+    "exitosos": [
+      {
+        "row": 87,
+        "aviso": "S00938406/26",
+        "direccion": "URIARTE 1888",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "bajo",
+        "arre": "408369483",
+        "arme": "408369484",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 90,
+        "aviso": "",
+        "direccion": "Cabrera José Antonio\t3523\tExacta",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "alto",
+        "arre": "408369485",
+        "arme": "408369486",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 92,
+        "aviso": "S00958901/26",
+        "direccion": "BERUTI 3325 LD3",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "408369489",
+        "arme": "408369490",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 93,
+        "aviso": "S00958740/26",
+        "direccion": "CABRERA, JOSE A. 3523",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "alto",
+        "arre": "408369492",
+        "arme": "408369493",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 94,
+        "aviso": "S00953424/26",
+        "direccion": "Marchi María Catalina\t298\tLD1",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "408369494",
+        "arme": "408369495",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

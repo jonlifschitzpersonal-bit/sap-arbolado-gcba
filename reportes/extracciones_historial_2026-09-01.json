@@ -1,0 +1,106 @@
+[
+  {
+    "inicio": "2026-09-01T10:00:08.282827",
+    "fin": "2026-09-01T10:15:18.240500",
+    "total_elegibles": 8,
+    "exitosos": [
+      {
+        "row": 55,
+        "aviso": "S00740010/26",
+        "direccion": "FITZ ROY 2046",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "medio",
+        "arre": "408368375",
+        "arme": "408368376",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 56,
+        "aviso": "S00740004/26",
+        "direccion": "FITZ ROY 2311",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "408368377",
+        "arme": "408368378",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 70,
+        "aviso": "S00900202/26",
+        "direccion": "DORREGO 2490",
+        "clave_modelo": "AR-RC09",
+        "criticidad": "medio",
+        "arre": "408368379",
+        "arme": "408368380",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 73,
+        "aviso": "S00900192/26",
+        "direccion": "GURRUCHAGA 1901",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "408368381",
+        "arme": "408368382",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 82,
+        "aviso": "S00871920/26",
+        "direccion": "Borges Jorge Luis\t1951\tExacta",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408368383",
+        "arme": "408368384",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 83,
+        "aviso": "S00871930/26",
+        "direccion": "Gurruchaga\t2167\tExacta",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "medio",
+        "arre": "408368386",
+        "arme": "408368387",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 86,
+        "aviso": "S00938412/26",
+        "direccion": "GUATEMALA 5455",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "medio",
+        "arre": "408368389",
+        "arme": "408368390",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 87,
+        "aviso": "S00938404/26",
+        "direccion": "MIGUELETES 1178",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408368391",
+        "arme": "408368392",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

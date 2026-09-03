@@ -1,0 +1,26 @@
+[
+  {
+    "inicio": "2026-09-01T16:15:04.747152",
+    "fin": "2026-09-01T16:16:18.842723",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "fila": 413,
+        "caso": "D",
+        "direccion": "Gorriti 4727",
+        "aviso": "",
+        "orden": "408281424",
+        "arme": "408281913"
+      },
+      {
+        "fila": 427,
+        "caso": "D",
+        "direccion": "DIAZ, CNEL. AV. 1742",
+        "aviso": "S00218588/26",
+        "orden": "408289712",
+        "arme": "408289713"
+      }
+    ],
+    "errores": []
+  }
+]

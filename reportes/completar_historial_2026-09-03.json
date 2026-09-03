@@ -1,0 +1,16 @@
+[
+  {
+    "inicio": "2026-09-03T15:08:28.401583",
+    "fin": "2026-09-03T15:09:06.378499",
+    "total_casos": 1,
+    "posiciones_agregadas": 0,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S00921673/26",
+        "error": "orden 408365559: no se pudo releer la pestaña Oper."
+      }
+    ],
+    "omitidos_por_status": []
+  }
+]
