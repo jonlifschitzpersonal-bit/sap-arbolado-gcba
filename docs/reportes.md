@@ -163,6 +163,10 @@ corridas sobre los mismos casos trabados:
 
 - **Portada: 3 KPIs** — Corridas · Cargadas + canceladas · Flujos automatizados. Se sacaron el de
   errores y el de tasa de éxito.
+- **"Flujos automatizados" está hardcodeado en TRES lugares** de `generar_reporte_mensual.py` (KPI de
+  la portada, KPI de la pág. 2 "Beneficios e impacto" y el texto de Escalabilidad): al cambiarlo hay
+  que tocar los tres o el mismo PDF se contradice. Vale **8** desde el 01/09/2026, cuando
+  reposiciones pasó a programada (lunes 09:00). El histórico sigue en 7, a propósito.
 - **Un solo gráfico, de barras horizontales** (`barras_ordenes_por_flujo`), centrado y a 165 mm,
   ordenado de mayor a menor y con el valor al final de cada barra. Título: **"Ordenes cargadas con
   IA"**. Era una dona: con 9 flujos los porcentajes se encimaban y no se leía. La torta de tasa de

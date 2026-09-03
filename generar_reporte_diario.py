@@ -6,6 +6,7 @@ Junta en un solo PDF el resultado del dia de todos los flujos:
   - Extracciones                -> reportes/extracciones_historial_YYYY-MM-DD.json
   - Agrandar plantera           -> reportes/plantaciones_historial_YYYY-MM-DD.json
   - Plantaciones                -> reportes/aceptar_plantaciones_historial_YYYY-MM-DD.json
+  - Reposiciones ejecutadas     -> reportes/reposiciones_historial_YYYY-MM-DD.json
   - Cancelar denegados          -> arbolado.log  (no tiene JSON propio; se parsea)
   - Arbolado en espacios verdes -> arbolado.log  (solapa EEVV; se parsea)
   - Rubro B: Espacios Verdes    -> ../espacios verdes/ultima_corrida.json
@@ -54,8 +55,8 @@ FLUJOS_JSON = [
     ("Extracciones", "extracciones_historial"),
     ("Agrandar plantera", "plantaciones_historial"),
     ("Plantaciones", "aceptar_plantaciones_historial"),
-    # Corrida única (10/08/2026), sin horario fijo: los días que no corre
-    # simplemente no aparece, igual que cualquier otro flujo sin historial.
+    # Corrida semanal (lunes 09:00, programada el 01/09/2026): de martes a
+    # viernes simplemente no aparece, igual que cualquier flujo sin historial.
     ("Reposiciones ejecutadas", "reposiciones_historial"),
 ]
 

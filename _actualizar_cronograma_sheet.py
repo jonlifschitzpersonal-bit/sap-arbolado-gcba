@@ -18,6 +18,7 @@ SLOT_MIN    = 15
 # Corridas ya cargadas en el sheet (leídas el 07/06/2026). Si querés agregar,
 # editar o sacar, modificar esta lista y re-correr. Hora en HH:MM.
 CORRIDAS = [
+    ("09:00", "reposiciones carga de ordenes (solo lunes)",           "arbolado"),
     ("09:30", "cortes de raiz",                                       "arbolado"),
     ("10:00", "extracciones carga de ordenes",                        ""),
     ("11:00", "rubro b carga de presupuestos",                        "espacios verdes"),

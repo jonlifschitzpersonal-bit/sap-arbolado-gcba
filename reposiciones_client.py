@@ -26,8 +26,10 @@ Estructura de la solapa PLANTACIONES:
 Columnas usadas (SIEMPRE resueltas por nombre de header, nunca por posición):
 
   Direccion     — título de la orden
-  Aviso         — sólo para logging; el flujo no lo usa (las 178 filas del lote
-                  no tienen aviso, por eso el camino es siempre IW31)
+  Aviso         — sólo para logging y para el skip; el flujo no lo usa. El
+                  camino es siempre IW31, nunca IW22, tenga aviso o no: la orden
+                  de una reposición no nace del aviso, así que tampoco se
+                  vinculan los avisos múltiples de una celda (01/09/2026)
   ARRE          — se LEE para la guarda anti-duplicado y es donde se ESCRIBE el
                   nº de ARME al terminar (ver la nota de abajo)
   ARME          — se LEE para la guarda anti-duplicado. NO se escribe.
@@ -291,7 +293,7 @@ class FilaReposicion:
     """Una fila procesable del flujo REPOSICIONES (solapa PLANTACIONES)."""
     row_index: int          # fila real en la hoja (base 1)
     direccion: str          # título de la orden
-    aviso: str              # sólo informativo (el lote no tiene avisos)
+    aviso: str              # sólo informativo: el camino es IW31, no IW22
     especie: str            # para la Ampliación (USR00)
     clave: str              # clave de la operación (AR-PEC1/2/3)
     observaciones: str      # crudo, para logging

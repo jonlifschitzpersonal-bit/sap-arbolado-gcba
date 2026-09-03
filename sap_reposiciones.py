@@ -8,7 +8,7 @@ columna Observaciones = "reposición realizada"). Son reposiciones ya ejecutadas
 a campo que nunca se pasaron a SAP: se crea la orden y se la deja aceptada en la
 misma pasada, para que se pueda liquidar.
 
-Un solo camino, sin sub-casos (las 178 filas del lote no tienen aviso):
+Un solo camino, sin sub-casos: la orden no nace del aviso, así que IW31 siempre.
 
     IW31 (crear orden ARRE desde cero) → IW36 (crear ARME y aceptarlo)
 

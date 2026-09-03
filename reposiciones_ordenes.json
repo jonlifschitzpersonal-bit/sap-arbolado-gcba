@@ -1237,5 +1237,103 @@
     "actualizado": "2026-08-10T19:01:30",
     "arre": "408360985",
     "arme": "408360986"
+  },
+  "VEGA, NICETO, CNEL. 5032 LD2": {
+    "direccion": "VEGA, NICETO, CNEL. 5032 LD2",
+    "fila": 450,
+    "actualizado": "2026-09-01T12:02:36",
+    "arre": "408368457",
+    "arme": "408368458"
+  },
+  "AMENABAR 350 LA2": {
+    "direccion": "AMENABAR 350 LA2",
+    "fila": 719,
+    "actualizado": "2026-09-01T12:03:53",
+    "arre": "408368459",
+    "arme": "408368560"
+  },
+  "MALABIA 2319": {
+    "direccion": "MALABIA 2319",
+    "fila": 725,
+    "actualizado": "2026-09-01T12:05:13",
+    "arre": "408368561",
+    "arme": "408368562"
+  },
+  "DARREGUEYRA 2196 LD1": {
+    "direccion": "Darregueyra 2196 LD1",
+    "fila": 730,
+    "actualizado": "2026-09-01T12:06:34",
+    "arre": "408368563",
+    "arme": "408368565"
+  },
+  "GORRITI 5543 EXACTA": {
+    "direccion": "Gorriti 5543 Exacta",
+    "fila": 732,
+    "actualizado": "2026-09-01T12:07:52",
+    "arre": "408368566",
+    "arme": "408368567"
+  },
+  "HUMBOLDT 1656 LA1": {
+    "direccion": "Humboldt 1656 LA1",
+    "fila": 733,
+    "actualizado": "2026-09-01T12:09:09",
+    "arre": "408368568",
+    "arme": "408368569"
+  },
+  "HUMBOLDT 2356 EXACTA": {
+    "direccion": "Humboldt 2356 Exacta",
+    "fila": 734,
+    "actualizado": "2026-09-01T12:10:25",
+    "arre": "408368571",
+    "arme": "408368572"
+  },
+  "MALABIA 1632 EX": {
+    "direccion": "Malabia 1632 EX",
+    "fila": 743,
+    "actualizado": "2026-09-01T12:11:42",
+    "arre": "408368574",
+    "arme": "408368575"
+  },
+  "MALABIA 1680 EX": {
+    "direccion": "Malabia 1680 EX",
+    "fila": 744,
+    "actualizado": "2026-09-01T12:12:58",
+    "arre": "408368576",
+    "arme": "408368577"
+  },
+  "PARAGUAY 4440 LA1": {
+    "direccion": "Paraguay 4440 LA1",
+    "fila": 750,
+    "actualizado": "2026-09-01T12:14:14",
+    "arre": "408368578",
+    "arme": "408368579"
+  },
+  "PARAGUAY 4399 EXACTA": {
+    "direccion": "Paraguay 4399 Exacta",
+    "fila": 751,
+    "actualizado": "2026-09-01T12:15:30",
+    "arre": "408368600",
+    "arme": "408368602"
+  },
+  "MEDRANO AV. 1632 EXACTA": {
+    "direccion": "Medrano Av. 1632 Exacta",
+    "fila": 757,
+    "actualizado": "2026-09-01T12:16:48",
+    "arre": "408368603",
+    "arme": "408368604"
+  },
+  "MEDRANO AV. 1371 EXACTA": {
+    "direccion": "Medrano Av. 1371 Exacta",
+    "fila": 761,
+    "actualizado": "2026-09-01T12:18:06",
+    "arre": "408368605",
+    "arme": "408368606"
+  },
+  "MEDRANO AV. 1020 EXACTA": {
+    "direccion": "Medrano Av. 1020 Exacta",
+    "fila": 762,
+    "actualizado": "2026-09-01T12:19:25",
+    "arre": "408368607",
+    "arme": "408368608"
   }
 }

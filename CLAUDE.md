@@ -18,7 +18,7 @@ spec.** Nunca reusar código de un flujo en otro sin confirmarlo con Guido.
 | **Extracciones** | `main_extracciones.py` | `extracciones_drive` · `sap_extracciones` | `docs/flujo-extracciones.md` | `skip_extracciones.txt` | 10:00 | col E = `OPER` |
 | **Agrandar plantera** | `main_plantaciones.py` | `plantaciones_client` · `sap_plantaciones` | `docs/flujo-plantaciones.md` | `skip_plantaciones.txt` | 16:00 | col F = `OPER` |
 | **Plantaciones** (aceptación) | `main_aceptar_plantaciones.py` | `aceptar_plantaciones_client` · `sap_aceptar_plantaciones` | `docs/flujo-aceptar-plantaciones.md` | `skip_aceptar_plantaciones.txt` | 16:15 | col F = `REOK` |
-| **Reposiciones ejecutadas** (corrida única) | `main_reposiciones.py` | `reposiciones_client` · `sap_reposiciones` | `docs/flujo-reposiciones.md` | `skip_reposiciones.txt` | a mano | col D = nº **ARME**, col F = `REOK` |
+| **Reposiciones ejecutadas** | `main_reposiciones.py` | `reposiciones_client` · `sap_reposiciones` | `docs/flujo-reposiciones.md` | `skip_reposiciones.txt` | lunes 09:00 | col D = nº **ARME**, col F = `REOK` |
 | **Arbolado en espacios verdes** | `main_eevv.py` | `eevv_drive` + motor SAP de `..\espacios verdes\` | `docs/flujo-eevv.md` | `skip_eevv.txt` | 14:30 | nº IW36 en col T |
 | **Completar posiciones faltantes** | `_completar_ordenes.py` | `drive_client` · `sap_client` | `docs/decisiones.md` | — | paso 4 de `run_main.bat` | posición agregada a la orden |
 | **Cancelar denegados** (puntuales) | `_cancelar_denegados.py` | — | `docs/flujo-cancelaciones.md` | — | paso 5 de `run_main.bat` | col E = `CANC` |
@@ -28,13 +28,15 @@ Ojo con los nombres: **"Agrandar plantera" = `main_plantaciones.py`** y **"Plant
 `main_aceptar_plantaciones.py`**. Junto con **Reposiciones** son **tres** flujos sobre la misma
 solapa `PLANTACIONES` del Drive, con filtros, constantes y estado final distintos.
 
-**Reposiciones fue una corrida única y YA SE HIZO** (177/177 el 10/08/2026). No tiene `.bat`, ni
-tarea programada, ni ancla en el watcher, ni entra al reporte diario, y hoy da 0 pendientes. Si
-apareciera otro lote: **pausar las tareas que usan SAP y no tocar la sesión mientras corre**.
-Ver `docs/flujo-reposiciones.md`.
+**Reposiciones nació como corrida única** (177/177 el 10/08/2026) y desde el 01/09/2026 es
+**semanal: lunes 09:00** (`run_reposiciones.bat` + `ArboladoGCBA_Reposiciones_Semanal`). **El flujo
+no está terminado: siguen entrando filas.** El segundo lote fueron **14**, cargadas a mano el
+01/09/2026 (14/14). **Sólo tiene 30 min de buffer contra corte de raíz (09:30)**: si un lunes
+aparece un lote grande, **se corre a mano en una ventana libre** — a ~1,4 min por caso, más de ~10
+filas se pasan de la ventana. No hace falta pausar el keep-alive: `main_reposiciones.py` está en
+`SCRIPTS_DE_CARGA` y se calla solo. Ver `docs/flujo-reposiciones.md`.
 
-Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.py`. El único sin
-`.bat` es Reposiciones, por lo de arriba.
+Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.py`.
 
 ## Reglas del proyecto
 
@@ -148,7 +150,7 @@ solapa), `_inspect_avisos.py`, `_inspect_ordenes.py`, `_inspect_oper_iw32.py`,
 
 | Reporte | Script | Cuándo |
 |---|---|---|
-| Diario consolidado (los 7 flujos + Rubro B) | `generar_reporte_diario.py` | 17:30, todos los días |
+| Diario consolidado (los 8 flujos + Rubro B) | `generar_reporte_diario.py` | 17:30, todos los días |
 | Mensual (mes anterior) | `generar_reporte_mensual.py` | día 1, 08:00 |
 | Semanal para Guido (lo que no se pudo cargar) | `..\_alertas\reporte_semanal.py` | lunes 09:00 |
 | Acumulado histórico | `generar_reporte_historico.py` | a pedido |

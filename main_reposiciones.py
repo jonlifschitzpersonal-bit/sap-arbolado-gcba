@@ -24,7 +24,7 @@ Filtro:
     col Observaciones == "reposición realizada"  AND  col Estado SAP == INIC
     (y la fila no tiene ya una orden anotada, ni en el Sheet ni en el registro local)
 
-Camino en SAP, uno solo (ninguna fila del lote tiene aviso):
+Camino en SAP, uno solo — el aviso de la col C no lo cambia nunca:
     IW31 (orden ARRE) → IW36 (ARME, aceptado hasta ACEP) → relectura en IW33
 
 Al terminar OK:
@@ -72,9 +72,9 @@ SKIP_FILE = Path("skip_reposiciones.txt")
 # filas con datos raros: es el entorno caído.
 MAX_FALLAS_SEGUIDAS = 3
 
-# Log propio, no `arbolado.log`: es una corrida manual y supervisada, y así no
-# le mete ruido al watcher de alertas (que tailea los logs de los flujos
-# programados y clasifica cada línea por el flujo al que pertenece).
+# Log propio, no `arbolado.log`: el watcher de alertas lo tailea como fuente
+# aparte (`_alertas\watcher.py`, FUENTES) y así sus fallas salen con el nombre
+# del flujo que les corresponde en vez de heredar el de puntuales.
 LOG_FILE = "reposiciones.log"
 
 

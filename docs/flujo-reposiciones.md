@@ -6,10 +6,14 @@
 > Cuando el usuario pida "corrida de reposiciones" → usar **SOLO** `main_reposiciones.py`.
 > **NO mezclar** con los otros dos.
 
-> **Es una corrida ÚNICA.** Guido, 10/08/2026: *"es para hacerlo una vez sola nada más, porque hay
-> un montón y ya esto no se hace más"*. Por eso **no** tiene `run_*.bat`, **no** tiene tarea en el
-> Task Scheduler, **no** tiene ancla en el watcher de alertas y **no** entra en el reporte diario
-> consolidado. Se corre a mano y supervisado.
+> **Nació como corrida ÚNICA y hoy es semanal.** Guido, 10/08/2026: *"es para hacerlo una vez sola
+> nada más, porque hay un montón y ya esto no se hace más"* — y así se corrió, a mano y supervisada.
+> Desde el **01/09/2026** (decisión de Jonathan) quedó **programada los lunes 09:00**, para que un
+> lote nuevo se cargue solo en vez de esperar a que alguien se acuerde: `run_reposiciones.bat` +
+> tarea `ArboladoGCBA_Reposiciones_Semanal`, con ancla en el watchdog (Canal C, cadencia semanal) y
+> en el watcher (Canal A, `reposiciones.log`), y ya entraba en el reporte diario consolidado.
+> Un lunes sin lote nuevo da 0 pendientes, verifica la estructura y termina en segundos.
+> El **segundo lote —14 filas— se cargó a mano el 01/09/2026, 14/14**: ver el final de este archivo.
 
 Documentado tras la videollamada con Guido del 10/08/2026 (transcripción al final).
 
@@ -41,7 +45,7 @@ dónde estaban el 10/08/2026, a título informativo.
 | Col | Header | Uso |
 |---|---|---|
 | B | `Direccion` | Título de la orden. Es también la identidad de la fila al escribir |
-| C | `Aviso` | Sólo informativo — **las 178 filas del lote no tienen aviso** |
+| C | `Aviso` | Sólo informativo, y para el skip. **El flujo no lo usa: la orden se crea siempre por IW31, nunca por IW22, tenga aviso o no** |
 | D | `ARRE` | Se lee para la guarda anti-duplicado y **es donde se escribe el nº de ARME** |
 | E | `ARME` | Se lee para la guarda anti-duplicado. **No se escribe** |
 | F | `Estado \nSAP` | Filtro (`INIC`) y estado final (`REOK`) |
@@ -159,10 +163,16 @@ py _inspect_reposiciones.py                # diagnóstico read-only del lote
 Salidas: `reposiciones.log`, `reportes/reposiciones_reporte_AAAA-MM-DD.pdf`,
 `reportes/reposiciones_historial_AAAA-MM-DD.json`, `reposiciones_ordenes.json`.
 
-**Antes de correr contra SAP:** hay **una sola sesión de SAP GUI** compartida por los tres
+**Antes de correr contra SAP a mano:** hay **una sola sesión de SAP GUI** compartida por los tres
 proyectos, sus tareas programadas y el keep-alive. Chequear `schtasks /query` — la ventana
 **16:00–16:30** es la peligrosa, porque ahí corren los otros dos flujos de esta misma solapa — y
 pausar `_sap_keepalive.py`.
+
+**Y en el slot programado de los lunes 09:00, el límite es corte de raíz a las 09:30**: 30 min, y la
+ventana previa del supervisor abre 09:15. A ~75 s por fila entran ~10 filas. **Si un lunes aparece un
+lote grande, se corre a mano con las tareas que usan SAP pausadas** (o se mueve el horario): dejarlo
+corriendo se pisa con corte de raíz, extracciones (10:00) y Rubro B (11:00) sobre la sesión única, y
+además el `ExecutionTimeLimit` de la tarea es `PT2H`. Ver `..\..\docs\decisiones.md`.
 
 ---
 
@@ -194,9 +204,43 @@ uno **sólo si está vacío**. En el ARME los tres se heredan de la ARRE, así q
 
 ## El lote se cargó el 10/08/2026 — 177/177
 
-**Este flujo ya no tiene trabajo pendiente.** Se corrió el mismo día que se escribió y quedó
-terminado: al cerrar, las **536** filas de reposición de la solapa estaban en `REOK` y ninguna en
-`INIC`. Si se vuelve a correr, da 0 pendientes. Queda documentado por si aparece otro lote.
+**Ese lote se cerró completo.** Se corrió el mismo día que se escribió y quedó terminado: al cerrar,
+las **536** filas de reposición de la solapa estaban en `REOK` y ninguna en `INIC`.
+
+**Pero siguieron entrando filas.** El dry-run del 01/09/2026 (11:33) encontró **14 filas pendientes**
+—claves `AR-PEC1`/`AR-PEC2`— acumuladas desde el 10/08. Nadie las estaba cargando: el flujo era a mano
+y no se volvió a correr. Por eso pasó a semanal.
+
+## El segundo lote — 14/14 el 01/09/2026
+
+Las 14 no entraban en el slot de los lunes (a ~75 s por fila son ~18 min: arrancando 09:00 terminan
+~09:18, ya dentro de la ventana previa del supervisor y a 12 min de corte de raíz), así que se
+corrieron **a mano el 01/09 de 12:01 a 12:19**, con `run_reposiciones.bat`, en la ventana libre entre
+corte de raíz (12:00, que ese día cerró 12:00:25) y el margen previo de puntuales (12:45). **14/14, sin
+un solo error.** ARRE `408368457`…`408368607` / ARME `408368458`…`408368608`.
+
+No hizo falta pausar nada: desde que el keep-alive consulta `entorno.procesos_de_carga()` y
+`main_reposiciones.py` está en `SCRIPTS_DE_CARGA`, se calla solo mientras la corrida vive.
+
+Verificado releyendo, que es lo único que vale: cada ARME confirmado en IW33 (`ACEP`) por el propio
+motor, una muestra de ARRE y ARME reabierta a mano (ARRE en **`TFIN`** — SAP lo propaga al aceptar el
+ARME, es lo normal), las 14 filas del Sheet releídas contra el historial (col D = nº de ARME, col F =
+`REOK`) y un `--dry-run` de cierre que da **0 pendientes + estructura OK**.
+
+### Ahora sí hay filas con aviso, y no cambia nada
+
+El lote del 10/08 no tenía ninguna; el del 01/09 trajo tres, una de ellas (fila 450, `VEGA, NICETO,
+CNEL. 5032 LD2`) con **dos avisos en la misma celda**. **No se vinculan.** La regla de vinculación del
+`CLAUDE.md` raíz es para los flujos que crean la orden **desde el aviso** (IW22); acá la orden nace
+suelta en IW31 y la col C es informativa. Precedente: **58 reposiciones ya cerradas en `REOK` tienen
+aviso**, incluida la fila 55 con dos avisos en la celda (`S00088043/25 S00088048/25`).
+
+### Diez filas quedaron afuera a propósito
+
+Filas 773, 774, 775, 777, 778, 780, 781, 783, 784 y 789: observación `REPOSICION` a secas, que no es
+el valor exacto que pide el filtro. Quedan **listadas en el log** para que Ale las complete en el
+Drive — no se cargan solas ni se descartan en silencio. Es el mismo caso que `GUEMES 3602` y
+`SCALABRINI ORTIZ, RAUL AV. 2114` en el lote del 10/08.
 
 Ritmo real: ~75 s por fila (38 s el IW31, 30 s el IW36, 6 s la verificación y el Drive). Las 177
 llevaron unas 4 horas de reloj, con una caída de SAP en el medio.

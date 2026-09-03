@@ -109,10 +109,11 @@ HORARIOS = {
     LBL_CANCELADOS_EXT:              "junto a extracciones (10:00)",
     LBL_EEVV:                        "14:30",
     "Plantaciones":                  "16:15",
-    "Reposiciones ejecutadas":       "a demanda",
+    "Reposiciones ejecutadas":       "lunes 09:00",
 }
 
 AGENDA = [
+    ("09:00", "Reposiciones ejecutadas - carga de ordenes (solo lunes)"),
     ("09:30", "Corte de raiz - carga de ordenes (1ra)"),
     ("10:00", "Extracciones - carga de ordenes + cancelar denegados"),
     ("11:00", "Rubro B: Espacios Verdes - carga de presupuestos"),
@@ -449,7 +450,7 @@ def _seccion_beneficios(pdf: FPDF, nombre_mes, total_ok):
         (str(incidencias), "Incidencias procesadas", (52, 73, 94)),
         ("100%", "Sin errores manuales", (196, 78, 82)),
         (f"~{horas} hs", "De trabajo ahorradas", (76, 114, 176)),
-        ("7", "Flujos automatizados", (85, 168, 104)),
+        ("8", "Flujos automatizados", (85, 168, 104)),
     ]
     for i, (val, et, col) in enumerate(cajas):
         _kpi(pdf, margen + i * (w + gap), y, w, val, et, col)
@@ -478,7 +479,7 @@ def _seccion_beneficios(pdf: FPDF, nombre_mes, total_ok):
          "Reportes diarios y este reporte mensual documentan que se cargo, que no, "
          "y por que, listos para auditoria o seguimiento."),
         ("Escalabilidad",
-         "El mismo enfoque ya cubre 7 prestaciones distintas y se extiende a nuevas "
+         "El mismo enfoque ya cubre 8 prestaciones distintas y se extiende a nuevas "
          "sin rehacer el trabajo, multiplicando el impacto."),
     ]
     for titulo, desc in beneficios:
@@ -546,7 +547,7 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
     y = pdf.get_y()
     _kpi(pdf, margen + 0 * (w + 5), y, w, total_corridas, "Corridas", (52, 73, 94))
     _kpi(pdf, margen + 1 * (w + 5), y, w, total_ok, "Cargadas + canceladas", (76, 114, 176))
-    _kpi(pdf, margen + 2 * (w + 5), y, w, 7, "Flujos automatizados", (85, 168, 104))
+    _kpi(pdf, margen + 2 * (w + 5), y, w, 8, "Flujos automatizados", (85, 168, 104))
     pdf.ln(30)
 
     # El grafico de barras queda solo y centrado: la torta de tasa de exito se
