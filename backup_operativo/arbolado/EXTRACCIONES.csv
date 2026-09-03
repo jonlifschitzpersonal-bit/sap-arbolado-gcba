@@ -86,17 +86,18 @@ S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente 
 84,GUATEMALA 5455,S00938412/26,408368389,408368390,OPER,,Populus deltoides (Alamo carolina),90,12,Medio,SEPTIEMBRE,AR-EA13
 85,MIGUELETES 1178,S00938404/26,408368391,408368392,OPER,,Dracaena marginata (Dracena marginata),55,8,Medio,SEPTIEMBRE,AR-EA11
 86,SANTA FE AV. 4372,S00937997/26,,,CANC,denegado No sé observan problemas por raices en la vereda,,,,,,AR-EA07
-87,URIARTE 1888,S00938406/26,,,INIC,,NN,10,2,Bajo,SEPTIEMBRE,AR-EA08
+87,URIARTE 1888,S00938406/26,408369483,408369484,OPER,,NN,10,2,Bajo,SEPTIEMBRE,AR-EA08
 88,GUATEMALA 4672,S00952197/26,,,CANC,Denegado arbol en buen estado,,,,,,AR-EA07
 89,FRAY JUSTO SANTAMARIA DE ORO 2563,S00947079/26,,,CANC,Denegado arbol en buen estado,,,,,,AR-EA07
-90,Cabrera José Antonio	3523	Exacta,,,,INIC,pedido de legales,Lagerstroemia indica (Crespon - Arbol de Jupiter),10,4,Alto,SEPTIEMBRE,AR-EA08
+90,Cabrera José Antonio	3523	Exacta,,408369485,408369486,OPER,pedido de legales,Lagerstroemia indica (Crespon - Arbol de Jupiter),10,4,Alto,SEPTIEMBRE,AR-EA08
 91,campos 1021,SOS,,,INIC,,,,,,SEPTIEMBRE,AR-EA07
-92,BERUTI 3325 LD3,S00958901/26,,,INIC,,Fraxinus pennsylvanica (Fresno americano),25,8,Extremo,SEPTIEMBRE,AR-EA10
-93,"CABRERA, JOSE A. 3523",S00958740/26,,,INIC,,Lagerstroemia indica (Crespon - Arbol de Jupiter),10,4,Alto,SEPTIEMBRE,AR-EA08
-94,Marchi María Catalina	298	LD1,s00953424/26,,,INIC,sacar arbol arbustos rejas y rearmar plantera,NN,25,5,Medio,SEPTIEMBRE,AR-EA10
-95,,,,,INIC,,,,,,,AR-EA07
-96,,,,,INIC,,,,,,,AR-EA07
-97,,,,,INIC,,,,,,,AR-EA07
+92,BERUTI 3325 LD3,S00958901/26,408369489,408369490,OPER,,Fraxinus pennsylvanica (Fresno americano),25,8,Extremo,SEPTIEMBRE,AR-EA10
+93,"CABRERA, JOSE A. 3523",S00958740/26,408369492,408369493,OPER,,Lagerstroemia indica (Crespon - Arbol de Jupiter),10,4,Alto,SEPTIEMBRE,AR-EA08
+94,Marchi María Catalina	298	LD1,s00953424/26,408369494,408369495,OPER,sacar arbol arbustos rejas y rearmar plantera,NN,25,5,Medio,SEPTIEMBRE,AR-EA10
+95,BERUTI 3590,S00965232/26,,,CANC,"denegado 	
+arbol vivo sin hojas",,,,,,AR-EA07
+96,COSTA RICA 4562,S00963384/26,,,CANC,denegado el pedido es de retiro de poda,,,,,,AR-EA07
+97,"GARCIA, TEODORO 2371",S00964245/26,,,CANC,denegado arbol en buen estado,,,,,,AR-EA07
 98,,,,,INIC,,,,,,,AR-EA07
 99,,,,,INIC,,,,,,,AR-EA07
 100,,,,,INIC,,,,,,,AR-EA07
