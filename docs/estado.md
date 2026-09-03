@@ -1,15 +1,17 @@
-# Estado — GCBA Arbolado (al 27/08/2026)
+# Estado — GCBA Arbolado (al 01/09/2026)
 
 Estado vivo del proyecto. Es el único doc, además del `CLAUDE.md`, que conviene leer al empezar.
 La historia está en `sesiones/` y en `progreso.md`; acá va sólo lo que sigue abierto.
 
 ## Corriendo hoy
 
-Los 7 flujos están en producción y programados. Todos verifican la estructura del Sheet cuando dan
-0 pendientes, así que un "0 pendientes, estructura OK" en el log es una corrida sana.
+Los 8 flujos están en producción y programados (reposiciones, sólo los lunes 09:00). Todos
+verifican la estructura del Sheet cuando dan 0 pendientes, así que un "0 pendientes, estructura OK"
+en el log es una corrida sana.
 
 | Flujo | Horario | Cómo se sabe que anduvo |
 |---|---|---|
+| Reposiciones ejecutadas | **lunes** 09:00 | `reposiciones.log` · `reportes/reposiciones_historial_*.json` |
 | Extracciones + cancelados | 10:00 | `extracciones.log` · `reportes/extracciones_historial_*.json` |
 | Puntuales + cancelados | 13:00 / 15:00 / 17:00 | `arbolado.log` · `reportes/historial_*.json` |
 | Arbolado en espacios verdes | 14:30 | `arbolado.log`, header `ARBOLADO EN ESPACIOS VERDES` |
@@ -17,14 +19,15 @@ Los 7 flujos están en producción y programados. Todos verifican la estructura 
 | Plantaciones (aceptación) | 16:15 | `reportes/aceptar_plantaciones_historial_*.json` |
 | Reporte consolidado | 17:30 | `..\reportes\reporte_consolidado_*.pdf` |
 
-**Reposiciones** (`main_reposiciones.py`) no entra en esa tabla: era una **corrida única a mano**, sin
-tarea programada, y **ya se hizo** — 177/177 el 10/08/2026. No tiene trabajo pendiente. Ver
-`flujo-reposiciones.md`.
+**Reposiciones** (`main_reposiciones.py`) empezó como **corrida única a mano** (177/177 el
+10/08/2026) y desde el 01/09/2026 está **programada los lunes 09:00**, para que un lote nuevo se
+cargue solo. El **segundo lote —14 filas acumuladas desde el 10/08— se cargó a mano el 01/09/2026**
+(14/14, 12:01–12:19), así que el slot del lunes 07/09 arranca en 0. Ver `flujo-reposiciones.md`.
 
 Alertas activas: watcher de Telegram en tiempo real a Jonathan + PDF semanal los lunes 09:00 y
 mensual el día 1, los dos por Telegram + **supervisor de entorno** (avisa y recupera caídas de
 VPN / SAP, desde `Startup`) y **watchdog de corridas** (avisa si una corrida no ocurrió, cada
-5 min; cubre los 7 flujos **y los 3 reportes**). Ver `..\_alertas\README.md`.
+5 min; cubre los 8 flujos **y los 3 reportes**). Ver `..\_alertas\README.md`.
 
 > Los reportes semanal y mensual **despiertan la notebook** si está suspendida (`WakeToRun`) y, si
 > estaba apagada de verdad, salen al día siguiente por el catch-up (`--si-falta` + trigger diario).
@@ -40,6 +43,8 @@ VPN / SAP, desde `Startup`) y **watchdog de corridas** (avisa si una corrida no 
 
 | Qué | Desde | Detalle |
 |---|---|---|
+| ~~**Puntuales — la orden `408369962` quedó sin ARME (fila 274)**~~ | 03/09 | **Reparada el 03/09 18:5x** (sesión 57) con `_reparar_arme_2026-09-03.py`: ARME **`408369977`**, verificado releyendo en IW33 (*Orden de Medición*, título `DEL LIBERTADOR AV. 2677 PPU`) y la fila 274 releída del Sheet (`C=408369962`, `D=408369977`, `E=PROG`). La causa: IW36 nunca abrió la pantalla del ARME y el motor leyó el nº de la **orden madre** de la barra de estado sin limpiar, así que el Sheet quedó con `C=D=408369962` y la corrida cerró **3/3 OK**. Con `E=PROG` el caso no volvía a aparecer como pendiente: no se arreglaba solo. La guarda que lo detecta ya está puesta en `sap_client.py` y fijada en `test_arme_igual_a_orden.py`. |
+| ~~**Reposiciones — 14 filas pendientes sin cargar**~~ | 01/09 | **Cargadas el 01/09** (12:01–12:19, sesión 56): **14/14** con `run_reposiciones.bat`, en la ventana libre entre corte de raíz (12:00) y puntuales (13:00). ARRE `408368457`…`408368607` / ARME `408368458`…`408368608`; cada ARME **verificado releyendo en IW33** (`ACEP`, y la ARRE en `TFIN` como corresponde) y las 14 filas del Sheet releídas (col D = nº de ARME, col F = `REOK`). El dry-run de cierre da **0 pendientes + estructura OK**. Los truncados de especie >20 chars son los de la lista blanca. La nota vieja de que los dos avisos de la fila 450 *van vinculados* **no aplicaba**: este flujo crea la orden por **IW31, nunca por IW22**, y el aviso de la col C es informativo — hay **58 reposiciones `REOK` con aviso**, una de ellas (fila 55) con dos avisos en la celda. |
 | ~~**Plantaciones (aceptación) — IW31 rechaza título y cabecera**~~ | 21/08 | **Resuelto el 25/08** (sesión 53). No era el flujo: las 10 filas que habían quedado sin cargar se levantaron entre el 24 y el 25, y la corrida del 25/08 cerró **7/7** recuperando los 6 `caso D` con "ARME no quedó en ACEP" (filas 491, 498, 693, 695, 696, 697) y la fila 741 (Malabia 1515 LA2 → orden `408365601` / ARME `408365602`). Cada ARME verificado releyendo el status de usuario en SAP. |
 | ~~**Puntuales — 9 órdenes del 27/08 sin especie ni altura de copa**~~ | 27/08 | **Reparadas el 27/08 14:19** (sesión 55): 9/9, cada una verificada releyendo con la orden reabierta. La causa: la especie del Sheet pasó a venir con el nombre científico (`Platanus x acerifolia (Platano)`, 31 chars) y `USR00` admite 20: SAP rechazó el `.Text` con `invalid argument` (613) y, como `USR05` va después en el mismo `try`, quedaron vacíos los dos. Las órdenes se crearon igual y la corrida informó **12/12 OK**. Son `408366735`, `408366738`, `408366780`, `408366782`, `408366786`, `408366789`, `408366793`, `408366795`, `408366797` (filas 241-246, 249-251). El motor **ya recorta** (`_escribir_campo_ampliacion`), así que no se repite. **Guido lo aprobó el 27/08 con la captura a la vista**: se recorta lo que entre y no se avisa nada, así que `Platanus x acerifoli` es lo correcto y no hay que mapear al nombre común. |
 | **Corte de raíz sin planificación de agosto** | 03/08 | La solapa da **0 elegibles** para el mes. No es un bug: falta cargar la planificación en el Drive. Va a reportar "0 pendientes, estructura OK" en silencio todo el mes — la verificación de headers no lo detecta porque faltan **datos**, no columnas. **Confirmar con Ale.** Ojo: **extracciones ya NO está en esta situación** — el 25/08 tuvo 1 fila elegible y cargó (ARRE `408365552`), así que su solapa sí tiene datos de agosto. |
@@ -66,6 +71,7 @@ VPN / SAP, desde `Startup`) y **watchdog de corridas** (avisa si una corrida no 
 | **Aceptar plantaciones: definir el Riesgo de la fila 516** (aviso `S00630286/26`, ya reclasificado a 6.10) | 25/06 | Guido |
 | **`skip_plantaciones.txt`: ninguna de sus 11 líneas tiene razón de ser** | 21/08 | Verificado **por contenido** el 25/08. Las 10 "Aperturas Sharon" reales están hoy en las filas **669-678** y todas en `OPER`/`REOK`; **GOROSTIAGA 1635** está en la **455**, también `OPER`; y los avisos dobles **ya no necesitan skip** desde el 21/08 porque se vinculan. Peor: 5 de las filas que saltea (**726-730**) tienen aviso válido y están en `INIC` — las tapaba sin motivo. El archivo se puede vaciar. Dueño: Jonathan. |
 | **Agrandar plantera: confirmar si `M2 AR-RV35` (col AD) y `m lineal AR-RV37` (col AE) son operaciones a cargar** | 17/07 | Guido |
+| **Reposiciones: 10 filas en `INIC` con la observación `REPOSICION` a secas** — filas 773, 774, 775, 777, 778, 780, 781, 783, 784 y 789. El filtro es por **igualdad** con `reposición realizada` a propósito (hay observaciones que hablan de una reposición que **no** hay que cargar), así que quedan fuera del lote y sólo se listan en el log. Si están realizadas, hay que completar la observación en el Drive | 01/09 | Ale |
 | **Corte de raíz: fila 310 con col B (Aviso) = `"sharon"`** — texto en vez de número de aviso | 27/07 | Guido/Ale |
 | **Limpiar las órdenes y ARMEs de prueba en producción** (listados en las sesiones 5–8) | 30/05 | Guido |
 | **Acuerdos económicos** (setup + mensual) | 28/05 | Jonathan + cliente |

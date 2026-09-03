@@ -15,6 +15,10 @@ quedan en esta carpeta.
 
 ## Índice
 
+### Septiembre 2026
+- [Sesión 57 — 03/09](sesion-57_2026-09-03.md) — las dos alertas técnicas de puntuales: el **ARME fantasma** (la sbar sin limpiar devolvió el nº de la orden madre y la corrida cerró 3/3 OK con la fila 274 en `C=D`) y una **posición grabada que no se pudo verificar**, que la corrida de las 17:00 habría agregado por segunda vez. La guarda de IW36 ya existía en los otros tres flujos y faltaba en `sap_client.py`
+- [Sesión 56 — 01/09](sesion-56_2026-09-01.md) — el **segundo lote de reposiciones** (14 filas) cargado a mano 14/14 en la ventana entre corte de raíz y puntuales; los **dos avisos de una celda NO se vinculan** en este flujo (nace en IW31, no en IW22) y hay 58 reposiciones `REOK` con aviso que lo prueban; el keep-alive ya no hace falta pausarlo
+
 ### Agosto 2026
 - [Sesión 55 — 27/08](sesion-55_2026-08-27.md) — tres incidentes en uno: la **especie con nombre científico** no entra en `USR00` (20 chars) y 9 órdenes quedaron sin especie ni altura con la corrida informando 12/12 OK; el **keep-alive pingeó en el hueco `S000` entre pasos** del `.bat` y trabó SAP; y una **corrida colgada dejó el semáforo en rojo 25 min** porque sólo se miraba que el proceso existiera
 - [Sesión 54 — 25/08](sesion-54_2026-08-25.md) — puntuales: la fila de 2ª/3ª posición viene con la col E vacía y el criterio bueno es el **fondo blanco**; 4 posiciones cargadas, filtro en dos pasadas, el descarte deja de ser mudo y `_completar_ordenes.py` pasa a correr solo (paso 4 del `.bat`)

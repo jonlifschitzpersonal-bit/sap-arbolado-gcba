@@ -82,6 +82,62 @@ cuando IW36 no llegó a abrir: el motor lee la pantalla que quedó y devuelve el
 
 Verificar releyendo antes de escribir al Drive.
 
+### La regla estaba escrita pero no implementada en puntuales (03/09/2026)
+
+Estaba en `sap_reposiciones`, `sap_plantaciones` y `sap_aceptar_plantaciones` desde la sesión 12, y
+en el `CLAUDE.md` del proyecto. **Faltaba justo en `sap_client.py`**, el motor de puntuales. Costó
+una orden sin ARME.
+
+Aviso `S00964153/26` (DEL LIBERTADOR AV. 2677, fila 274), corrida de las 15:00. La orden ARRE
+`408369962` se creó bien. Después IW36 abrió la pantalla de acceso pero **nunca llegó a la cabecera
+del ARME**: fallaron los cuatro campos (KTEXT, ILART, INGPR, VAPLZ), la pestaña `tabpIHKZ`, el botón
+de status y la liberación, todos con `The control could not be found by id` y **en 4 ms**, sin
+reintento. `_guardar()` cayó al fallback de menú (`Ctrl+S no habilitado`) y seleccionó
+`menu[0]/menu[7]` a ciegas sobre una pantalla que no era la esperada.
+
+**La barra de estado no se limpia sola.** Lo que quedaba ahí era el mensaje de la ARRE recién
+creada, así que `_extraer_numero_orden` devolvió el número de la **madre**. El Drive quedó con
+`C=D=408369962, E=PROG` y la corrida cerró con `Resumen: 3/3 avisos procesados correctamente`:
+**un error reportado como éxito**. Y como la col E quedó en `PROG`, el caso no vuelve a aparecer
+como pendiente — la orden se queda sin su ARME para siempre y no lo detecta nadie.
+
+Verificado en IW33 el mismo día: `408369961` es *Orden de Medición* (un ARME real, del aviso que sí
+funcionó) y `408369963` resultó ser una *Orden de Replanteo* de una extracción ajena. El ARME de
+`408369962` **no existe**.
+
+Es el **reverso** del caso "la sbar tapada" del 27/08: allá la barra sin leer daba un falso
+negativo; acá la barra sin limpiar da un falso positivo. Los dos se arreglan igual — **no confiar en
+la sbar sin contrastarla con algo**.
+
+Fijado en `test_arme_igual_a_orden.py`, que incluye el caso de control (un ARME legítimo, con número
+propio, se devuelve normalmente): sin ese tercer caso la guarda podría comerse una corrida buena.
+
+---
+
+## Completar posiciones: grabar y no poder verificar deja el caso listo para duplicarse (03/09/2026)
+
+`_completar_ordenes.py` **grabó** la posición faltante de la fila 220 (aviso `S00921673/26`,
+CARRANZA, ANGEL JUSTINIANO 2045, orden `408365559`) y acto seguido no pudo reabrir la pestaña Oper.
+para verificarla. `verificar_posiciones_agregadas` cortó con `RuntimeError` y `_marcar_filas_prog`
+**nunca corrió**.
+
+Eso es exactamente lo que tiene que pasar: ante la duda, el Drive no se toca. **El problema es lo
+que viene después.** La fila sigue detectándose como faltante, `_completar_ordenes.py` corre en cada
+corrida de puntuales (13/15/17) y `completar_orden()` escribe a partir de `fila = existentes` **sin
+chequear si la posición ya está**. La corrida siguiente se la agrega de nuevo, y una posición de más
+se liquida y se paga.
+
+En este caso la grabación **sí** había funcionado: IW33 mostró 6 operaciones —0010/0020 `AR-PP01`,
+0030/0040 `AR-RP01` y las nuevas 0050 `AR-PP01` + 0060 `AR-RP01`— que es justo lo que esperaba el
+flujo (`antes`=4 + 2 por posición). Se marcó la fila a mano con
+`_reparar_completar_2026-09-03.py` antes de la corrida de las 17:00.
+
+**Queda pendiente de decisión** hacer idempotente a `completar_orden()` (leer las claves que la
+orden ya tiene y saltear las que estén). Cerraría el agujero sin depender de que alguien marque la
+fila, pero es lógica nueva en el único paso del flujo que modifica órdenes ya existentes, por un
+caso que apareció una vez. Hasta entonces: **si una corrida deja un error de "no se pudo releer" en
+`_completar_ordenes`, hay que mirar esa orden antes de la corrida siguiente.**
+
 ---
 
 ## Puntuales: los valores que se fuerzan

@@ -1405,5 +1405,28 @@ def procesar_iw36(numero_orden: str, titulo_con_ppu: str) -> str:
     barra = _barra_estado(session)
     logger.debug(f"Barra de estado IW36: '{barra}'")
     numero_arme = _extraer_numero_orden(barra)
+
+    if not numero_arme:
+        # Sin número = SAP no grabó. El motivo está en la barra (ej. "Campo
+        # clasificación (solapa emplazamiento) obligatorio.") — loguearlo es lo
+        # que evita tener que reproducir el fallo a mano para diagnosticarlo.
+        logger.error(f"IW36 no devolvió nº de ARME. Mensaje de SAP: '{barra}'")
+        return ""
+
+    # La barra de estado NO se limpia sola: si IW36 no llegó a abrir la pantalla
+    # del ARME, lo que queda ahí es el mensaje de la orden ARRE recién creada, y
+    # _extraer_numero_orden devuelve el nº de la MADRE como si fuera el de la hija.
+    # Pasó el 03/09/2026 con S00964153/26: la fila 274 quedó con C=D=408369962 y
+    # la corrida cerró con "3/3 avisos procesados correctamente" — un error
+    # reportado como éxito, y con la col E en PROG el caso no vuelve a aparecer
+    # como pendiente. Los otros tres flujos ya tenían esta guarda (sesión 12).
+    if numero_arme == numero_orden:
+        logger.error(
+            f"IW36: el nº de ARME leído coincide con el de la orden "
+            f"({numero_orden}) — IW36 probablemente no abrió la pantalla del ARME. "
+            "Devuelvo string vacío para que el caller aborte sin tocar Drive."
+        )
+        return ""
+
     logger.info(f"IW36: ARME creado = {numero_arme}")
     return numero_arme
