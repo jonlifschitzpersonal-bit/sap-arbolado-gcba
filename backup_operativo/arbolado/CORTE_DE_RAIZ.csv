@@ -307,7 +307,7 @@ S00725882/26
 298,ARENALES 3417,S00826696/26,408368321,408368322,OPER,,platano,24,70,Superficial,7,22,septiembre
 299,SOLDADO DE LA INDEPENDENCIA 734 LA1,S00819857/26,408368324,408368325,OPER,"S00819857/26.Vereda rota con bajada cordón, hay 2 planteras ambas con plátanos, no observo que haya que realizar corte de raices. Sacar escombros de plantera ",Platanus x acerifolia,18,90,Superficial,"5,4",3,septiembre
 300,SOLDADO DE LA INDEPENDENCIA 734 LD1,S00819857/26,,,OPER,"S00819857/26.Vereda rota con bajada cordón, hay 2 planteras ambas con plátanos, no observo que haya que realizar corte de raices. Sacar escombros de plantera ",Platanus x acerifolia,18,90,Superficial,"5,4",,septiembre
-301,VUELTA DE OBLIGADO 1291,S00782479/26,,,INIC,denegado no es inconveniente de raices,platano,,,,,,Cancelado
+301,VUELTA DE OBLIGADO 1291,S00782479/26,,,CANC,denegado no es inconveniente de raices,platano,,,,,,Cancelado
 302,AREVALO 1951,S00731081/26,,,CANC,denegado No amerita arreglo ni hay conflicto con el arbolado,,,,,,,Cancelado
 303,DEL LIBERTADOR AV. 4800,S00659391/26,,,,,Fraxinus pennsylvanica,9,50,Superficial,"4,8",,septiembre
 304,Maure 1516 LD2,S00659391/26,,,,,Fraxinus pennsylvanica,9,50,Superficial,"4,8",,septiembre
@@ -349,14 +349,14 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 338,REPUBLICA ARABE SIRIA 2985,S00944187/26,,,CANC,"denegado, ningun problema de raices en la vereda",,,,,,,
 339,"CABRERA, JOSE A. 5918",S00943735/26,408368373,408368374,OPER,,Tilia moltkei,14,40,Agrandar Plantera,"4,8",4,septiembre
 340,MIGUELETES 550,S00945234/26,408369023,408369024,OPER,,ligustro,8,40,Superficial,"7,2",4,septiembre
-341,3 de febrero  824 LA2,"9,0001E+11",,,INIC,,Tilia moltkei,17,120,Superficial,8,62,septiembre
+341,3 de febrero  824 LA2,900010008410,408370019,408370020,OPER,,Tilia moltkei,17,120,Superficial,8,62,septiembre
 342,3 de febrero  824 LA3,900010008410,,,,,tilo,15,55,Superficial,6,,septiembre
 343,3 de febrero  824 LA4,900010008410,,,,,tilo,17,85,Superficial,"6,8",,septiembre
-344,GUEMES 3355 LA1,S00943347/26,,,INIC,,Tilia moltkei,8,50,Agrandar Plantera,4,,septiembre
-345,GUEMES 3355 EX,S00943347/26,,,INIC,,Tilia moltkei,8,25,Agrandar Plantera,4,,septiembre
-346,GUEMES 3355 LD1,S00943347/26,,,INIC,,Tilia moltkei,9,30,Agrandar Plantera,4,,septiembre
-347,FITZ ROY 1797 LA1,S00950395/26,,,INIC,,gomero,18,180,Agrandar Plantera,"6,8",3,septiembre
-348,ARMENIA 1476,S00958835/26,,,INIC,,platano,21,80,Superficial,"6,4",4,septiembre
+344,GUEMES 3355 LA1,S00943347/26,408370022,408370023,OPER,,Tilia moltkei,8,50,Agrandar Plantera,4,,septiembre
+345,GUEMES 3355 EX,S00943347/26,,,OPER,,Tilia moltkei,8,25,Agrandar Plantera,4,,septiembre
+346,GUEMES 3355 LD1,S00943347/26,,,OPER,,Tilia moltkei,9,30,Agrandar Plantera,4,,septiembre
+347,FITZ ROY 1797 LA1,S00950395/26,408370024,408370025,OPER,,gomero,18,180,Agrandar Plantera,"6,8",3,septiembre
+348,ARMENIA 1476,S00958835/26,408370026,408370027,OPER,,platano,21,80,Superficial,"6,4",4,septiembre
 349,,,,,INIC,,,,,,,,
 350,,,,,INIC,,,,,,,,
 351,,,,,INIC,,,,,,,,

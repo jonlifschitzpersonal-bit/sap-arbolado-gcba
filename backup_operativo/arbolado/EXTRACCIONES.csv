@@ -76,7 +76,7 @@ S00739866/26",408328371,408328372,OPER,Ejemplar descopado por riesgo. Pendiente 
 74,BILLINGHURST 2507,,408366935,408366936,REOK,SOS 16/7,FICUS,50,10,Extremo,,AR-EA11
 75,ANASAGASTI 2075,S00929645/26,,,CANC,denegado arbol joven en buen estado,,,,,,AR-EA07
 76,"SALGUERO, JERONIMO 1636",S00928408/26,,,CANC,denegado arbol en buen estado,,,,,,AR-EA07
-77,FRAY JUSTO SANTAMARIA DE ORO 1893 LD1,S00510507/26,,,INIC,reclamo hecho en abril por noelia,NN,15,4,Medio,,AR-EA09
+77,FRAY JUSTO SANTAMARIA DE ORO 1893 LD1,S00510507/26,,,INIC,reclamo hecho en abril por noelia,NN,15,4,Medio,SEPTIEMBRE,AR-EA09
 78,11 DE SEPTIEMBRE DE 1888 1213,S00933352/26,,,CANC,denegado ya se podo,,,,,,AR-EA07
 79,BULNES 1439,S00691185/26,,,REOK,ESTA EN HISTORIAL DE CR S00673756/26 ,,,,,,AR-EA07
 80,Borges Jorge Luis	1951	Exacta,S00871920/26,408368383,408368384,OPER,,Elaeagnus angustifolia (Olivo de Bohemia),40,6,Muy alto,SEPTIEMBRE,AR-EA10
@@ -99,12 +99,12 @@ arbol vivo sin hojas",,,,,,AR-EA07
 96,COSTA RICA 4562,S00963384/26,,,CANC,denegado el pedido es de retiro de poda,,,,,,AR-EA07
 97,"GARCIA, TEODORO 2371",S00964245/26,,,CANC,denegado arbol en buen estado,,,,,,AR-EA07
 98,HUMBOLDT 1420,S01312752/13,,,INIC,FENOMENO NIÑO,Fraxinus pennsylvanica (Fresno americano),15,12,Bajo,SEPTIEMBRE,AR-EA09
-99,DARWIN 1439,s00968118/26,,,INIC,FENOMENO NIÑO,Melia azedarach (Paraiso),25,8,Bajo,SEPTIEMBRE,AR-EA10
-100,"Kennedy, John Fitgerald 2808",s00968119/26,,,INIC,FENOMENO NIÑO,Fraxinus pennsylvanica (Fresno americano),30,6,Medio,SEPTIEMBRE,AR-EA10
-101,Fray Justo Santa María de Oro 2159,s00968124/26,,,INIC,FENOMENO NIÑO,Melaleuca sp. (Arbol corteza de papel),10,10,Bajo,SEPTIEMBRE,AR-EA08
-102,Villanueva 1290,s00968129/26,,,INIC,FENOMENO NIÑO,Melia azedarach (Paraiso),50,12,Medio,SEPTIEMBRE,AR-EA11
-103,Soler 4924,s00968131/26,,,INIC,FENOMENO NIÑO,Acer pseudoplatanus (Arce blanco),20,8,Alto,SEPTIEMBRE,AR-EA09
-104,Thames 2226,s00968134/26,,,INIC,FENOMENO NIÑO,Platanus x acerifolia (Platano),65,21,Muy alto,SEPTIEMBRE,AR-EA12
+99,DARWIN 1439,s00968118/26,408370038,408370039,OPER,FENOMENO NIÑO,Melia azedarach (Paraiso),25,8,Bajo,SEPTIEMBRE,AR-EA10
+100,"Kennedy, John Fitgerald 2808",s00968119/26,408370060,408370061,OPER,FENOMENO NIÑO,Fraxinus pennsylvanica (Fresno americano),30,6,Medio,SEPTIEMBRE,AR-EA10
+101,Fray Justo Santa María de Oro 2159,s00968124/26,408370062,408370064,OPER,FENOMENO NIÑO,Melaleuca sp. (Arbol corteza de papel),10,10,Bajo,SEPTIEMBRE,AR-EA08
+102,Villanueva 1290,s00968129/26,408370065,408370066,OPER,FENOMENO NIÑO,Melia azedarach (Paraiso),50,12,Medio,SEPTIEMBRE,AR-EA11
+103,Soler 4924,s00968131/26,408370068,408370069,OPER,FENOMENO NIÑO,Acer pseudoplatanus (Arce blanco),20,8,Alto,SEPTIEMBRE,AR-EA09
+104,Thames 2226,s00968134/26,408370070,408370071,OPER,FENOMENO NIÑO,Platanus x acerifolia (Platano),65,21,Muy alto,SEPTIEMBRE,AR-EA12
 105,,,,,INIC,,,,,,,AR-EA07
 106,,,,,INIC,,,,,,,AR-EA07
 107,,,,,INIC,,,,,,,AR-EA07
