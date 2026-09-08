@@ -2,365 +2,357 @@ _fila,A,B,C,D,G,L,N,O,P,Q,S,T,Y
 1, ,,,,,,,,,,,,
 2,Direccion,Aviso,ARRE,ARME,Estado SAP,observaciones,Especie,Altura,Dap,Tipo de corte,"M 
 Lineal (AR-RV37)",m² Mosaico (AR-RV35),Mes planificada
-3,Armenia 1547,,408308628,408308629,REOK,"Reparar frente completo, está muy dañado y ampliar plantera. 
-Hacer corte al ras o extracción de arbolito (NN 3/*15)",Platanus x acerifolia,22,110,Superficial,"7,4",20,abril
-4,Borges Jorge Luis 2232 Exacta,,408314124,,PROG,,Fraxinus pennsylvanica,12,45,Superficial,"4,8",8,
-5,Darwin 1302 LA2,,408314125,,PROG,,Jacaranda,6,35,Superficial,cv,8,
-6,El Salvador 4109 Exacta,,408314128,,PROG,,Fraxinus pennsylvanica,13,50,Superficial,"5,6",23,
-7,El Salvador 4121 Exacta,,408314129,,PROG,,Fraxinus pennsylvanica,12,45,Superficial,6,14,
-8,El Salvador 4137 Exacta,,408314130,,PROG,,Fraxinus pennsylvanica,12,35,Superficial,"4,8",11,
-9,Gascón 1477 Exacta,,408314131,,PROG,,Tilia moltkei,13,45,Superficial,"5,6",24,
-10,Gascón 1383 Exacta,,408314132,,PROG,,Jacaranda mimosifolia,12,35,Superficial con poda,"4,8",7,
-11,Gascón 1383 LA1,,,,,,Fraxinus pennsylvanica,10,35,Superficial,"4,4",50,
-12,Honduras 4186 Exacta,,,,,,Tipuana tipu,22,100,Superficial,"11,6",50,
-13,Honduras 4184 Exacta,,,,,,Tipuana tipu,20,65,Superficial,"6,6",,
-14,Honduras 4076 Exacta,,,,,,Tipuana tipu,17,70,Superficial,"7,8",28,
-15,Honduras 4020 Exacta,,,,,,Tipuana tipu,23,70,Superficial,"7,2",10,
-16,Medrano Av. 1293 Exacta,,,,,,Platanus x acerifolia,20,65,Superficial,"5,6",16,
-17,Salguero Jerónimo 1348 Exacta,,,,,,Platanus x acerifolia,17,65,Superficial,6,30,
-18,Salguero Jerónimo 1340 Exacta,,,,,,Platanus x acerifolia,17,55,Superficial,6,5,
-19,Salguero Jerónimo 1336 Exacta,,,,,,Platanus x acerifolia,15,50,Superficial,6,8,
-20,Salguero Jerónimo 1330 Exacta,,,,,,Platanus x acerifolia,17,65,Superficial,"6,6",6,
-21,Salguero Jerónimo 1239 Exacta,,,,,"Dos planteras, sacar cantero elevado de ambas y corregir solado en estado defectuoso.",Platanus x acerifolia,13,45,Superficial,"5,2",5,
-22,Cabrera José Antonio 3611 Exacta,,,,,,Fraxinus pennsylvanica,14,50,Superficial,"6,4",8,
-23,Bulnes 1347 Exacta,,,,,,Fraxinus pennsylvanica,6,15,Sin corte - agrandar plantera,"4,4",20,
-24,Bulnes 1447 Exacta,,,,,,Lagerstroemia indica,3,9,Superficial,"3,6",25,
-25,Bulnes 1461 Exacta,,,,,,Platanus x acerifolia,16,65,Superficial,"6,2",25,
-26,Honduras 3750 Exacta,,,,,,Tipuana tipu,21,70,Superficial con poda,"7,,4",7,
-27,Honduras 3714 Exacta,,,,,,Fraxinus pennsylvanica,12,30,Superficial con poda,"4,2",7,
-28,Pringles 1456 Exacta,,,,,,Fraxinus pennsylvanica,12,45,Superficial,"6,4",10,
-29,Gorriti 4257 Exacta,,,,,,Jacaranda mimosifolia,11,35,Superficial,"4,4",10,
-30,Soler 4087 Exacta,,,,,,Fraxinus pennsylvanica,14,40,Superficial,"5,2",9,
-31,Soler 4031 Exacta,,,,,,Fraxinus pennsylvanica,10,30,Superficial,"4,2",30,
-32,Paraguay 3706 Exacta,,,,,,Fraxinus pennsylvanica,12,45,Superficial,5,9,
-33,Beruti 3807 LD1,,,,,,Platanus x acerifolia,18,75,Superficial,"5,2",6,
-34,"Scalabrini Ortíz Raúl, Av 2810 LD1",,,,,,Fraxinus pennsylvanica,12,30,Superficial,"4,8",5,
-35,"Scalabrini Ortíz Raúl, Av 2822 Exacta",,,,,,Otros:,11,35,Superficial,"5,2",9,
-36,Salguero Jerónimo 2128 Exacta,,,,,,Fraxinus pennsylvanica,14,35,Superficial,5,9,
-37,Acuña de Figueroa Francisco 1402 Exacta,,,,,,Platanus x acerifolia,20,65,Superficial,7,7,
-38,Acuña de Figueroa Francisco 1410 Exacta,,,,,,Platanus x acerifolia,20,70,Superficial,6,6,
-39,Paraguay 3408 Exacta,,,,,,Fraxinus pennsylvanica,8,20,Agrandar Plantera,4,8,
-40,Del Signo 4074 Exacta,,,,,,Acer buergerianum,3,9,Agrandar Plantera,"3,6",3,
-41,Del Signo 4058 Exacta,,,,,,Fraxinus pennsylvanica,14,45,Superficial con poda,5,4,
-42,Costa Rica 3916 Exacta,,,,,,Fraxinus pennsylvanica,11,30,Agrandar Plantera,"4,6",2,
-43,"Scalabrini Ortíz Raúl, Av 2480 Exacta",,,,,,Fraxinus pennsylvanica,10,50,Superficial,"4,4",6,
-44,Santa Fe Av. 3924/28 Exacta,,,,,,Platanus x acerifolia,24,75,Superficial,"6,4",7,
-45,Costa Rica 3939 Exacta,,,,,,Fraxinus pennsylvanica,7,26,Superficial,"4,8",25,
-46,Soler 4279 Exacta,,,,,,Fraxinus pennsylvanica,10,35,Superficial,5,10,
-47,Acuña de Figueroa Francisco 1773 Exacta,,,,,,Platanus x acerifolia,17,70,Superficial,"6,6",22,
-48,Acuña de Figueroa Francisco 1765 Exacta,,,,,,Platanus x acerifolia,18,65,Superficial,7,11,
-49,Costa Rica 5079 Exacta,,,,,,Platanus x acerifolia,15,50,Superficial,"5,6",23,
-50,Gurruchaga 1211 Exacta,,,,,,Tilia moltkei,8,40,Superficial,"6,4",5,
-51,Acuña de Figueroa Francisco 1656 Exacta,,,,,,Liquidambar styraciflua,13,30,Superficial,"4,8",8,
-52,Acuña de Figueroa Francisco 1624 Exacta,,,,,,Fraxinus pennsylvanica,4,10,Sin corte - agrandar plantera,"3,6",25,
-53,Acuña de Figueroa Francisco 1593 Exacta,,,,,,Platanus x acerifolia,17,60,Superficial,"6,8",6,
-54,Uriarte 1327 Exacta,,,,,,Platanus x acerifolia,23,120,Superficial,"6,8",7,
-55,Uriarte 1359 LD1,,,,,,Platanus x acerifolia,20,75,Superficial,"5,2",8,
-56,Cabrera José Antonio 5238 Exacta,,,,,,Fraxinus pennsylvanica,13,50,Superficial,"6,4",6,
-57,Beruti 3676 Exacta,,,,,,Platanus x acerifolia,19,65,Superficial,5,14,
-58,Uriarte 1460/66 Exacta,,,,,,Fraxinus pennsylvanica,8,35,Superficial,"4,4",9,
-59,Juncal 3616 LD1,,,,,,Jacaranda mimosifolia,13,45,Superficial,5,13,
-60,Juncal 3186 LA1,,,,,,Tipuana tipu,16,65,Superficial con poda,"5,8",9,
-61,Bulnes 2240 Exacta,,,,,,Fraxinus pennsylvanica,13,50,Superficial,"4,2",30,
-62,Bulnes 2214 Exacta,,,,,,Fraxinus pennsylvanica,10,30,Superficial,"4,4",22,
-63,Bulnes 2040 Exacta,,,,,,Fraxinus pennsylvanica,12,44,Sin corte - agrandar plantera,5,3,
-64,"Scalabrini Ortíz Raúl, Av 1385 Exacta",,,,,,Fraxinus pennsylvanica,12,45,Sin corte - agrandar plantera,"5,2",2,
-65,"Scalabrini Ortíz Raúl, Av 1385 LA1",,,,,,Fraxinus pennsylvanica,11,45,Superficial,"5,4",8,
-66,Gascón 1762 Exacta,,,,,,Fraxinus excelsior f. aurea,7,30,Sin corte - agrandar plantera,,4,
-67,Vega Niceto Cnel. Av. 5043 Exacta,,,,,,Fraxinus pennsylvanica,7,25,Superficial,,8,
-68,Godoy Cruz 1505 Exacta,,,,,,Platanus x acerifolia,18,45,Superficial,,7,
-69,Malabia 1296 Exacta,,,,,,Meliah Azedarach,12,75,Superficial,,8,
-70,Gurruchaga 2241 Exacta,,,,,,Platanus x acerifolia,18,90,Superficial,,6,
-71,Bonpland 1693 Exacta,,,,,,Platanus x acerifolia,16,80,Superficial,,5,
-72,Charcas 5230 Exacta,,,,,,Platanus x acerifolia,25,80,Sin corte - agrandar plantera,,14,
-73,Gascón 1146 LD2,,,,,,Fraxinus pennsylvanica,12,50,Superficial,,8,
-74,Gascón 1216 Exacta,,,,,,Liquidambar styraciflua,16,65,Superficial,,8,
-75,Gascón 1212 Exacta,,,,,,Liquidambar styraciflua,16,55,Superficial,,8,
-76,Nicaragua 4345 Exacta,,,,,,Platanus x acerifolia,9,35,Superficial,,10,
-77,Aráoz 1732 Exacta,,,,,,Jacaranda mimosifolia,5,20,Superficial,,26,
-78,Costa Rica 4325 Exacta,,,,,,Platanus x acerifolia,18,55,Superficial,,14,
-79,El Salvador 4445 Exacta,,,,,,Jacaranda mimosifolia,14,40,Superficial con poda,,9,
-80,El Salvador 4421 Exacta,,,,,,Meliah Azedarach,13,45,Superficial,,6,
-81,Mansilla Lucio N. Gral. 3575 Exacta,,,,,,Fraxinus pennsylvanica,11,35,Superficial,,7,
-82,Bonpland 1918 Exacta,,,,,,Platanus x acerifolia,18,80,Sin corte - agrandar plantera,,4,
-83,Las Heras Gral. Av. 3200 LD1,,,,,,Peltophorum dubium,11,40,Superficial con poda,,4,
-84,Las Heras Gral. Av. 3300 LA2,,,,,,Handroanthus impetiginosa,12,44,Superficial con poda,,6,
-85,Las Heras Gral. Av. 3300 LA4,,,,,,NN,11,60,Superficial con poda,,8,
-86,Las Heras Gral. Av. 3400 LA1,,,,,,Peltophorum dubium,11,35,Superficial con poda,,6,
-87,"Scalabrini Ortíz Raúl, Av 2981 LA1",,,,,,Fraxinus pennsylvanica,11,25,Sin corte - agrandar plantera,,2,
-88,Las Heras Gral. Av. 3786 Exacta,,,,,,Otros:,16,55,Sin corte - agrandar plantera,,3,
-89,Ugarteche 2856 Exacta,,,,,,Fraxinus pennsylvanica,13,30,Superficial,,6,
-90,Las Heras Gral. Av. 3820/26 Exacta,,,,,,Otros:,14,45,Superficial con poda,,12,
-91,Zapata 150 Exacta,,,,,,Fraxinus pennsylvanica,9,25,Sin corte - agrandar plantera,,19,
-92,Zapata 256 Exacta,,,,,,Acer buergerianum,8,15,Sin corte - agrandar plantera,,5,
-93,Zapata 325 Exacta,,,,,,Acer buergerianum,3,2,Sin corte - agrandar plantera,,3,
-94,Fray Justo Santa María de Oro 1988 LA1,,,,,,Platanus x acerifolia,21,90,Superficial,,10,
-95,Fray Justo Santa María de Oro 1940 LD1,,,,,,Platanus x acerifolia,22,120,Superficial,,8,
-96,Fray Justo Santa María de Oro 1876 Exacta,,,,,,Platanus x acerifolia,24,120,Superficial,,3,
-97,Gurruchaga 2163 LD1,,,,,,Otros:,14,30,Superficial,,8,
-98,Gurruchaga 2111 Exacta,,,,,,Otros:,13,120,Superficial,,7,
-99,Gurruchaga 2093 Exacta,,,,,,Tilia moltkei,9,35,Superficial,,10,
-100,Soler 4680 Exacta,,,,,,Jacaranda mimosifolia,7,35,Superficial,,9,
-101,Las Heras Gral. Av. 3900 LD1,,,,,,Tipuana tipu,17,55,Superficial,,30,
-102,Armenia 2195 Exacta,,,,,,Platanus x acerifolia,22,120,Superficial,,20,
-103,Las Heras Gral. Av. 3900 LA1,,,,,,Tipuana tipu,17,60,Superficial con poda,,10,
-104,Las Heras Gral. Av. 4078 la30,,,,,,Tipuana tipu,12,55,Superficial con poda,,6,
-105,Las Heras Gral. Av. 4078 LA 29,,,,,,Tipuana tipu,17,44,Superficial con poda,,8,
-106,El Salvador 4541 Exacta,,,,,,Platanus x acerifolia,6,20,Superficial,,6,
-107,El Salvador 4619 LD1,,,,,,Fraxinus pennsylvanica,9,50,Superficial,,3,
-108,Charcas 3661 Exacta,,,,,,Fraxinus pennsylvanica,15,40,Superficial,,8,
-109,El Salvador 4945 Exacta,,,,,,Platanus x acerifolia,22,110,Superficial,,4,
-110,El Salvador 4991 Exacta,,,,,,Fraxinus pennsylvanica,10,45,Superficial,,6,
-111,Charcas 3760 Exacta,,,,,,Tilia moltkei,13,35,Superficial,,4,
-112,Mansilla Lucio N. Gral. 3645 LA3,,,,,,Fraxinus pennsylvanica,12,35,Superficial,,18,
-113,Mansilla Lucio N. Gral. 3418 LD1,,,,,,Otros:,12,40,Superficial,,11,
-114,El Salvador 4995 Exacta,,,,,,Platanus x acerifolia,23,120,Superficial,,15,
-115,Salguero Jerónimo 1450 Exacta,,,,,,Platanus x acerifolia,15,50,Superficial con poda,,9,
-116,Santa Fe Av. 3428 Exacta,,,,,,Platanus x acerifolia,22,60,Superficial con poda,,17,
-117,Costa Rica 5193 Exacta,,,,,,NN,3,15,Sin corte - agrandar plantera,,7,
-118,Nicaragua 4802 Exacta,,,,,,Meliah Azedarach,15,120,Superficial,,5,
-119,Nicaragua 4836 LA1,,,,,,Tilia moltkei,13,45,Superficial,,10,
-120,Nicaragua 4840 Exacta,,,,,,Tilia moltkei,14,40,Superficial,,22,
-121,Uriarte 1773 LA1,,,,,,Otros:,9,120,Superficial,,6,
-122,Thames 2368 LD1,,,,,,Platanus x acerifolia,22,120,Superficial,,5,
-123,Thames 1858 Exacta,,,,,,Platanus x acerifolia,24,100,Superficial,,7,
-124,Borges Jorge Luis 1788 LA2,,,,,,Platanus x acerifolia,14,70,Superficial,,11,
-125,Nicaragua 4881 LA2,,,,,,Otros:,20,100,Superficial,,40,
-126,Nicaragua 4998 LD1,,,,,,Fraxinus pennsylvanica,9,50,Superficial,,7,
-127,Vega Niceto Cnel. Av. 5295 Exacta,,,,,,Fraxinus pennsylvanica,9,75,Superficial,,22,
-128,Godoy Cruz 2127 Exacta,,,,,,Platanus x acerifolia,23,130,Superficial,,8,
-129,Godoy Cruz 2151 Exacta,,,,,,Platanus x acerifolia,24,120,Superficial,,7,
-130,Soler 5167 Exacta,,,,,,NN,5,30,Sin corte - agrandar plantera,,7,
-131,Soler 5161 Exacta,,,,,,NN,5,30,Superficial,,5,
-132,Soler 5145 Exacta,,,,,,Acer saccharinum,5,10,Sin corte - agrandar plantera,,26,
-133,Gorriti 4639 Exacta,,,,,,Fraxinus pennsylvanica,10,70,Superficial,,4,
-134,Gorriti 4767 Exacta,,,,,,Fraxinus pennsylvanica,7,30,Superficial,,3,
-135,Gorriti 4785 Exacta,,,,,,Fraxinus pennsylvanica,11,55,Superficial,,4,
-136,Gorriti 5132 Exacta,,,,,,Otros:,8,90,Superficial,,5,
-137,Gorriti 5233 LD1,,,,,,Otros:,80,14,Superficial,,6,
-138,Arenales 3417 Exacta,,,,,,Platanus x acerifolia,23,50,Superficial,,12,
-139,Honduras 4601 Exacta,,,,,,Fraxinus pennsylvanica,9,55,Superficial,,3,
-140,Honduras 5135 LA2,,,,,,Fraxinus pennsylvanica,8,45,Superficial,,26,
-141,Honduras 4747 Exacta,,,,,,Otros:,12,70,Superficial,,4,
-142,Honduras 5075 Exacta,,,,,,Otros:,6,20,Superficial,,3,
-143,El Salvador 5116 Exacta,,,,,,NN,5,25,Superficial,,20,
-144,Uriarte 1909 Exacta,,,,,,Otros:,10,70,Superficial,,4,
-145,Uriarte 2435/41 Exacta,,,,,,Platanus x acerifolia,20,90,Superficial,,7,
-146,Güemes 4540 Exacta,,,,,,Platanus x acerifolia,20,90,Superficial,,3,
-147,Vega Niceto Cnel. Av. 5261 Exacta,,,,,,Fraxinus pennsylvanica,9,50,Superficial,,3,
-148,Vega Niceto Cnel. Av. 5035 Exacta,,,,,,Bauhinia forficata,7,35,Superficial,,4,
-149,Vega Niceto Cnel. Av. 4737 Exacta,,,,,,Fraxinus pennsylvanica,6,25,Superficial,,4,
-150,Vega Niceto Cnel. Av. 4705 Exacta,,,,,,Otros:,11,35,Superficial,,4,
-151,Armenia 1329 LA1,,,,,,Fraxinus pennsylvanica,6,15,Sin corte - agrandar plantera,,2,
-152,Armenia 1432 Exacta,,,,,,Fraxinus pennsylvanica,8,45,Superficial,,5,
-153,Cabrera José Antonio 5210 Exacta,,,,,,Fraxinus pennsylvanica,12,90,Superficial,,6,
-154,Thames 1562/64 Exacta,,,,,,Otros:,14,90,Superficial,,8,
-155,Thames 1594 Exacta,,,,,,Otros:,11,50,Superficial,,12,
-156,Godoy Cruz 2005 Exacta,,,,,,Platanus x acerifolia,24,130,Superficial,,8,
-157,Godoy Cruz 2013 Exacta,,,,,,Platanus x acerifolia,110,22,Superficial,,5,
-158,Godoy Cruz 2213 Exacta,,,,,,Platanus x acerifolia,24,120,Superficial,,3,
-159,Godoy Cruz 2539 Exacta,,,,,,Platanus x acerifolia,23,90,Superficial,,31,
-160,Godoy Cruz 2585 Exacta,,,,,,Platanus x acerifolia,22,70,Superficial,,6,
-161,Armenia 2338 Exacta,,,,,,Fraxinus pennsylvanica,8,35,Superficial,,6,
-162,Malabia 2260 LD1,,,,,,Fraxinus pennsylvanica,12,45,Superficial,,8,
-163,Malabia 1919 LD1,,,,,,Otros:,9,50,Superficial,,6,
-164,Armenia 1230 Exacta,,,,,,Platanus x acerifolia,18,75,Superficial,,20,
-165,Armenia 1250 Exacta,,,,,,Otros:,11,80,Superficial,,7,
-166,Armenia 1450 Exacta,,,,,,Platanus x acerifolia,18,90,Superficial,,3,
-167,Armenia 1480 LA1,,,,,,Platanus x acerifolia,18,70,Superficial,,3,
-168,Armenia 1455 Exacta,,,,,,Platanus x acerifolia,20,90,Superficial,,7,
-169,Armenia 1471 LD1,,,,,,Platanus x acerifolia,20,120,Superficial,,3,
-170,Armenia 1489 Exacta,,,,,,Platanus x acerifolia,20,130,Superficial,,4,
-171,Armenia 1527 LA1,,,,,,Platanus x acerifolia,20,80,Superficial,,3,
-172,Armenia 1589 LD1,,,,,,Platanus x acerifolia,20,90,Superficial,,6,
-173,Armenia 1697 Exacta,,,,,,Lagerstroemia indica,5,15,Superficial,,44,
-174,Armenia 1735 LA1,,,,,,Fraxinus pennsylvanica,7,30,Sin corte - agrandar plantera,,1,
-175,Armenia 1755/73 Exacta,,,,,,Platanus x acerifolia,20,120,Superficial,,4,
-176,Armenia 2248 Exacta,,,,,,Platanus x acerifolia,22,130,Superficial,,6,
-177,Armenia 2270 Exacta,,,,,,Otros:,10,40,Superficial,,4,
-178,Armenia 2281 Exacta,,,,,,Fraxinus pennsylvanica,11,35,Superficial,,3,
-179,"Scalabrini Ortíz Raúl, Av 1510 LD1",,,,,,Fraxinus excelsior f. aurea,25,5,Superficial,,3,
-180,"Scalabrini Ortíz Raúl, Av 1754 LD1",,,,,,Fraxinus pennsylvanica,6,30,Superficial,,3,
-181,"Scalabrini Ortíz Raúl, Av 2070 Exacta",,,,,,Fraxinus pennsylvanica,11,35,Superficial,,25,
-182,Malabia 1738 Exacta,,,,,,Otros:,14,50,Superficial,,6,
-183,Guatemala 5550 LA1,,,,,,Platanus x acerifolia,25,70,Superficial,,5,
-184,Guatemala 5550 Exacta,,,,,,Platanus x acerifolia,25,80,Sin corte - agrandar plantera,,3,
-185,Malabia 1533 Exacta,,,,,,Otros:,3,10,Sin corte - agrandar plantera,,3,
-186,Malabia 1662 LD1,,,,,,Jacaranda mimosifolia,9,50,Superficial,,6,
-187,Malabia 1586 Exacta,,,,,,Fraxinus pennsylvanica,12,80,Superficial,,3,
-188,Malabia 1578 LD1,,,,,,Tilia moltkei,14,60,Superficial,,23,
-189,Malabia 1492 Exacta,,,,,,Fraxinus pennsylvanica,9,45,Superficial,,4,
-190,Malabia 1438 Exacta,,,,,,Bauhinia forficata,4,15,Sin corte - agrandar plantera,,2,
-191,Malabia 1378 Exacta,,,,,,Fraxinus pennsylvanica,12,60,Superficial,,4,
-192,Malabia 1346 Exacta,,,,,,Tilia moltkei,13,50,Superficial,,4,
-193,Malabia 1249 LD1,,,,,,Fraxinus pennsylvanica,9,50,Superficial,,4,
-194,Mansilla Lucio N. Gral. 4072 LA1,,,,,,Otros:,12,55,Superficial,,6,
-195,Nicaragua 4405 Exacta,,,,,,Otros:,7,35,Superficial,,3,
-196,"Scalabrini Ortíz Raúl, Av 2034 Exacta",,,,,,Fraxinus pennsylvanica,9,50,Superficial,,7,
-197,"Scalabrini Ortíz Raúl, Av 2092 Exacta",,,,,,Fraxinus pennsylvanica,13,55,Superficial,,23,
-198,"Scalabrini Ortíz Raúl, Av 2178/80 Exacta",,,,,,Fraxinus pennsylvanica,12,80,Superficial,,4,
-199,"Scalabrini Ortíz Raúl, Av 2318 Exacta",,,,,,Otros:,8,40,Sin corte - agrandar plantera,,25,
-200,"Scalabrini Ortíz Raúl, Av 2344/46 Exacta",,,,,,Fraxinus pennsylvanica,9,40,Superficial,,4,
-201,"Scalabrini Ortíz Raúl, Av 2458 Exacta",,,,,,Otros:,6,40,Superficial,,4,
-202,REPUBLICA DOMINICANA 3494,S00460787/26,408316358 ,408316359,OPER,PRIORITARIO,gomero,11,95,Superficial y profunda ,,,junio
-203,Julian Alvarez 1618,,,,,Ejemplar chico  seco  raíces en superficie Cerrar pn,nn,2,3,,-,2,
-204,niceto vega 5647,,,,,eliminar CE y plantar,,,,Agrandar Plantera,"4,8",,
-205,"ACUÑA DE FIGUEROA, FRANCISCO 1696",S00476899/26,408332319,408332320,REOK,arreglar entrada de autos,platano,18,70,Superficial,7,2,junio
-206,MAURE 1683,S00499569/26,408334924,408334925,REOK,,Fraxinus pennsylvanica,12,30,Agrandar Plantera,"5,2",,junio
-207,11 DE SEPTIEMBRE DE 1888 1236 LD1,S00512571/26,408322546,408322547,REOK,*,tipa,24,80,Superficial,"6,6",15,junio
-208,"VEGA, NICETO, CNEL. AV. 5508 LD1",S00515064/26,408332327,408332328,REOK,,Alamo,14,70,Superficial con poda,"6,8",17,junio
-209,LAS HERAS GENERAL AV. 4078 LA30,S00950269/25,408332331,408332332,REOK,,Tipuana tipu,12,55,Superficial con poda,"5,2",6,junio
-210,LAS HERAS GENERAL AV. 4078 LA30,,,408332332,REOK,,,,,,,,
-211,LAS HERAS GENERAL AV. 4078 LA29,S00950269/25,408332333,408332334,REOK,,Tipuana tipu,17,44,Superficial con poda,"5,2",8,junio
-212,GURRUCHAGA 2161,S00183423/26 S00837970/26,408333321,408333322,REOK,PRIORITARIO,Platanus x acerifolia,25,90,Superficial,"5,6",7,junio
-213,11 DE SEPTIEMBRE DE 1888 832,S00419038/26,408333445,408333446,REOK,,platano,23,80,Superficial,"6,2",23,junio
-214,THAMES 2127,S00547519/26,408333453,408333454,REOK,,platano,21,60,Superficial,"5,2",10,junio
-215,"GUTIERREZ, JUAN MARIA 3960",S00595138/26,408334930,408334931,OPER,le tiraron brea a la plantera,jacaranda,15,55,Agrandar Plantera,"5,8",,junio
-216,VILLANUEVA 1016 LD1,S00686235/26,408345699,408345820,REOK,,Tipuana tipu,26,100,Superficial,"6,4",42,julio
-217,"SALGUERO, JERONIMO 2745",S00696736/26,408345821,408345822,REOK,,Fraxinus pennsylvanica,10,40,Superficial,"3,8",2,julio
-218,BULNES 1815,S00712521/26 S00712020/26,408347076,408347142,REOK,cambiar prestacion,platano,21,80,Superficial y profunda con poda,"6,4",10,julio
-219,ARRIBEÑOS 1360,S00868034/25,,,CANC,la chapa no existe no se observaron problemas con los arboles,,,,,,,Cancelado
-220,OLLEROS 2087,S00721600/26,408345833,408345834,REOK,,ligustro,12,20,Superficial,"4,4",5,julio
-221,"DIAZ, CNEL. AV. 2834 LD1","S00725859/26
-S00725882/26
-",408347064,408347181,REOK,cambiar prestacion,tilo,14,30,Superficial,"4,8",64,julio
-222,"DIAZ, CNEL. AV. 2834 LD2","S00725859/26
-S00725882/26
-",408347064,408347181,REOK,,jacaranda,16,35,Superficial,"4,6",,julio
-223,"DIAZ, CNEL. AV. 2834 LD3","S00725859/26
-S00725882/26
-",408347064,408347181,REOK,,jacaranda,17,30,Superficial,"4,6",,julio
-224,SOLER 4612,S00736384/26,408345839,408345880,REOK,,tilo,7,20,Superficial,"4,4",3,julio
-225,AREVALO 2112,S00750511/26 S00750526/26,408347067,408347186,REOK,,fresno,15,40,Superficial,"4,2",5,julio
-226,"ARENAL, CONCEPCION 2774 LD1",S00662554/26,408346907,408346909,REOK,"Realizar otro arbol en Concepcion Arenal 2774 LD2, fresno 11*65, PN 2.4*1.6",Fraxinus pennsylvanica,10,45,Superficial,"5,6",44,julio
-227,"ARENAL, CONCEPCION 2774 LD2",,,408346909,REOK,,fresno,11,65,,"5,6",,julio
-228,"SCALABRINI ORTIZ, RAUL 2751",S00749851/26,408345889,408345890,OPER,,fresno,9,20,Superficial,4,5,julio
-229,BAEZ 540,,408358120,408358121,OPER,,fresno,8,45,Agrandar Plantera,4,1,agosto
-230,THAMES 2159 LA1,S00763510/26,408358122,408358123,OPER,,platano,23,75,Agrandar Plantera,"5,4",,agosto
-231,THAMES 2159 LA2,S00763510/26,,,OPER,,platano,23,85,Agrandar Plantera,"5,6",,agosto
-232,THAMES 2159 LD1,S00763510/26,,,OPER,,platano,22,60,Agrandar Plantera,"5,4",,agosto
-233,THAMES 2159 LD2,S00763510/26,,,OPER,,platano,22,65,Agrandar Plantera,"5,6",,agosto
-234,THAMES 2159 LD3,S00763510/26,,,OPER,,platano,21,70,Agrandar Plantera,5,,agosto
-235,"CABRERA, JOSE A. 3545",S00768316/26,408351120,408351121,REOK,hacer poda de BC,fresno,10,20,Superficial con poda,"4,8",3,julio
-236,LAFINUR 3215,S00773796/26,408351122,408351124,REOK,cambiar prestacion,platano,22,70,Agrandar Plantera,7,1,julio
-237,DEL LIBERTADOR AV. 4546,S00775910/26,408351126,408351128,REOK,cambiar prestacion,Tipuana tipu,19,85,Superficial,"8,6",57,julio
-238,LAFINUR 2955,S00787559/26,408351129,408351130,REOK,cambiar prestacion,fresno,9,20,Agrandar Plantera,"4,8",1,julio
-239,LAFINUR 3285,S00787570/26,408351131,408351132,REOK,cambiar prestacion,platano,21,80,Agrandar Plantera,6,4,julio
-240,LAFINUR 3287,S00787570/26,,408351132,REOK,cambiar prestacion,platano,22,70,Agrandar Plantera,6,,julio
-241,LAFINUR 3260,S00787568/26,408351133,408351134,REOK,cambiar prestacion,fresno,12,20,Agrandar Plantera,"4,8",1,julio
-242,SOLDADO DE LA INDEPENDENCIA 1216,S00789951/26,408351135,408351136,REOK,,tilo,16,40,Superficial,"6,8",15,julio
-243,GORRITI 3851,S00781254/26,408351137,408351138,REOK,,liquidambar,11,30,Superficial,"4,8",7,julio
-244,GUEMES 3856,S00799167/26,408352992,408352993,REOK,,fresno,6,30,Superficial,"4,2",6,julio
-245,THAMES 1943,S00799450/26,408351139,408351140,REOK,,Platanus x acerifolia,18,120,Superficial,"7,2",12,julio
-246,DEL LIBERTADOR AV. 4510,S00801496/26,408351490,408351491,REOK,,Otros:,18,90,Superficial con poda,"5,2",24,julio
-247,THAMES 1555,S00808375/26,408351492,408351493,REOK,,platano,24,95,Superficial,8,6,julio
-248,THAMES 2264,S00807024/26,408351495,408351497,REOK,,platano,24,80,Superficial,"4,2",8,julio
-249,Gurruchaga 1801 LD1,S00881984/26,408360342,408360347,REOK,PRIORITARIO,alcanfor,15,55,Superficial,"4,6",17,agosto
-250,Godoy Cruz	3046	LD1,S00817168/26,408352995,408352996,REOK,,Fraxinus pennsylvanica,12,40,Superficial,"5,2",4,julio
-251,UGARTECHE 2823,S00819893/26,408358124,408358125,REOK,,jacaranda,10,40,Superficial,"3,8",3,agosto
-252,"GARCIA, TEODORO 2234",S00823974/26,408358128,408358129,REOK,,platano,22,80,Superficial,"6,2",8,agosto
-253,DEL LIBERTADOR AV. 4592,S00824164/26,408358076,408358077,OPER,Hacer poda de bc sobre rama primaria hacia la calle,palo borracho,9,80,Superficial con poda,"7,2",13,agosto
-254,CERVIÑO AV. 3719,S00832667/26,408358139,408358221,REOK,cambiar prestacion,fresno,5,10,Agrandar Plantera,"4,8",1,agosto
-255,"RUGGIERI, SILVIO L. 2888",S00832654/26,408358223,408358224,REOK,cambiar prestacion,fresno,2,5,Agrandar Plantera,"4,8",,agosto
-256,SANTA FE AV. 5137 LA1,S00828135/26,408358226,408358227,REOK,,Otros:,12,80,Agrandar Plantera,"4,6",3,agosto
-257,HONDURAS AV. 3882,S00828020/26,408358228,408358229,OPER,cambiar prestacion,gomero,12,110,Superficial con poda,6,,agosto
-258,"SCALABRINI ORTIZ, RAUL AV. 2092",S00835840/26,408358232,408358233,OPER,,fresno,15,50,Agrandar Plantera,"4,8",6,agosto
-259,BULNES 1331,S00838158/26,408359519,408359520,REOK,cambiar prestacion,fresno,5,15,Superficial,"4,8",5,agosto
-260,"RAVIGNANI, EMILIO, DR. 2526",S00839371/26,408359214,408359215,OPER,,Fraxinus pennsylvanica,9,35,Superficial,"3,4",16,agosto
-261,"DIAZ, CNEL. AV. 1876",S00846628/26,408358236,408358237,REOK,,Tipa,24,90,Agrandar Plantera,"5,4",3,agosto
-262,ARENALES 3588 LA1,S00859883/26,408361384,408361385,OPER,"Hay 2 arboles en el frente, es importante leer que se trata del arbol en lado ascendente 1. El arbol esta inclinado hacia la calle y hay un leve levantamiento  desde el lado opuesto a la inclinación del ejemplar, no obstante el ejemplar esta sano y no se justifica una extraccion. Hacer cr sup y prof con poda intensa de bajada de altura. Es muy importante que se haga la bajada de altura intensa, ANTES del corte de raices, de lo contrario el riesgo seria muy alto.",platano,24,90,Superficial con poda,6,4,agosto
-263,HUMBOLDT 2438,S00864150/26,408360088,408360089,OPER,cambiar prestacion,Fraxinus pennsylvanica,16,70,Agrandar Plantera,"6,4",55,agosto
-264,AREVALO 2021,S00864271/26,408360090,408360091,OPER,,Fraxinus pennsylvanica,16,90,Superficial,6,25,agosto
-265,GODOY CRUZ 1832,S00934405/25,408361036,408361037,OPER,Baldosas flojas y rotas ,Platanus x acerifolia,22,70,Agrandar Plantera,"6,8",1,agosto
-266,GODOY CRUZ 1838,S00936236/25,,,CANC,denegado,,,,,,,Cancelado
-267,"NEWBERY, JORGE 1979",S01002699/25,408360344,408360346,REOK,Reparar superficie de HA y primeras baldosas hacia local. Hacer corte superficial para nicelar la vereda,Tilia moltkei,10,40,Superficial,"4,2",12,agosto
-268,"CARRANZA, ANGEL JUSTINIANO 2046",S01078878/25,408360348,408360349,OPER,"Solicitamos la reparación de la vereda ya que se encuentra rota, en desnivel y con rajaduras en algunos lados, motivo por el cual al pasar la gente se tropieza. Gracias y aguardamos la reparación de la misma.",NN,7,15,Superficial,"5,2",8,agosto
-269,GUATEMALA 4150 - /G - C14  LA1,S00054291/26,408360350,408360351,REOK,Me confirmaron que la vereda de mi domicilio está en condiciones pero la foto que adjuntaron NO es de mi domicilio sino de la esquina de Guatemala y Medrano. Vuelvo a adjuntar las fotos correspondientes,Fraxinus pennsylvanica,16,45,Superficial,5,23,agosto
-270,GUATEMALA 5402 ex,S00190004/26,408360352,408360353,OPER,"Vereda rota por raices de los arboles. Peligroso para transitar. Están reparando en Humboldt, a la vuelta. La pueden reparar a esta?",Otros:,9,40,Agrandar Plantera,"4,2",48,agosto
-271,GUATEMALA 5402 LA1,S00190004/26,,408360353,OPER,,Otros:,9,100,Agrandar Plantera,"4,2",,agosto
-272,GUATEMALA 5402 LA2,S00190004/26,,408360353,OPER,,Fraxinus pennsylvanica,9,40,Agrandar Plantera,"4,2",,agosto
-273,"NEWBERY, JORGE 2436",S00853873/26,408360355,408360356,OPER,Veredas levantadas por raíces de árboles,Tipuana tipu,24,80,Agrandar Plantera,"6,4",18,agosto
-274,GUEMES 4181,S00858011/26,408360358,408360359,OPER,"Se requiere reparación de la vereda del Edificio de Calle Guemes 4181. Resulta que ya arreglaron la vereda lindera que da hacia la calle Mallabia y ahora están arreglando la vereda lindera que da a la calle Armenia, y la edificio 4181 nada. Si hay algún inconveniente con algún tema por el que no se pueda hacer (árboles, cañería, etc.) se solicita que lo informen y solucionen el problema para poder reparar la vereda, que aparte de estéticamente fea, es muy peligrosa para los transeúntes por los desniveles que tiene.",Fraxinus pennsylvanica,9,35,Superficial,4,18,agosto
-275,EL SALVADOR 4548,S00864417/26,,,REOK,RECLAMO ASOCIADO A OTRA ARME. ,,,,,,,
-276,LAFINUR 3291,S00863469/26 S00863443/26,408360360,408360361,OPER,Las raíces del Palo borracho levantaron la vereda.,Otros:,16,90,Superficial,6,11,agosto
-277,GOROSTIAGA 2035,S00867161/26,,,CANC,avisado al grupo de inspectores por tomas el 7/8/2026,,,,,,,
-278,"DUMONT, SANTOS 2502",S00870094/26,,,INIC,creo que lo resolvio la cuadrilla de la comuna,,,,,,,
-279,"SCALABRINI ORTIZ, RAUL AV. 2476",S00872508/26,408361119,408361160,OPER,,fresno,16,50,Superficial,"6,2",22,agosto
-280,BERUTI 3466,S00704921/26,408360362,408360363,REOK,cambiar prestacion,Platanus x acerifolia,25,90,Superficial,6,22,agosto
-281,MALABIA 1550,S00883274/26,,,CANC,"denegado, no se entiende el reclamo, hay un  tramo de 20 cm de pluvial que no tiene que estar en la plantera, se va a eliminar con el acondicionamiento de la misma",,,,,,,Cancelado
-282,El salvador 5651 LA1,,408366183,408366184,OPER,Agrandar plantera a 1.4x1.4 y desviar pluvial,nn,30,6,Agrandar Plantera,"4,2",3,agosto
-283,ARAOZ 2943,S00881779/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,Cancelado
-284,REPUBLICA ARABE SIRIA 3141,S00884283/26,408361735,408361736,OPER,"El arreglo abarca los frentes 3141,3143 y 3145",Fraxinus pennsylvanica,10,45,Superficial,"5,2",24,agosto
-285,CAVIA 3035,S00885741/26 S00900546/26,408361739,408361880,OPER,,Platanus x acerifolia,23,100,Superficial,5,29,agosto
-286,11 DE SEPTIEMBRE DE 1888 1128 LD1,S00886428/26,408362914,408362915,OPER,,tipa,22,60,Superficial,"6,8",15,agosto
-287,11 DE SEPTIEMBRE DE 1888 1128 LA1,S00886428/26,,,OPER,,tipa,19,45,Superficial,7,,agosto
-288,ARAOZ 2943,S00891296/26,,,CANC,Denegado. No se observan roturas por parte de las raices del arbol en la vereda. Y no puedo saber de adentro porq no atendio nadie,,,,,,,Cancelado
-289,REPUBLICA DE LA INDIA 2789,S00893254/26 S00907799/26,408362916,408362917,OPER,,platano,19,80,Superficial,"6,4",6,agosto
-290,"CARRANZA, ANGEL JUSTINIANO 1531",S00875176/26,408362918,408362919,OPER,,fresno,12,30,Superficial,"4,2",,agosto
-291,GORRITI 5888,S00897518/26,408362940,408362941,OPER,Cambiar prestacion,Platanus x acerifolia,18,90,Superficial,5,,agosto
-292,AMENABAR 142,S00910434/26,408364342,408364343,OPER,,Ficus,15,40,Superficial,5,23,agosto
-293,GUATEMALA 6027,S00916383/26,408368318,408368319,OPER,,Platanus x acerifolia,28,100,Superficial,"6,8",26,septiembre
-294,CHARCAS 5246,S00924965/26,,,CANC,denegado,,,,,,,Cancelado
-295,FRAY JUSTO SANTAMARIA DE ORO 2711,S00702747/26,,,INIC,"Reparar baldosas levantadas, sueltas y faltantes. Ampliar plantera",platano,24,120,Superficial,"7,4",3,septiembre
-296,BONPLAND 1987,S00879236/26,,,CANC,denegado el cordon esta bien,,,,,,,Cancelado
-297,BULNES 1291,S00832957/26,,,CANC,denegado hay baldosas flojas pero no es por el arbol,,,,,,,Cancelado
-298,ARENALES 3417,S00826696/26,408368321,408368322,OPER,,platano,24,70,Superficial,7,22,septiembre
-299,SOLDADO DE LA INDEPENDENCIA 734 LA1,S00819857/26,408368324,408368325,OPER,"S00819857/26.Vereda rota con bajada cordón, hay 2 planteras ambas con plátanos, no observo que haya que realizar corte de raices. Sacar escombros de plantera ",Platanus x acerifolia,18,90,Superficial,"5,4",3,septiembre
-300,SOLDADO DE LA INDEPENDENCIA 734 LD1,S00819857/26,,,OPER,"S00819857/26.Vereda rota con bajada cordón, hay 2 planteras ambas con plátanos, no observo que haya que realizar corte de raices. Sacar escombros de plantera ",Platanus x acerifolia,18,90,Superficial,"5,4",,septiembre
-301,VUELTA DE OBLIGADO 1291,S00782479/26,,,CANC,denegado no es inconveniente de raices,platano,,,,,,Cancelado
-302,AREVALO 1951,S00731081/26,,,CANC,denegado No amerita arreglo ni hay conflicto con el arbolado,,,,,,,Cancelado
-303,DEL LIBERTADOR AV. 4800,S00659391/26,,,,,Fraxinus pennsylvanica,9,50,Superficial,"4,8",,septiembre
-304,Maure 1516 LD2,S00659391/26,,,,,Fraxinus pennsylvanica,9,50,Superficial,"4,8",,septiembre
-305,Maure	1944	LA6,S00615359/26,408368327,408368328,OPER,"Hay bajada a cordón. Casilla de gas, medidor de agua. A tener en cuenta desagote pasa por plantera",Platanus x acerifolia,20,100,Superficial,"54,2",173,septiembre
-306,Maure	1944	LA4,S00615359/26,,,OPER,Corte superficial de raices,Platanus x acerifolia,20,90,Superficial,"6,4",,septiembre
-307,Maure	1944	LA3,S00615359/26,,,OPER,Al lado de plantera hay poste de material,Platanus x acerifolia,20,120,Superficial,"6,8",,septiembre
-308,Maure	1944	LA2,S00615359/26,,,OPER,A tener en cuenta hay medidores de aysa,Platanus x acerifolia,20,95,Superficial,"6,4",,septiembre
-309,Maure	1944	Exacta,S00615359/26,,,OPER,Hay caño de sostén de cables al lado de plantera como columna de material,Fraxinus pennsylvanica,5,10,Superficial,"4,8",,septiembre
-310,Maure	1944	LD1,S00615359/26,,,OPER,"Corte superficial de raices, parte de la vereda está hundida, se debe rellenar",Platanus x acerifolia,20,80,Superficial,"5,2",,septiembre
-311,Maure	1944	LD2,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,70,Superficial,6,,septiembre
-312,Maure	1944	LD3,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,80,Superficial,6,,septiembre
-313,Maure	1944	LD4,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,100,Superficial,"5,6",,septiembre
-314,EL SALVADOR 6074,S00610199/26,,,CANC,"denegado 	
-No se observa daño causado por el arbol y el pluvial atraviesa en diagonal la plantera. Debe moverse la bajada del caño",,,,,,,Cancelado
-315,SOLDADO DE LA INDEPENDENCIA 1336,S00482579/26,408368329,408368330,OPER,"Hacer la parte de vereda donde está la plantera. La parte del garaje está bie Tener en cuenta que caño de desagote de edificio pasa por plantera, se debería desviar el mismo.",tilo,13,50,Superficial,6,4,septiembre
-316,MEDRANO 1342,S00398423/26,,,CANC,denegado el reclamo es de marzo ya esta solucionado,,,,,,,Cancelado
-317,BERUTI 3474,S01122186/25,,,CANC,denegado No se observa pozos,,,,,,,Cancelado
-318,GOROSTIAGA 1565,S01017131/25,408368333,408368334,OPER,"	
+3,Borges Jorge Luis 2232 Exacta,,408314124,,PROG,,Fraxinus pennsylvanica,12,45,Superficial,"4,8",8,
+4,Darwin 1302 LA2,,408314125,,PROG,,Jacaranda,6,35,Superficial,cv,8,
+5,El Salvador 4109 Exacta,,408314128,,PROG,,Fraxinus pennsylvanica,13,50,Superficial,"5,6",23,
+6,El Salvador 4121 Exacta,,408314129,,PROG,,Fraxinus pennsylvanica,12,45,Superficial,6,14,
+7,El Salvador 4137 Exacta,,408314130,,PROG,,Fraxinus pennsylvanica,12,35,Superficial,"4,8",11,
+8,Gascón 1477 Exacta,,408314131,,PROG,,Tilia moltkei,13,45,Superficial,"5,6",24,
+9,Gascón 1383 Exacta,,408314132,,PROG,,Jacaranda mimosifolia,12,35,Superficial con poda,"4,8",7,
+10,Gascón 1383 LA1,,,,,,Fraxinus pennsylvanica,10,35,Superficial,"4,4",50,
+11,Honduras 4186 Exacta,,,,,,Tipuana tipu,22,100,Superficial,"11,6",50,
+12,Honduras 4184 Exacta,,,,,,Tipuana tipu,20,65,Superficial,"6,6",,
+13,Honduras 4076 Exacta,,,,,,Tipuana tipu,17,70,Superficial,"7,8",28,
+14,Honduras 4020 Exacta,,,,,,Tipuana tipu,23,70,Superficial,"7,2",10,
+15,Medrano Av. 1293 Exacta,,,,,,Platanus x acerifolia,20,65,Superficial,"5,6",16,
+16,Salguero Jerónimo 1348 Exacta,,,,,,Platanus x acerifolia,17,65,Superficial,6,30,
+17,Salguero Jerónimo 1340 Exacta,,,,,,Platanus x acerifolia,17,55,Superficial,6,5,
+18,Salguero Jerónimo 1336 Exacta,,,,,,Platanus x acerifolia,15,50,Superficial,6,8,
+19,Salguero Jerónimo 1330 Exacta,,,,,,Platanus x acerifolia,17,65,Superficial,"6,6",6,
+20,Salguero Jerónimo 1239 Exacta,,,,,"Dos planteras, sacar cantero elevado de ambas y corregir solado en estado defectuoso.",Platanus x acerifolia,13,45,Superficial,"5,2",5,
+21,Cabrera José Antonio 3611 Exacta,,,,,,Fraxinus pennsylvanica,14,50,Superficial,"6,4",8,
+22,Bulnes 1347 Exacta,,,,,,Fraxinus pennsylvanica,6,15,Sin corte - agrandar plantera,"4,4",20,
+23,Bulnes 1447 Exacta,,,,,,Lagerstroemia indica,3,9,Superficial,"3,6",25,
+24,Bulnes 1461 Exacta,,,,,,Platanus x acerifolia,16,65,Superficial,"6,2",25,
+25,Honduras 3750 Exacta,,,,,,Tipuana tipu,21,70,Superficial con poda,"7,,4",7,
+26,Honduras 3714 Exacta,,,,,,Fraxinus pennsylvanica,12,30,Superficial con poda,"4,2",7,
+27,Pringles 1456 Exacta,,,,,,Fraxinus pennsylvanica,12,45,Superficial,"6,4",10,
+28,Gorriti 4257 Exacta,,,,,,Jacaranda mimosifolia,11,35,Superficial,"4,4",10,
+29,Soler 4087 Exacta,,,,,,Fraxinus pennsylvanica,14,40,Superficial,"5,2",9,
+30,Soler 4031 Exacta,,,,,,Fraxinus pennsylvanica,10,30,Superficial,"4,2",30,
+31,Paraguay 3706 Exacta,,,,,,Fraxinus pennsylvanica,12,45,Superficial,5,9,
+32,Beruti 3807 LD1,,,,,,Platanus x acerifolia,18,75,Superficial,"5,2",6,
+33,"Scalabrini Ortíz Raúl, Av 2810 LD1",,,,,,Fraxinus pennsylvanica,12,30,Superficial,"4,8",5,
+34,"Scalabrini Ortíz Raúl, Av 2822 Exacta",,,,,,Otros:,11,35,Superficial,"5,2",9,
+35,Salguero Jerónimo 2128 Exacta,,,,,,Fraxinus pennsylvanica,14,35,Superficial,5,9,
+36,Acuña de Figueroa Francisco 1402 Exacta,,,,,,Platanus x acerifolia,20,65,Superficial,7,7,
+37,Acuña de Figueroa Francisco 1410 Exacta,,,,,,Platanus x acerifolia,20,70,Superficial,6,6,
+38,Paraguay 3408 Exacta,,,,,,Fraxinus pennsylvanica,8,20,Agrandar Plantera,4,8,
+39,Del Signo 4074 Exacta,,,,,,Acer buergerianum,3,9,Agrandar Plantera,"3,6",3,
+40,Del Signo 4058 Exacta,,,,,,Fraxinus pennsylvanica,14,45,Superficial con poda,5,4,
+41,Costa Rica 3916 Exacta,,,,,,Fraxinus pennsylvanica,11,30,Agrandar Plantera,"4,6",2,
+42,"Scalabrini Ortíz Raúl, Av 2480 Exacta",,,,,,Fraxinus pennsylvanica,10,50,Superficial,"4,4",6,
+43,Santa Fe Av. 3924/28 Exacta,,,,,,Platanus x acerifolia,24,75,Superficial,"6,4",7,
+44,Costa Rica 3939 Exacta,,,,,,Fraxinus pennsylvanica,7,26,Superficial,"4,8",25,
+45,Soler 4279 Exacta,,,,,,Fraxinus pennsylvanica,10,35,Superficial,5,10,
+46,Acuña de Figueroa Francisco 1773 Exacta,,,,,,Platanus x acerifolia,17,70,Superficial,"6,6",22,
+47,Acuña de Figueroa Francisco 1765 Exacta,,,,,,Platanus x acerifolia,18,65,Superficial,7,11,
+48,Costa Rica 5079 Exacta,,,,,,Platanus x acerifolia,15,50,Superficial,"5,6",23,
+49,Gurruchaga 1211 Exacta,,,,,,Tilia moltkei,8,40,Superficial,"6,4",5,
+50,Acuña de Figueroa Francisco 1656 Exacta,,,,,,Liquidambar styraciflua,13,30,Superficial,"4,8",8,
+51,Acuña de Figueroa Francisco 1624 Exacta,,,,,,Fraxinus pennsylvanica,4,10,Sin corte - agrandar plantera,"3,6",25,
+52,Acuña de Figueroa Francisco 1593 Exacta,,,,,,Platanus x acerifolia,17,60,Superficial,"6,8",6,
+53,Uriarte 1327 Exacta,,,,,,Platanus x acerifolia,23,120,Superficial,"6,8",7,
+54,Uriarte 1359 LD1,,,,,,Platanus x acerifolia,20,75,Superficial,"5,2",8,
+55,Cabrera José Antonio 5238 Exacta,,,,,,Fraxinus pennsylvanica,13,50,Superficial,"6,4",6,
+56,Beruti 3676 Exacta,,,,,,Platanus x acerifolia,19,65,Superficial,5,14,
+57,Uriarte 1460/66 Exacta,,,,,,Fraxinus pennsylvanica,8,35,Superficial,"4,4",9,
+58,Juncal 3616 LD1,,,,,,Jacaranda mimosifolia,13,45,Superficial,5,13,
+59,Juncal 3186 LA1,,,,,,Tipuana tipu,16,65,Superficial con poda,"5,8",9,
+60,Bulnes 2240 Exacta,,,,,,Fraxinus pennsylvanica,13,50,Superficial,"4,2",30,
+61,Bulnes 2214 Exacta,,,,,,Fraxinus pennsylvanica,10,30,Superficial,"4,4",22,
+62,Bulnes 2040 Exacta,,,,,,Fraxinus pennsylvanica,12,44,Sin corte - agrandar plantera,5,3,
+63,"Scalabrini Ortíz Raúl, Av 1385 Exacta",,,,,,Fraxinus pennsylvanica,12,45,Sin corte - agrandar plantera,"5,2",2,
+64,"Scalabrini Ortíz Raúl, Av 1385 LA1",,,,,,Fraxinus pennsylvanica,11,45,Superficial,"5,4",8,
+65,Gascón 1762 Exacta,,,,,,Fraxinus excelsior f. aurea,7,30,Sin corte - agrandar plantera,,4,
+66,Vega Niceto Cnel. Av. 5043 Exacta,,,,,,Fraxinus pennsylvanica,7,25,Superficial,,8,
+67,Godoy Cruz 1505 Exacta,,,,,,Platanus x acerifolia,18,45,Superficial,,7,
+68,Malabia 1296 Exacta,,,,,,Meliah Azedarach,12,75,Superficial,,8,
+69,Gurruchaga 2241 Exacta,,,,,,Platanus x acerifolia,18,90,Superficial,,6,
+70,Bonpland 1693 Exacta,,,,,,Platanus x acerifolia,16,80,Superficial,,5,
+71,Charcas 5230 Exacta,,,,,,Platanus x acerifolia,25,80,Sin corte - agrandar plantera,,14,
+72,Gascón 1146 LD2,,,,,,Fraxinus pennsylvanica,12,50,Superficial,,8,
+73,Gascón 1216 Exacta,,,,,,Liquidambar styraciflua,16,65,Superficial,,8,
+74,Gascón 1212 Exacta,,,,,,Liquidambar styraciflua,16,55,Superficial,,8,
+75,Nicaragua 4345 Exacta,,,,,,Platanus x acerifolia,9,35,Superficial,,10,
+76,Aráoz 1732 Exacta,,,,,,Jacaranda mimosifolia,5,20,Superficial,,26,
+77,Costa Rica 4325 Exacta,,,,,,Platanus x acerifolia,18,55,Superficial,,14,
+78,El Salvador 4445 Exacta,,,,,,Jacaranda mimosifolia,14,40,Superficial con poda,,9,
+79,El Salvador 4421 Exacta,,,,,,Meliah Azedarach,13,45,Superficial,,6,
+80,Mansilla Lucio N. Gral. 3575 Exacta,,,,,,Fraxinus pennsylvanica,11,35,Superficial,,7,
+81,Bonpland 1918 Exacta,,,,,,Platanus x acerifolia,18,80,Sin corte - agrandar plantera,,4,
+82,Las Heras Gral. Av. 3200 LD1,,,,,,Peltophorum dubium,11,40,Superficial con poda,,4,
+83,Las Heras Gral. Av. 3300 LA2,,,,,,Handroanthus impetiginosa,12,44,Superficial con poda,,6,
+84,Las Heras Gral. Av. 3300 LA4,,,,,,NN,11,60,Superficial con poda,,8,
+85,Las Heras Gral. Av. 3400 LA1,,,,,,Peltophorum dubium,11,35,Superficial con poda,,6,
+86,"Scalabrini Ortíz Raúl, Av 2981 LA1",,,,,,Fraxinus pennsylvanica,11,25,Sin corte - agrandar plantera,,2,
+87,Las Heras Gral. Av. 3786 Exacta,,,,,,Otros:,16,55,Sin corte - agrandar plantera,,3,
+88,Ugarteche 2856 Exacta,,,,,,Fraxinus pennsylvanica,13,30,Superficial,,6,
+89,Las Heras Gral. Av. 3820/26 Exacta,,,,,,Otros:,14,45,Superficial con poda,,12,
+90,Zapata 150 Exacta,,,,,,Fraxinus pennsylvanica,9,25,Sin corte - agrandar plantera,,19,
+91,Zapata 256 Exacta,,,,,,Acer buergerianum,8,15,Sin corte - agrandar plantera,,5,
+92,Zapata 325 Exacta,,,,,,Acer buergerianum,3,2,Sin corte - agrandar plantera,,3,
+93,Fray Justo Santa María de Oro 1988 LA1,,,,,,Platanus x acerifolia,21,90,Superficial,,10,
+94,Fray Justo Santa María de Oro 1940 LD1,,,,,,Platanus x acerifolia,22,120,Superficial,,8,
+95,Fray Justo Santa María de Oro 1876 Exacta,,,,,,Platanus x acerifolia,24,120,Superficial,,3,
+96,Gurruchaga 2163 LD1,,,,,,Otros:,14,30,Superficial,,8,
+97,Gurruchaga 2111 Exacta,,,,,,Otros:,13,120,Superficial,,7,
+98,Gurruchaga 2093 Exacta,,,,,,Tilia moltkei,9,35,Superficial,,10,
+99,Soler 4680 Exacta,,,,,,Jacaranda mimosifolia,7,35,Superficial,,9,
+100,Las Heras Gral. Av. 3900 LD1,,,,,,Tipuana tipu,17,55,Superficial,,30,
+101,Armenia 2195 Exacta,,,,,,Platanus x acerifolia,22,120,Superficial,,20,
+102,Las Heras Gral. Av. 3900 LA1,,,,,,Tipuana tipu,17,60,Superficial con poda,,10,
+103,Las Heras Gral. Av. 4078 la30,,,,,,Tipuana tipu,12,55,Superficial con poda,,6,
+104,Las Heras Gral. Av. 4078 LA 29,,,,,,Tipuana tipu,17,44,Superficial con poda,,8,
+105,El Salvador 4541 Exacta,,,,,,Platanus x acerifolia,6,20,Superficial,,6,
+106,El Salvador 4619 LD1,,,,,,Fraxinus pennsylvanica,9,50,Superficial,,3,
+107,Charcas 3661 Exacta,,,,,,Fraxinus pennsylvanica,15,40,Superficial,,8,
+108,El Salvador 4945 Exacta,,,,,,Platanus x acerifolia,22,110,Superficial,,4,
+109,El Salvador 4991 Exacta,,,,,,Fraxinus pennsylvanica,10,45,Superficial,,6,
+110,Charcas 3760 Exacta,,,,,,Tilia moltkei,13,35,Superficial,,4,
+111,Mansilla Lucio N. Gral. 3645 LA3,,,,,,Fraxinus pennsylvanica,12,35,Superficial,,18,
+112,Mansilla Lucio N. Gral. 3418 LD1,,,,,,Otros:,12,40,Superficial,,11,
+113,El Salvador 4995 Exacta,,,,,,Platanus x acerifolia,23,120,Superficial,,15,
+114,Salguero Jerónimo 1450 Exacta,,,,,,Platanus x acerifolia,15,50,Superficial con poda,,9,
+115,Santa Fe Av. 3428 Exacta,,,,,,Platanus x acerifolia,22,60,Superficial con poda,,17,
+116,Costa Rica 5193 Exacta,,,,,,NN,3,15,Sin corte - agrandar plantera,,7,
+117,Nicaragua 4802 Exacta,,,,,,Meliah Azedarach,15,120,Superficial,,5,
+118,Nicaragua 4836 LA1,,,,,,Tilia moltkei,13,45,Superficial,,10,
+119,Nicaragua 4840 Exacta,,,,,,Tilia moltkei,14,40,Superficial,,22,
+120,Uriarte 1773 LA1,,,,,,Otros:,9,120,Superficial,,6,
+121,Thames 2368 LD1,,,,,,Platanus x acerifolia,22,120,Superficial,,5,
+122,Thames 1858 Exacta,,,,,,Platanus x acerifolia,24,100,Superficial,,7,
+123,Borges Jorge Luis 1788 LA2,,,,,,Platanus x acerifolia,14,70,Superficial,,11,
+124,Nicaragua 4881 LA2,,,,,,Otros:,20,100,Superficial,,40,
+125,Nicaragua 4998 LD1,,,,,,Fraxinus pennsylvanica,9,50,Superficial,,7,
+126,Vega Niceto Cnel. Av. 5295 Exacta,,,,,,Fraxinus pennsylvanica,9,75,Superficial,,22,
+127,Godoy Cruz 2127 Exacta,,,,,,Platanus x acerifolia,23,130,Superficial,,8,
+128,Godoy Cruz 2151 Exacta,,,,,,Platanus x acerifolia,24,120,Superficial,,7,
+129,Soler 5167 Exacta,,,,,,NN,5,30,Sin corte - agrandar plantera,,7,
+130,Soler 5161 Exacta,,,,,,NN,5,30,Superficial,,5,
+131,Soler 5145 Exacta,,,,,,Acer saccharinum,5,10,Sin corte - agrandar plantera,,26,
+132,Gorriti 4639 Exacta,,,,,,Fraxinus pennsylvanica,10,70,Superficial,,4,
+133,Gorriti 4767 Exacta,,,,,,Fraxinus pennsylvanica,7,30,Superficial,,3,
+134,Gorriti 4785 Exacta,,,,,,Fraxinus pennsylvanica,11,55,Superficial,,4,
+135,Gorriti 5132 Exacta,,,,,,Otros:,8,90,Superficial,,5,
+136,Gorriti 5233 LD1,,,,,,Otros:,80,14,Superficial,,6,
+137,Arenales 3417 Exacta,,,,,,Platanus x acerifolia,23,50,Superficial,,12,
+138,Honduras 4601 Exacta,,,,,,Fraxinus pennsylvanica,9,55,Superficial,,3,
+139,Honduras 5135 LA2,,,,,,Fraxinus pennsylvanica,8,45,Superficial,,26,
+140,Honduras 4747 Exacta,,,,,,Otros:,12,70,Superficial,,4,
+141,Honduras 5075 Exacta,,,,,,Otros:,6,20,Superficial,,3,
+142,El Salvador 5116 Exacta,,,,,,NN,5,25,Superficial,,20,
+143,Uriarte 1909 Exacta,,,,,,Otros:,10,70,Superficial,,4,
+144,Uriarte 2435/41 Exacta,,,,,,Platanus x acerifolia,20,90,Superficial,,7,
+145,Güemes 4540 Exacta,,,,,,Platanus x acerifolia,20,90,Superficial,,3,
+146,Vega Niceto Cnel. Av. 5261 Exacta,,,,,,Fraxinus pennsylvanica,9,50,Superficial,,3,
+147,Vega Niceto Cnel. Av. 5035 Exacta,,,,,,Bauhinia forficata,7,35,Superficial,,4,
+148,Vega Niceto Cnel. Av. 4737 Exacta,,,,,,Fraxinus pennsylvanica,6,25,Superficial,,4,
+149,Vega Niceto Cnel. Av. 4705 Exacta,,,,,,Otros:,11,35,Superficial,,4,
+150,Armenia 1329 LA1,,,,,,Fraxinus pennsylvanica,6,15,Sin corte - agrandar plantera,,2,
+151,Armenia 1432 Exacta,,,,,,Fraxinus pennsylvanica,8,45,Superficial,,5,
+152,Cabrera José Antonio 5210 Exacta,,,,,,Fraxinus pennsylvanica,12,90,Superficial,,6,
+153,Thames 1562/64 Exacta,,,,,,Otros:,14,90,Superficial,,8,
+154,Thames 1594 Exacta,,,,,,Otros:,11,50,Superficial,,12,
+155,Godoy Cruz 2005 Exacta,,,,,,Platanus x acerifolia,24,130,Superficial,,8,
+156,Godoy Cruz 2013 Exacta,,,,,,Platanus x acerifolia,110,22,Superficial,,5,
+157,Godoy Cruz 2213 Exacta,,,,,,Platanus x acerifolia,24,120,Superficial,,3,
+158,Godoy Cruz 2539 Exacta,,,,,,Platanus x acerifolia,23,90,Superficial,,31,
+159,Godoy Cruz 2585 Exacta,,,,,,Platanus x acerifolia,22,70,Superficial,,6,
+160,Armenia 2338 Exacta,,,,,,Fraxinus pennsylvanica,8,35,Superficial,,6,
+161,Malabia 2260 LD1,,,,,,Fraxinus pennsylvanica,12,45,Superficial,,8,
+162,Malabia 1919 LD1,,,,,,Otros:,9,50,Superficial,,6,
+163,Armenia 1230 Exacta,,,,,,Platanus x acerifolia,18,75,Superficial,,20,
+164,Armenia 1250 Exacta,,,,,,Otros:,11,80,Superficial,,7,
+165,Armenia 1450 Exacta,,,,,,Platanus x acerifolia,18,90,Superficial,,3,
+166,Armenia 1480 LA1,,,,,,Platanus x acerifolia,18,70,Superficial,,3,
+167,Armenia 1455 Exacta,,,,,,Platanus x acerifolia,20,90,Superficial,,7,
+168,Armenia 1471 LD1,,,,,,Platanus x acerifolia,20,120,Superficial,,3,
+169,Armenia 1489 Exacta,,,,,,Platanus x acerifolia,20,130,Superficial,,4,
+170,Armenia 1527 LA1,,,,,,Platanus x acerifolia,20,80,Superficial,,3,
+171,Armenia 1589 LD1,,,,,,Platanus x acerifolia,20,90,Superficial,,6,
+172,Armenia 1697 Exacta,,,,,,Lagerstroemia indica,5,15,Superficial,,44,
+173,Armenia 1735 LA1,,,,,,Fraxinus pennsylvanica,7,30,Sin corte - agrandar plantera,,1,
+174,Armenia 1755/73 Exacta,,,,,,Platanus x acerifolia,20,120,Superficial,,4,
+175,Armenia 2248 Exacta,,,,,,Platanus x acerifolia,22,130,Superficial,,6,
+176,Armenia 2270 Exacta,,,,,,Otros:,10,40,Superficial,,4,
+177,Armenia 2281 Exacta,,,,,,Fraxinus pennsylvanica,11,35,Superficial,,3,
+178,"Scalabrini Ortíz Raúl, Av 1510 LD1",,,,,,Fraxinus excelsior f. aurea,25,5,Superficial,,3,
+179,"Scalabrini Ortíz Raúl, Av 1754 LD1",,,,,,Fraxinus pennsylvanica,6,30,Superficial,,3,
+180,"Scalabrini Ortíz Raúl, Av 2070 Exacta",,,,,,Fraxinus pennsylvanica,11,35,Superficial,,25,
+181,Malabia 1738 Exacta,,,,,,Otros:,14,50,Superficial,,6,
+182,Guatemala 5550 LA1,,,,,,Platanus x acerifolia,25,70,Superficial,,5,
+183,Guatemala 5550 Exacta,,,,,,Platanus x acerifolia,25,80,Sin corte - agrandar plantera,,3,
+184,Malabia 1533 Exacta,,,,,,Otros:,3,10,Sin corte - agrandar plantera,,3,
+185,Malabia 1662 LD1,,,,,,Jacaranda mimosifolia,9,50,Superficial,,6,
+186,Malabia 1586 Exacta,,,,,,Fraxinus pennsylvanica,12,80,Superficial,,3,
+187,Malabia 1578 LD1,,,,,,Tilia moltkei,14,60,Superficial,,23,
+188,Malabia 1492 Exacta,,,,,,Fraxinus pennsylvanica,9,45,Superficial,,4,
+189,Malabia 1438 Exacta,,,,,,Bauhinia forficata,4,15,Sin corte - agrandar plantera,,2,
+190,Malabia 1378 Exacta,,,,,,Fraxinus pennsylvanica,12,60,Superficial,,4,
+191,Malabia 1346 Exacta,,,,,,Tilia moltkei,13,50,Superficial,,4,
+192,Malabia 1249 LD1,,,,,,Fraxinus pennsylvanica,9,50,Superficial,,4,
+193,Mansilla Lucio N. Gral. 4072 LA1,,,,,,Otros:,12,55,Superficial,,6,
+194,Nicaragua 4405 Exacta,,,,,,Otros:,7,35,Superficial,,3,
+195,"Scalabrini Ortíz Raúl, Av 2034 Exacta",,,,,,Fraxinus pennsylvanica,9,50,Superficial,,7,
+196,"Scalabrini Ortíz Raúl, Av 2092 Exacta",,,,,,Fraxinus pennsylvanica,13,55,Superficial,,23,
+197,"Scalabrini Ortíz Raúl, Av 2178/80 Exacta",,,,,,Fraxinus pennsylvanica,12,80,Superficial,,4,
+198,"Scalabrini Ortíz Raúl, Av 2318 Exacta",,,,,,Otros:,8,40,Sin corte - agrandar plantera,,25,
+199,"Scalabrini Ortíz Raúl, Av 2344/46 Exacta",,,,,,Fraxinus pennsylvanica,9,40,Superficial,,4,
+200,"Scalabrini Ortíz Raúl, Av 2458 Exacta",,,,,,Otros:,6,40,Superficial,,4,
+201,REPUBLICA DOMINICANA 3494,S00460787/26,408316358 ,408316359,OPER,PRIORITARIO,gomero,11,95,Superficial y profunda ,,,junio
+202,Julian Alvarez 1618,,,,,Ejemplar chico  seco  raíces en superficie Cerrar pn,nn,2,3,,-,2,
+203,niceto vega 5647,,,,,eliminar CE y plantar,,,,Agrandar Plantera,"4,8",,
+204,"GUTIERREZ, JUAN MARIA 3960",S00595138/26,408334930,408334931,OPER,le tiraron brea a la plantera,jacaranda,15,55,Agrandar Plantera,"5,8",,junio
+205,"SALGUERO, JERONIMO 2745",S00696736/26,408345821,408345822,REOK,,Fraxinus pennsylvanica,10,40,Superficial,"3,8",2,julio
+206,"SCALABRINI ORTIZ, RAUL 2751",S00749851/26,408345889,408345890,OPER,,fresno,9,20,Superficial,4,5,julio
+207,BAEZ 540,,408358120,408358121,OPER,,fresno,8,45,Agrandar Plantera,4,1,agosto
+208,THAMES 2159 LA1,S00763510/26,408358122,408358123,OPER,,platano,23,75,Agrandar Plantera,"5,4",,agosto
+209,THAMES 2159 LA2,S00763510/26,,,OPER,,platano,23,85,Agrandar Plantera,"5,6",,agosto
+210,THAMES 2159 LD1,S00763510/26,,,OPER,,platano,22,60,Agrandar Plantera,"5,4",,agosto
+211,THAMES 2159 LD2,S00763510/26,,,OPER,,platano,22,65,Agrandar Plantera,"5,6",,agosto
+212,THAMES 2159 LD3,S00763510/26,,,OPER,,platano,21,70,Agrandar Plantera,5,,agosto
+213,DEL LIBERTADOR AV. 4592,S00824164/26,408358076,408358077,OPER,Hacer poda de bc sobre rama primaria hacia la calle,palo borracho,9,80,Superficial con poda,"7,2",13,agosto
+214,HONDURAS AV. 3882,S00828020/26,408358228,408358229,OPER,cambiar prestacion,gomero,12,110,Superficial con poda,6,,agosto
+215,"SCALABRINI ORTIZ, RAUL AV. 2092",S00835840/26,408358232,408358233,OPER,,fresno,15,50,Agrandar Plantera,"4,8",6,agosto
+216,"RAVIGNANI, EMILIO, DR. 2526",S00839371/26,408359214,408359215,OPER,,Fraxinus pennsylvanica,9,35,Superficial,"3,4",16,agosto
+217,ARENALES 3588 LA1,S00859883/26,408361384,408361385,OPER,"Hay 2 arboles en el frente, es importante leer que se trata del arbol en lado ascendente 1. El arbol esta inclinado hacia la calle y hay un leve levantamiento  desde el lado opuesto a la inclinación del ejemplar, no obstante el ejemplar esta sano y no se justifica una extraccion. Hacer cr sup y prof con poda intensa de bajada de altura. Es muy importante que se haga la bajada de altura intensa, ANTES del corte de raices, de lo contrario el riesgo seria muy alto.",platano,24,90,Superficial con poda,6,4,agosto
+218,HUMBOLDT 2438,S00864150/26,408360088,408360089,OPER,cambiar prestacion,Fraxinus pennsylvanica,16,70,Agrandar Plantera,"6,4",55,agosto
+219,AREVALO 2021,S00864271/26,408360090,408360091,OPER,,Fraxinus pennsylvanica,16,90,Superficial,6,25,agosto
+220,GODOY CRUZ 1832,S00934405/25,408361036,408361037,OPER,Baldosas flojas y rotas ,Platanus x acerifolia,22,70,Agrandar Plantera,"6,8",1,agosto
+221,"CARRANZA, ANGEL JUSTINIANO 2046",S01078878/25,408360348,408360349,OPER,"Solicitamos la reparación de la vereda ya que se encuentra rota, en desnivel y con rajaduras en algunos lados, motivo por el cual al pasar la gente se tropieza. Gracias y aguardamos la reparación de la misma.",NN,7,15,Superficial,"5,2",8,agosto
+222,GUATEMALA 5402 ex,S00190004/26,408360352,408360353,OPER,"Vereda rota por raices de los arboles. Peligroso para transitar. Están reparando en Humboldt, a la vuelta. La pueden reparar a esta?",Otros:,9,40,Agrandar Plantera,"4,2",48,agosto
+223,GUATEMALA 5402 LA1,S00190004/26,,408360353,OPER,,Otros:,9,100,Agrandar Plantera,"4,2",,agosto
+224,GUATEMALA 5402 LA2,S00190004/26,,408360353,OPER,,Fraxinus pennsylvanica,9,40,Agrandar Plantera,"4,2",,agosto
+225,"NEWBERY, JORGE 2436",S00853873/26,408360355,408360356,OPER,Veredas levantadas por raíces de árboles,Tipuana tipu,24,80,Agrandar Plantera,"6,4",18,agosto
+226,GUEMES 4181,S00858011/26,408360358,408360359,OPER,"Se requiere reparación de la vereda del Edificio de Calle Guemes 4181. Resulta que ya arreglaron la vereda lindera que da hacia la calle Mallabia y ahora están arreglando la vereda lindera que da a la calle Armenia, y la edificio 4181 nada. Si hay algún inconveniente con algún tema por el que no se pueda hacer (árboles, cañería, etc.) se solicita que lo informen y solucionen el problema para poder reparar la vereda, que aparte de estéticamente fea, es muy peligrosa para los transeúntes por los desniveles que tiene.",Fraxinus pennsylvanica,9,35,Superficial,4,18,agosto
+227,LAFINUR 3291,S00863469/26 S00863443/26,408360360,408360361,OPER,Las raíces del Palo borracho levantaron la vereda.,Otros:,16,90,Superficial,6,11,agosto
+228,"DUMONT, SANTOS 2502",S00870094/26,,,INIC,creo que lo resolvio la cuadrilla de la comuna,,,,,,,
+229,"SCALABRINI ORTIZ, RAUL AV. 2476",S00872508/26,408361119,408361160,OPER,,fresno,16,50,Superficial,"6,2",22,agosto
+230,El salvador 5651 LA1,,408366183,408366184,OPER,Agrandar plantera a 1.4x1.4 y desviar pluvial,nn,30,6,Agrandar Plantera,"4,2",3,agosto
+231,REPUBLICA ARABE SIRIA 3141,S00884283/26,408361735,408361736,OPER,"El arreglo abarca los frentes 3141,3143 y 3145",Fraxinus pennsylvanica,10,45,Superficial,"5,2",24,agosto
+232,CAVIA 3035,S00885741/26 S00900546/26,408361739,408361880,OPER,,Platanus x acerifolia,23,100,Superficial,5,29,agosto
+233,11 DE SEPTIEMBRE DE 1888 1128 LD1,S00886428/26,408362914,408362915,OPER,,tipa,22,60,Superficial,"6,8",15,agosto
+234,11 DE SEPTIEMBRE DE 1888 1128 LA1,S00886428/26,,,OPER,,tipa,19,45,Superficial,7,,agosto
+235,REPUBLICA DE LA INDIA 2789,S00893254/26 S00907799/26,408362916,408362917,OPER,,platano,19,80,Superficial,"6,4",6,agosto
+236,"CARRANZA, ANGEL JUSTINIANO 1531",S00875176/26,408362918,408362919,OPER,,fresno,12,30,Superficial,"4,2",,agosto
+237,GORRITI 5888,S00897518/26,408362940,408362941,OPER,Cambiar prestacion,Platanus x acerifolia,18,90,Superficial,5,,agosto
+238,AMENABAR 142,S00910434/26,408364342,408364343,OPER,,Ficus,15,40,Superficial,5,23,agosto
+239,GUATEMALA 6027,S00916383/26,408368318,408368319,OPER,,Platanus x acerifolia,28,100,Superficial,"6,8",26,septiembre
+240,FRAY JUSTO SANTAMARIA DE ORO 2711,S00702747/26,,,INIC,"Reparar baldosas levantadas, sueltas y faltantes. Ampliar plantera",platano,24,120,Superficial,"7,4",3,septiembre
+241,ARENALES 3417,S00826696/26,408368321,408368322,OPER,,platano,24,70,Superficial,7,22,septiembre
+242,SOLDADO DE LA INDEPENDENCIA 734 LA1,S00819857/26,408368324,408368325,OPER,"S00819857/26.Vereda rota con bajada cordón, hay 2 planteras ambas con plátanos, no observo que haya que realizar corte de raices. Sacar escombros de plantera ",Platanus x acerifolia,18,90,Superficial,"5,4",3,septiembre
+243,SOLDADO DE LA INDEPENDENCIA 734 LD1,S00819857/26,,,OPER,"S00819857/26.Vereda rota con bajada cordón, hay 2 planteras ambas con plátanos, no observo que haya que realizar corte de raices. Sacar escombros de plantera ",Platanus x acerifolia,18,90,Superficial,"5,4",,septiembre
+244,DEL LIBERTADOR AV. 4800,S00659391/26,,,,,Fraxinus pennsylvanica,9,50,Superficial,"4,8",,septiembre
+245,Maure 1516 LD2,S00659391/26,,,,,Fraxinus pennsylvanica,9,50,Superficial,"4,8",,septiembre
+246,Maure	1944	LA6,S00615359/26,408368327,408368328,OPER,"Hay bajada a cordón. Casilla de gas, medidor de agua. A tener en cuenta desagote pasa por plantera",Platanus x acerifolia,20,100,Superficial,"54,2",173,septiembre
+247,Maure	1944	LA4,S00615359/26,,,OPER,Corte superficial de raices,Platanus x acerifolia,20,90,Superficial,"6,4",,septiembre
+248,Maure	1944	LA3,S00615359/26,,,OPER,Al lado de plantera hay poste de material,Platanus x acerifolia,20,120,Superficial,"6,8",,septiembre
+249,Maure	1944	LA2,S00615359/26,,,OPER,A tener en cuenta hay medidores de aysa,Platanus x acerifolia,20,95,Superficial,"6,4",,septiembre
+250,Maure	1944	Exacta,S00615359/26,,,OPER,Hay caño de sostén de cables al lado de plantera como columna de material,Fraxinus pennsylvanica,5,10,Superficial,"4,8",,septiembre
+251,Maure	1944	LD1,S00615359/26,,,OPER,"Corte superficial de raices, parte de la vereda está hundida, se debe rellenar",Platanus x acerifolia,20,80,Superficial,"5,2",,septiembre
+252,Maure	1944	LD2,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,70,Superficial,6,,septiembre
+253,Maure	1944	LD3,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,80,Superficial,6,,septiembre
+254,Maure	1944	LD4,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,100,Superficial,"5,6",,septiembre
+255,SOLDADO DE LA INDEPENDENCIA 1336,S00482579/26,408368329,408368330,OPER,"Hacer la parte de vereda donde está la plantera. La parte del garaje está bie Tener en cuenta que caño de desagote de edificio pasa por plantera, se debería desviar el mismo.",tilo,13,50,Superficial,6,4,septiembre
+256,GOROSTIAGA 1565,S01017131/25,408368333,408368334,OPER,"	
 Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,40,Superficial con poda,"5,2",3,septiembre
-319,DORREGO 2277,S01010117/25,408368335,408368336,OPER,,Fraxinus pennsylvanica,15,50,Agrandar Plantera,"4,8",16,septiembre
-320,"JUSTO, JUAN B. AV. 1151",S01006364/25,,,CANC,denegado No sé observan daños en la vereda por raices,,,,,,,Cancelado
-321,"GUTIERREZ, JUAN MARIA 3915",S00968260/25,,,CANC,denegado no tiene nada que ver con arbolado,,,,,,,Cancelado
-322,GUATEMALA 6008,S00963329/25,408368337,408368338,OPER,,Platanus x acerifolia,20,80,Agrandar Plantera,5,36,septiembre
-323,URIARTE 2360,S00947858/25,,,CANC,denegado no tiene nada que ver con arbolado,,,,,,,Cancelado
-324,"RAVIGNANI, EMILIO, DR. 2569",S00934378/25,408368339,408368360,OPER,,Tilia moltkei,8,20,Agrandar Plantera,"2,8",2,septiembre
-325,GUEMES 4573,S00888095/25,,,CANC,"denegado Vereda en buen estado, no hay problema con raices",,,,,,,Cancelado
-326,GORRITI 5777,S00928502/26,408368361,408368362,OPER,,Tilia moltkei,9,40,Superficial,"4,8",10,septiembre
-327,"VEGA, NICETO, CNEL. AV. 5510 - CDR",S01011171/25,,,INIC,ES DE 2025 EL RECLAMO!  YA SE HIZO CHEQUEAR,,,,,,,
-328,paraguay  4401,11038946,,,CANC,denegado no hay info No se observan inconvenientes,,,,,,,
-329,soler 5104,11038869,408368363,408368364,OPER,,platano,12,50,Superficial,"4,8",4,septiembre
-330,borges 2129,11040955,408368365,408368366,OPER,Reparar baldosas levantadas y sueltas alrededor de 2129 y ampliar ambas planteras.,fresno,9,45,Agrandar Plantera,"4,6",3,septiembre
-331,borges 2135,11040955,,,OPER,,fresno,5,15,Agrandar Plantera,"4,8",,septiembre
-332,"CARRANZA, ANGEL JUSTINIANO 2081",S00871488/26,408368367,408368368,OPER,,Fraxinus pennsylvanica,12,50,Superficial con poda,"4,8",6,septiembre
-333,URIARTE 1583,S00871874/26,,,CANC,"Denegado. Vereda en buen estado, solo falta una baldosa en la esquina de la pn pero en esa zona no hay raíces",,,,,,,
-334,Fitz Roy 1885 LD1,900009957110,408333234,408333235,REOK,,Tilia moltkei,9,50,Sin corte - agrandar plantera,"4,8",6,junio
-335,BULNES 2540,S00943707/26,408368369,408368370,OPER,cambiar prestacipn,tilo,9,20,Agrandar Plantera,"4,2",3,septiembre
-336,Migueletes	560	LD1,,408368371,408368372,OPER,,Otros:,8,40,Superficial,"5,2",13,septiembre
-337,PARAGUAY 3732,S00951981/26,,,CANC,"denegado No hay espacio apto. Hay conflicto con pluviales, cocheras y servicios",,,,,,,
-338,REPUBLICA ARABE SIRIA 2985,S00944187/26,,,CANC,"denegado, ningun problema de raices en la vereda",,,,,,,
-339,"CABRERA, JOSE A. 5918",S00943735/26,408368373,408368374,OPER,,Tilia moltkei,14,40,Agrandar Plantera,"4,8",4,septiembre
-340,MIGUELETES 550,S00945234/26,408369023,408369024,OPER,,ligustro,8,40,Superficial,"7,2",4,septiembre
-341,3 de febrero  824 LA2,900010008410,408370019,408370020,OPER,,Tilia moltkei,17,120,Superficial,8,62,septiembre
-342,3 de febrero  824 LA3,900010008410,,,,,tilo,15,55,Superficial,6,,septiembre
-343,3 de febrero  824 LA4,900010008410,,,,,tilo,17,85,Superficial,"6,8",,septiembre
-344,GUEMES 3355 LA1,S00943347/26,408370022,408370023,OPER,,Tilia moltkei,8,50,Agrandar Plantera,4,,septiembre
-345,GUEMES 3355 EX,S00943347/26,,,OPER,,Tilia moltkei,8,25,Agrandar Plantera,4,,septiembre
-346,GUEMES 3355 LD1,S00943347/26,,,OPER,,Tilia moltkei,9,30,Agrandar Plantera,4,,septiembre
-347,FITZ ROY 1797 LA1,S00950395/26,408370024,408370025,OPER,,gomero,18,180,Agrandar Plantera,"6,8",3,septiembre
-348,ARMENIA 1476,S00958835/26,408370026,408370027,OPER,,platano,21,80,Superficial,"6,4",4,septiembre
-349,JUNCAL 3420,S00973013/26,,,INIC,,,,,,,,
-350,"SEGUI, JUAN FRANCISCO 4684",S00973507/26,,,INIC,"ya fue realizado con nro S00141989/26, se agrando una plantera, todo lo demas que pedia no era por raices",,,,,,,
-351,"GARCIA, TEODORO 2373",S00967434/26,,,INIC,,,,,,,,
-352,REPUBLICA ARABE SIRIA 2591,S00967815/26,,,INIC,,,,,,,,
+257,DORREGO 2277,S01010117/25,408368335,408368336,OPER,,Fraxinus pennsylvanica,15,50,Agrandar Plantera,"4,8",16,septiembre
+258,GUATEMALA 6008,S00963329/25,408368337,408368338,OPER,,Platanus x acerifolia,20,80,Agrandar Plantera,5,36,septiembre
+259,"RAVIGNANI, EMILIO, DR. 2569",S00934378/25,408368339,408368360,OPER,,Tilia moltkei,8,20,Agrandar Plantera,"2,8",2,septiembre
+260,GORRITI 5777,S00928502/26,408368361,408368362,OPER,,Tilia moltkei,9,40,Superficial,"4,8",10,septiembre
+261,"VEGA, NICETO, CNEL. AV. 5510 - CDR",S01011171/25,,,INIC,ES DE 2025 EL RECLAMO!  YA SE HIZO CHEQUEAR,,,,,,,
+262,soler 5104,11038869,408368363,408368364,OPER,,platano,12,50,Superficial,"4,8",4,septiembre
+263,borges 2129,11040955,408368365,408368366,OPER,Reparar baldosas levantadas y sueltas alrededor de 2129 y ampliar ambas planteras.,fresno,9,45,Agrandar Plantera,"4,6",3,septiembre
+264,borges 2135,11040955,,,OPER,,fresno,5,15,Agrandar Plantera,"4,8",,septiembre
+265,"CARRANZA, ANGEL JUSTINIANO 2081",S00871488/26,408368367,408368368,OPER,,Fraxinus pennsylvanica,12,50,Superficial con poda,"4,8",6,septiembre
+266,BULNES 2540,S00943707/26,408368369,408368370,OPER,cambiar prestacipn,tilo,9,20,Agrandar Plantera,"4,2",3,septiembre
+267,Migueletes	560	LD1,,408368371,408368372,OPER,,Otros:,8,40,Superficial,"5,2",13,septiembre
+268,"CABRERA, JOSE A. 5918",S00943735/26,408368373,408368374,OPER,,Tilia moltkei,14,40,Agrandar Plantera,"4,8",4,septiembre
+269,MIGUELETES 550,S00945234/26,408369023,408369024,OPER,,ligustro,8,40,Superficial,"7,2",4,septiembre
+270,3 de febrero  824 LA2,900010008410,408370019,408370020,OPER,,Tilia moltkei,17,120,Superficial,8,62,septiembre
+271,3 de febrero  824 LA3,900010008410,,,,,tilo,15,55,Superficial,6,,septiembre
+272,3 de febrero  824 LA4,900010008410,,,,,tilo,17,85,Superficial,"6,8",,septiembre
+273,GUEMES 3355 LA1,S00943347/26,408370022,408370023,OPER,,Tilia moltkei,8,50,Agrandar Plantera,4,,septiembre
+274,GUEMES 3355 EX,S00943347/26,,,OPER,,Tilia moltkei,8,25,Agrandar Plantera,4,,septiembre
+275,GUEMES 3355 LD1,S00943347/26,,,OPER,,Tilia moltkei,9,30,Agrandar Plantera,4,,septiembre
+276,FITZ ROY 1797 LA1,S00950395/26,408370024,408370025,OPER,,gomero,18,180,Agrandar Plantera,"6,8",3,septiembre
+277,ARMENIA 1476,S00958835/26,408370026,408370027,OPER,,platano,21,80,Superficial,"6,4",4,septiembre
+278,JUNCAL 3420,S00973013/26,,,INIC,,acer,12,40,Superficial,"5,6",10,
+279,"SEGUI, JUAN FRANCISCO 4684",S00973507/26,,,INIC,"ya fue realizado con nro S00141989/26, se agrando una plantera, todo lo demas que pedia no era por raices",,,,,,,
+280,"GARCIA, TEODORO 2373",S00967434/26,,,CANC,denegado no se observan problemas con raices,,,,,,,
+281,Arenales 3892 LA1,S00967815/26,,,INIC,,PLATANO,21,60,Superficial,"6,4",10,
+282,Arenales 3892 LA2,S00967815/26,,,,,PLATANO,23,70,Superficial,"6,4",,
+283,CERVIÑO AV. 3860,S00971804/26,,,INIC,,fresno,11,30,Agrandar Plantera,5,4,
+284,,,,,INIC,,,,,,,,
+285,,,,,INIC,,,,,,,,
+286,,,,,INIC,,,,,,,,
+287,,,,,INIC,,,,,,,,
+288,,,,,INIC,,,,,,,,
+289,,,,,INIC,,,,,,,,
+290,,,,,INIC,,,,,,,,
+291,,,,,INIC,,,,,,,,
+292,,,,,INIC,,,,,,,,
+293,,,,,INIC,,,,,,,,
+294,,,,,INIC,,,,,,,,
+295,,,,,INIC,,,,,,,,
+296,,,,,INIC,,,,,,,,
+297,,,,,INIC,,,,,,,,
+298,,,,,INIC,,,,,,,,
+299,,,,,INIC,,,,,,,,
+300,,,,,INIC,,,,,,,,
+301,,,,,INIC,,,,,,,,
+302,,,,,INIC,,,,,,,,
+303,,,,,INIC,,,,,,,,
+304,,,,,INIC,,,,,,,,
+305,,,,,INIC,,,,,,,,
+306,,,,,INIC,,,,,,,,
+307,,,,,INIC,,,,,,,,
+308,,,,,INIC,,,,,,,,
+309,,,,,INIC,,,,,,,,
+310,,,,,INIC,,,,,,,,
+311,,,,,INIC,,,,,,,,
+312,,,,,INIC,,,,,,,,
+313,,,,,INIC,,,,,,,,
+314,,,,,INIC,,,,,,,,
+315,,,,,INIC,,,,,,,,
+316,,,,,INIC,,,,,,,,
+317,,,,,INIC,,,,,,,,
+318,,,,,INIC,,,,,,,,
+319,,,,,INIC,,,,,,,,
+320,,,,,INIC,,,,,,,,
+321,,,,,INIC,,,,,,,,
+322,,,,,INIC,,,,,,,,
+323,,,,,INIC,,,,,,,,
+324,,,,,INIC,,,,,,,,
+325,,,,,INIC,,,,,,,,
+326,,,,,INIC,,,,,,,,
+327,,,,,INIC,,,,,,,,
+328,,,,,INIC,,,,,,,,
+329,,,,,INIC,,,,,,,,
+330,,,,,INIC,,,,,,,,
+331,,,,,INIC,,,,,,,,
+332,,,,,INIC,,,,,,,,
+333,,,,,INIC,,,,,,,,
+334,,,,,INIC,,,,,,,,
+335,,,,,INIC,,,,,,,,
+336,,,,,INIC,,,,,,,,
+337,,,,,INIC,,,,,,,,
+338,,,,,INIC,,,,,,,,
+339,,,,,INIC,,,,,,,,
+340,,,,,INIC,,,,,,,,
+341,,,,,INIC,,,,,,,,
+342,,,,,INIC,,,,,,,,
+343,,,,,INIC,,,,,,,,
+344,,,,,INIC,,,,,,,,
+345,,,,,INIC,,,,,,,,
+346,,,,,INIC,,,,,,,,
+347,,,,,INIC,,,,,,,,
+348,,,,,INIC,,,,,,,,
+349,,,,,INIC,,,,,,,,
+350,,,,,INIC,,,,,,,,
+351,,,,,INIC,,,,,,,,
+352,,,,,INIC,,,,,,,,
 353,,,,,INIC,,,,,,,,
 354,,,,,INIC,,,,,,,,
 355,,,,,INIC,,,,,,,,
@@ -652,73 +644,3 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 641,,,,,INIC,,,,,,,,
 642,,,,,INIC,,,,,,,,
 643,,,,,INIC,,,,,,,,
-644,,,,,INIC,,,,,,,,
-645,,,,,INIC,,,,,,,,
-646,,,,,INIC,,,,,,,,
-647,,,,,INIC,,,,,,,,
-648,,,,,INIC,,,,,,,,
-649,,,,,INIC,,,,,,,,
-650,,,,,INIC,,,,,,,,
-651,,,,,INIC,,,,,,,,
-652,,,,,INIC,,,,,,,,
-653,,,,,INIC,,,,,,,,
-654,,,,,INIC,,,,,,,,
-655,,,,,INIC,,,,,,,,
-656,,,,,INIC,,,,,,,,
-657,,,,,INIC,,,,,,,,
-658,,,,,INIC,,,,,,,,
-659,,,,,INIC,,,,,,,,
-660,,,,,INIC,,,,,,,,
-661,,,,,INIC,,,,,,,,
-662,,,,,INIC,,,,,,,,
-663,,,,,INIC,,,,,,,,
-664,,,,,INIC,,,,,,,,
-665,,,,,INIC,,,,,,,,
-666,,,,,INIC,,,,,,,,
-667,,,,,INIC,,,,,,,,
-668,,,,,INIC,,,,,,,,
-669,,,,,INIC,,,,,,,,
-670,,,,,INIC,,,,,,,,
-671,,,,,INIC,,,,,,,,
-672,,,,,INIC,,,,,,,,
-673,,,,,INIC,,,,,,,,
-674,,,,,INIC,,,,,,,,
-675,,,,,INIC,,,,,,,,
-676,,,,,INIC,,,,,,,,
-677,,,,,INIC,,,,,,,,
-678,,,,,INIC,,,,,,,,
-679,,,,,INIC,,,,,,,,
-680,,,,,INIC,,,,,,,,
-681,,,,,INIC,,,,,,,,
-682,,,,,INIC,,,,,,,,
-683,,,,,INIC,,,,,,,,
-684,,,,,INIC,,,,,,,,
-685,,,,,INIC,,,,,,,,
-686,,,,,INIC,,,,,,,,
-687,,,,,INIC,,,,,,,,
-688,,,,,INIC,,,,,,,,
-689,,,,,INIC,,,,,,,,
-690,,,,,INIC,,,,,,,,
-691,,,,,INIC,,,,,,,,
-692,,,,,INIC,,,,,,,,
-693,,,,,INIC,,,,,,,,
-694,,,,,INIC,,,,,,,,
-695,,,,,INIC,,,,,,,,
-696,,,,,INIC,,,,,,,,
-697,,,,,INIC,,,,,,,,
-698,,,,,INIC,,,,,,,,
-699,,,,,INIC,,,,,,,,
-700,,,,,INIC,,,,,,,,
-701,,,,,INIC,,,,,,,,
-702,,,,,INIC,,,,,,,,
-703,,,,,INIC,,,,,,,,
-704,,,,,INIC,,,,,,,,
-705,,,,,INIC,,,,,,,,
-706,,,,,INIC,,,,,,,,
-707,,,,,INIC,,,,,,,,
-708,,,,,INIC,,,,,,,,
-709,,,,,INIC,,,,,,,,
-710,,,,,INIC,,,,,,,,
-711,,,,,INIC,,,,,,,,
-712,,,,,INIC,,,,,,,,
-713,,,,,INIC,,,,,,,,
