@@ -73,17 +73,17 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 71,ORTEGA Y GASSET 1780,S00963579/26,408369799,408369801,PROG,aceptado,fresno,14,,AR-RP02
 72,"NEWBERY, JORGE 2670",S00968108/26,408370157,408370158,PROG,aceptado,tipa,18,,AR-RP02
 73,URIARTE 1326,S00973529/26,408370268,408370270,REOK,aceptado,Jacaranda mimosifolia (Jacaranda),13,AR-PP01,AR-RP02
-74,PARAGUAY 4073,S00977028/26,,,INIC,aceptado,fresno,12,,AR-RP01
-75,ARCE 765,S00974935/26,,,INIC,"denegado, pide retiro de poda domiciliaria",,,,AR-RP01
-76,SINCLAIR 2949,S00975015/26,,,INIC,"denegado se realizo la poda necesaria y que correspondia, la persona queria bajada de altura. No se podo en la altura del 8vo piso porque no hay motivo",,,,AR-RP01
-77,GUATEMALA 5765,S00972480/26,,,INIC,,,,,AR-RP01
-78,ZABALA 2100,S00972727/26,,,INIC,denegado no hay motivo de poda de ramas altas,,,,AR-RP01
-79,"ACUÑA DE FIGUEROA, FRANCISCO 1736",S00980214/26,,,INIC,,,,,AR-RP01
-80,COSTA RICA 4981,S00981551/26,,,INIC,denegado no hay motivo de poda,,,,AR-RP01
+74,PARAGUAY 4073,S00977028/26,408371009,408371010,PROG,aceptado,fresno,12,,AR-RP01
+75,ARCE 765,S00974935/26,,,CANC,"denegado, pide retiro de poda domiciliaria",,,,AR-RP01
+76,SINCLAIR 2949,S00975015/26,,,CANC,"denegado se realizo la poda necesaria y que correspondia, la persona queria bajada de altura. No se podo en la altura del 8vo piso porque no hay motivo",,,,AR-RP01
+77,GUATEMALA 5765,S00972480/26,,,INIC,denegado no hay motivo de poda,,,,AR-RP01
+78,ZABALA 2100,S00972727/26,,,CANC,denegado no hay motivo de poda de ramas altas,,,,AR-RP01
+79,"ACUÑA DE FIGUEROA, FRANCISCO 1736",S00980214/26,,,INIC,Denegado no hay invasión ni motivo de poda,,,,AR-RP01
+80,COSTA RICA 4981,S00981551/26,,,CANC,denegado no hay motivo de poda,,,,AR-RP01
 81,EL SALVADOR 4678,S00979899/26,,,INIC,,,,,AR-RP01
-82,"JUSTO, JUAN B. AV. 1421",S00979074/26,,,INIC,aceptado,platano,21,,AR-RP03
-83,FRAY JUSTO SANTAMARIA DE ORO 2423,S00981322/26,,,INIC,"denegado Llamamos al número de teléfono que aparece en el reclamo y hablé con la señora, lo que ella pide es la poda en altura de todos los árboles de Desde Godoy Cruz hasta Scalabrini Ortiz y desde Santa fe hasta Guatemala al menos (al principio me dijo toda la comuna) dice que hace más de 20 años que no se hace esa poda y que es necesaria, tiene problemas con alergias y diferentes insectos que ingresan por su balcón porque los árboles están muy crecidos. Dice que es una prioridad el reclamo",,,,AR-RP01
-84,PARAGUAY 4636,S00981247/26,,,INIC,denegado no hay motivo de poda,,,,AR-RP01
+82,"JUSTO, JUAN B. AV. 1421",S00979074/26,408371011,408371012,PROG,aceptado,platano,21,,AR-RP03
+83,FRAY JUSTO SANTAMARIA DE ORO 2423,S00981322/26,,,CANC,"denegado Llamamos al número de teléfono que aparece en el reclamo y hablé con la señora, lo que ella pide es la poda en altura de todos los árboles de Desde Godoy Cruz hasta Scalabrini Ortiz y desde Santa fe hasta Guatemala al menos (al principio me dijo toda la comuna) dice que hace más de 20 años que no se hace esa poda y que es necesaria, tiene problemas con alergias y diferentes insectos que ingresan por su balcón porque los árboles están muy crecidos. Dice que es una prioridad el reclamo",,,,AR-RP01
+84,PARAGUAY 4636,S00981247/26,,,CANC,denegado no hay motivo de poda,,,,AR-RP01
 85,,,,,INIC,,,,,AR-RP01
 86,,,,,INIC,,,,,AR-RP01
 87,,,,,INIC,,,,,AR-RP01
