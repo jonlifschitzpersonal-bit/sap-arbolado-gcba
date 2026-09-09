@@ -278,14 +278,14 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 275,GUEMES 3355 LD1,S00943347/26,,,OPER,,Tilia moltkei,9,30,Agrandar Plantera,4,,septiembre
 276,FITZ ROY 1797 LA1,S00950395/26,408370024,408370025,OPER,,gomero,18,180,Agrandar Plantera,"6,8",3,septiembre
 277,ARMENIA 1476,S00958835/26,408370026,408370027,OPER,,platano,21,80,Superficial,"6,4",4,septiembre
-278,JUNCAL 3420,S00973013/26,,,INIC,,acer,12,40,Superficial,"5,6",10,
+278,JUNCAL 3420,S00973013/26,,,INIC,PRIORITARIO,acer,12,40,Superficial,"5,6",10,septiembre
 279,"SEGUI, JUAN FRANCISCO 4684",S00973507/26,,,INIC,"ya fue realizado con nro S00141989/26, se agrando una plantera, todo lo demas que pedia no era por raices",,,,,,,
 280,"GARCIA, TEODORO 2373",S00967434/26,,,CANC,denegado no se observan problemas con raices,,,,,,,
 281,Arenales 3892 LA1,S00967815/26,,,INIC,,PLATANO,21,60,Superficial,"6,4",10,
 282,Arenales 3892 LA2,S00967815/26,,,,,PLATANO,23,70,Superficial,"6,4",,
 283,CERVIÑO AV. 3860,S00971804/26,,,INIC,,fresno,11,30,Agrandar Plantera,5,4,
-284,,,,,INIC,,,,,,,,
-285,,,,,INIC,,,,,,,,
+284,Bulnes 1638,Mariano en grupo de wa,,,INIC,,tilo,12,30,Superficial,"4,2",5,
+285,El Salvador 3867,Mariano en grupo de wa,,,INIC,,crespon,7,20,Agrandar Plantera,"4,2",0,
 286,,,,,INIC,,,,,,,,
 287,,,,,INIC,,,,,,,,
 288,,,,,INIC,,,,,,,,
@@ -642,5 +642,3 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 639,,,,,INIC,,,,,,,,
 640,,,,,INIC,,,,,,,,
 641,,,,,INIC,,,,,,,,
-642,,,,,INIC,,,,,,,,
-643,,,,,INIC,,,,,,,,
