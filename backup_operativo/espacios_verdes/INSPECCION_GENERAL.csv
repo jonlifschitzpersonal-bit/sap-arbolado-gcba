@@ -152,7 +152,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 151,639,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11178,11.178 - Satreria Militar - Reparación de juego resorte.pdf,"112.606,20",,,PRESUPUESTO ENTREGADO
 152,642,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,,,,,,SOLICITADO
 153,645,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11171,11.171 - Parque del Rosedal - Reparación de pergola.pdf,"4.830.000,00",17/9/2026,20/09/2026,CANCELADO
-154,648,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,JUEGOS,11191,11.191 - Benito Carrasco - Provisión y colocación de repuestos de tobogan.pdf,"5.333.489,57",10/9/2026,11/09/2026,PENDIENTE DE EJECUCIÓN
+154,648,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,JUEGOS,11191,11.191 - Benito Carrasco - Provisión y colocación de repuestos de tobogan.pdf,"5.333.489,57",10/9/2026,11/09/2026,REALIZADO
 155,649,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,JUEGOS,,,,,,SOLICITADO
 156,651,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,,,,,,,SOLICITADO
 157,652,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
@@ -228,7 +228,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 227,740,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11237,11.237 - Parque del Rosedal - provisión y colocación de dispenser papel.pdf,"477.170,40",3/9/2026,04/09/2026,REALIZADO
 228,741,ZONA N°4,"Z4 – Plazoleta, Riego y Núñez, Rafael de, Gral.",EV-14-063,,11241,11.241 - Plazoleta Riego y Nuñez - Reparación de banco.pdf,"338.612,40",2/9/2026,03/09/2026,PENDIENTE DE EJECUCIÓN
 229,742,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,RETIRO,,,,,SOLICITADO
-230,743,ZONA N°4,"Z4 – Plazoleta, Falucho",EV-14-009,,11256,11.256 - Plazoleta Falucho - Reparación base monumento.pdf,,,,PRESUPUESTO ENTREGADO
+230,743,ZONA N°4,"Z4 – Plazoleta, Falucho",EV-14-009,,11256,11.256 - Plazoleta Falucho - Reparación base monumento.pdf,"352.551,15",,,PRESUPUESTO ENTREGADO
 231,744,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
 232,745,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,11238,11.238 - Parque Carrasco - provisión y colocación tapa de cemento.pdf,"495.467,28",29/8/2026,30/08/2026,REALIZADO
 233,746,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
@@ -296,7 +296,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 295,809,ZONA N°9,"Z9 – Plaza, Parque Tres de Febrero - República de Bolivia",EV-14-082,,4935,4935 - Bolivia - Tareas de parquización (PRECIARIO).pdf,"7.671.710,31",,,PENDIENTE DE EJECUCIÓN
 296,810,ZONA N°2,"Z2 – Plazoleta, Patio Marruecos",EV-14-134,,4936,4936 - Marruecos - Limpieza (PRECIARIO) (1).pdf,"1.815.422,83",,,PENDIENTE DE EJECUCIÓN
 297,811,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,4937,4937 - Artigas - Tareas de parquización (PRECIARIO).pdf,"2.621.144,26",,,PENDIENTE DE EJECUCIÓN
-298,812,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,4938,4938 - Sastreria Militar - Tareas de parquización (PRECIARIO).pdf,"3.755.410,10",,,PENDIENTE DE EJECUCIÓN
+298,812,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,REPOSICIÓN DE ESPECIES,4938,4938 - Sastreria Militar - Tareas de parquización (PRECIARIO).pdf,"3.755.410,10",,,PENDIENTE DE EJECUCIÓN
 299,813,ZONA N°8,"Z8 – Veredón, Ciclovía Libertador entre dorrego y sarmiento",EV-14-131,,4939,4939 - Ciclovia Libertador - Tareas de parquización (PRECIARIO).pdf,"23.755.667,03",,,PENDIENTE DE EJECUCIÓN
 300,814,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Benjamín Gould",EV-14-098,,4940,4940 - Gould -Tareas de parquización (PRECIARIO).pdf,"5.073.985,00",,,PENDIENTE DE EJECUCIÓN
 301,815,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
@@ -304,7 +304,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 303,,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Armenia",EV-14-077,,,,,,,SOLICITADO
 304,,ZONA N°4,"Z4 – Plaza, Martín de Alzaga",EV-14-044,,,,,,,SOLICITADO
 305,,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
-306,,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,REPOSICIÓN DE ESPECIES,11255,11.255 - Parque del Golf - Cesped (PRECIARIO).pdf,,,,PRESUPUESTO ENTREGADO
+306,,ZONA N°6,"Z6 – Parque, Parque del Golf",EV-14-130,REPOSICIÓN DE ESPECIES,11255,11.255 - Parque del Golf - Cesped (PRECIARIO).pdf,"38.336.400,00",,,PRESUPUESTO ENTREGADO
 307,571,Zona 9,Plaza Armenia,EV-14-077,OBRA,10779,10.779 - Plaza Armenia - Perforación de suelo.pdf,"15.517.618,91",46194,24/062026,PENDIENTE DE EJECUCIÓN
 308,455,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,BEBEDEROS,"falta de presion, corresponde a AYSA",,,,,SOLICITADO
 309,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
