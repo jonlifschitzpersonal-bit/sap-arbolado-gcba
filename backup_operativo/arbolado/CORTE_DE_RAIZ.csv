@@ -284,13 +284,13 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 281,Arenales 3892 LA1,S00967815/26,408371928,408371930,OPER,,PLATANO,21,60,Superficial,"6,4",10,septiembre
 282,Arenales 3892 LA2,S00967815/26,,,,,PLATANO,23,70,Superficial,"6,4",,
 283,CERVIÑO AV. 3860,S00971804/26,408371931,408371933,OPER,,fresno,11,30,Agrandar Plantera,5,4,septiembre
-284,Bulnes 1638,Mariano en grupo de wa,,,INIC,,tilo,12,30,Superficial,"4,2",5,septiembre
-285,El Salvador 3867,Mariano en grupo de wa,,,INIC,,crespon,7,20,Agrandar Plantera,"4,2",0,septiembre
-286,savio 450,pide leandro,,,INIC,,liquidambar,17,50,Apertura de plantera,"6,4",6,septiembre
-287,Ravignani 1772 LA1,pedido Legales / Sharon,,,INIC,,fresno,5,15,Agrandar Plantera,"4,8",1,septiembre
-288,,,,,INIC,,,,,,,,
-289,,,,,INIC,,,,,,,,
-290,,,,,INIC,,,,,,,,
+284,Bulnes 1638,S01005304/26,408372339,408372380,OPER,,tilo,12,30,Superficial,"4,2",5,septiembre
+285,El Salvador 3867,S01005321/26,408372381,408372382,OPER,,crespon,7,20,Agrandar Plantera,"4,2",0,septiembre
+286,savio 450,S01005392/26,408372383,408372384,OPER,,liquidambar,17,50,Apertura de plantera,"6,4",6,septiembre
+287,Ravignani 1772 LA1,s01005683/26,408372385,408372386,OPER,PRIORITARIO,fresno,5,15,Agrandar Plantera,"4,8",1,septiembre
+288,ARCOS 1326,S00994809/26,,,INIC,,,,,,,,
+289,CABELLO 3246,S01000350/26,408372387,408372388,OPER,cambiar prestacion,tilo,15,45,Agrandar Plantera,"4,8",,septiembre
+290,GUEMES 3355,S00943373/26,,,INIC,,,,,,,,
 291,,,,,INIC,,,,,,,,
 292,,,,,INIC,,,,,,,,
 293,,,,,INIC,,,,,,,,
@@ -640,5 +640,3 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 637,,,,,INIC,,,,,,,,
 638,,,,,INIC,,,,,,,,
 639,,,,,INIC,,,,,,,,
-640,,,,,INIC,,,,,,,,
-641,,,,,INIC,,,,,,,,
