@@ -238,7 +238,7 @@ Lineal (AR-RV37)",m² Mosaico (AR-RV35),Mes planificada
 236,"CARRANZA, ANGEL JUSTINIANO 1531",S00875176/26,408362918,408362919,OPER,,fresno,12,30,Superficial,"4,2",,agosto
 237,GORRITI 5888,S00897518/26,408362940,408362941,OPER,Cambiar prestacion,Platanus x acerifolia,18,90,Superficial,5,,agosto
 238,AMENABAR 142,S00910434/26,408364342,408364343,OPER,,Ficus,15,40,Superficial,5,23,agosto
-239,GUATEMALA 6027,S00916383/26 S00989116/26,408368318,408368319,OPER,,Platanus x acerifolia,28,100,Superficial,"6,8",26,septiembre
+239,GUATEMALA 6027,S00916383/26 S00989116/26 S01006912/26,408368318,408368319,OPER,,Platanus x acerifolia,28,100,Superficial,"6,8",26,septiembre
 240,FRAY JUSTO SANTAMARIA DE ORO 2711,S00702747/26,,,INIC,"Reparar baldosas levantadas, sueltas y faltantes. Ampliar plantera",platano,24,120,Superficial,"7,4",3,septiembre
 241,ARENALES 3417,S00826696/26,408368321,408368322,OPER,,platano,24,70,Superficial,7,22,septiembre
 242,SOLDADO DE LA INDEPENDENCIA 734 LA1,S00819857/26,408368324,408368325,OPER,"S00819857/26.Vereda rota con bajada cordón, hay 2 planteras ambas con plátanos, no observo que haya que realizar corte de raices. Sacar escombros de plantera ",Platanus x acerifolia,18,90,Superficial,"5,4",3,septiembre
@@ -288,7 +288,7 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 285,El Salvador 3867,S01005321/26,408372381,408372382,OPER,,crespon,7,20,Agrandar Plantera,"4,2",0,septiembre
 286,savio 450,S01005392/26,408372383,408372384,OPER,,liquidambar,17,50,Apertura de plantera,"6,4",6,septiembre
 287,Ravignani 1772 LA1,s01005683/26,408372385,408372386,OPER,PRIORITARIO,fresno,5,15,Agrandar Plantera,"4,8",1,septiembre
-288,ARCOS 1326,S00994809/26,,,INIC,denegado no se observa chapa ni problema,,,,,,,
+288,ARCOS 1326,S00994809/26,,,CANC,denegado no se observa chapa ni problema,,,,,,,
 289,CABELLO 3246,S01000350/26,408372387,408372388,OPER,cambiar prestacion,tilo,15,45,Agrandar Plantera,"4,8",,septiembre
 290,,,,,INIC,,,,,,,,
 291,,,,,INIC,,,,,,,,
@@ -638,4 +638,3 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 635,,,,,INIC,,,,,,,,
 636,,,,,INIC,,,,,,,,
 637,,,,,INIC,,,,,,,,
-638,,,,,INIC,,,,,,,,
