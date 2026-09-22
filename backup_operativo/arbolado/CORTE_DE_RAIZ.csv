@@ -251,9 +251,9 @@ Lineal (AR-RV37)",m² Mosaico (AR-RV35),Mes planificada
 249,Maure	1944	LA2,S00615359/26,,,OPER,A tener en cuenta hay medidores de aysa,Platanus x acerifolia,20,95,Superficial,"6,4",,septiembre
 250,Maure	1944	Exacta,S00615359/26,,,OPER,Hay caño de sostén de cables al lado de plantera como columna de material,Fraxinus pennsylvanica,5,10,Superficial,"4,8",,septiembre
 251,Maure	1944	LD1,S00615359/26,,,OPER,"Corte superficial de raices, parte de la vereda está hundida, se debe rellenar",Platanus x acerifolia,20,80,Superficial,"5,2",,septiembre
-252,Maure	1944	LD2,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,70,Superficial,6,,septiembre
-253,Maure	1944	LD3,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,80,Superficial,6,,septiembre
-254,Maure	1944	LD4,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,100,Superficial,"5,6",,septiembre
+252,Maure	1944	LD2,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,70,Agrandar Plantera,6,,septiembre
+253,Maure	1944	LD3,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,80,Agrandar Plantera,6,,septiembre
+254,Maure	1944	LD4,S00615359/26,,,OPER,Agrandar plantera,Platanus x acerifolia,20,100,Agrandar Plantera,"5,6",,septiembre
 255,SOLDADO DE LA INDEPENDENCIA 1336,S00482579/26,408368329,408368330,OPER,"Hacer la parte de vereda donde está la plantera. La parte del garaje está bie Tener en cuenta que caño de desagote de edificio pasa por plantera, se debería desviar el mismo.",tilo,13,50,Superficial,6,4,septiembre
 256,GOROSTIAGA 1565,S01017131/25,408368333,408368334,OPER,"	
 Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,40,Superficial con poda,"5,2",3,septiembre
@@ -262,8 +262,8 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 259,"RAVIGNANI, EMILIO, DR. 2569",S00934378/25,408368339,408368360,OPER,,Tilia moltkei,8,20,Agrandar Plantera,"2,8",2,septiembre
 260,GORRITI 5777,S00928502/26,408368361,408368362,OPER,,Tilia moltkei,9,40,Superficial,"4,8",10,septiembre
 261,soler 5104,11038869,408368363,408368364,OPER,,platano,12,50,Superficial,"4,8",4,septiembre
-262,borges 2129,11040955,408368365,408368366,REOK,Reparar baldosas levantadas y sueltas alrededor de 2129 y ampliar ambas planteras.,fresno,9,45,Agrandar Plantera,"4,6",3,septiembre
-263,borges 2135,11040955,,,REOK,,fresno,5,15,Agrandar Plantera,"4,8",,septiembre
+262,borges 2129,11040955,408368365,408368366,REOK,Reparar baldosas levantadas y sueltas alrededor de 2129 y ampliar ambas planteras.,fresno,9,45,Agrandar Plantera,"8,8",4,septiembre
+263,borges 2135,11040955,,,REOK,,fresno,5,15,Agrandar Plantera,,,septiembre
 264,"CARRANZA, ANGEL JUSTINIANO 2081",S00871488/26,408368367,408368368,OPER,,Fraxinus pennsylvanica,12,50,Superficial con poda,"4,8",6,septiembre
 265,BULNES 2540,S00943707/26,408368369,408368370,OPER,cambiar prestacipn,tilo,9,20,Agrandar Plantera,"4,2",3,septiembre
 266,Migueletes	560	LD1,,408368371,408368372,OPER,,Otros:,8,40,Superficial,"5,2",13,septiembre
@@ -292,15 +292,15 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 289,GORRITI 4466,S01006876/26,408373445,408373446,OPER,"vereda levantada en el medio con lo cual le genera el.problema que mencion, hacer la pendiente leve hacia la calle o al menos nivelar",platano,22,80,Superficial,"7,2",22,septiembre
 290,ARCOS 1330,S01011036/26,408373545,408373546,OPER,,fresno,15,40,Superficial,"5,6",5,septiembre
 291,fitz roy 1415  LD1,S01013209/26,408373547,408373548,OPER,MOVER PLUVIALES,tilo,12,50,Superficial,"4,8",12,septiembre
-292,fitz roy 1415  LD2,S01013209/26,,,INIC,,tilo,13,35,Superficial,"4,8",,septiembre
-293,fitz roy 1415  LD3,S01013209/26,,,INIC,,paraiso,14,50,Superficial,"6,4",,septiembre
+292,fitz roy 1415  LD2,S01013209/26,,,OPER,,tilo,13,35,Superficial,"4,8",,septiembre
+293,fitz roy 1415  LD3,S01013209/26,,,OPER,,paraiso,14,50,Superficial,"6,4",,septiembre
 294,niceto vega 5599,S01013209/26,,,INIC,,fresno,12,35,Superficial,5,,septiembre
-295,"CASTILLA, RAMON, MARISCAL 2952",S01015420/26,,,INIC,,liquidambar,15,40,Superficial,5,10,
+295,"CASTILLA, RAMON, MARISCAL 2952",S01015420/26,,,INIC,,liquidambar,15,40,Superficial,5,10,septiembre
 296,GORRITI 4466 CDR,S01006876/26,,,INIC,"repetido, ya avisado por whatsapp el 18/9",,,,,,,
-297,,,,,INIC,,,,,,,,
-298,,,,,INIC,,,,,,,,
-299,,,,,INIC,,,,,,,,
-300,,,,,INIC,,,,,,,,
+297,SAN BENITO DE PALERMO 1615,S01019558/26,,,INIC,,,,,,,,
+298,ANCON 5302,S00980345/26,,,INIC,denegado el daño no es por raices,,,,,,,
+299,MAURE 1930,S00976820/26,,,INIC,,,,,,,,
+300,"SALGUERO, JERONIMO 3031","9,0001E+11",,,INIC,,,,,,,,
 301,,,,,INIC,,,,,,,,
 302,,,,,INIC,,,,,,,,
 303,,,,,INIC,,,,,,,,
@@ -636,4 +636,3 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 633,,,,,INIC,,,,,,,,
 634,,,,,INIC,,,,,,,,
 635,,,,,INIC,,,,,,,,
-636,,,,,INIC,,,,,,,,
