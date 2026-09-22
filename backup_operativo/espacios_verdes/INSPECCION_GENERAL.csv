@@ -117,7 +117,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 116,554,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,,,,,,,SOLICITADO
 117,555,ZONA N°6,"Z6 – Derivador de Tránsito, Jean Mermoz",EV-14-070,,,Realizado,,,,PENDIENTE DE EJECUCIÓN
 118,571,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
-119,577,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11134,11.134 - Sastreria Militar - Provisión y colocación de apoyabrazos de banco.pdf,"218.052,45",13/8/2026,15/08/2026,PENDIENTE DE EJECUCIÓN
+119,577,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,11134,11.134 - Sastreria Militar - Provisión y colocación de apoyabrazos de banco.pdf,"218.052,45",13/8/2026,15/08/2026,REALIZADO
 120,580,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,11179,11.179 - Sobral Alferez - Reparación puerta patio de juegos.pdf,"450.424,80",,,PRESUPUESTO ENTREGADO
 121,582,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,11157,11.157 - Plaza Sobral Alferez - Reparación de reja perimetral.pdf,"651.493,42",18/8/2026,20/08/2026,REALIZADO
 122,584,ZONA N°3,"Z3 – Plazoleta, Santos Dumont",EV-14-066,OBRA,4860,4860 - Santos Dumont - Canil.pdf,"689.278.734,63$",,,PRESUPUESTO ENTREGADO OBRA
@@ -228,7 +228,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 227,740,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11237,11.237 - Parque del Rosedal - provisión y colocación de dispenser papel.pdf,"477.170,40",3/9/2026,04/09/2026,REALIZADO
 228,741,ZONA N°4,"Z4 – Plazoleta, Riego y Núñez, Rafael de, Gral.",EV-14-063,,11241,11.241 - Plazoleta Riego y Nuñez - Reparación de banco.pdf,"338.612,40",2/9/2026,03/09/2026,PENDIENTE DE EJECUCIÓN
 229,742,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,RETIRO,,,,,SOLICITADO
-230,743,ZONA N°4,"Z4 – Plazoleta, Falucho",EV-14-009,,11256,11.256 - Plazoleta Falucho - Reparación base monumento.pdf,"352.551,15",,,PRESUPUESTO ENTREGADO
+230,743,ZONA N°4,"Z4 – Plazoleta, Falucho",EV-14-009,,11256,11.256 - Plazoleta Falucho - Reparación base monumento.pdf,"352.551,15",,,PENDIENTE DE EJECUCIÓN
 231,744,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
 232,745,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,11238,11.238 - Parque Carrasco - provisión y colocación tapa de cemento.pdf,"495.467,28",29/8/2026,30/08/2026,REALIZADO
 233,746,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
@@ -339,10 +339,10 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 338,,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Wysocki, Jordan Czeslaw, Cnel.",EV-14-088,,4950,4950 - Wysocki - Reparación de reja.pdf,"669.483,47$",,,PENDIENTE DE EJECUCIÓN
 339,,ZONA N°6,"Z6 – Corredor, Lado Río",EV-14-025,,,,,,,SOLICITADO
 340,,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
-341,,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,REPOSICIÓN DE ESPECIES,,4951 - Casares - Plantación (PRECIARIO).pdf,"491.515,00",24/9/2026,26/09/2026,PRESUPUESTO ENTREGADO
+341,,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,REPOSICIÓN DE ESPECIES,,4951 - Casares - Plantación (PRECIARIO).pdf,"491.515,00",24/9/2026,26/09/2026,PENDIENTE DE EJECUCIÓN
 342,,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 343,,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - República de Haití",EV-14-107,,,,,,,SOLICITADO
-344,,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,JUEGOS,4952,4952 - Patio Jacaranda - Provisión y colocación de juego de resorte.pdf,"2.187.877,73",,,PRESUPUESTO ENTREGADO
+344,,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,JUEGOS,4952,4952 - Patio Jacaranda - Provisión y colocación de juego de resorte.pdf,"2.187.877,73",,,PENDIENTE DE EJECUCIÓN
 345,571,Zona 9,Plaza Armenia,EV-14-077,OBRA,10779,10.779 - Plaza Armenia - Perforación de suelo.pdf,"15.517.618,91",21/6/2026,24/062026,REALIZADO
 346,455,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,BEBEDEROS,"falta de presion, corresponde a AYSA",,,,,SOLICITADO
 347,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
