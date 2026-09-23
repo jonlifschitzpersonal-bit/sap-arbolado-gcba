@@ -129,14 +129,14 @@ S00628453/26",408328239,408328240,OPER,aceptado,gomero,6,AR-PP01,AR-RP01
 127,MALABIA 2210,S01031263/26,,,CANC,"Denegado la poda que corresponde ya se realizo, el resto son ramas altas, quitarlas pondría en riesgo la estabilidad del ejemplar",,,,AR-RP01
 128,FRAY JUSTO SANTAMARIA DE ORO 2563,S01031896/26,,,CANC,denegado no hay motivo de poda,,,,AR-RP01
 129,PALPA 2357,S01033880/26,408374248,408374249,PROG,aceptado,nn,6,,AR-RP01
-130,ARMENIA 2479 LA1,S01036481/26,,,INIC,aceptado,fresno,6,,AR-RP01
-131,ARMENIA 2479 LA2,S01036481/26,,,,segunda posicion,fresno,5,,
-132,ANCON 5240,S01035680/26,,,INIC,aceptado,laurel,3,,AR-RP01
-133,"KENNEDY, JOHN FITZGERALD 2970 LA1",S01036721/26,,,INIC,aceptado,tilo,12,,AR-RP01
-134,"KENNEDY, JOHN FITZGERALD 2970 LA2",S01036721/26,,,,segunda posicion,tilo,10,,
-135,HONDURAS AV. 3873,S01036065/26,,,INIC,denegado arbol en excelentes condiciones no hay motivo de poda,,,,AR-RP01
-136,MIGUELETES 1009,S01035816/26,,,INIC,denegado derivado a cosas publicas,,,,AR-RP01
-137,SINCLAIR 3200,S01038189/26,,,INIC,denegado no se observa motivo de poda,,,,AR-RP01
+130,ARMENIA 2479 LA1,S01036481/26,408374553,408374555,PROG,aceptado,fresno,6,,AR-RP01
+131,ARMENIA 2479 LA2,S01036481/26,408374553,408374555,PROG,segunda posicion,fresno,5,,
+132,ANCON 5240,S01035680/26,408374556,408374558,PROG,aceptado,laurel,3,,AR-RP01
+133,"KENNEDY, JOHN FITZGERALD 2970 LA1",S01036721/26,408374561,408374562,PROG,aceptado,tilo,12,,AR-RP01
+134,"KENNEDY, JOHN FITZGERALD 2970 LA2",S01036721/26,408374561,408374562,PROG,segunda posicion,tilo,10,,
+135,HONDURAS AV. 3873,S01036065/26,,,CANC,denegado arbol en excelentes condiciones no hay motivo de poda,,,,AR-RP01
+136,MIGUELETES 1009,S01035816/26,,,CANC,denegado derivado a cosas publicas,,,,AR-RP01
+137,SINCLAIR 3200,S01038189/26,,,CANC,denegado no se observa motivo de poda,,,,AR-RP01
 138,,,,,INIC,,,,,AR-RP01
 139,,,,,INIC,,,,,AR-RP01
 140,,,,,INIC,,,,,AR-RP01
