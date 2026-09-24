@@ -626,7 +626,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 623,892,Cabrera José Antonio 3923 Exacta,,408360958,,REOK,,,,,
 624,892,Medrano 1659,Aperturas Sharon,408361336,408361816,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 625,892,Mansilla 3789 exacta,Aperturas Sharon,408361337,408361815,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
-626,892,Mansilla 3789 LA1,Aperturas Sharon,408361337,408361815,OPER,22-07-2026,SI,"1,4",Agregado de sustrato,"0,6"
+626,892,Mansilla 3789 LA1,Aperturas Sharon,408361337,408361815,REOK,22-07-2026,SI,"1,4",Agregado de sustrato,"0,6"
 627,892,Mansilla 3734,Aperturas Sharon,408361337,408361815,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 628,892,Güemes 3328 Exacta,,408360960,,REOK,,,,,
 629,892,Güemes 3354 Exacta,,408360962,,REOK,,,,,
@@ -644,7 +644,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 641,,Santa Fe Av. 3901 LA2,,408360982,,REOK,,,,,
 642,,PARAGUAY 3961,S00768240/26,408350949,408350950,OPER,17-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 643,,LAFINUR 3223,S00773795/26,,,INIC,,,,,
-644,,LAFINUR 3183,S00787547/26,408350981,408350982,OPER,17-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+644,,LAFINUR 3183,S00787547/26,408350981,408350982,REOK,17-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 645,,Gorostiaga 2010 Exacta,,408360984,,REOK,,,,,
 646,,Gorriti 5641 Exacta,,408360986,,REOK,,,,,
 647,,ARMENIA 2394,S00792839/26,,,INIC,,,,Agregado de sustrato,"0,2"
@@ -659,7 +659,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 656,,FRAY JUSTO SANTAMARIA DE ORO 2030,S00880250/26,,,CANC,,,,,
 657,,PARAGUAY 5252,S00878292/26,,,CANC,,,,,
 658,,AMENABAR 350 LA2,S00882378/26,408368560,,REOK,,,,,
-659,,GUATEMALA 5557,,408361361,408361809,OPER,11-08-2026,si,"1,4",Agregado de sustrato,"0,6"
+659,,GUATEMALA 5557,,408361361,408361809,REOK,11-08-2026,si,"1,4",Agregado de sustrato,"0,6"
 660,,BONPLAND 2376,,,,INIC,11-08-2026,,,,
 661,,GURRUCHAGA 1350,,408361362,408361808,OPER,11-08-2026,SI,"1,4",Agregado de sustrato,"0,6"
 662,,MALABIA 2319,S00886154/26,408368562,,REOK,,,,,
@@ -697,7 +697,7 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 694,,REPUBLICA ARABE SIRIA 3242,S00928982/26,,,CANC,,,,,
 695,,GORRITI 4630,S00930975/26,,,CANC,,,,,
 696,,Darwin 1601 LA4,,,,INIC,,,,,
-697,,MIGUELETES 1180,S00940720/26,,,INIC,,,,,
+697,,MIGUELETES 1180,S00940720/26,408374994,408374995,REOK,,,,,
 698,,paraguay 4787,,408372210,408372212,OPER,28-08-2026,si,"1,4",Agregado de sustrato,"0,6"
 699,,REPUBLICA ARABE SIRIA 3305,S00948937/26,,,INIC,,,,,
 700,,PARAGUAY 3780,S00951997/26,408372208,408372213,OPER,,SI,"1,4",Agregado de sustrato,"0,6"
@@ -724,17 +724,17 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 721,,"ALVAREZ, JULIAN 2526 LD2",S01034817/26,408374900,408374902,OPER,24-09-2026,SI,"1,4",Agregado de sustrato,"0,6"
 722,,"ALVAREZ, JULIAN 2526 LD1",S01034816/26,408374900,408374902,OPER,24-09-2026,SI,"1,4",Agregado de sustrato,"0,6"
 723,,,,,,INIC,,,,,
-724,,Chenaut Indalecio Gral. Av. 1905 Exacta,,,,INIC,,,,,
-725,,Migueletes 1276 Exacta,,,,INIC,,,,,
-726,,Fitz Roy 2046 Exacta,,,,INIC,,,,,
+724,,Chenaut Indalecio Gral. Av. 1905 Exacta,,408374996,408374997,REOK,,,,,
+725,,Migueletes 1276 Exacta,,408374998,408374999,REOK,,,,,
+726,,Fitz Roy 2046 Exacta,,408375020,408375021,REOK,,,,,
 727,,Fitz Roy 1427 Exacta,,,,INIC,,,,,
-728,,Bonpland 1482 Exacta,,,,INIC,,,,,
-729,,Fitz Roy 1544 Exacta,,,,INIC,,,,,
-730,,Ravignani Emilio Dr. 1460 Exacta,,,,INIC,,,,,
-731,,Gorriti 4469 Exacta,,,,INIC,,,,,
-732,,Gorriti 4384 Exacta,,,,INIC,,,,,
-733,,,,,,INIC,,,,,
-734,,,,,,INIC,,,,,
+728,,Bonpland 1482 Exacta,,408375022,408375023,REOK,,,,,
+729,,Fitz Roy 1544 Exacta,,408375024,408375025,REOK,,,,,
+730,,Ravignani Emilio Dr. 1460 Exacta,,408375026,408375027,REOK,,,,,
+731,,Gorriti 4469 Exacta,,408375028,408375029,REOK,,,,,
+732,,Gorriti 4384 Exacta,,408375030,408375031,REOK,,,,,
+733,,Charcas 4430 Exacta,,408375032,408375033,REOK,,,,,
+734,,Uriarte 1888 Exacta,,,,INIC,,,,,
 735,,,,,,INIC,,,,,
 736,,,,,,INIC,,,,,
 737,,,,,,INIC,,,,,
