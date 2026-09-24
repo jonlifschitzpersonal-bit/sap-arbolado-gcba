@@ -294,7 +294,7 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 291,fitz roy 1415  LD1,S01013209/26,408373547,408373548,OPER,MOVER PLUVIALES,tilo,12,50,Superficial,"4,8",12,septiembre
 292,fitz roy 1415  LD2,S01013209/26,,408373548,OPER,,tilo,13,35,Superficial,"4,8",,septiembre
 293,fitz roy 1415  LD3,S01013209/26,,408373548,OPER,,paraiso,14,50,Superficial,"6,4",,septiembre
-294,niceto vega 5599,S01013209/26,,408373548,INIC,,fresno,12,35,Superficial,5,,septiembre
+294,niceto vega 5599,S01013209/26,,408373548,OPER,PRIORITARIO,fresno,12,35,Superficial,5,,septiembre
 295,"CASTILLA, RAMON, MARISCAL 2952",S01015420/26,408373976,408373977,OPER,,liquidambar,15,40,Superficial,5,10,septiembre
 296,SAN BENITO DE PALERMO 1615,S01019558/26,408374186,408374187,OPER,,fresno,12,30,Agrandar Plantera,"4,2",6,septiembre
 297,ANCON 5302,S00980345/26,,,CANC,denegado el daño no es por raices,,,,,,,
