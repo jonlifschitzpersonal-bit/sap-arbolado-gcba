@@ -272,11 +272,11 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 269,3 de febrero  824 LA2,900010008410,408370019,408370020,OPER,,Tilia moltkei,17,120,Superficial,8,62,septiembre
 270,3 de febrero  824 LA3,900010008410,,408370020,OPER,,tilo,15,55,Superficial,6,,septiembre
 271,3 de febrero  824 LA4,900010008410,,408370020,OPER,,tilo,17,85,Superficial,"6,8",,septiembre
-272,GUEMES 3355 LA1,S00943347/26 S00943373/26,408370022,408370023,OPER,,Tilia moltkei,8,50,Agrandar Plantera,4,,septiembre
-273,GUEMES 3355 EX,S00943347/26 S00943373/26,,,OPER,,Tilia moltkei,8,25,Agrandar Plantera,4,,septiembre
-274,GUEMES 3355 LD1,S00943347/26 S00943373/26,,,OPER,,Tilia moltkei,9,30,Agrandar Plantera,4,,septiembre
+272,GUEMES 3355 LA1,S00943347/26 S00943373/26,408370022,408370023,REOK,,Tilia moltkei,8,50,Agrandar Plantera,4,,septiembre
+273,GUEMES 3355 EX,S00943347/26 S00943373/26,,,REOK,,Tilia moltkei,8,25,Agrandar Plantera,4,,septiembre
+274,GUEMES 3355 LD1,S00943347/26 S00943373/26,,,REOK,,Tilia moltkei,9,30,Agrandar Plantera,4,,septiembre
 275,FITZ ROY 1797 LA1,S00950395/26,408370024,408370025,OPER,,gomero,18,180,Agrandar Plantera,"6,8",3,septiembre
-276,ARMENIA 1476,S00958835/26,408370026,408370027,OPER,,platano,21,80,Superficial,"6,4",4,septiembre
+276,ARMENIA 1476,S00958835/26,408370026,408370027,REOK,,platano,21,80,Superficial,"6,4",4,septiembre
 277,JUNCAL 3420,S00973013/26,408371925,408371926,OPER,PRIORITARIO,acer,12,40,Superficial,"5,6",10,septiembre
 278,"SEGUI, JUAN FRANCISCO 4684",S00973507/26,,,INIC,"ya fue realizado con nro S00141989/26, se agrando una plantera, todo lo demas que pedia no era por raices",,,,,,,
 279,"GARCIA, TEODORO 2373",S00967434/26,,,CANC,denegado no se observan problemas con raices,,,,,,,
@@ -304,10 +304,10 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 301,nicaragua 4559 FTE,S01041289/26,408374877,408374879,OPER,adoquines ingreso a la plaza afectados por ejemplar de arbolado lineal. Hablado con daniel|,sauce,60,10,Superficial,,9,septiembre
 302,HUMBOLDT 1667,S01040948/26,,,INIC,,,,,,,,
 303,SARMIENTO AV. 3760,S01036495/26,,,CANC,"denegado, el reclamo es para la calle sarmiento, no para la av sarmiento",,,,,,,
-304,CERVIÑO AV. 3751 ex,S01043284/26 S01043294/26,,,INIC,cambiar prestacion,fresno,18,45,Agrandar Plantera,5,3,
-305,CERVIÑO AV. 3751 LA1,S01043284/26 S01043294/26,,,INIC,cambiar prestacion,ficus,18,70,Agrandar Plantera,5,3,
-306,REPUBLICA ARABE SIRIA 3277,S01043304/26,,,INIC,cambiar prestacion,ligustro,13,35,Agrandar Plantera,"4,2",2,
-307,,,,,INIC,,,,,,,,
+304,CERVIÑO AV. 3751 ex,S01043284/26 S01043294/26,,,INIC,cambiar prestacion,fresno,18,45,Agrandar Plantera,5,3,septiembre
+305,CERVIÑO AV. 3751 LA1,S01043284/26 S01043294/26,,,INIC,cambiar prestacion,ficus,18,70,Agrandar Plantera,5,3,septiembre
+306,REPUBLICA ARABE SIRIA 3277,S01043304/26,,,INIC,cambiar prestacion,ligustro,13,35,Agrandar Plantera,"4,2",2,septiembre
+307,CABELLO 3142,,408375336,408375337,OPER,,FRESNO,6,40,Superficial,"4,8",23,septiembre
 308,,,,,INIC,,,,,,,,
 309,,,,,INIC,,,,,,,,
 310,,,,,INIC,,,,,,,,
