@@ -11,7 +11,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 10,58,ZONA N°3,"Z3 – Plazoleta, Cortázar, Julio",EV-14-008,SOLADO BLANDO,,,,,,SOLICITADO
 11,80,ZONA N°3,"Z3 – Veredón, Veredón Darwin",EV-14-128,,,,,,,SOLICITADO
 12,103,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,"NO corresponde, pertenece a otra empresa",,,,,SOLICITADO
-13,126,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,POZOS,11082,11.082 - R. Gonzalez Fernandez - Pozos de drenajes.pdf,"20.022.038,40",10/8/2026,10/8/2026,PENDIENTE DE EJECUCIÓN
+13,126,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,POZOS,11082,11.082 - R. Gonzalez Fernandez - Pozos de drenajes.pdf,"20.022.038,40",10/8/2026,10/8/2026,REALIZADO
 14,133,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Páez, José Antonio, Gral.",EV-14-111,,,,,,,SOLICITADO
 15,135,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,,,,,,,SOLICITADO
 16,140,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
@@ -223,16 +223,16 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 222,735,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Serbia",EV-14-108,,,,,,,SOLICITADO
 223,736,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,,11230,11.230 - Parque F. Quiroga - Provisión y colocación de tocon madera.pdf,"126.959,70",28/8/2026,29/08/2026,REALIZADO
 224,737,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,11229,11.229 - Veredon Gascon - Plantación de neomaricas.pdf,"513.545,55",28/8/2026,29/08/2026,REALIZADO
-225,738,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11254,11.254 - Parque del Rosedal - Reparación bastidor carteleria.pdf,"1.825.854,53",21/9/2026,23/09/2026,PENDIENTE DE EJECUCIÓN
+225,738,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11254,11.254 - Parque del Rosedal - Reparación bastidor carteleria.pdf,"1.825.854,53",21/9/2026,23/09/2026,REALIZADO
 226,739,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,,,,,,,SOLICITADO
 227,740,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11237,11.237 - Parque del Rosedal - provisión y colocación de dispenser papel.pdf,"477.170,40",3/9/2026,04/09/2026,REALIZADO
 228,741,ZONA N°4,"Z4 – Plazoleta, Riego y Núñez, Rafael de, Gral.",EV-14-063,,11241,11.241 - Plazoleta Riego y Nuñez - Reparación de banco.pdf,"338.612,40",2/9/2026,03/09/2026,REALIZADO
 229,742,ZONA N°4,"Z4 – Boulevard, Dr. Emir E. Mercader",EV-14-018,,RETIRO,,,,,SOLICITADO
-230,743,ZONA N°4,"Z4 – Plazoleta, Falucho",EV-14-009,,11256,11.256 - Plazoleta Falucho - Reparación base monumento.pdf,"352.551,15",,,PENDIENTE DE EJECUCIÓN
+230,743,ZONA N°4,"Z4 – Plazoleta, Falucho",EV-14-009,,11256,11.256 - Plazoleta Falucho - Reparación base monumento.pdf,"352.551,15",,,REALIZADO
 231,744,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
 232,745,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,11238,11.238 - Parque Carrasco - provisión y colocación tapa de cemento.pdf,"495.467,28",29/8/2026,30/08/2026,REALIZADO
 233,746,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
-234,747,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,SOLADO RIGIDO,20070,20070 - Plaza Quiroga - Construcción solado caucho (PRECIARIO).xlsx - Preciario.pdf,"61.376.560,00",21/8/2026,30/08/2026,PENDIENTE DE EJECUCIÓN
+234,747,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Quiroga, Juan Facundo, Brig. Gral.",EV-14-105,SOLADO RIGIDO,20070,20070 - Plaza Quiroga - Construcción solado caucho (PRECIARIO).xlsx - Preciario.pdf,"61.376.560,00",21/8/2026,30/08/2026,REALIZADO
 235,748,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,11253,11.253 - Miguel Abuelo - Plantación de corona de novia.pdf,"223.467,30",14/9/2026,15/09/2026,REALIZADO
 236,749,ZONA N°9,"Z9 – Boulevard, Parque Tres de Febrero - República de Croacia",EV-14-086,,,,,,,SOLICITADO
 237,750,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,,11244,11.244 - Patio Jacaranda - Reparación de cantero.pdf,"225.212,40",14/9/2026,15/09/2026,PENDIENTE DE EJECUCIÓN
@@ -244,7 +244,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 243,757,ZONA N°2,"Z2 – Calle Verde, S/D Charcas e/ Bulnes y Guise",EV-14-052,,4917,4917 - Boulevard Charcas - Pintura solado.pdf,"2.126.250,00$",,,REALIZADO
 244,758,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Páez, José Antonio, Gral.",EV-14-111,,4914,4914 - Paez - Cesped (PRECIARIO).pdf,"22.066.431,84",,,PRESUPUESTO ENTREGADO
 245,759,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Velódromo",EV-14-094,,4915,4915 - Velodromo - Cesped (PRECIARIO).pdf,"22.066.431,84",,,PRESUPUESTO ENTREGADO
-246,760,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Velódromo",EV-14-094,,4912,4912 - Velodromo - Instalación eléctrica.pdf,"6.627.621,00$",14/9/2026,19/09/2026,PENDIENTE DE EJECUCIÓN
+246,760,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Velódromo",EV-14-094,,4912,4912 - Velodromo - Instalación eléctrica.pdf,"6.627.621,00$",14/9/2026,19/09/2026,REALIZADO
 247,761,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - República del Ecuador",EV-14-083,,4916,4916 - Ecuador - Reparación riego (PRECIARIO).pdf,"1.290.492,90",,,PRESUPUESTO ENTREGADO
 248,762,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
 249,763,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
@@ -253,7 +253,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 252,766,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
 253,767,ZONA N°5,"Z5 – Plazoleta, Bélgica",EV-14-041,,11248,11.248 - Plaza Belgica - Plantación de salvia.pdf,"319.295,55",14/9/2026,15/09/2026,REALIZADO
 254,768,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,,"tarea repetida vista en el 717, presupuesto 11.231",,,,CANCELADO
-255,769,ZONA N°8,"Z8 – Derivador de Tránsito, Parque Tres de Febrero - S/D (rotonda Alcorta y Dorrego)",EV-14-092,,11249,11.249 - Derivador Alcorta y Dorrego - Plantación de stipas.pdf,"638.591,10",16/9/2026,17/09/2026,PENDIENTE DE EJECUCIÓN
+255,769,ZONA N°8,"Z8 – Derivador de Tránsito, Parque Tres de Febrero - S/D (rotonda Alcorta y Dorrego)",EV-14-092,,11249,11.249 - Derivador Alcorta y Dorrego - Plantación de stipas.pdf,"638.591,10",16/9/2026,17/09/2026,REALIZADO
 256,770,ZONA N°2,"Z2 – Plazoleta, Patio Marruecos",EV-14-134,,4921,4921 - MARRUECOS - Pulido solado.pdf,"8.788.500,00$",4/9/2026,08/09/2026,REALIZADO
 257,771,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,11260,11.260 - Plaza Sobral Alferez - Provisión y reparación de juego de resorte.pdf,"6.951.937,19",19/10/2026,21/10/2026,PENDIENTE DE EJECUCIÓN
 258,772,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11261,11.261 - Parque del Rosedal - Provisión y colocación de nuevos carteles.pdf,"41.895.000,00",,,PRESUPUESTO ENTREGADO
@@ -286,16 +286,16 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 285,799,ZONA N°3,"Z3 – Plazoleta, S/D Av. Santa Fe - Arévalo - vías del FFCC Mitre",EV-14-120,,,,,,,SOLICITADO
 286,800,ZONA N°3,"Z3 – Plazoleta, S/D Av. Santa Fe - Arévalo - vías del FFCC Mitre",EV-14-120,,,,,,,SOLICITADO
 287,801,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,,,,,,SOLICITADO
-288,802,ZONA N°8,"Z8 – Derivador de Tránsito, Derivador del Rosedal - Av. Libertador e Infanta Isabel",EV-14-137,REPOSICIÓN DE ESPECIES,4933,4933 -Derivador Infanta - Tareas de parquización (PRECIARIO).pdf,"2.860.392,40",,,PENDIENTE DE EJECUCIÓN
+288,802,ZONA N°8,"Z8 – Derivador de Tránsito, Derivador del Rosedal - Av. Libertador e Infanta Isabel",EV-14-137,REPOSICIÓN DE ESPECIES,4933,4933 -Derivador Infanta - Tareas de parquización (PRECIARIO).pdf,"2.860.392,40",,,REALIZADO
 289,803,ZONA N°9,"Z9 – Cantero Central, Parque Tres de Febrero - Paseo de los Ombúes",EV-14-073,,4930,4930 - Ombues - Tareas de parquización (PRECIARIO) (V1).pdf,"54.637.678,80",,,PRESUPUESTO ENTREGADO
 290,804,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Ernesto Jaimovich",EV-14-081,,4929,4929 - Jaimovich - Tareas de parquización (PRECIARIO).pdf,"76.837.937,64",,,PRESUPUESTO ENTREGADO
-291,805,ZONA N°3,"Z3 – Derivador de Tránsito, S/D Calzada Circular Av. Santa Fe y Arévalo",EV-14-119,,4931,4931 - Arevalo y Santa Fe - Tareas de parquización (PRECIARIO).pdf,"3.455.417,74",,,PENDIENTE DE EJECUCIÓN
-292,806,ZONA N°8,"Z8 – Derivador de Tránsito, Derivador del Rosedal - Av. Libertador y Av. Kennedy",EV-14-135,,4932,4932 -Derivador Kennedy - Tareas de parquización (PRECIARIO).pdf,"2.205.330,82",,,PENDIENTE DE EJECUCIÓN
+291,805,ZONA N°3,"Z3 – Derivador de Tránsito, S/D Calzada Circular Av. Santa Fe y Arévalo",EV-14-119,,4931,4931 - Arevalo y Santa Fe - Tareas de parquización (PRECIARIO).pdf,"3.455.417,74",,,REALIZADO
+292,806,ZONA N°8,"Z8 – Derivador de Tránsito, Derivador del Rosedal - Av. Libertador y Av. Kennedy",EV-14-135,,4932,4932 -Derivador Kennedy - Tareas de parquización (PRECIARIO).pdf,"2.205.330,82",,,REALIZADO
 293,807,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Wysocki, Jordan Czeslaw, Cnel.",EV-14-088,,4928,4928 - Wysocki -Tareas de parquización (PRECIARIO) (V1).pdf,"9.725.884,42",,,PENDIENTE DE EJECUCIÓN
 294,808,ZONA N°9,"Z9 – Boulevard, Parque Tres de Febrero - República de Croacia",EV-14-086,,4934,4934 - Croacia - Tareas de parquización (PRECIARIO).pdf,"12.206.164,22",,,PENDIENTE DE EJECUCIÓN
 295,809,ZONA N°9,"Z9 – Plaza, Parque Tres de Febrero - República de Bolivia",EV-14-082,,4935,4935 - Bolivia - Tareas de parquización (PRECIARIO).pdf,"7.671.710,31",25/9/2026,02/10/2026,PENDIENTE DE EJECUCIÓN
 296,810,ZONA N°2,"Z2 – Plazoleta, Patio Marruecos",EV-14-134,,4936,4936 - Marruecos - Limpieza (PRECIARIO) (1).pdf,"1.815.422,83",,,REALIZADO
-297,811,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,4937,4937 - Artigas - Tareas de parquización (PRECIARIO).pdf,"2.621.144,26",,,PENDIENTE DE EJECUCIÓN
+297,811,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,4937,4937 - Artigas - Tareas de parquización (PRECIARIO).pdf,"2.621.144,26",,,REALIZADO
 298,812,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,REPOSICIÓN DE ESPECIES,4938,4938 - Sastreria Militar - Tareas de parquización (PRECIARIO).pdf,"3.755.410,10",23/9/2026,24/09/2026,PENDIENTE DE EJECUCIÓN
 299,813,ZONA N°8,"Z8 – Veredón, Ciclovía Libertador entre dorrego y sarmiento",EV-14-131,,4939,4939 - Ciclovia Libertador - Tareas de parquización (PRECIARIO).pdf,"23.755.667,03",,,PENDIENTE DE EJECUCIÓN
 300,814,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Benjamín Gould",EV-14-098,,4940,4940 - Gould -Tareas de parquización (PRECIARIO).pdf,"5.073.985,00",22/9/2026,28/09/2026,PENDIENTE DE EJECUCIÓN
@@ -313,7 +313,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 312,826,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 313,827,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - República de Haití",EV-14-107,,,,,,,SOLICITADO
 314,828,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,OBRA,4941,4941 - CHILE - POSTA PLATEADA (PRECIARIO) (V1).pdf,,5/10/2026,4/12/2026,PRESUPUESTO ENTREGADO
-315,829,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,REPOSICIÓN DE ESPECIES,11258,11258 - Patio Jacaranda - Plantación (PRECIARIO).pdf,"5.699.943,00",22/9/2026,23/9/2026,PENDIENTE DE EJECUCIÓN
+315,829,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,REPOSICIÓN DE ESPECIES,11258,11258 - Patio Jacaranda - Plantación (PRECIARIO).pdf,"5.699.943,00",22/9/2026,23/9/2026,REALIZADO
 316,830,ZONA N°9,"Z9 – Plaza, Parque Tres de Febrero - República de Bolivia",EV-14-082,,4942,4942 - Plaza Bolivia - Reparación de columna de reja perimetral (V1).pdf,"3.505.950,00",28/9/2026,2/10/2026,PENDIENTE DE EJECUCIÓN
 317,831,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,OBRA,4890,4890 - Las Heras - Postas plateadas.pdf,"270.405.737,14$",13/10/2026,30/10/2026,PENDIENTE DE EJECUCIÓN
 318,832,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,OBRA,4901,4901 - Las Heras - Calistenia (V1).pdf,"392.947.519,35",13/10/2026,30/10/2026,PENDIENTE DE EJECUCIÓN
@@ -335,14 +335,14 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 334,848,ZONA N°3,"Z3 – Plazoleta, Morris, William C.",EV-14-059,,,,,,,SOLICITADO
 335,849,ZONA N°3,"Z3 – Plazoleta, S/D Av. Santa Fe - Arévalo - vías del FFCC Mitre",EV-14-120,,,,,,,SOLICITADO
 336,850,ZONA N°2,"Z2 – Plazoleta, Patio Marruecos",EV-14-134,REPOSICIÓN DE ESPECIES,4948,4948 - Marruecos - Plantación (PRECIARIO).pdf,"94.096,00",24/9/2026,24/9/2026,PENDIENTE DE EJECUCIÓN
-337,851,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,4949,4949 - Pita y Pedernera - Provisión y colocación de cestos.pdf,"1.674.310,43$",28/9/2026,29/9/2026,PENDIENTE DE EJECUCIÓN
+337,851,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,4949,4949 - Pita y Pedernera - Provisión y colocación de cestos.pdf,"1.674.310,43$",28/9/2026,29/9/2026,REALIZADO
 338,852,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Wysocki, Jordan Czeslaw, Cnel.",EV-14-088,,4950,4950 - Wysocki - Reparación de reja.pdf,"669.483,47$",28/9/2026,29/9/2026,PENDIENTE DE EJECUCIÓN
 339,853,ZONA N°6,"Z6 – Corredor, Lado Río",EV-14-025,,,,,,,SOLICITADO
 340,854,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
 341,855,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,REPOSICIÓN DE ESPECIES,4951,4951 - Casares - Plantación (PRECIARIO).pdf,"491.515,00",24/9/2026,24/9/2026,PENDIENTE DE EJECUCIÓN
 342,856,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 343,857,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - República de Haití",EV-14-107,,,,,,,SOLICITADO
-344,858,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,JUEGOS,4952,4952 - Patio Jacaranda - Provisión y colocación de juego de resorte.pdf,"2.187.877,73",,,PENDIENTE DE EJECUCIÓN
+344,858,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,JUEGOS,4952,4952 - Patio Jacaranda - Provisión y colocación de juego de resorte.pdf,"2.187.877,73",,,REALIZADO
 345,859,ZONA N°9,"Z9 – Corredor, Parque Tres de Febrero - Entorno Golf",EV-14-093,,,,,,,SOLICITADO
 346,860,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Ernesto Jaimovich",EV-14-081,,,,,,,SOLICITADO
 347,861,ZONA N°2,"Z2 – Plazoleta, Güemes",EV-14-010,,,,,,,SOLICITADO
