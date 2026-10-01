@@ -1,7 +1,7 @@
 _fila,B,C,E,F,N,Q,R,V,W,X,Y
 1,N° TAREA,ZONA,ESPACIO,ID ,SUB ITEM,N° PRESUPUESTO,PRESUPUESTO MERCADO,MONTO REEDETERMINADO (presupuesto mercado),FECHA DE INICIO SEGUN PRESUPUESTO,FECHA FIN SEGUN RPESUPUESTO,ESTADO
 2,6,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,SOLADO BLANDO,,,,,,CANCELADO
-3,10,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,SOLADO BLANDO,,,,,3/1/1900,SOLICITADO
+3,10,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,SOLADO BLANDO,,,,,,SOLICITADO
 4,32,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Agustín P. Justo",EV-14-100,OBRA,4819,4819 - VELODROMO - SISTEMA DE RIEGO.pdf,"84.390.600,00$",,,PRESUPUESTO ENTREGADO OBRA
 5,33,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Velódromo",EV-14-094,OBRA,4819,4819 - VELODROMO - SISTEMA DE RIEGO.pdf,"84.390.600,00$",,,PRESUPUESTO ENTREGADO OBRA
 6,176,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - República Árabe de Egipto",EV-14-096,OBRA,4805,4805 - PLAZA EGIPTO - Posta Calistenia.pdf,"368.555.714,27$",,,PRESUPUESTO ENTREGADO OBRA
@@ -192,7 +192,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 191,790,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,,,,,,SOLICITADO
 192,792,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 193,793,ZONA N°5,"Z5 – Veredón, Ciclovía Libertador entre casares y salguero",EV-14-131,,,,,,,SOLICITADO
-194,794,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Sicilia",EV-14-110,,,,,,,SOLICITADO
+194,794,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Sicilia",EV-14-110,,se resuelve en presupueto 11264,,,,,CANCELADO
 195,795,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,,,,,,,SOLICITADO
 196,796,ZONA N°4,"Z4 – Plaza, Martín de Alzaga",EV-14-044,,,,,,,SOLICITADO
 197,797,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,,,,,,,SOLICITADO
