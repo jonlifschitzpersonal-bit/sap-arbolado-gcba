@@ -621,9 +621,9 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 619,892,Uriarte 2142 LA1,,408360954,,REOK,,,,,
 620,892,Cabrera José Antonio 4363 LA2,,408360956,,REOK,,,,,
 621,892,Cabrera José Antonio 3923 Exacta,,408360958,,REOK,,,,,
-622,892,Medrano 1659,Aperturas Sharon,408361336,408361816,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+622,892,Medrano 1659,Aperturas Sharon,408361336,408361816,REOK,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 623,892,Mansilla 3789 LA1,Aperturas Sharon,408361337,408361815,REOK,22-07-2026,SI,"1,4",Agregado de sustrato,"0,6"
-624,892,Mansilla 3734,Aperturas Sharon,408361337,408361815,OPER,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
+624,892,Mansilla 3734,Aperturas Sharon,408361337,408361815,REOK,22-07-2026,si,"1,4",Agregado de sustrato,"0,6"
 625,892,Güemes 3328 Exacta,,408360960,,REOK,,,,,
 626,892,Güemes 3354 Exacta,,408360962,,REOK,,,,,
 627,892,Güemes 3602 Exacta,S00291431/26,408360964,,REOK,,,,,
@@ -745,16 +745,16 @@ SAP",Fecha de liberacion de orden,Apertura,Cant,Otros,Cantidad
 743,,Vega Niceto Cnel. Av. 5646 Exacta,,,,INIC,,,,,
 744,,Paraguay 3991 Exacta,,408376331,408376338,REOK,,SI,"1,4",Agregado de sustrato,"0,6"
 745,,Soler 6063 Exacta,,408376323,408376326,REOK,,,,,
-746,,"Del Libertador, Av 1901 LA9",,,,INIC,,,,,
-747,,"Del Libertador, Av 1901 LA10",,,,INIC,,,,,
-748,,"Del Libertador, Av 1901 LA7",,,,INIC,,,,,
-749,,"Del Libertador, Av 1901 LA8",,,,INIC,,,,,
-750,,Salguero Jerónimo 1991 Exacta,,,,INIC,,,,,
-751,,Medrano Av. 1283 LD1,,,,INIC,,,,,
-752,,Gurruchaga 2167 Exacta,,,,INIC,,,,,
-753,,Fitz Roy 1801 Exacta,,,,INIC,,,,,
-754,,Fitz Roy 2311 Exacta,,,,INIC,,,,,
-755,,Dorrego Av. 3499 LD6,,,,INIC,,,,,
+746,,"Del Libertador, Av 1901 LA9",,408377772,408377900,REOK,,,,,
+747,,"Del Libertador, Av 1901 LA10",,408377772,,REOK,,,,,
+748,,"Del Libertador, Av 1901 LA7",,408377772,,REOK,,,,,
+749,,"Del Libertador, Av 1901 LA8",,408377772,,REOK,,,,,
+750,,Salguero Jerónimo 1991 Exacta,,408377773,408377901,REOK,,,,,
+751,,Medrano Av. 1283 LD1,,408377774,408377902,REOK,,,,,
+752,,Gurruchaga 2167 Exacta,,408377775,408377903,REOK,,,,,
+753,,Fitz Roy 1801 Exacta,,408377776,408377904,REOK,,,,,
+754,,Fitz Roy 2311 Exacta,,408377777,408377905,REOK,,,,,
+755,,Dorrego Av. 3499 LD6,,408377778,408377779,REOK,,,,,
 756,,,,,,INIC,,,,,
 757,,,,,,INIC,,,,,
 758,,,,,,INIC,,,,,
