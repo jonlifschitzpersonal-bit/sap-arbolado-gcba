@@ -181,15 +181,15 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 180,774,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
 181,775,ZONA N°9,"Z9 – Plaza, Parque Tres de Febrero - República de Bolivia",EV-14-082,,11250,11.250 - Plaza Republica de Bolivia - Provisión y colocación de cilindro tateti.pdf,"304.767,75",13/10/2026,14/10/2026,PENDIENTE DE EJECUCIÓN
 182,776,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,4955,4955 - ALEMANIA - CANIL.pdf,"127.007.963,10$",,,PENDIENTE DE EJECUCIÓN
-183,780,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,REPOSICIÓN DE ESPECIES,,,,,,SOLICITADO
+183,780,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,REPOSICIÓN DE ESPECIES,11270,11.270 - Plaza Inmigrantes de Armenia - Plantación de Clivias.pdf,,,,PRESUPUESTO ENTREGADO
 184,781,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,SOLADO BLANDO,4925,4925 - Unidad Latinoamericana - Reemplazo de rejilla  (PRECIARIO) -V1.pdf,"22.521.547,25",21/9/2026,26/09/2026,PENDIENTE DE EJECUCIÓN
 185,784,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,20075,20075 - Plaza Artigas - Retoping solado caucho (PRECIARIO) (1).pdf,"20.058.318,85",,,PRESUPUESTO ENTREGADO
-186,785,ZONA N°3,"Z3 – Plazoleta, Santos Dumont",EV-14-066,,,,,,,SOLICITADO
-187,786,ZONA N°4,"Z4 – Derivador de Tránsito, República de Montenegro",EV-14-116,,,,,,,SOLICITADO
+186,785,ZONA N°3,"Z3 – Plazoleta, Santos Dumont",EV-14-066,,11271,11.271 - Plazoleta Santos Dumont - Plantación de Dietes.pdf,,,,PRESUPUESTO ENTREGADO
+187,786,ZONA N°4,"Z4 – Derivador de Tránsito, República de Montenegro",EV-14-116,,11272,11.272 - Deriv. Rep. de Montenegro - Plantación.pdf,,,,PRESUPUESTO ENTREGADO
 188,787,ZONA N°2,"Z2 – Veredón, PM Veredón Gascón",EV-14-132,,,,,,,SOLICITADO
 189,788,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Holanda",EV-14-102,,,,,,,SOLICITADO
 190,789,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Holanda",EV-14-102,,,,,,,SOLICITADO
-191,790,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,,,,,,SOLICITADO
+191,790,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11273,11.273 - Parque Gral. Las Heras - Plantación de salvias.pdf,,,,PRESUPUESTO ENTREGADO
 192,792,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 193,793,ZONA N°5,"Z5 – Veredón, Ciclovía Libertador entre casares y salguero",EV-14-131,,,,,,,SOLICITADO
 194,794,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - Sicilia",EV-14-110,,se resuelve en presupueto 11264,,,,,CANCELADO
@@ -302,18 +302,18 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 301,914,ZONA N°9,"Z9 – Corredor, Parque Tres de Febrero - Entorno Golf",EV-14-093,,,,,,,SOLICITADO
 302,915,ZONA N°9,"Z9 – Corredor, Parque Tres de Febrero - Entorno Golf",EV-14-093,,,,,,,SOLICITADO
 303,916,ZONA N°3,"Z3 – Plaza, Playa Ferroviaria",EV-14-113,,4963,4963 - Ferroviario - Demolición (PRECIARIO).pdf,,,,PENDIENTE DE EJECUCIÓN
-304,455,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,BEBEDEROS,"falta de presion, corresponde a AYSA",,,,,SOLICITADO
-305,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
-306,335,Zona 1 ,Parque Alemania,EV-14-001,OBRA,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
-307,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,OBRA,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"208.072.289,76",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
-308,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-309,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-310,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-311,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",24/8/2026,24/10/2026,PRESUPUESTO ENTREGADO OBRA
-312,594,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,BEBEDEROS,falta de presion corresponde a AYSA,,,,,SOLICITADO
-313,,,,,,,,,,,
-314,,,,,,,,,,,
-315,,,,,,,,,,,
+304,,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,,,,,,SOLICITADO
+305,,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,,,,,SOLICITADO
+306,,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,,,,,SOLICITADO
+307,455,Zona 2,Parque Gral. Juan G. Las Heras,EV-14-015,BEBEDEROS,"falta de presion, corresponde a AYSA",,,,,SOLICITADO
+308,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
+309,335,Zona 1 ,Parque Alemania,EV-14-001,OBRA,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
+310,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,OBRA,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"208.072.289,76",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
+311,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+312,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+313,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+314,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",24/8/2026,24/10/2026,PRESUPUESTO ENTREGADO OBRA
+315,594,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,BEBEDEROS,falta de presion corresponde a AYSA,,,,,SOLICITADO
 316,,,,,,,,,,,
 317,,,,,,,,,,,
 318,,,,,,,,,,,
@@ -1246,3 +1246,6 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 1245,,,,,,,,,,,
 1246,,,,,,,,,,,
 1247,,,,,,,,,,,
+1248,,,,,,,,,,,
+1249,,,,,,,,,,,
+1250,,,,,,,,,,,
