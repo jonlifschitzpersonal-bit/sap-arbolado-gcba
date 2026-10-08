@@ -129,7 +129,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 128,784,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,20075,20075 - Plaza Artigas - Retoping solado caucho (PRECIARIO) (1).pdf,"20.058.318,85",,,PRESUPUESTO ENTREGADO
 129,785,ZONA N°3,"Z3 – Plazoleta, Santos Dumont",EV-14-066,,11271,11.271 - Plazoleta Santos Dumont - Plantación de Dietes.pdf,"785.209,32",,,PENDIENTE DE EJECUCIÓN
 130,786,ZONA N°4,"Z4 – Derivador de Tránsito, República de Montenegro",EV-14-116,,11272,11.272 - Deriv. Rep. de Montenegro - Plantación.pdf,"77.260,93",,,PENDIENTE DE EJECUCIÓN
-131,789,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Holanda",EV-14-102,,,,,,,SOLICITADO
+131,789,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Holanda",EV-14-102,,11274,11.274 - Plaza Holanda - Reparación de banco.pdf,,,,PRESUPUESTO ENTREGADO
 132,790,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11273,11.273 - Parque Gral. Las Heras - Plantación de salvias.pdf,"317.662,07",,,PENDIENTE DE EJECUCIÓN
 133,796,ZONA N°4,"Z4 – Plaza, Martín de Alzaga",EV-14-044,,11277,11.277 - Plaza Martin de Alzaga - Plantación.pdf,,,,PRESUPUESTO ENTREGADO
 134,798,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,,11276,11.276 - Parque Gonzalez Fernandez - Provisión y colocación camara solenoide.pdf,,,,PRESUPUESTO ENTREGADO
@@ -149,8 +149,8 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 148,830,ZONA N°9,"Z9 – Plaza, Parque Tres de Febrero - República de Bolivia",EV-14-082,,4942,4942 - Plaza Bolivia - Reparación de columna de reja perimetral (V1).pdf,"3.505.950,00",28/9/2026,2/10/2026,PENDIENTE DE EJECUCIÓN
 149,831,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,OBRA,4890,4890 - Las Heras - Postas plateadas.pdf,"270.405.737,14$",13/10/2026,30/10/2026,PENDIENTE DE EJECUCIÓN
 150,832,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,OBRA,4901,4901 - Las Heras - Calistenia (V1).pdf,"392.947.519,35",13/10/2026,30/10/2026,PENDIENTE DE EJECUCIÓN
-151,835,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,,,,,,SOLICITADO
-152,836,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,,,,,,SOLICITADO
+151,835,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,11282,11.282 - Plaza Pita y Pedernera - Plantación.pdf,,,,PRESUPUESTO ENTREGADO
+152,836,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,11283,11.283 - Plaza Pita y Pedernera - Plantación.pdf,,,,PRESUPUESTO ENTREGADO
 153,839,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Estado de Israel",EV-14-080,,11259,11.259 - Plaza Estado de Israel - Provisión y colocación de electrobomba sumergible.pdf,"6.560.330,57",30/9/2026,2/10/2026,PENDIENTE DE EJECUCIÓN
 154,841,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,4947,4947 - Unidad Latinoamericana - Solado cancha de basquet.pdf,"56.490.430,08$",5/10/2026,31/10/2026,PENDIENTE DE EJECUCIÓN
 155,846,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,,,,,,SOLICITADO
@@ -167,11 +167,11 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 166,866,ZONA N°1,"Z1 – Cantero Central, Troilo, Aníbal",EV-14-034,,,,,,,SOLICITADO
 167,867,ZONA N°1,"Z1 – Plaza, Italia",EV-14-014,,,,,,,SOLICITADO
 168,868,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,,,,,SOLICITADO
-169,870,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,11262,11.262 - Plaza Alemania - Reparación de juego.pdf,,,,PRESUPUESTO ENTREGADO
+169,870,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,11262,11.262 - Plaza Alemania - Reparación de juego.pdf,"275.299,19",,,PENDIENTE DE EJECUCIÓN
 170,873,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,,11267,11.267 - Parque Gonzalez Fernandez - Cesped (PRECIARIO) (1).pdf,"25.557.600,00",,,PRESUPUESTO ENTREGADO
 171,874,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 172,875,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Holanda",EV-14-102,,4954,4954 - Plaza Holanda - Instalación de sistema de riego.pdf,"104.650.266,00$",,,PRESUPUESTO ENTREGADO OBRA
-173,876,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,11266,11.266 - Parque Seeber - Provisión y colocación de electrobomba sumergible.pdf,"6.907.438,02",,,PRESUPUESTO ENTREGADO
+173,876,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,11266,11.266 - Parque Seeber - Provisión y colocación de electrobomba sumergible.pdf,"6.907.438,02",,,PENDIENTE DE EJECUCIÓN
 174,877,ZONA N°8,"Z8 – Veredón, Ciclovía Libertador entre dorrego y sarmiento",EV-14-131,REPOSICIÓN DE ESPECIES,4953,https://drive.google.com/file/d/163oajs-CzVEjd_WBHjjuowMkyudfJcth/view?usp=sharing  ,"1.275.000,00",28/9/2026,30/09/2026,PENDIENTE DE EJECUCIÓN
 175,879,ZONA N°3,"Z3 – Plaza, Playa Ferroviaria",EV-14-113,,11279,11.279 - Playa Ferroviaria - Plantación de pennisetum.pdf,,,,PRESUPUESTO ENTREGADO
 176,881,ZONA N°3,"Z3 – Veredón, S/D Arévalo y Nicaragua",EV-14-064,,,,,,,SOLICITADO
@@ -213,14 +213,14 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 212,,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,,,,,,SOLICITADO
 213,,ZONA N°3,"Z3 – Plazoleta, Abuelo, Miguel",EV-14-039,,,,,,,SOLICITADO
 214,,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,,,,,,SOLICITADO
-215,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
-216,335,Zona 1 ,Parque Alemania,EV-14-001,OBRA,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
-217,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,OBRA,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"208.072.289,76",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
-218,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-219,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-220,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-221,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",24/8/2026,24/10/2026,PRESUPUESTO ENTREGADO OBRA
-222,,,,,,,,,,,
+215,,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,4965,4965 - Las Heras - Plantación agapanthus (PRECIARIO).pdf,,,,PENDIENTE DE EJECUCIÓN
+216,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
+217,335,Zona 1 ,Parque Alemania,EV-14-001,OBRA,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
+218,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,OBRA,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"208.072.289,76",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
+219,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+220,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+221,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+222,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",24/8/2026,24/10/2026,PRESUPUESTO ENTREGADO OBRA
 223,,,,,,,,,,,
 224,,,,,,,,,,,
 225,,,,,,,,,,,
@@ -1155,3 +1155,4 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 1154,,,,,,,,,,,
 1155,,,,,,,,,,,
 1156,,,,,,,,,,,
+1157,,,,,,,,,,,
