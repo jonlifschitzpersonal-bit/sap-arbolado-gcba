@@ -289,11 +289,11 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 286,CABELLO 3246,S01086581/26,408378777,408378778,OPER,ACEPTADO. CAMBIO DE PRESTACION. ARBOL UBICADO EN CABELLO 3260LD1,FRESNO,12,40,Agrandar Plantera,,14,octubre
 287,ZABALA 1960,"S01093519/26 S01093512/26
 ",408380784,408380786,OPER,ACEPTADO. CARGADO COMO ZABALA 1998 LD4,JACARANDA,9,50,Superficial,4.2,23,octubre
-288,ARMENIA 1256,S01097255/26,,,INIC,,,,,,,,
-289,"GARCIA, TEODORO 2020",S01100976/26,,,INIC,,,,,,,,
-290,OHIGGINS 1376 LA1,,,,INIC,Eliminar CE,liquidambar,2,4,Agrandar Plantera,"4,8",1,
-291,,,,,INIC,,,,,,,,
-292,,,,,INIC,,,,,,,,
+288,ARMENIA 1256,S01097255/26,,,INIC,"DENEGADO, NO ES POR RAICES",,,,,,,
+289,"GARCIA, TEODORO 2020 EXACTA",S01100976/26,,,INIC,ACEPTADO,PLATANO,21,80,Superficial,4.8,44,octubre
+290,GARCIA TEODORO 2020 LA1,S01100976/26,,,,ACEPTADO,PLATANO,22,80,Superficial,4.8,,octubre
+291,GARCIA TEODORO 2020 LA2,S01100976/26,,,,ACEPTADO,PLATANO,21,75,Superficial,4.8,,octubre
+292,OHIGGINS 1376 LA1,,,,INIC,Eliminar CE,liquidambar,2,4,Agrandar Plantera,"4,8",1,
 293,,,,,INIC,,,,,,,,
 294,,,,,INIC,,,,,,,,
 295,,,,,INIC,,,,,,,,
@@ -585,3 +585,5 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 581,,,,,INIC,,,,,,,,
 582,,,,,INIC,,,,,,,,
 583,,,,,INIC,,,,,,,,
+584,,,,,INIC,,,,,,,,
+585,,,,,INIC,,,,,,,,
