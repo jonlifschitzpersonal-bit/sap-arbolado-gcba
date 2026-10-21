@@ -268,9 +268,9 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 265,VILLANUEVA 927,S01048438/26,408376721,408376722,OPER,ACEPTADO. Ubicado en Villanueva 929,Tipuana tipu,17,80,Superficial con poda,"7,2",24,septiembre
 266,VILLANUEVA 905,S01048443/26,,,CANC,Denegado,,,,,,,
 267,11 DE SEPTIEMBRE DE 1888 1245,S01036185/26,408376723,408376724,OPER,ACEPTADO,Tipuana tipu,13,13,Superficial con poda,"7,2",24,septiembre
-268,Costa rica 5607 LD1,S01132231/26,,,INIC,"pedido de vecina, se intimo, el bar no hizo nada, hay que sacar cemento",Palmera,6,20,Agrandar Plantera,"4,8",0,septiembre
-269,Fitz roy 1925 Frente LD1,S01132222/26,,,INIC,"pedido de vecina, se intimo, el bar no hizo nada, hay que sacar cemento. prioritario",Palmera,7,20,Agrandar Plantera,"4,8",0,septiembre
-270,Fitz roy 1925 Frente LD2,S001132222/26,,,INIC,"pedido de vecina, se intimo, el bar no hizo nada, hay que sacar cemento. prioritario",Palmera,6,20,Agrandar Plantera,"4,8",0,septiembre
+268,Costa rica 5607 LD1,S01132231/26,408383940,408383941,OPER,"pedido de vecina, se intimo, el bar no hizo nada, hay que sacar cemento",Palmera,6,20,Agrandar Plantera,"4,8",0,octubre
+269,Fitz roy 1925 Frente LD1,S01132222/26,408383943,408383944,OPER,"pedido de vecina, se intimo, el bar no hizo nada, hay que sacar cemento. prioritario",Palmera,7,20,Agrandar Plantera,"4,8",0,octubre
+270,Fitz roy 1925 Frente LD2,S001132222/26,,,INIC,"pedido de vecina, se intimo, el bar no hizo nada, hay que sacar cemento. prioritario",Palmera,6,20,Agrandar Plantera,"4,8",0,octubre
 271,BULNES 1919,S01058789/26,408377022,408377023,OPER,ACEPTADO,Liquidambar styraciflua,12,20,Agrandar Plantera,4.2,3,octubre
 272,CHARCAS 3335,S01060949/26,408377024,408377025,OPER,ACEPTADO,PALO BORRACHO,15,100,Superficial,5.6,21,octubre
 273,HUMBOLDT 2217,S01060376/26,,,CANC,DENEGADO. REALIZARON LA COCHERA EN DONDE ESTA EL ARBOL. ARBOL EN BUEN ESTADO,,,,,,,
@@ -291,8 +291,8 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 ",408380784,408380786,OPER,ACEPTADO. CARGADO COMO ZABALA 1998 LD4,JACARANDA,9,50,Superficial,4.2,23,octubre
 288,ARMENIA 1256,S01097255/26,,,CANC,"DENEGADO, NO ES POR RAICES",,,,,,,
 289,"GARCIA, TEODORO 2020 EXACTA",S01100976/26,408381116,408381117,OPER,ACEPTADO,PLATANO,21,80,Superficial,4.8,44,octubre
-290,GARCIA TEODORO 2020 LA1,S01100976/26,,,,ACEPTADO,PLATANO,22,80,Superficial,4.8,,octubre
-291,GARCIA TEODORO 2020 LA2,S01100976/26,,,,ACEPTADO,PLATANO,21,75,Superficial,4.8,,octubre
+290,GARCIA TEODORO 2020 LA1,S01100976/26,,,OPER,ACEPTADO,PLATANO,22,80,Superficial,4.8,,octubre
+291,GARCIA TEODORO 2020 LA2,S01100976/26,,,OPER,ACEPTADO,PLATANO,21,75,Superficial,4.8,,octubre
 292,OHIGGINS 1376 LA1,,408382977,408382978,OPER,Eliminar CE,liquidambar,2,4,Agrandar Plantera,"4,8",1,octubre
 293,"LACROZE, FEDERICO 1684",S01111965/26,,,OPER,ACEPTADO,TIPA,16,50,Superficial,"6,2",22,octubre
 294,GUEMES 4547,S01111390/26,,,INIC,,,,,,,,
@@ -304,7 +304,7 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 300,GORRITI 5771,S01122058/26,408383002,408383003,OPER,ACEPTADO. CAMBIO DE PENDIENTE DE PLUVIAL AFECTADO POR RAICES,PLATANO,17,55,Superficial,,3,octubre
 301,"ALVAREZ, JULIAN 2860",S01121399/26,408383489,408383490,OPER,aceptado,Fresno,7,35,Superficial,5.2,31,octubre
 302,CIUDAD DE LA PAZ 406,S00952622/25,,,,DENEGADO. NO PERTENECE A ARBOLADO,,,,,,,
-303,,,,,,,,,,,,,
+303,"CABRERA, JOSE A. 4475",S01133132/26,,,,,,,,,,,
 304,,,,,,,,,,,,,
 305,,,,,,,,,,,,,
 306,,,,,,,,,,,,,
