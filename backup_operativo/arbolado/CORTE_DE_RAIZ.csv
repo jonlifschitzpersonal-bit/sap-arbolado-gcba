@@ -235,16 +235,16 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 232,Arenales 3892 LA1,S00967815/26,408371928,408371930,REOK,,PLATANO,21,60,Superficial,"6,4",10,septiembre
 233,Arenales 3892 LA2,S00967815/26,,408371930,REOK,,PLATANO,23,70,Superficial,"6,4",,septiembre
 234,CERVIÑO AV. 3860,S00971804/26,408371931,408371933,REOK,,fresno,11,30,Agrandar Plantera,5,4,septiembre
-235,Bulnes 1638,S01005304/26,408372339,408372380,OPER,,tilo,12,30,Superficial,"4,2",5,septiembre
+235,Bulnes 1638,S01005304/26,408372339,408372380,REOK,,tilo,12,30,Superficial,"4,2",5,septiembre
 236,El Salvador 3867,S01005321/26,408372381,408372382,OPER,,crespon,7,20,Agrandar Plantera,"4,2",0,septiembre
 237,savio 450,S01005392/26,408372383,408372384,REOK,,liquidambar,17,50,Agrandar Plantera,"6,4",6,septiembre
 238,ARCOS 1326,S00994809/26,,,CANC,denegado no se observa chapa ni problema,,,,,,,
 239,CABELLO 3246,S01000350/26,408372387,408372388,REOK,cambiar prestacion,tilo,15,45,Agrandar Plantera,"4,8",,septiembre
 240,GORRITI 4466,S01006876/26,408373445,408373446,REOK,"vereda levantada en el medio con lo cual le genera el.problema que mencion, hacer la pendiente leve hacia la calle o al menos nivelar",platano,22,80,Superficial,"7,2",22,septiembre
 241,ARCOS 1330,S01011036/26,408373545,408373546,REOK,,fresno,15,40,Superficial,"5,6",5,septiembre
-242,fitz roy 1415  LD1,S01013209/26,408373547,408373548,OPER,MOVER PLUVIALES,tilo,12,50,Superficial,"4,8",12,septiembre
-243,fitz roy 1415  LD2,S01013209/26,,408373548,OPER,,tilo,13,35,Superficial,"4,8",,septiembre
-244,fitz roy 1415  LD3,S01013209/26,,408373548,OPER,,paraiso,14,50,Superficial,"6,4",,septiembre
+242,fitz roy 1415  LD1,S01013209/26,408373547,408373548,REOK,MOVER PLUVIALES,tilo,12,50,Superficial,"4,8",12,septiembre
+243,fitz roy 1415  LD2,S01013209/26,,408373548,REOK,,tilo,13,35,Superficial,"4,8",,septiembre
+244,fitz roy 1415  LD3,S01013209/26,,408373548,REOK,,paraiso,14,50,Superficial,"6,4",,septiembre
 245,niceto vega 5599,S01013209/26,,408373548,OPER,PRIORITARIO,fresno,12,35,Superficial,5,,septiembre
 246,"CASTILLA, RAMON, MARISCAL 2952",S01015420/26,408373976,408373977,OPER,,liquidambar,15,40,Superficial,5,10,septiembre
 247,SAN BENITO DE PALERMO 1615,S01019558/26,408374186,408374187,REOK,,fresno,12,30,Agrandar Plantera,"4,2",6,septiembre
@@ -294,7 +294,7 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 290,GARCIA TEODORO 2020 LA1,S01100976/26,,,OPER,ACEPTADO,PLATANO,22,80,Superficial,4.8,,octubre
 291,GARCIA TEODORO 2020 LA2,S01100976/26,,,OPER,ACEPTADO,PLATANO,21,75,Superficial,4.8,,octubre
 292,OHIGGINS 1376 LA1,,408382977,408382978,OPER,Eliminar CE,liquidambar,2,4,Agrandar Plantera,"4,8",1,octubre
-293,"LACROZE, FEDERICO 1684",S01111965/26,,,OPER,ACEPTADO,TIPA,16,50,Superficial,"6,2",22,octubre
+293,"LACROZE, FEDERICO 1684",S01111965/26,,408381626,OPER,ACEPTADO,TIPA,16,50,Superficial,"6,2",22,octubre
 294,GUEMES 4547,S01111390/26,,,INIC,,,,,,,,
 295,OLLEROS 2344,S01111629/26,408382261,408382262,OPER,ACEPTADO,TIPA,25,70,Superficial,8.4,89,octubre
 296,OLLEROS 2344 LD1,S01111629/26,,408382262,OPER,SEGUNDA POSICION,TIPA,25,65,Superficial,,,octubre
