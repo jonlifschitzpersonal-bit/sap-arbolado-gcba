@@ -29,7 +29,7 @@ import sys
 
 from drive_client import (
     agrupar_pendientes, detectar_posiciones_huerfanas,
-    es_condicion_no_se_carga, _condicion_alertable, _normalizar,
+    es_condicion_no_se_carga, _condicion_alertable, _normalizar, condicion_canonica,
     ESTADOS_VALIDOS, DEFAULT_V_POR_CONDICION,
     COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V,
 )
@@ -165,6 +165,46 @@ check("las de Nicaragua NO se reportan: tienen ARME y no están en blanco",
       detectar_posiciones_huerfanas(nicaragua, filas_blancas=set()), [])
 check("y tampoco vuelven al lote de carga (REOK, no INIC ni vacía)",
       agrupar_pendientes(nicaragua), [])
+
+# --------------------------------------------------------------------------
+print()
+print("=" * 78)
+print("4. `ACEPTADO.` / `ACEPTADO. EI Y BC` — aceptado + una nota (13/10/2026)")
+print("=" * 78)
+# Las 5 filas reales del informe de la semana del 05/10.
+for texto in ("ACEPTADO.", "aceptado", "Aceptado", "ACEPTADO. EI Y BC",
+              "ACEPTADO. EI CON EDIFICIO",
+              "ACEPTADO. EJEMPLAR EN ORO 1887 EX.\nNecesitan que se realice antes del 16/10"):
+    check(f"{texto[:30]!r} se carga como aceptado",
+          condicion_canonica(_normalizar(texto)), "aceptado")
+
+print()
+print("  -- lo que NO tiene que agarrar --")
+# Sólo cuenta la PRIMERA palabra: estas dos son las filas 124 y 125 de ese día.
+denegado = _normalizar("DENEGADO. YA ESTA ACEPTADO CON OTRO RECLAMO")
+check("'denegado. ya esta aceptado ...' sigue siendo denegado",
+      condicion_canonica(denegado) == denegado and es_condicion_no_se_carga(denegado), True)
+for texto in ("no aceptado", "aceptar con reservas", "cambio de prestacion. emergencia",
+              "asociar al informe de plaza peru"):
+    check(f"{texto!r} NO pasa a aceptado", condicion_canonica(texto), texto)
+for texto in ("segunda posicion", "3ra posicion", ""):
+    check(f"{texto!r} queda igual", condicion_canonica(texto), texto)
+
+print()
+print("  -- entran al lote, con la clave de retiro de 'aceptado' --")
+oct13 = [
+    fila("SOLDADO DE LA INDEPENDENCIA 750", "S01059175/26", "INIC", "ACEPTADO."),
+    fila("MALABIA 2162", "S01075172/26", "INIC", "ACEPTADO. EI Y BC"),
+    fila("NICARAGUA 4966", "S01097490/26", "INIC", "CAMBIO DE PRESTACION. EMERGENCIA"),
+    fila("11 DE SEPTIEMBRE DE 1888 1071", "S01105547/26", "INIC",
+         "DENEGADO. YA ESTA ACEPTADO CON OTRO RECLAMO"),
+]
+av = agrupar_pendientes(oct13)
+check("entran las dos aceptadas y nada más",
+      [a.numero for a in av], ["S01059175/26", "S01075172/26"])
+check("con AR-RP01", [a.posiciones[0].clave_retiro for a in av], ["AR-RP01", "AR-RP01"])
+check("y la condición que viaja es la que escribió el inspector",
+      av[1].posiciones[0].condicion, "ACEPTADO. EI Y BC")
 
 # --------------------------------------------------------------------------
 print()

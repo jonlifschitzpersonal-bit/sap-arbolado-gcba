@@ -29,7 +29,8 @@ def _cargar_skip() -> set[str]:
 
 from drive_client import leer_avisos_pendientes, escribir_resultados, get_sheet_instance, verificar_estructura
 import _estructura
-from sap_client import procesar_iw22, procesar_iw36, OrdenYaExiste
+from sap_client import (procesar_iw22, procesar_iw36, OrdenYaExiste,
+                        AvisoCerradoEnSap, SapRechazaOrden)
 from report_pdf import registrar_corrida
 
 # ---------------------------------------------------------------------------
@@ -194,11 +195,17 @@ def main() -> None:
             })
             logger.info(f"Aviso {aviso.numero}: OK — orden={numero_orden} ARME={numero_arme}")
 
-        except OrdenYaExiste as e:
+        except (OrdenYaExiste, AvisoCerradoEnSap) as e:
             # Caso a destrabar del lado del dato, no falla del robot: se loguea como
             # WARNING y en castellano para que salga por el PDF de Guido y no por la
             # alerta técnica de Telegram (ver ..\_alertas\README.md).
             logger.warning(str(e))
+            errores.append({"aviso": aviso.numero, "error": str(e)})
+
+        except SapRechazaOrden as e:
+            # Sin traceback: se clasificaría solo como excepción de Python técnica
+            # y taparía lo que dijo SAP. Los dos puntos pegados al nº de aviso.
+            logger.error(f"Aviso {aviso.numero}: {e}")
             errores.append({"aviso": aviso.numero, "error": str(e)})
 
         except Exception as e:

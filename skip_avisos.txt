@@ -25,3 +25,4 @@ S00599038/26
 # skip para reintentar con SAP limpio y el parche defensivo activo en main.py.
 # Si vuelven a fallar sistemáticamente con Drive intacto, queda como dato útil
 # para depurar la causa real (no es SUACI ni MEAB — confirmado).
+

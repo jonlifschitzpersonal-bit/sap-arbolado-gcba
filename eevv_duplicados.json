@@ -19,7 +19,7 @@
         ]
       }
     ],
-    "resuelto": false,
-    "nota": "EV-14-074, ppto 20.041, PARQUE TRES DE FEBRERO - MARIA MARGARITA RAVIOLI (clave RB-0649 x 2). Verificado por IW33 el 08/08/2026: las cuatro ordenes vivas, ninguna anulada. La del 30/07 (4707449) esta en estado ACEP; la del 07/08 (4709802) en EJEC."
+    "resuelto": true,
+    "nota": "EV-14-074, ppto 20.041, PARQUE TRES DE FEBRERO - MARIA MARGARITA RAVIOLI (clave RB-0649 x 2). Verificado por IW33 el 08/08/2026: la del 30/07 (4707449) en ACEP, la del 07/08 (4709802) en EJEC. RESUELTO 28/10/2026: Guido avisa que 4709802 (la del 07/08) ya la habian cancelado con Sol por duplicada; queda viva 4707449."
   }
 }

@@ -1,0 +1,17 @@
+[
+  {
+    "inicio": "2026-10-27T16:15:05.894040",
+    "fin": "2026-10-27T16:15:17.631071",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 654,
+        "caso": "C",
+        "direccion": "BONPLAND 2376",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  }
+]

@@ -54,6 +54,7 @@ CREDS = "credentials.json"
 DIR_LOCAL = Path("backups")               # xlsx completos (gitignored)
 DIR_GIT = Path("backup_operativo")        # csv operativo sin PII (versionado en git)
 RETENCION_DIAS = 30                       # cuántos días de xlsx locales conservar
+ESPERAS_RATE_LIMIT = (5, 10, 20, 30)      # seg. entre reintentos ante un 429 (suman > 60)
 
 # Spreadsheets a respaldar. Para cada solapa operativa, lista de columnas (0-based)
 # a CONSERVAR en el CSV de git (whitelist → nunca filtra PII no reconocida).
@@ -112,18 +113,22 @@ def _slug(texto: str) -> str:
     return "_".join(p for p in limpio.split("_") if p) or "hoja"
 
 
-def _leer_valores(ws, reintentos: int = 3):
-    """get_all_values con backoff suave ante rate-limit (429)."""
-    for i in range(reintentos):
+def _leer_valores(ws):
+    """get_all_values con backoff ante rate-limit (429).
+
+    La cuota de Sheets es de lecturas POR MINUTO, así que las esperas tienen que
+    sumar más de 60s: con 5s + 10s el último intento caía en la misma ventana y
+    la solapa se salteaba (13/10/2026, 'INSPECCIÓN GENERAL').
+    """
+    for espera in ESPERAS_RATE_LIMIT:
         try:
             return ws.get_all_values()
         except gspread.exceptions.APIError as e:
-            if "429" in str(e) and i < reintentos - 1:
-                espera = 5 * (i + 1)
-                logger.warning(f"Rate limit leyendo '{ws.title}'; reintento en {espera}s")
-                time.sleep(espera)
-                continue
-            raise
+            if "429" not in str(e):
+                raise
+            logger.warning(f"Rate limit leyendo '{ws.title}'; reintento en {espera}s")
+            time.sleep(espera)
+    return ws.get_all_values()
 
 
 # ---------------------------------------------------------------------------

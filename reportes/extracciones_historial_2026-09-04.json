@@ -1,0 +1,94 @@
+[
+  {
+    "inicio": "2026-09-04T10:00:07.364573",
+    "fin": "2026-09-04T10:12:02.511550",
+    "total_elegibles": 7,
+    "exitosos": [
+      {
+        "row": 99,
+        "aviso": "S00968118/26",
+        "direccion": "DARWIN 1439",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "bajo",
+        "arre": "408370038",
+        "arme": "408370039",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 100,
+        "aviso": "S00968119/26",
+        "direccion": "Kennedy, John Fitgerald 2808",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "408370060",
+        "arme": "408370061",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 101,
+        "aviso": "S00968124/26",
+        "direccion": "Fray Justo Santa María de Oro 2159",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "bajo",
+        "arre": "408370062",
+        "arme": "408370064",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 102,
+        "aviso": "S00968129/26",
+        "direccion": "Villanueva 1290",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408370065",
+        "arme": "408370066",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 103,
+        "aviso": "S00968131/26",
+        "direccion": "Soler 4924",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "alto",
+        "arre": "408370068",
+        "arme": "408370069",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 104,
+        "aviso": "S00968134/26",
+        "direccion": "Thames 2226",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "alto",
+        "arre": "408370070",
+        "arme": "408370071",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": [
+      {
+        "row": 98,
+        "aviso": "S01312752/13",
+        "direccion": "HUMBOLDT 1420",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "inicio": "2026-09-28T16:15:03.364465",
+    "fin": "2026-09-28T16:24:22.627592",
+    "total_pendientes": 8,
+    "exitosos": [
+      {
+        "fila": 333,
+        "caso": "D",
+        "direccion": "SANTA FE AV. 5268",
+        "aviso": "S00562846/24",
+        "orden": "408156774",
+        "arme": "408373367"
+      },
+      {
+        "fila": 417,
+        "caso": "D",
+        "direccion": "RUGGIERI, SILVIO L. 2708",
+        "aviso": "S00207480/26",
+        "orden": "408290117",
+        "arme": "408373368"
+      },
+      {
+        "fila": 590,
+        "caso": "D",
+        "direccion": "Beruti\t3619",
+        "aviso": "",
+        "orden": "408350940",
+        "arme": "408350941"
+      },
+      {
+        "fila": 639,
+        "caso": "D",
+        "direccion": "PARAGUAY 3961",
+        "aviso": "S00768240/26",
+        "orden": "408350949",
+        "arme": "408350950"
+      },
+      {
+        "fila": 695,
+        "caso": "B",
+        "direccion": "REPUBLICA ARABE SIRIA 3305",
+        "aviso": "S00948937/26",
+        "orden": "408375940",
+        "arme": "408375941"
+      },
+      {
+        "fila": 707,
+        "caso": "D",
+        "direccion": "MALABIA 1753",
+        "aviso": "S00969641/26",
+        "orden": "408373369",
+        "arme": "408373370"
+      },
+      {
+        "fila": 715,
+        "caso": "B",
+        "direccion": "BORGES, JORGE LUIS 1947",
+        "aviso": "S01017920/26",
+        "orden": "408375942",
+        "arme": "408375943"
+      },
+      {
+        "fila": 730,
+        "caso": "A",
+        "direccion": "Uriarte 1888 Exacta",
+        "aviso": "",
+        "orden": "408375944",
+        "arme": "408375945"
+      }
+    ],
+    "errores": []
+  }
+]

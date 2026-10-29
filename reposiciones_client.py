@@ -363,6 +363,13 @@ def registrar_orden(fila: "FilaReposicion", arre: str = "", arme: str = "") -> N
     registro = cargar_registro()
     clave = _normalizar(fila.direccion)
     entrada = registro.get(clave, {})
+    if arre and entrada.get("arre") and entrada["arre"] != arre:
+        # Reposición nueva sobre una dirección que ya tuvo una: la orden vieja se
+        # archiva entera. Mezclar la ARRE nueva con el ARME viejo haría parecer
+        # completa una orden a la que todavía le falta el IW36.
+        anteriores = entrada.pop("anteriores", [])
+        anteriores.append({k: entrada[k] for k in ("fila", "actualizado", "arre", "arme") if k in entrada})
+        entrada = {"anteriores": anteriores}
     entrada.update({
         "direccion": fila.direccion,
         "fila": fila.row_index,
@@ -406,6 +413,8 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaReposicion]:
         AND col Direccion no vacía
         AND col ARRE y col ARME vacías          <-- guarda anti-duplicado (Sheet)
         AND la dirección no está en el registro <-- guarda anti-duplicado (local)
+            (salvo que esa orden, completa, ya esté anotada en OTRA fila: es
+             una reposición nueva en la misma dirección y se carga)
         AND col Clave modelo válida
 
     Todo lo que se descarta por las últimas cuatro condiciones se LOGUEA con la
@@ -431,9 +440,28 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaReposicion]:
 
     data_rows = all_rows[FILA_PRIMER_DATO - 1:]
 
+    # Nº de orden anotado (col ARRE o ARME) -> filas donde aparece.
+    filas_por_orden: dict[str, set[int]] = {}
+    for i, row in enumerate(data_rows):
+        for idx in (cols.arre, cols.arme):
+            nro = row[idx].strip() if idx < len(row) else ""
+            if nro:
+                filas_por_orden.setdefault(nro, set()).add(FILA_PRIMER_DATO + i)
+
+    def _orden_anotada_en_otra_fila(previa: dict, row_index: int) -> Optional[int]:
+        """Fila (≠ row_index) donde ya figura la orden COMPLETA del registro, o None."""
+        arre = str(previa.get("arre", "")).strip()
+        arme = str(previa.get("arme", "")).strip()
+        if not (arre and arme):
+            # Sin ARME el IW36 falló: es justo el agujero que cubre el registro.
+            return None
+        otras = (filas_por_orden.get(arre, set()) | filas_por_orden.get(arme, set())) - {row_index}
+        return min(otras) if otras else None
+
     resultado: list[FilaReposicion] = []
     con_orden: list[str] = []
     ya_cargadas: list[str] = []
+    nuevas_de_direccion_repetida: list[str] = []
     sin_clave: list[str] = []
     parecidas: list[str] = []
 
@@ -477,7 +505,22 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaReposicion]:
         # Segunda barrera: el Sheet puede no tener nada anotado porque la corrida
         # anterior creó la orden y se cayó antes de escribir. El registro local
         # sí se acuerda.
+        #
+        # Excepción: la misma dirección vuelve a entrar como reposición NUEVA
+        # (otro árbol, otra fecha de plantación) en otra fila. Se reconoce porque
+        # la orden del registro está completa (ARRE + ARME) y ya está anotada en
+        # OTRA fila del Sheet: esa orden es de aquella fila, no de ésta, y a ésta
+        # le corresponden ARRE y ARME propios. Caso que lo originó: Darwin 1601
+        # LA1/LA4 y Céspedes 2280 (órdenes del 10/08, recargadas en ago/sep 2026).
         previa = registro.get(_normalizar(direccion))
+        fila_de_la_previa = _orden_anotada_en_otra_fila(previa, row_index) if previa else None
+        if fila_de_la_previa:
+            nuevas_de_direccion_repetida.append(
+                f"'{direccion}' (fila {row_index}): la orden anterior "
+                f"(ARRE={previa['arre']} ARME={previa['arme']}) ya está anotada "
+                f"en la fila {fila_de_la_previa}"
+            )
+            previa = None
         if previa:
             ya_cargadas.append(
                 f"'{direccion}' (fila {row_index}): ya se le creó "
@@ -520,6 +563,15 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaReposicion]:
         )
         for txt in ya_cargadas:
             logger.warning(f"  {txt}")
+
+    if nuevas_de_direccion_repetida:
+        logger.info(
+            f"{len(nuevas_de_direccion_repetida)} fila(s) repiten una dirección que "
+            f"ya tuvo reposición, pero esa orden está anotada en otra fila — se "
+            f"cargan como reposición nueva (ARRE y ARME propios):"
+        )
+        for txt in nuevas_de_direccion_repetida:
+            logger.info(f"  {txt}")
 
     if sin_clave:
         logger.warning(

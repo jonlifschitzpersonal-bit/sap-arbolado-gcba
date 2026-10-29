@@ -1,0 +1,21 @@
+[
+  {
+    "inicio": "2026-10-21T10:00:08.366188",
+    "fin": "2026-10-21T10:00:11.693453",
+    "total_elegibles": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 129,
+        "aviso": "S01120802/26",
+        "direccion": "MANSILLA LUCIO NORBERTO, GENERAL 3810 LD1",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01120802/26: el combo Riesgo está en read-only y el valor que tiene en SAP ('RIESGO ALTO') no coincide con la criticidad del Drive ('Riesgo Extremo'). Hay que decidir cuál vale y destrabarlo en SAP.",
+        "saltada": false
+      }
+    ]
+  }
+]

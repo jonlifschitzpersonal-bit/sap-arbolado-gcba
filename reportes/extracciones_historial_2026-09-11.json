@@ -1,0 +1,250 @@
+[
+  {
+    "inicio": "2026-09-11T10:00:07.228340",
+    "fin": "2026-09-11T10:46:38.686425",
+    "total_elegibles": 22,
+    "exitosos": [
+      {
+        "row": 75,
+        "aviso": "S00995317/26",
+        "direccion": "ARAOZ 2730 LA1",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "medio",
+        "arre": "408371939",
+        "arme": "408371980",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 76,
+        "aviso": "S00995310/26",
+        "direccion": "ARENALES 3565",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "medio",
+        "arre": "408371981",
+        "arme": "408371982",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 77,
+        "aviso": "S00995261/26",
+        "direccion": "CABRERA, JOSE A. 4324",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408371983",
+        "arme": "408371984",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 78,
+        "aviso": "S00995259/26",
+        "direccion": "CAMPOS, LUIS M. AV. 1021",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "408371987",
+        "arme": "408371988",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 79,
+        "aviso": "S00995333/26",
+        "direccion": "CORDOBA AV. 5327",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "408371989",
+        "arme": "408371990",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 80,
+        "aviso": "S00995341/26",
+        "direccion": "DARWIN 1473",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408371991",
+        "arme": "408371992",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 81,
+        "aviso": "S00995294/26",
+        "direccion": "DIAZ, CNEL. AV. 2280",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408371993",
+        "arme": "408371994",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 82,
+        "aviso": "S00995286/26",
+        "direccion": "DIAZ, CNEL. AV. 2400",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "medio",
+        "arre": "408371995",
+        "arme": "408371996",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 83,
+        "aviso": "S00995300/26",
+        "direccion": "DORREGO AV. 2664",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "bajo",
+        "arre": "408371997",
+        "arme": "408371998",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 84,
+        "aviso": "S00995348/26",
+        "direccion": "GUEMES 4380",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "medio",
+        "arre": "408371999",
+        "arme": "408372020",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 86,
+        "aviso": "S00995275/26",
+        "direccion": "SALGUERO, JERONIMO 2207",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408372021",
+        "arme": "408372022",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 87,
+        "aviso": "S00995276/26",
+        "direccion": "SALGUERO, JERONIMO 2455",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408372023",
+        "arme": "408372024",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 88,
+        "aviso": "S00995305/26",
+        "direccion": "SOLDADO DE LA INDEPENDENCIA 1367",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "408372025",
+        "arme": "408372026",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 89,
+        "aviso": "S00995345/26",
+        "direccion": "SCALABRINI ORTIZ, RAUL 3330",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "alto",
+        "arre": "408372027",
+        "arme": "408372028",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 90,
+        "aviso": "S00995313/26",
+        "direccion": "URIARTE 2279",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408372029",
+        "arme": "408372030",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 91,
+        "aviso": "S00995280/26",
+        "direccion": "VEGA, NICETO, CNEL. 4901",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408372031",
+        "arme": "408372032",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 92,
+        "aviso": "S00995274/26",
+        "direccion": "VIDT 2082",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408372033",
+        "arme": "408372034",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 93,
+        "aviso": "S00995308/26",
+        "direccion": "ZABALA 1900",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "408372035",
+        "arme": "408372036",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 94,
+        "aviso": "S00995322/26",
+        "direccion": "ZABALA 2348",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "bajo",
+        "arre": "408372037",
+        "arme": "408372038",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": [
+      {
+        "row": 67,
+        "aviso": "S01312752/13",
+        "direccion": "HUMBOLDT 1420",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01312752/13: SAP no abrió el popup de crear orden. Dice: Antes de crear la orden debe guardar el Aviso",
+        "saltada": false
+      }
+    ]
+  }
+]

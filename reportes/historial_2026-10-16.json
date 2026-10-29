@@ -1,0 +1,118 @@
+[
+  {
+    "inicio": "2026-10-16T13:02:17.470135",
+    "fin": "2026-10-16T13:02:53.806955",
+    "total_pendientes": 6,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01059175/26",
+        "error": "Fila 76 (SOLDADO DE LA INDEPENDENCIA 750 / S01059175/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01113074/26",
+        "error": "Fila 132 (ALVAREZ, JULIAN 1515 / S01113074/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01114483/26",
+        "error": "Fila 133 (ARAOZ 1470 / S01114483/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01113127/26",
+        "error": "Fila 134 (MANSILLA, LUCIO NORBERTO, GENERAL 3812 / S01113127/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01117079/26",
+        "error": "Fila 139 (11 DE SEPTIEMBRE DE 1888 919 / S01117079/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01116427/26",
+        "error": "Fila 145 (SCALABRINI ORTIZ, RAUL AV. 1176 / S01116427/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-16T15:01:55.724654",
+    "fin": "2026-10-16T15:02:32.561393",
+    "total_pendientes": 8,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01059175/26",
+        "error": "Fila 76 (SOLDADO DE LA INDEPENDENCIA 750 / S01059175/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01113074/26",
+        "error": "Fila 132 (ALVAREZ, JULIAN 1515 / S01113074/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01114483/26",
+        "error": "Fila 133 (ARAOZ 1470 / S01114483/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01113127/26",
+        "error": "Fila 134 (MANSILLA, LUCIO NORBERTO, GENERAL 3812 / S01113127/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01117079/26",
+        "error": "Fila 139 (11 DE SEPTIEMBRE DE 1888 919 / S01117079/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01116427/26",
+        "error": "Fila 145 (SCALABRINI ORTIZ, RAUL AV. 1176 / S01116427/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01123408/26",
+        "error": "Fila 147 (CABELLO 3615 LD1 / S01123408/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01123421/26",
+        "error": "Fila 150 (SCALABRINI ORTIZ, RAUL 3114 LD1 / S01123421/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-16T17:02:21.178154",
+    "fin": "2026-10-16T17:03:01.634255",
+    "total_pendientes": 9,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01059175/26",
+        "error": "Fila 76 (SOLDADO DE LA INDEPENDENCIA 750 / S01059175/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01113074/26",
+        "error": "Fila 132 (ALVAREZ, JULIAN 1515 / S01113074/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01114483/26",
+        "error": "Fila 133 (ARAOZ 1470 / S01114483/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01113127/26",
+        "error": "Fila 134 (MANSILLA, LUCIO NORBERTO, GENERAL 3812 / S01113127/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01117079/26",
+        "error": "Fila 139 (11 DE SEPTIEMBRE DE 1888 919 / S01117079/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01116427/26",
+        "error": "Fila 145 (SCALABRINI ORTIZ, RAUL AV. 1176 / S01116427/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01123408/26",
+        "error": "Fila 147 (CABELLO 3615 LD1 / S01123408/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01123421/26",
+        "error": "Fila 150 (SCALABRINI ORTIZ, RAUL 3114 LD1 / S01123421/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01123445/26",
+        "error": "Fila 151 (VILLANUEVA 1356 LA3 / S01123445/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'INIC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  }
+]

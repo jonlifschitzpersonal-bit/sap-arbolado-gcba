@@ -470,3 +470,280 @@ Resuelto el mismo día, a mano y fuera de la ventana de corridas: el aviso cance
 `_completar_ordenes.py` (relectura OK, 6 operaciones en cada orden). Fijado en
 `test_condiciones_mal_escritas.py`, que reproduce las filas reales de las tres direcciones —incluida
 la guarda de que las de Nicaragua **no** vuelvan al lote— sin tocar SAP ni el Drive.
+
+## Extracciones: el popup que tapaba su propia causa, y un aviso que no era de esa dirección (04/09/2026)
+
+Corrida de las 10:00, **6/7**. Único fallo: **fila 98 — `HUMBOLDT 1420`, aviso `S01312752/13`**,
+AR-EA09, criticidad bajo. Las otras seis filas crearon ARRE + ARME sin problema, así que no fue SAP
+caído ni sesión degradada.
+
+```
+10:00:09 Estado aviso al abrir: 'INIC'
+10:00:11 Status aviso: PLAN   10:00:13 Status aviso: VERI
+10:00:15 Criticidad seteada: bajo -> key='Riesgo Bajo'
+10:00:33 ERROR Error completando popup 'Crear orden desde aviso': … 619 'control could not be found by id'
+```
+
+El `Press()` del ícono *Crear orden* no falló: falló el `.Text` sobre `ctxtRIWO00-AUART`. En `wnd[1]`
+había otro popup, o ninguno — y el log guardó la excepción de COM en vez de lo que decía SAP. **Es
+exactamente el incidente que corte de raíz tuvo el 01/09/2026** (fila 295, `S00702747/26`, popup
+`Defecto en insp.status`, `..\docs\decisiones.md`). Aquel arreglo quedó sólo en
+`..\corte-raiz\sap_client.py`; `sap_extracciones.py` nunca lo recibió, así que el instrumento volvió
+a mirar el lugar equivocado.
+
+**Y salió por el canal equivocado, duplicado.** `telegram.log 10:01:02 — alerta en vivo de
+extracciones (2 caso/s tecnico/s)`, de una sola fila: ganó 🔴 por descarte (`excepción`,
+`control could not be found`) y la línea de `sap_extracciones` —sin `[fila N]` ni `Aviso X:`— entró
+como `sin identificar` junto a la buena. Si la causa era un dato, Guido no se enteraba.
+
+**Lo que se cambió.** Se portó el criterio, no el módulo (son proyectos separados): `_texto_popup`
+baja al contenido de `wnd[1]`, `_detalle_popup` aprieta *Info detallada* —donde SAP nombra el status
+que prohíbe la operación—, `_cerrar_popup` cierra con **Cancelar (F12)** porque el `'Sí'` ciego de
+`_manejar_popups` sobre un aviso a medio cargar graba, y `_neutralizar_aviso` capitaliza `aviso` →
+`Aviso` antes de que el texto de SAP dispare `RE_AVISO_INVALIDO`. La guarda va **entre** el `Press()`
+y la escritura en el popup: si el título no está en `TITULOS_POPUP_CREAR_ORDEN`, corta con lo que
+dice SAP.
+
+**Faltaba además la otra mitad: `ultimo_error()`.** `main_extracciones.py` escribía
+`"Creación ARRE falló"` fijo en el historial y el PDF — un texto que se clasifica como falla técnica
+y nunca llega al PDF de Guido, aunque la causa sea un dato. Ahora el motivo real viaja, con la misma
+mecánica que corte de raíz.
+
+Medido pasando el log por `..\_alertas\incidencias.py`: **antes** 2 técnicas / 0 operativas;
+**después** 0 técnicas / 1 caso operativo identificado por aviso. El PDF no lo duplica —
+`_fusionar_aviso_con_fila` une `aviso S…` con `fila 98 (aviso S…)`, igual que con la fila 295 de
+corte de raíz. Y un popup desconocido **sin** rechazo por status sigue yendo a Telegram, que es lo
+correcto: ahí no hay nada que Guido pueda corregir. Lo fija `test_guarda_popup_extracciones.py`
+(11/11, sin abrir SAP), con el camino feliz (`Abrir orden`) como control negativo.
+
+### Qué tiene ese aviso (IW23, read-only, 12:30 del mismo día)
+
+- **No tiene orden vinculada.** La hipótesis de que Q29 se hubiera quedado corto por mirar el estado
+  y no `txtVIQMEL-AUFNR` **queda descartada**: no hay orden que saltear.
+- **Status de sistema `MEAB` — "Mensaje abierto" + "Existe(n) med.pendiente(s)"**, esquema `PM-AVI01`
+  (Avisos MAYEP). Es el análogo del `AQU` de la fila 295. Se cita el código tal cual, **sin
+  interpretarlo**: qué medida está pendiente y quién la cierra no está en la doc del proyecto.
+- **Status de usuario `VERI`**, que es donde lo dejó el bot esa mañana: entró `INIC` y quedó grabado
+  en VERI con Riesgo Bajo antes de fallar. La fila reincide el lunes porque el filtro mira la col E
+  del Drive, que sigue en `INIC`.
+- **El aviso no es de esa dirección.** El Drive dice `HUMBOLDT 1420`; el aviso dice **`HUMBOLDT
+  1439`**, con ubicación técnica `B-VP-08036-01401-IMP` = *HUMBOLDT 1401-1499 Acera Impar*. 1420 es
+  vereda par. Sumado a que el aviso es del **08.11.2013** (texto: *"Arbol casi seco - ramas se
+  quiebran a menudo y caen… real peligro para terceros"*, solicitud de 2014) y a que la fila trae
+  **fecha límite `19/01/1900`**, es una fila vieja con un aviso que no le corresponde. Eso lo
+  resuelve el área, no el robot.
+
+---
+
+## 08/09/2026 — Extracciones: el popup que NO aparece, y los mensajes anónimos
+
+Corrida de las 10:00: `OK: 0/3 | salteadas: 1 | errores: 2`, y una alerta de Telegram que decía
+**"5 caso/s tecnico/s"** habiendo **dos** casos. Ninguno dejó SAP trabado: el keep-alive siguió
+pingueando y `_cancelar_denegados_extracciones.py` corrió limpio a las 10:00:21.
+
+### El agujero de la guarda del 04/09
+
+La guarda que se agregó el 04/09 cubre *"SAP abrió **otro** popup"*. Ese día faltó el caso
+complementario: **SAP no abre ningún popup**, rechaza la operación y deja el motivo en la **barra**.
+Con `wnd[1]` inexistente el título quedaba vacío, la guarda no cortaba y el flujo escribía a ciegas
+en `RIWO00-AUART` — el mismo `control could not be found by id` que la guarda vino a eliminar, con
+el agravante de que acá SAP **sí** había dicho la causa, en castellano: *"Antes de crear la orden
+debe guardar el Aviso"* (fila 98, `S01312752/13`).
+
+Ahora `_entrar_orden_via_aviso` distingue los tres caminos: popup esperado → sigue; popup ajeno →
+corta con lo que dice el popup (04/09); **sin popup → corta con lo que dice la barra**.
+
+**Se descartó que fuera un estado sucio del aviso.** Inspección read-only de esa mañana (10:13,
+keep-alive pausado): el aviso abre **sin popup**, en `VERI`, **sin orden vinculada**, con la
+criticidad ya puesta (`RIESGO BAJO`) y el combo **no modificable**. Y se descartó también que fuera
+una regresión: el bloque *Grabar → reabrir → Press* es **idéntico** al del 11/06/2026, cuando la
+fila 78 (`S00647762/26`) tomó esa misma rama idempotente —VERI + criticidad ya seteada— y **funcionó**
+(`git show c3b21e2:sap_extracciones.py`). El diff lo mostraba como bloque nuevo sólo porque la
+función se movió de lugar.
+
+**Por qué SAP pide grabar un aviso que nadie modificó sigue sin explicación.** Reproducirlo requiere
+tocar SAP productivo, que no se hace. Lo que sí quedó es que el caso ya no muere con un mensaje que
+no nombra la causa. Y la causa de fondo de ESE aviso ya estaba documentada el 04/09: status de
+sistema **`MEAB`** (medida pendiente) y, sobre todo, un aviso de 2013 que **no es de esa dirección**
+(el Drive dice HUMBOLDT 1420; el aviso, HUMBOLDT 1439). Eso lo resuelve el área.
+
+### Los mensajes anónimos inflaban el conteo y llegaban ilegibles
+
+De los "5 casos técnicos" de esa alerta, **tres eran líneas sin identificador** que caían en
+`sin identificar` y contaban cada una como un caso aparte. La peor era la de la fila 57:
+
+> `Combo Riesgo en read-only y valor actual ('RIESGO MEDIO') no matchea con criticidad esperada
+> ('Riesgo Extremo'). El aviso necesita intervención manual.`
+
+Llegó al **PDF de Guido** —correctamente, es un dato— pero como `sin identificar`: un renglón que le
+pide corregir un conflicto de criticidad **sin decirle en qué caso**. Es exactamente lo que la regla
+de los dos puntos pegados al nº de aviso existe para evitar.
+
+Ahora `_setear_criticidad` recibe el nº de aviso y lo antepone (helper `_quien`), igual que
+`_cerrar_popup` y los dos mensajes del Grabar. **De paso se corrigió un `RE_AVISO_INVALIDO` latente**:
+el mensaje `"SAP rechazó el Grabar del aviso por criticidad obligatoria"` tenía `aviso por` — el
+regex lo leía como campo mal cargado (`'por'`), así que ese fallo **dejaba de alertar** por Telegram
+y encima llegaba al PDF pidiendo corregir un dato correcto. Nunca se había disparado.
+
+### El motivo ya no arrastra el `repr` del COM
+
+El motivo concatenaba el error COM entero
+(`(-2147352567, … 'sapfront.HLP', 393215, 0)`). Ilegible en el reporte, y además **`sapfront` y
+`control could not be found` están en `PATRONES_TECNICOS`**: el token técnico le ganaba siempre a lo
+que hubiera dicho SAP. Ahora el COM va a `logger.debug` y el motivo lleva la barra y el popup.
+
+### La causa: el Grabar rechazado — y por qué el renglón es de Guido
+
+Buscando el token nuevo en los logs apareció la respuesta, en **corte de raíz, 05/08/2026**, fila 327
+(`S00838158/26`). Su `[diag]` tiene la secuencia entera, que en extracciones era invisible:
+
+```
+13:17:48 IW22: tras grabar -> barra=[E] 'El campo Riesgo de la solapa Criticidad es obligatorio'
+13:17:48 WARNING El aviso S00838158/26 no confirmó el grabado en la barra
+13:17:50 [diag] después de btnXICON_ORDER: barra=[E] 'Antes de crear la orden debe guardar el aviso'
+```
+
+**"Antes de crear la orden debe guardar el Aviso" es la consecuencia, no la causa.** SAP rechaza el
+Grabar por un campo obligatorio, el aviso queda sin persistir, y recién por eso el ícono *Crear
+orden* pide guardarlo. Corte de raíz lo resolvió ese día cortando en el Grabar; **extracciones nunca
+lo portó**: miraba sólo `_barra_es_error` más tres palabras sueltas y **no logueaba la barra nunca**.
+Son gemelos y ya habían divergido antes. Ahora extracciones tiene el mismo chequeo — `tipo_grabado`
+en `("E","A")` corta con el texto literal de SAP, y la barra se loguea siempre.
+
+**Decisión de Jonathan (08/09/2026): lo que no podemos resolver nosotros va al PDF semanal, con el
+motivo explicado.** Un campo que SAP exige en el aviso no lo puede completar el robot sin inventar el
+dato, así que el renglón es de Guido. Cómo queda repartido:
+
+| Qué dice SAP | Canal | Por qué |
+|---|---|---|
+| `Antes de crear la orden debe guardar el Aviso` | **PDF** | falta un dato del aviso (`rechazo_por_aviso_sin_grabar`) |
+| `El campo Riesgo … es obligatorio` (al grabar) | **PDF** | ídem, y ahora corta antes |
+| un status que prohíbe la operación (`AQU`…) | **PDF** | lo destraba el área (`rechazo_por_status`) |
+| criticidad read-only que no coincide con el Drive | **PDF** | hay que decidir cuál vale |
+| barra desconocida, o sin barra | **Telegram** | sin saber qué dijo SAP no se puede afirmar que sea del área: hay que ir a mirar |
+
+El default sigue siendo **Telegram**, vía el token `"el popup de crear orden"` en
+`PATRONES_TECNICOS` — el fragmento **sin acentos** de la frase (`no abrió` llega como `no abri?`
+desde los `scheduler*.log`), con **0 matches** sobre los 27 logs. Lo que lo rescata al PDF es
+`causa_operativa_inferida`, igual que con el rechazo por status: **se conoce la causa ⇒ es de Guido;
+no se conoce ⇒ es nuestra hasta demostrar lo contrario.**
+
+**Y el motivo de la criticidad tenía que viajar.** `_setear_criticidad` sólo **logueaba**, así que
+`main_extracciones.py` escribía su `"Creación ARRE falló"` fijo —técnico, y nunca al PDF—. Ahora
+registra con `_registrar_error`, y el `logger.error` que el llamador repetía bajó a `INFO`: era una
+segunda incidencia del mismo caso, y sin causa. Simulada la corrida de mañana con los mensajes
+nuevos: **0 a Telegram, 2 casos al PDF**, los dos identificados por su aviso.
+
+Lo fija `test_guarda_sin_popup_extracciones.py` (24/24, sin abrir SAP), que verifica el canal **y el
+texto que leería Guido** end-to-end contra `incidencias.extraer()`, en vez de comparar strings.
+
+## 13/10/2026 — Puntuales: `ACEPTADO.` y `ACEPTADO. EI Y BC` se cargan
+
+**Lo que pasaba.** El informe semanal del 05/10 listó 5 avisos de puntuales con *"la col O dice
+"ACEPTADO." … la fila se OMITE"*, 12-14 veces cada uno. No era por las mayúsculas —`_normalizar`
+ya las baja—: el flujo pedía que la celda dijera **exactamente** `aceptado`, y el inspector le había
+puesto un punto o una nota al lado.
+
+| Fila | Dirección / aviso | Col O |
+|---|---|---|
+| 76 | SOLDADO DE LA INDEPENDENCIA 750 / S01059175/26 | `ACEPTADO.` |
+| 78 | LAS HERAS GENERAL AV. 4288 / S01062879/26 | `ACEPTADO.` |
+| 88 | MALABIA 2162 / S01075172/26 | `ACEPTADO. EI Y BC` |
+| 90 | FRAY JUSTO SANTAMARIA DE ORO 1879 / S01078304/26 | `ACEPTADO. EJEMPLAR EN ORO 1887 EX. Necesitan que se realice antes del 16/10` |
+| 91 | SALGUERO, JERONIMO 1654 / S01077994/26 | `ACEPTADO. EI CON EDIFICIO` |
+
+**Decisión de Jonathan (13/10/2026): si dice aceptado se carga, en mayúscula o minúscula, y también
+si dice aceptado y algo más.** `drive_client.condicion_canonica()` lleva a `aceptado` toda condición
+cuya **primera palabra** sea `aceptado`; la usan `_parsear_fila`, `detectar_posiciones_huerfanas`,
+`_completar_ordenes.py` y `_audit_incompletas.py`, para que no haya dos criterios.
+
+**Por qué sólo la primera palabra.** El mismo día había 2 filas con `DENEGADO. YA ESTA ACEPTADO CON
+OTRO RECLAMO` (124 y 125): buscando "aceptado" en cualquier parte se hubieran cargado dos denegados.
+
+**Riesgo medido antes**, sobre el backup local del 13/10 (1.057 filas): de las 19 condiciones no
+reconocidas, 12 arrancan con `denegado`, **5 con `aceptado`** —las de la tabla, todas en `INIC` y
+sin orden—, y las otras 2 (`asociar…`, `cambio de prestacion. emergencia`) siguen omitiéndose con
+su aviso. Ninguna fila con col E vacía cambia de lado.
+
+**Lo que NO hace:** la nota que sigue al "aceptado" no se interpreta. La fila 90 dice que el
+ejemplar está en ORO 1887 y la col A dice 1879: la orden sale con lo que dice la col A.
+
+Las redacciones de 2ª/3ª posición no se tocaron: siguen por lista (`ESTADOS_VALIDOS`).
+Fijado en `test_condiciones_mal_escritas.py`, sección 4.
+
+## 14/10/2026 — Puntuales: el aviso cancelado que el cambio del 13/10 volvió a cargar
+
+**El caso.** S01059175/26 (SOLDADO DE LA INDEPENDENCIA 750) estaba en **dos filas** del Sheet
+(backups git de `PUNTUALES.csv`): la 153 `ACEPTADO.` y la 171 `DENEGADO. YA ENTRO CON OTRO NUM DE
+RECLAMO`. `_cancelar_denegados` lo canceló el 05/10 17:09 por la 171. Entre el 06 y el 08/10
+borraron esa fila; la aceptada quedó sola (fila 76), en `INIC`. Mientras `ACEPTADO.` no se
+reconocía, se omitía; desde la corrida del 13/10 15:00 (regla de la entrada anterior) el flujo la
+tomó tres veces: marcó PLAN + VERI, Grabar, y al crear la orden SAP abrió **`Defecto en
+insp.status`**. El caso murió con `control could not be found by id`, reportado como "probablemente
+ya existe una orden" y mandado a Telegram como técnico: Guido no se enteraba.
+
+**SAP no quedó tocado**: leído en IW23 el 14/10 a las 13:56 — usuario `CANC`, sistema `MEAB MEAB`,
+sin orden, título sin `PPU`. El Grabar sobre un aviso cerrado no persistió.
+
+**Lo que se cambió (sap_client.py):**
+- `aviso_cerrado()` + `AvisoCerradoEnSap`, justo después de la guarda de orden vinculada y antes de
+  tocar nada: status de usuario fuera de INIC/PLAN/VERI (mismo criterio que
+  `_preparar_aviso_secundario`) o `MEAB` en el status de sistema (`txtRIWO00-STTXT`). Status ilegible
+  ('') no cuenta como cerrado. Va como WARNING al PDF de Guido: la decisión (reabrir o pasar a CANC)
+  es del área.
+- `_cortar_por_popup_inesperado` + `SapRechazaOrden`: portado de extracciones (`_texto_popup`,
+  `_detalle_popup`, `_cerrar_popup` con F12). `main.py` lo loguea **sin traceback**. Si el detalle
+  nombra el status, `rechazo_por_status` lo manda al PDF; si no, sigue siendo Telegram. En el log
+  había además 2 popups `Prestaciones que corresponden al Grp.Planif. seleccionado` que corrían la
+  misma suerte.
+
+Fijado en `test_guarda_aviso_cerrado.py` (20/20) y `..\_alertas\test_canal_guarda_orden.py` (6/6).
+
+**Corrección del 19/10/2026: `MEAB` salió de la guarda.** `MEAB` es "Mensaje abierto" (ver la
+entrada de la fila 98 de extracciones): lo tiene cualquier aviso sano, y S01059175/26 estaba cerrado
+por el **usuario** `CANC`, no por el sistema. El test usaba `MEOF` como status de un aviso abierto,
+un valor que nunca se leyó en SAP. Efecto: del 14/10 13:00 al 16/10 17:00 las 9 corridas de
+puntuales dieron **0 órdenes** (0/1 … 0/9), y 8 avisos `INIC` + `MEAB` fueron al PDF de Guido como
+"cerrados" (filas 132, 133, 134, 139, 145, 147, 150 y 151). `STATUS_SISTEMA_CERRADO` queda vacío
+hasta que se lea en SAP un código de cerrado real. Test: 21/21.
+**Pendiente con Guido/Ale:** qué vale para S01059175/26, aceptado o denegado.
+
+## 19/10/2026 — Puntuales: el Grabar rechazado que se leía como "ya existe una orden"
+
+S01123445/26 (VILLANUEVA 1356, fila 151; uno de los 8 frenados por el `MEAB` del 14-16/10), corrida
+de las 13:00. El flujo marcó PLAN y VERI y apretó Grabar; al presionar Crear orden la barra dijo
+`[E] 'Antes de crear la orden debe guardar el aviso'`, sin popup, y el caso salió por Telegram como
+"es probable que ya exista una orden". Releído en IW23: seguía en **INIC**, sin PPU, sin orden — el
+Grabar no había persistido nada. En ese momento no se supo qué rechazó SAP: puntuales **no logueaba la barra tras
+el Grabar** (el chequeo del 08/09 se había portado a extracciones, no acá). **La corrida de las
+15:00, ya con el chequeo, lo dijo: `[E] 'El campo Riesgo de la solapa Criticidad es obligatorio'`.**
+Esa mañana se había "descartado" Riesgo porque S01123421/26 y S01123408/26 también lo tenían vacío y
+salieron OK: SAP no lo exige a todos los avisos, así que un Riesgo vacío en uno sano no descarta
+nada. Ahora se loguea barra y popup tras el Grabar, barra E/A corta con el texto
+de SAP, y la barra E sin popup al crear la orden corta con esa barra + la del Grabar. Canales según
+la tabla del 08/09: 'debe guardar' y campo obligatorio → PDF; barra desconocida → Telegram. Un popup
+tras el Grabar sólo se loguea: no sabemos si en el camino bueno aparece alguno (en las 7 corridas
+con el chequeo no apareció ninguno). Test: 18/18.
+
+## 29/10/2026 — EEVV: ESTADO sin título se reconoce por contenido
+
+Entre la corrida del 28/10 14:30 (0 pendientes, OK) y el backup de las 17:01 le borraron el texto a
+**P1** de la solapa EEVV. Los estados seguían todos en P; sólo faltaba el título. Como ESTADO es
+crítica, `resolver_columnas` frenaba la corrida: la del 29/10 14:30 no llegó a verlo porque la VPN
+estaba caída, pero la del 30/10 hubiera frenado igual. Mientras tanto ~30 filas habían pasado de
+PRESUPUESTO ENTREGADO a PENDIENTE DE EJECUCIÓN (backups 27/10 → 29/10): **30 filas, 18 presupuestos**
+sin cargar.
+
+Decidido con Jonathan (29/10/2026), **sólo para ESTADO**: si falta su título, se busca la columna
+cuyo contenido no vacío es ≥ 90 % estados conocidos (`ESTADOS_CONOCIDOS_EEVV`: pendiente de
+ejecución, realizado, presupuesto entregado, solicitado), con ≥ 20 celdas, y entre las que no
+reclamó otro campo. **Tiene que haber una sola**; ninguna o dos ⇒ frena como antes. No es leer por
+posición: la columna se elige por evidencia, y si la mueven además de borrarle el título se la sigue
+igual. Al Sheet del 29/10 P le da 262/262. Las otras críticas (LINK PRESUPUESTO, ORDEN SAP) **no**
+tienen este camino: su contenido no se reconoce con seguridad, y ORDEN SAP es donde se escribe.
+
+Deja un WARNING de **texto fijo** (`MSG_ESTADO_SIN_TITULO`, sin números que cambien entre corridas)
+para que el watcher lo mande **una vez** por el canal operativo (🟡 + PDF de Guido): es un dato del
+Sheet que corrige una persona. `verificar_estructura` usa el mismo camino con `avisar=False` para no
+repetirlo. Tests: `test_columnas_eevv_por_nombre.py` (30/30) y
+`..\_alertas\test_canal_estado_sin_titulo.py` (6/6).

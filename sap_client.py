@@ -25,6 +25,23 @@ class OrdenYaExiste(Exception):
     """
 
 
+class AvisoCerradoEnSap(Exception):
+    r"""El Sheet tiene el aviso para cargar, pero en SAP ya está cerrado o cancelado.
+
+    Mismo canal que `OrdenYaExiste`: el robot hizo lo correcto al frenar y el
+    caso lo destraba Guido/Ale (reabrir el aviso en SAP, o pasar la fila a CANC).
+    Caso que la estrenó: 13-14/10/2026, S01059175/26 — dos filas del mismo aviso,
+    una aceptada y otra denegada; se canceló por la denegada, borraron esa fila
+    y la aceptada quedó en INIC contra un aviso CANC / MEAB.
+    """
+
+
+class SapRechazaOrden(Exception):
+    """SAP abrió OTRO popup en vez del de crear orden. El motivo es el texto de
+    SAP, sin el `repr` de COM: `main.py` lo loguea sin traceback para que el
+    clasificador lea lo que dijo SAP (ver `_cortar_por_popup_inesperado`)."""
+
+
 PAUSA = 0.5   # pausa general entre acciones (segundos)
 PAUSA_L = 1.2  # pausa larga después de guardar / navegar
 
@@ -62,6 +79,7 @@ VKEY_ENTER  = 0
 VKEY_BACK   = 3   # F3
 VKEY_SAVE   = 11  # Ctrl+S
 VKEY_RELEASE = 8  # F8 (banderita / liberar)
+VKEY_CANCEL = 12  # F12
 
 
 def _get_session():
@@ -437,6 +455,164 @@ def msg_orden_ya_en_sap(fila, direccion: str, aviso: str, orden: str) -> str:
     )
 
 
+def msg_aviso_cerrado_en_sap(fila, direccion: str, aviso: str,
+                             estado_usr: str, estado_sis: str) -> str:
+    """Texto del salteo por aviso cerrado/cancelado en SAP. Va al PDF de Guido.
+
+    Sin `aviso ` en minúscula seguido de palabra: `RE_AVISO_INVALIDO` lo leería
+    como un campo Aviso mal cargado (ver `..\\_alertas\\README.md`).
+    """
+    return (
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): el Sheet lo tiene "
+        f"para cargar, pero en SAP está cerrado (status '{estado_usr or '-'}', "
+        f"sistema '{estado_sis or '-'}') y no admite orden — se OMITE. Revisar con "
+        "Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, "
+        "marcar la col E como CANC."
+    )
+
+
+# Estados de usuario con los que el aviso todavía puede recibir orden. Mismo
+# criterio que `_preparar_aviso_secundario`.
+ESTADOS_AVISO_ABIERTO = ("INIC", "PLAN", "VERI")
+# Status de sistema de aviso concluido: SAP no le deja crear orden. `MEAB` NO va:
+# es "Mensaje abierto" (docs/decisiones.md) y lo tienen los avisos sanos — con él
+# acá, del 14 al 16/10/2026 puntuales frenó todo (0 órdenes, 8 avisos INIC). El
+# cancelado lo da el status de usuario (CANC). Sin un código de cerrado leído en
+# SAP, esto queda vacío.
+STATUS_SISTEMA_CERRADO: tuple[str, ...] = ()
+
+
+def aviso_cerrado(estado_usr: str, estado_sis: str) -> bool:
+    """True si el aviso no puede recibir orden. Un campo que no se pudo leer
+    ('') no cuenta como cerrado: ante la duda sigue el flujo de siempre."""
+    usr = (estado_usr or "").strip().upper()
+    sis = (estado_sis or "").strip().upper().split()
+    if usr and not any(e in usr for e in ESTADOS_AVISO_ABIERTO):
+        return True
+    return any(s in sis for s in STATUS_SISTEMA_CERRADO)
+
+
+# El ícono Crear orden abre 'Abrir orden' (238 de 238 en el log al 14/10/2026).
+TITULOS_POPUP_CREAR_ORDEN = ("abrir orden", "crear orden")
+
+
+def _neutralizar_aviso(texto: str) -> str:
+    """'Aviso' en mayúscula en un texto que redacta SAP (RE_AVISO_INVALIDO).
+    Copia de `sap_extracciones._neutralizar_aviso`."""
+    return re.sub(r"\baviso\b", "Aviso", texto)
+
+
+def _texto_popup(session, wnd_id: str = "wnd[1]") -> str:
+    """El CONTENIDO de un popup en una línea: los textos de sus controles, sin
+    repetir y acotados. Copia de `sap_extracciones._texto_popup`."""
+    textos: list[str] = []
+
+    def recorrer(obj, nivel: int = 0) -> None:
+        if nivel > 6 or len(textos) >= 25:
+            return
+        try:
+            texto = (obj.Text or "").strip()
+        except Exception:
+            texto = ""
+        if len(texto) > 2 and texto not in textos:
+            textos.append(texto)
+        try:
+            for j in range(obj.Children.Count):
+                recorrer(obj.Children(j), nivel + 1)
+        except Exception:
+            pass
+
+    try:
+        recorrer(session.findById(wnd_id))
+    except Exception:
+        return ""
+    return _neutralizar_aviso(" | ".join(textos))
+
+
+def _boton_por_texto(session, wnd_id: str, fragmento: str):
+    """El primer botón del popup cuyo texto contenga `fragmento`, o None."""
+    hallado = []
+
+    def recorrer(obj, nivel: int = 0) -> None:
+        if nivel > 6 or hallado:
+            return
+        try:
+            if ("button" in str(obj.Type).lower()
+                    and fragmento in (obj.Text or "").lower()):
+                hallado.append(obj)
+                return
+            for j in range(obj.Children.Count):
+                recorrer(obj.Children(j), nivel + 1)
+        except Exception:
+            pass
+
+    try:
+        recorrer(session.findById(wnd_id))
+    except Exception:
+        return None
+    return hallado[0] if hallado else None
+
+
+def _detalle_popup(session, wnd_id: str = "wnd[1]") -> str:
+    """Lo que hay detrás de 'Info detallada': donde SAP nombra el status que
+    prohíbe la operación. Botón informativo, no graba. Copia de
+    `sap_extracciones._detalle_popup`."""
+    boton = _boton_por_texto(session, wnd_id, "info detallada")
+    if boton is None:
+        return ""
+    antes = _texto_popup(session, wnd_id)
+    try:
+        boton.Press()
+        _pausa(PAUSA)
+    except Exception as e:
+        logger.warning(f"No se pudo abrir 'Info detallada' del popup: {e}")
+        return ""
+    detalle = _texto_popup(session, "wnd[2]")
+    if detalle:
+        _cerrar_popup(session, "wnd[2]")
+        return detalle
+    ahora = _texto_popup(session, wnd_id)
+    return ahora if ahora and ahora != antes else ""
+
+
+def _cerrar_popup(session, wnd_id: str = "wnd[1]", numero_aviso: str = "") -> None:
+    """Cierra un popup inesperado con Cancelar (F12), NUNCA con 'Sí' ni Enter:
+    sobre un aviso a medio cargar el 'Sí' puede grabar."""
+    try:
+        session.findById(wnd_id).sendVKey(VKEY_CANCEL)
+        _pausa(PAUSA)
+    except Exception as e:
+        quien = f"Aviso {numero_aviso}: " if numero_aviso else ""
+        logger.warning(f"{quien}no se pudo cerrar el popup {wnd_id} con Cancelar: {e}")
+
+
+def _cortar_por_popup_inesperado(session, numero_aviso: str) -> None:
+    """Si el ícono Crear orden abrió OTRO popup, corta con lo que ese popup dice.
+
+    Sin esto se escribía a ciegas en `RIWO00-AUART` y el caso moría con un
+    'control could not be found by id' reportado como "probablemente ya existe
+    una orden" (13-14/10/2026, popup 'Defecto en insp.status'). Mismo arreglo
+    que extracciones y corte de raíz. Sin popup no hace nada: ese camino sigue
+    en `_completar_popup_crear_orden`.
+    """
+    try:
+        titulo = (session.findById("wnd[1]").Text or "").strip()
+    except Exception:
+        return
+    if not titulo or any(t in titulo.lower() for t in TITULOS_POPUP_CREAR_ORDEN):
+        return
+    detalle = _texto_popup(session)
+    info = _detalle_popup(session)
+    # Sin reset acá, como el camino de error de siempre: el aviso siguiente
+    # arranca con `_reset_a_menu_principal`.
+    _cerrar_popup(session, numero_aviso=numero_aviso)
+    raise SapRechazaOrden(
+        f"SAP no deja crear la orden y abre '{titulo}'. "
+        f"Dice: {detalle or '(popup sin texto legible)'}"
+        + (f". Detalle: {info}" if info else "")
+    )
+
+
 # ---------------------------------------------------------------------------
 # Vinculación de avisos (Guido 21/08/2026)
 # ---------------------------------------------------------------------------
@@ -454,6 +630,9 @@ COL_OBJ_DESC  = 10     # txtRIWOL-QMTXT  — lo completa SAP
 
 ID_AVISO_QMNUM_ACCESO = "wnd[0]/usr/ctxtRIWO00-QMNUM"
 ID_AVISO_ESTADO = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/txtRIWO00-ASTXT"
+# Status de sistema del aviso ('MEAB MEAB' en uno cancelado). Leído en vivo en
+# IW23 el 14/10/2026 sobre S01059175/26.
+ID_AVISO_STATUS_SISTEMA = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/txtRIWO00-STTXT"
 
 
 def _celda_objetos(campo: str, col: int, fila: int) -> str:
@@ -472,11 +651,24 @@ def _texto_celda(session, campo: str, col: int, fila: int) -> str:
         return ""
 
 
-def _barra_es_error(session) -> bool:
+def _tipo_barra(session) -> str:
+    """Tipo del mensaje de la barra ('S', 'W', 'E', 'A', o '')."""
     try:
-        return (session.findById("wnd[0]/sbar").MessageType or "").upper() in ("E", "A")
+        return (session.findById("wnd[0]/sbar").MessageType or "").upper()
+    except Exception:
+        return ""
+
+
+def _hay_popup(session) -> bool:
+    try:
+        session.findById("wnd[1]")
+        return True
     except Exception:
         return False
+
+
+def _barra_es_error(session) -> bool:
+    return _tipo_barra(session) in ("E", "A")
 
 
 def _ir_a_objetos(session) -> bool:
@@ -738,6 +930,20 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
         raise OrdenYaExiste(
             msg_orden_ya_en_sap(fila, direccion, numero_aviso, orden_vinculada))
 
+    # GUARDA DE AVISO CERRADO (14/10/2026): un aviso CANC / MEAB no admite orden,
+    # y sin esto el flujo le marcaba PLAN y VERI y apretaba Grabar antes de que
+    # SAP lo rechazara. Mismo lugar y mismo criterio que la guarda de arriba:
+    # antes de tocar nada del aviso.
+    estado_usr = _leer_campo(session, ID_AVISO_ESTADO)
+    estado_sis = _leer_campo(session, ID_AVISO_STATUS_SISTEMA)
+    if aviso_cerrado(estado_usr, estado_sis):
+        pos = aviso.posiciones[0] if aviso.posiciones else None
+        fila = pos.row_index if pos else "?"
+        direccion = pos.direccion if pos else ""
+        _reset_a_menu_principal(session)
+        raise AvisoCerradoEnSap(msg_aviso_cerrado_en_sap(
+            fila, direccion, numero_aviso, estado_usr.strip(), estado_sis.strip()))
+
     # Avisos extra de la misma celda de col B (Guido 21/08/2026): se llevan a VERI
     # ANTES de tocar el principal, así sabemos con cuáles contamos. Va DESPUÉS de
     # la guarda anti-duplicado a propósito: si el principal ya tiene orden, la
@@ -797,6 +1003,28 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
     session.findById("wnd[0]/mbar/menu[0]/menu[7]").Select()
     _pausa(PAUSA_L)
 
+    # Verificar el Grabar. Si SAP lo rechaza, el aviso queda sin persistir y el
+    # ícono Crear orden contesta "Antes de crear la orden debe guardar el aviso",
+    # sin popup: el caso moría con un 'control could not be found by id' leído
+    # como "probablemente ya existe una orden" (19/10/2026, S01123445/26). Mismo
+    # chequeo que extracciones y corte de raíz, que puntuales nunca había
+    # portado. Sólo corta con barra E/A; un popup se loguea pero no se toca,
+    # porque no sabemos si en el camino bueno aparece alguno.
+    barra_grabado = _barra_estado(session)
+    tipo_grabado = _tipo_barra(session)
+    logger.info(f"IW22: tras grabar -> barra=[{tipo_grabado}] '{barra_grabado}'")
+    try:
+        titulo_popup = (session.findById("wnd[1]").Text or "").strip()
+        logger.info(f"IW22: tras grabar -> popup '{titulo_popup}': {_texto_popup(session)}")
+    except Exception:
+        pass
+    if tipo_grabado in ("E", "A"):
+        _reset_a_menu_principal(session)
+        raise SapRechazaOrden(
+            f"SAP rechazó el grabado: '{_neutralizar_aviso(barra_grabado)}'. Lo "
+            f"tiene que corregir el área — el robot no puede crearle la orden."
+        )
+
     # Reabrir el detalle del aviso (el número ya quedó en el campo de acceso) — un solo Enter
     logger.info(f"IW22: reabriendo detalle del aviso {numero_aviso}")
     _enter(session, 1)
@@ -820,6 +1048,23 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
             logger.info(f"  wnd[1] DESPUES del click: NO HAY POPUP")
     except Exception:
         pass
+
+    # Si SAP interpuso OTRO popup, cortar con lo que dice. Sin popup sigue el
+    # camino de siempre, que aborta en `_completar_popup_crear_orden`.
+    _cortar_por_popup_inesperado(session, numero_aviso)
+
+    # Sin popup y con error en la barra: SAP dijo por qué no abre la orden. Se
+    # corta con su texto (y con lo que dijo el Grabar) en vez de dejar que
+    # `_completar_popup_crear_orden` adivine "ya existe una orden".
+    tipo_click = _tipo_barra(session)
+    if not _hay_popup(session) and tipo_click in ("E", "A"):
+        texto = _neutralizar_aviso(_barra_estado(session))
+        _reset_a_menu_principal(session)
+        raise SapRechazaOrden(
+            f"SAP no abrió el popup de crear orden. Dice: [{tipo_click}] '{texto}'. "
+            f"Tras grabar, la barra decía: [{tipo_grabado}] "
+            f"'{_neutralizar_aviso(barra_grabado)}'"
+        )
 
     # Completar popup de clase de orden
     _pausa(PAUSA_L)

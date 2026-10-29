@@ -1,0 +1,21 @@
+[
+  {
+    "inicio": "2026-10-16T10:00:08.825024",
+    "fin": "2026-10-16T10:00:19.567689",
+    "total_elegibles": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 129,
+        "aviso": "S01120802/26",
+        "direccion": "MANSILLA LUCIO NORBERTO, GENERAL 3810 LD1",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01120802/26: SAP rechazó el grabado: 'Modificar Prestaciones que no corresponden al Grp.Planif.'. Lo tiene que corregir el área — el robot no puede crearle la orden.",
+        "saltada": false
+      }
+    ]
+  }
+]

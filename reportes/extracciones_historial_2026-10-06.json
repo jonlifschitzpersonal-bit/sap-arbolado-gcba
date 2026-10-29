@@ -1,0 +1,22 @@
+[
+  {
+    "inicio": "2026-10-06T10:00:07.253110",
+    "fin": "2026-10-06T10:01:59.364775",
+    "total_elegibles": 1,
+    "exitosos": [
+      {
+        "row": 167,
+        "aviso": "S01076252/26",
+        "direccion": "AREVALO 1408",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408378257",
+        "arme": "408378258",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

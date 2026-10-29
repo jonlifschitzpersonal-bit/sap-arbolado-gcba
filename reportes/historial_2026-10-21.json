@@ -1,0 +1,69 @@
+[
+  {
+    "inicio": "2026-10-21T13:01:47.754609",
+    "fin": "2026-10-21T13:02:00.763006",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "Fila 150 (VILLANUEVA 1356 LA3 / S01123445/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-21T15:01:42.426183",
+    "fin": "2026-10-21T15:01:54.213694",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "Fila 150 (VILLANUEVA 1356 LA3 / S01123445/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-21T17:01:29.347789",
+    "fin": "2026-10-21T17:13:03.257555",
+    "total_pendientes": 6,
+    "exitosos": [
+      {
+        "aviso": "S01137241/26",
+        "orden": "408384121",
+        "arme": "408384122",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01140045/26",
+        "orden": "408384123",
+        "arme": "408384124",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01137439/26",
+        "orden": "408384125",
+        "arme": "408384126",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01139049/26",
+        "orden": "408384127",
+        "arme": "408384128",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01139059/26",
+        "orden": "408384129",
+        "arme": "408384130",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "Fila 150 (VILLANUEVA 1356 LA3 / S01123445/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  }
+]

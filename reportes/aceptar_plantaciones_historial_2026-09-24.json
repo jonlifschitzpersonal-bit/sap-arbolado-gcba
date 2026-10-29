@@ -1,0 +1,114 @@
+[
+  {
+    "inicio": "2026-09-24T16:15:03.830972",
+    "fin": "2026-09-24T16:29:54.415091",
+    "total_pendientes": 13,
+    "exitosos": [
+      {
+        "fila": 626,
+        "caso": "D",
+        "direccion": "Mansilla 3789 LA1",
+        "aviso": "Aperturas",
+        "orden": "408361337",
+        "arme": "408361815"
+      },
+      {
+        "fila": 644,
+        "caso": "D",
+        "direccion": "LAFINUR 3183",
+        "aviso": "S00787547/26",
+        "orden": "408350981",
+        "arme": "408350982"
+      },
+      {
+        "fila": 659,
+        "caso": "D",
+        "direccion": "GUATEMALA 5557",
+        "aviso": "",
+        "orden": "408361361",
+        "arme": "408361809"
+      },
+      {
+        "fila": 697,
+        "caso": "B",
+        "direccion": "MIGUELETES 1180",
+        "aviso": "S00940720/26",
+        "orden": "408374994",
+        "arme": "408374995"
+      },
+      {
+        "fila": 724,
+        "caso": "A",
+        "direccion": "Chenaut Indalecio Gral. Av. 1905 Exacta",
+        "aviso": "",
+        "orden": "408374996",
+        "arme": "408374997"
+      },
+      {
+        "fila": 725,
+        "caso": "A",
+        "direccion": "Migueletes 1276 Exacta",
+        "aviso": "",
+        "orden": "408374998",
+        "arme": "408374999"
+      },
+      {
+        "fila": 726,
+        "caso": "A",
+        "direccion": "Fitz Roy 2046 Exacta",
+        "aviso": "",
+        "orden": "408375020",
+        "arme": "408375021"
+      },
+      {
+        "fila": 728,
+        "caso": "A",
+        "direccion": "Bonpland 1482 Exacta",
+        "aviso": "",
+        "orden": "408375022",
+        "arme": "408375023"
+      },
+      {
+        "fila": 729,
+        "caso": "A",
+        "direccion": "Fitz Roy 1544 Exacta",
+        "aviso": "",
+        "orden": "408375024",
+        "arme": "408375025"
+      },
+      {
+        "fila": 730,
+        "caso": "A",
+        "direccion": "Ravignani Emilio Dr. 1460 Exacta",
+        "aviso": "",
+        "orden": "408375026",
+        "arme": "408375027"
+      },
+      {
+        "fila": 731,
+        "caso": "A",
+        "direccion": "Gorriti 4469 Exacta",
+        "aviso": "",
+        "orden": "408375028",
+        "arme": "408375029"
+      },
+      {
+        "fila": 732,
+        "caso": "A",
+        "direccion": "Gorriti 4384 Exacta",
+        "aviso": "",
+        "orden": "408375030",
+        "arme": "408375031"
+      },
+      {
+        "fila": 733,
+        "caso": "A",
+        "direccion": "Charcas 4430 Exacta",
+        "aviso": "",
+        "orden": "408375032",
+        "arme": "408375033"
+      }
+    ],
+    "errores": []
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "inicio": "2026-10-26T10:00:08.281991",
+    "fin": "2026-10-26T10:14:16.542363",
+    "total_elegibles": 8,
+    "exitosos": [
+      {
+        "row": 106,
+        "aviso": "S01051386/26",
+        "direccion": "GARCIA, TEODORO 2377",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408385400",
+        "arme": "408385401",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 107,
+        "aviso": "S01051381/26",
+        "direccion": "GUATEMALA 5779 LA1",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408385402",
+        "arme": "408385403",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 108,
+        "aviso": "S01051382/26",
+        "direccion": "GUATEMALA 5710",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "bajo",
+        "arre": "408385405",
+        "arme": "408385406",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 109,
+        "aviso": "S01064954/26",
+        "direccion": "EL SALVADOR 3976",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408385407",
+        "arme": "408385408",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 122,
+        "aviso": "S01100849/26",
+        "direccion": "3 DE FEBRERO 1306",
+        "clave_modelo": "AR-EA07",
+        "criticidad": "medio",
+        "arre": "408385409",
+        "arme": "408385410",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 129,
+        "aviso": "S01122579/26",
+        "direccion": "GORRITI 4466",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "medio",
+        "arre": "408385411",
+        "arme": "408385414",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 132,
+        "aviso": "S01122619/26",
+        "direccion": "VILLANUEVA 974",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408385415",
+        "arme": "408385416",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": [
+      {
+        "row": 128,
+        "aviso": "S01120802/26",
+        "direccion": "MANSILLA LUCIO NORBERTO, GENERAL 3810 LD1",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01120802/26: el combo Riesgo está en read-only y el valor que tiene en SAP ('RIESGO ALTO') no coincide con la criticidad del Drive ('Riesgo Extremo'). Hay que decidir cuál vale y destrabarlo en SAP.",
+        "saltada": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "inicio": "2026-10-26T13:01:27.507581",
+    "fin": "2026-10-26T13:12:59.808457",
+    "total_pendientes": 6,
+    "exitosos": [
+      {
+        "aviso": "S01150370/26",
+        "orden": "408385511",
+        "arme": "408385512",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01148025/26",
+        "orden": "408385513",
+        "arme": "408385514",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01147349/26",
+        "orden": "408385517",
+        "arme": "408385518",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01148413/26",
+        "orden": "408385560",
+        "arme": "408385562",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01157673/26",
+        "orden": "408385564",
+        "arme": "408385565",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "Fila 152 (VILLANUEVA 1356 LA3 / S01123445/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-26T15:01:39.180955",
+    "fin": "2026-10-26T15:15:05.923581",
+    "total_pendientes": 7,
+    "exitosos": [
+      {
+        "aviso": "S01157777/26",
+        "orden": "408385686",
+        "arme": "408385687",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01155821/26",
+        "orden": "408385688",
+        "arme": "408385690",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01154647/26",
+        "orden": "408385694",
+        "arme": "408385696",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01155218/26",
+        "orden": "408385699",
+        "arme": "408385741",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01151875/26",
+        "orden": "408385744",
+        "arme": "408385745",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01150550/26",
+        "orden": "408385748",
+        "arme": "408385749",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "Fila 152 (VILLANUEVA 1356 LA3 / S01123445/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-26T17:01:39.449121",
+    "fin": "2026-10-26T17:01:51.939889",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "Fila 152 (VILLANUEVA 1356 LA3 / S01123445/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  }
+]

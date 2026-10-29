@@ -246,8 +246,17 @@ def registrar_orden(file_id: str, iw31: str, iw36: str, filas: list,
         return False
 
 # ---------------------------------------------------------------------------
-# Índices de columna (base 0) — solapa EEVV
+# Columnas de la solapa EEVV
 # ---------------------------------------------------------------------------
+#
+# Los índices de acá abajo son los HISTÓRICOS: dónde vivía cada columna cuando
+# se escribió el flujo. Ya NO se usan para leer, salvo como último recurso: las
+# columnas se resuelven por NOMBRE de header en `resolver_columnas()`, así que
+# si al Drive le reordenan columnas —que lo hacen sin avisar— el flujo sigue
+# leyendo la que corresponde en vez de la de al lado.
+#
+# Se conservan porque `generar_reporte_historico.py` los importa y porque son
+# el fallback de las columnas accesorias (ver `COLUMNAS`).
 
 COL_B_ESPACIO       = 1
 COL_K_PRESUPUESTO   = 10   # "PRESUPUESTO MANTELECTRIC" — nº de presupuesto (ej 20.013)
@@ -255,10 +264,32 @@ COL_L_LINK_PDF      = 11   # "LINK PRESUPUESTO MANTELECTRIC"
 COL_P_ESTADO        = 15   # "ESTADO"
 COL_T_ORDEN_SAP     = 19   # "ORDEN SAP"
 
-# Verificacion de estructura (se usa SOLO cuando una corrida da 0 pendientes).
-# Headers en la fila 1. Si estas columnas clave no estan donde se espera, el
-# "0 pendientes" no es confiable. Ver _estructura.py.
 FILA_HEADER = 1
+
+# {campo: (índice histórico, header esperado, es_crítica)}
+#
+# CRÍTICAS son las tres que deciden qué se carga y dónde se graba el resultado:
+# ESTADO y ORDEN SAP arman el filtro de pendientes, LINK PRESUPUESTO trae el
+# PDF, y ORDEN SAP es además la celda donde se escribe el nº de orden. Si
+# alguna no aparece por nombre, la corrida FRENA: leer la columna de al lado
+# devuelve un "0 pendientes" falso, y escribir en la de al lado pisa datos del
+# cliente.
+#
+# ACCESORIAS son ESPACIO y PRESUPUESTO: sólo identifican el caso en los logs y
+# arman el título de la orden. Si su header no aparece se cae al índice
+# histórico y se sigue, porque frenar la carga entera porque a una celda de la
+# fila 1 le borraron el texto es peor que el problema. Es exactamente lo que
+# pasó con PRESUPUESTO MANTELECTRIC el 18/09/2026, y el header sigue vacío a
+# propósito (Jonathan, 22/09/2026).
+COLUMNAS = {
+    "espacio":     (COL_B_ESPACIO,     "ESPACIO",                       False),
+    "presupuesto": (COL_K_PRESUPUESTO, "PRESUPUESTO MANTELECTRIC",      False),
+    "link_pdf":    (COL_L_LINK_PDF,    "LINK PRESUPUESTO MANTELECTRIC", True),
+    "estado":      (COL_P_ESTADO,      "ESTADO",                        True),
+    "orden_sap":   (COL_T_ORDEN_SAP,   "ORDEN SAP",                     True),
+}
+
+# Se mantiene para los scripts y tests que lo importan.
 HEADERS_ESPERADOS = {
     COL_K_PRESUPUESTO: "PRESUPUESTO MANTELECTRIC",
     COL_L_LINK_PDF:    "LINK PRESUPUESTO MANTELECTRIC",
@@ -267,10 +298,125 @@ HEADERS_ESPERADOS = {
 }
 
 
-def verificar_estructura(sheet) -> list[str]:
-    """Devuelve discrepancias de headers ([] = estructura OK). Ver _estructura."""
+class ColumnasEEVVError(Exception):
+    """Falta por nombre una columna crítica: no se puede leer la solapa."""
+
+
+# ESTADO sin título: se reconoce la columna por lo que tiene adentro.
+# El 28/10/2026 le borraron el texto a P1 y EEVV quedó frenado con ~30 casos
+# pendientes, aunque los estados seguían todos en P (Jonathan, 29/10/2026).
+# Sólo para ESTADO: es la única columna crítica que se puede reconocer por su
+# contenido, porque todos sus valores salen de una lista cerrada.
+# No es leer por posición: se acepta una columna sólo si casi todo lo que tiene
+# es un estado conocido, y sólo si hay UNA así. Ninguna o dos ⇒ frena igual.
+ESTADOS_CONOCIDOS_EEVV = {
+    "pendiente de ejecucion", "realizado", "presupuesto entregado", "solicitado",
+}
+ESTADO_MIN_CELDAS = 20          # menos que esto no alcanza para reconocerla
+ESTADO_MIN_PROPORCION = 0.9     # tolera algún estado nuevo o un typo
+
+# Texto FIJO a propósito: el watcher avisa una vez por caso comparando el texto,
+# y si cambiara en cada corrida (nº de celdas, %) avisaría en todas.
+MSG_ESTADO_SIN_TITULO = (
+    "Solapa EEVV: la celda {letra}1 no tiene el titulo 'ESTADO'. Reconoci la "
+    "columna {letra} por su contenido (todos son estados como PENDIENTE DE "
+    "EJECUCION o REALIZADO) y la carga sigue, pero hay que volver a escribir "
+    "ESTADO en {letra}1.")
+
+
+def _columna_estado_por_contenido(filas_datos: list[list[str]],
+                                  ocupadas: set[int]) -> int | None:
+    """Índice de la ÚNICA columna que es casi toda estados conocidos, o None."""
+    ancho = max((len(f) for f in filas_datos), default=0)
+    candidatas = []
+    for i in range(ancho):
+        if i in ocupadas:
+            continue
+        valores = [_normalizar(f[i]) for f in filas_datos if i < len(f)]
+        valores = [v for v in valores if v]
+        if len(valores) < ESTADO_MIN_CELDAS:
+            continue
+        conocidos = sum(v in ESTADOS_CONOCIDOS_EEVV for v in valores)
+        if conocidos / len(valores) >= ESTADO_MIN_PROPORCION:
+            candidatas.append(i)
+    return candidatas[0] if len(candidatas) == 1 else None
+
+
+def resolver_columnas(fila_header: list[str],
+                      filas_datos: list[list[str]] | None = None,
+                      avisar: bool = True) -> dict[str, int]:
+    """
+    Mapea cada campo a su índice REAL (base 0) buscando el header por nombre en
+    la fila 1. Devuelve {campo: idx}.
+
+    Las críticas que no aparecen levantan `ColumnasEEVVError` y la corrida
+    frena. Las accesorias caen a su índice histórico dejando constancia.
+    Excepción: ESTADO sin título se reconoce por contenido si vienen
+    `filas_datos` (ver `_columna_estado_por_contenido`). `avisar=False` no deja
+    el WARNING, para no repetirlo en la segunda lectura de la misma corrida.
+    """
     import _estructura
-    return _estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER)
+
+    norm_a_idx: dict[str, int] = {}
+    for i, h in enumerate(fila_header):
+        norm = _estructura._norm(h)
+        if norm:                             # los headers vacíos no compiten
+            norm_a_idx.setdefault(norm, i)   # primera ocurrencia gana
+
+    idx: dict[str, int] = {}
+    faltan: list[str] = []
+    for campo, (historico, header, critica) in COLUMNAS.items():
+        real = norm_a_idx.get(_estructura._norm(header))
+        if real is not None:
+            idx[campo] = real
+            if real != historico:
+                logger.info(
+                    f"Columna '{header}' resuelta por nombre en "
+                    f"{_estructura.col_letra(real + 1)} "
+                    f"(historicamente {_estructura.col_letra(historico + 1)})")
+        elif critica:
+            faltan.append(
+                f"{header} (estaba en {_estructura.col_letra(historico + 1)})")
+        else:
+            idx[campo] = historico
+            logger.info(
+                f"El encabezado '{header}' no aparece en la fila 1: uso la "
+                f"columna {_estructura.col_letra(historico + 1)}, que es donde "
+                "estuvo siempre. No afecta el filtro de pendientes.")
+
+    if "estado" not in idx and filas_datos:
+        real = _columna_estado_por_contenido(filas_datos, set(idx.values()))
+        if real is not None:
+            idx["estado"] = real
+            faltan = [f for f in faltan if not f.startswith("ESTADO ")]
+            if avisar:
+                logger.warning(MSG_ESTADO_SIN_TITULO.format(
+                    letra=_estructura.col_letra(real + 1)))
+
+    if faltan:
+        raise ColumnasEEVVError(
+            "No encontre por nombre estas columnas de la solapa EEVV: "
+            + "; ".join(faltan)
+            + ". Sin ellas no se puede saber que filas estan pendientes ni "
+              "donde grabar la orden, asi que la corrida se detiene.")
+    return idx
+
+
+def verificar_estructura(sheet) -> list[str]:
+    """
+    Discrepancias de estructura ([] = la solapa se puede leer).
+
+    Desde que `leer_pendientes()` resuelve las columnas por NOMBRE, que estén
+    corridas de lugar dejó de romper nada y ya no es una discrepancia: por eso
+    esto no compara posiciones. Lo único que importa es que las críticas
+    aparezcan — y si faltara alguna, leer ya habría frenado antes.
+    """
+    try:
+        filas = sheet.get_all_values()
+        resolver_columnas(filas[0] if filas else [], filas[1:], avisar=False)
+    except ColumnasEEVVError as e:
+        return [str(e)]
+    return []
 
 # Estados procesables (normalizados: sin tildes / lower / espacios colapsados).
 # Guido (25/06/2026) confirmó que el filtro debe tomar SIEMPRE estos dos:
@@ -300,6 +446,11 @@ class FilaEEVV:
     presupuesto: str   # col K — nº de presupuesto (clave de agrupación)
     link_pdf: str      # col L — URL al PDF en Drive
     orden_sap: str     # col T — vacío al filtrar; ya cargado si no
+    # Índice (base 0) de la columna ORDEN SAP con la que se LEYÓ esta fila.
+    # Viaja con la fila para que `escribir_orden_sap` grabe en la misma columna
+    # de la que se leyó, aunque al Sheet le hayan movido la ORDEN SAP de lugar.
+    # El default es el histórico, para los scripts que arman FilaEEVV a mano.
+    col_orden_sap: int = COL_T_ORDEN_SAP
 
     def file_id(self) -> Optional[str]:
         """Extrae el file_id del PDF de la URL en col L. None si no matchea."""
@@ -438,6 +589,17 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
     sheet = _get_sheet()
     all_rows = sheet.get_all_values()
 
+    # Las columnas se resuelven por NOMBRE, con la fila de headers que ya vino
+    # en esta misma lectura (no gasta otra llamada a la API, que tiene cuota).
+    # Si al Sheet le movieron columnas, los índices salen corridos y el filtro
+    # sigue leyendo la columna que corresponde.
+    cols = resolver_columnas(all_rows[0] if all_rows else [], all_rows[1:])
+    c_espacio = cols["espacio"]
+    c_ppto    = cols["presupuesto"]
+    c_link    = cols["link_pdf"]
+    c_estado  = cols["estado"]
+    c_orden   = cols["orden_sap"]
+
     # Fila 1 = headers; datos desde fila 2.
     data_rows = all_rows[1:]
     resultado: list[FilaEEVV] = []
@@ -451,24 +613,24 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
         def col(idx: int) -> str:
             return row[idx].strip() if idx < len(row) else ""
 
-        estado_raw = col(COL_P_ESTADO)
+        estado_raw = col(c_estado)
         if _normalizar(estado_raw) not in ESTADOS_PROCESABLES:
             continue
-        orden_sap = col(COL_T_ORDEN_SAP)
+        orden_sap = col(c_orden)
         if orden_sap:
             # Ya tiene número cargado → no procesar.
-            link_ya = col(COL_L_LINK_PDF)
+            link_ya = col(c_link)
             ya_cargadas[row_index] = (link_ya, orden_sap)
             continue
-        link_pdf = col(COL_L_LINK_PDF)
+        link_pdf = col(c_link)
         if not link_pdf:
             # El nº de fila solo no alcanza: al Sheet (hoja de respuestas de un
             # Form) le insertan y le borran filas, así que para cuando Ale abre
             # el informe semanal apunta a otra cosa. Se agregan el espacio verde
             # y el ppto, que son con lo que se busca la fila. Ver sesión 43.
             detalle = ", ".join(p for p in (
-                col(COL_B_ESPACIO).strip(),
-                f"ppto {col(COL_K_PRESUPUESTO).strip()}" if col(COL_K_PRESUPUESTO).strip() else "",
+                col(c_espacio).strip(),
+                f"ppto {col(c_ppto).strip()}" if col(c_ppto).strip() else "",
             ) if p) or "sin espacio ni ppto"
             logger.info(
                 f"Fila {row_index} ({detalle}): estado='{estado_raw}' y T vacía "
@@ -478,11 +640,12 @@ def leer_pendientes(dry_run: bool = False) -> list[FilaEEVV]:
 
         fila = FilaEEVV(
             row_index=row_index,
-            espacio=col(COL_B_ESPACIO),
+            espacio=col(c_espacio),
             estado=estado_raw,
-            presupuesto=col(COL_K_PRESUPUESTO),
+            presupuesto=col(c_ppto),
             link_pdf=link_pdf,
             orden_sap=orden_sap,
+            col_orden_sap=c_orden,
         )
         resultado.append(fila)
 
@@ -555,15 +718,24 @@ def escribir_orden_sap(
     numero_orden: str,
     dry_run: bool = False,
 ) -> None:
-    """Escribe el nº de orden SAP en col T (con negrita) de la fila indicada."""
+    """Escribe el nº de orden SAP (con negrita) en la fila indicada.
+
+    La columna sale del índice con el que se LEYÓ la fila, no de una "T" fija:
+    si al Sheet le movieron la ORDEN SAP de lugar, grabar en T escribiría el
+    número encima de otra columna y pisaría un dato del cliente.
+    """
+    import _estructura
+    letra = _estructura.col_letra(fila.col_orden_sap + 1)
+
     if dry_run:
-        logger.info(f"[DRY-RUN] fila {fila.row_index}: T={numero_orden}")
+        logger.info(f"[DRY-RUN] fila {fila.row_index}: {letra}={numero_orden}")
         return
 
     if sheet is None:
         sheet = _get_sheet()
 
-    rng = f"T{fila.row_index}"
+    rng = f"{letra}{fila.row_index}"
     sheet.batch_update([{"range": rng, "values": [[numero_orden]]}])
     sheet.format(rng, {"textFormat": {"bold": True}})
-    logger.info(f"Drive actualizado (fila {fila.row_index}): T={numero_orden}")
+    logger.info(
+        f"Drive actualizado (fila {fila.row_index}): {letra}={numero_orden}")

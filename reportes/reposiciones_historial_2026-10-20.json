@@ -1,0 +1,22 @@
+[
+  {
+    "inicio": "2026-10-20T12:17:17.573371",
+    "fin": "2026-10-20T12:19:54.984237",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "fila": 685,
+        "direccion": "3 de Febrero 835 LA5",
+        "arre": "408383494",
+        "arme": "408383495"
+      },
+      {
+        "fila": 687,
+        "direccion": "Vega Niceto Cnel. Av. 5646 Exacta",
+        "arre": "408383497",
+        "arme": "408383499"
+      }
+    ],
+    "errores": []
+  }
+]

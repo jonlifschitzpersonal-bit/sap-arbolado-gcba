@@ -13,6 +13,25 @@ echo ============================================================ >> scheduler_p
 echo [%date% %time%] Inicio corrida programada PLANTACIONES >> scheduler_plantaciones.log
 echo ============================================================ >> scheduler_plantaciones.log
 
+REM --- Control de horario: descartar corridas atrasadas (22/09/2026) ---
+REM Ver ..\_alertas\control_horario.py. A mano: set GCBA_CORRIDA_MANUAL=1
+"C:\Windows\py.exe" "..\_alertas\control_horario.py" "Agrandar plantera" >> scheduler_plantaciones.log 2>&1
+if %ERRORLEVEL% EQU 3 (
+    echo [%date% %time%] ABORTADO - CORRIDA ATRASADA, no se ejecuta >> scheduler_plantaciones.log
+    echo ============================================================ >> scheduler_plantaciones.log
+    exit /b 0
+)
+
+REM --- Sheet: verificar que no le cambiaron los titulos (29/10/2026) ---
+REM Va ANTES del preflight de SAP: el Drive no depende de la VPN, asi que el
+REM aviso sale aunque SAP este caido. Ver ..\_alertas\verificar_sheet.py
+"C:\Windows\py.exe" "..\_alertas\verificar_sheet.py" "Agrandar plantera" >> scheduler_plantaciones.log 2>&1
+if %ERRORLEVEL% EQU 5 (
+    echo [%date% %time%] ABORTADO - cambio el Sheet, no se ejecuta >> scheduler_plantaciones.log
+    echo ============================================================ >> scheduler_plantaciones.log
+    exit /b 5
+)
+
 REM --- Paso 1: pre-flight check ---
 echo. >> scheduler_plantaciones.log
 echo [%date% %time%] PASO 1/3 - preflight check >> scheduler_plantaciones.log
@@ -21,6 +40,7 @@ if %ERRORLEVEL% NEQ 0 (
     echo [%date% %time%] ABORTADO - preflight fallo con codigo %ERRORLEVEL% >> scheduler_plantaciones.log
     echo [%date% %time%] SAP no esta listo. Verificar VPN, SAP GUI y login. >> scheduler_plantaciones.log
     "C:\Windows\py.exe" _alertar.py --log scheduler_plantaciones.log --flujo plantaciones >> scheduler_plantaciones.log 2>&1
+    "C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Agrandar plantera" --log scheduler_plantaciones.log >> scheduler_plantaciones.log 2>&1
     echo ============================================================ >> scheduler_plantaciones.log
     exit /b %ERRORLEVEL%
 )
@@ -47,5 +67,6 @@ echo [%date% %time%] Reset final SAP a menu principal >> scheduler_plantaciones.
 
 REM --- Alerta final: deja archivo en Escritorio + popup si hubo errores ---
 "C:\Windows\py.exe" _alertar.py --log scheduler_plantaciones.log --flujo plantaciones >> scheduler_plantaciones.log 2>&1
+"C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Agrandar plantera" --log scheduler_plantaciones.log >> scheduler_plantaciones.log 2>&1
 
 echo ============================================================ >> scheduler_plantaciones.log

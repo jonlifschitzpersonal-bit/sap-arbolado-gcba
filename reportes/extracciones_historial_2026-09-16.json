@@ -1,0 +1,142 @@
+[
+  {
+    "inicio": "2026-09-16T10:00:06.784144",
+    "fin": "2026-09-16T10:27:14.535583",
+    "total_elegibles": 13,
+    "exitosos": [
+      {
+        "row": 66,
+        "aviso": "S01010126/26",
+        "direccion": "HUMBOLDT 1420",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "408372909",
+        "arme": "408372910",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 97,
+        "aviso": "S01005658/26",
+        "direccion": "AGUADO, ALEJANDRO M. DE 2888",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408372911",
+        "arme": "408372912",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 98,
+        "aviso": "S01006057/26",
+        "direccion": "CASTILLA, RAMON, MARISCAL 2928",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408372914",
+        "arme": "408372915",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 99,
+        "aviso": "S01006068/26",
+        "direccion": "DARWIN 1528 LD2",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "alto",
+        "arre": "408372916",
+        "arme": "408372917",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 100,
+        "aviso": "S01006073/26",
+        "direccion": "DEMARIA 4709",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "alto",
+        "arre": "408372918",
+        "arme": "408372919",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 101,
+        "aviso": "S01005654/26",
+        "direccion": "ESTRADA, JUEZ 2746",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408372940",
+        "arme": "408372941",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 102,
+        "aviso": "S01006064/26",
+        "direccion": "NICARAGUA 4767",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "alto",
+        "arre": "408372942",
+        "arme": "408372944",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 103,
+        "aviso": "S01006060/26",
+        "direccion": "NICARAGUA 4773",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408372945",
+        "arme": "408372946",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 104,
+        "aviso": "S01006080/26",
+        "direccion": "SAN MARTIN DE TOURS 3185",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408372948",
+        "arme": "408372949",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 105,
+        "aviso": "S01006072/26",
+        "direccion": "SINCLAIR 3008",
+        "clave_modelo": "AR-EA07",
+        "criticidad": "bajo",
+        "arre": "408372950",
+        "arme": "408372951",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 106,
+        "aviso": "S01006075/26",
+        "direccion": "TEDIN, JUEZ 3044",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408372953",
+        "arme": "408372954",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

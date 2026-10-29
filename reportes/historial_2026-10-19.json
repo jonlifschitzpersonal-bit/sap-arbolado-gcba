@@ -1,0 +1,116 @@
+[
+  {
+    "inicio": "2026-10-19T13:02:04.909117",
+    "fin": "2026-10-19T13:25:05.307343",
+    "total_pendientes": 9,
+    "exitosos": [
+      {
+        "aviso": "S01113074/26",
+        "orden": "408383104",
+        "arme": "408383105",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01114483/26",
+        "orden": "408383108",
+        "arme": "408383109",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01113127/26",
+        "orden": "408383111",
+        "arme": "408383112",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01117079/26",
+        "orden": "408383113",
+        "arme": "408383114",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01116427/26",
+        "orden": "408383115",
+        "arme": "408383116",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01123408/26",
+        "orden": "408383118",
+        "arme": "408383119",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01123421/26",
+        "orden": "408383140",
+        "arme": "408383141",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01059175/26",
+        "error": "Fila 76 (SOLDADO DE LA INDEPENDENCIA 750 / S01059175/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      },
+      {
+        "aviso": "S01123445/26",
+        "error": "SAP no abrió el popup de clase de orden: es probable que ya exista una orden para este caso. No se sigue, para no tocar la orden existente ((-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None))"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-19T15:01:53.130540",
+    "fin": "2026-10-19T15:02:27.194787",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "SAP rechazó el grabado: 'El campo Riesgo de la solapa Criticidad es obligatorio'. Lo tiene que corregir el área — el robot no puede crearle la orden."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-19T17:01:33.854130",
+    "fin": "2026-10-19T17:14:52.592129",
+    "total_pendientes": 6,
+    "exitosos": [
+      {
+        "aviso": "S01131726/26",
+        "orden": "408383249",
+        "arme": "408383250",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01131324/26",
+        "orden": "408383251",
+        "arme": "408383252",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01130279/26",
+        "orden": "408383253",
+        "arme": "408383254",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01126826/26",
+        "orden": "408383255",
+        "arme": "408383256",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01126074/26",
+        "orden": "408383257",
+        "arme": "408383258",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "SAP rechazó el grabado: 'El campo Riesgo de la solapa Criticidad es obligatorio'. Lo tiene que corregir el área — el robot no puede crearle la orden."
+      }
+    ]
+  }
+]

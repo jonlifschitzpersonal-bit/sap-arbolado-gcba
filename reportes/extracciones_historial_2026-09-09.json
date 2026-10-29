@@ -1,0 +1,32 @@
+[
+  {
+    "inicio": "2026-09-09T10:00:08.568515",
+    "fin": "2026-09-09T10:00:21.047669",
+    "total_elegibles": 3,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 46,
+        "aviso": "S00870152/26",
+        "direccion": "BONPLAND 1855",
+        "clave_modelo": "AR-RC09",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S00870152/26: el combo Riesgo está en read-only y el valor que tiene en SAP ('RIESGO MEDIO') no coincide con la criticidad del Drive ('Riesgo Extremo'). Hay que decidir cuál vale y destrabarlo en SAP.",
+        "saltada": false
+      },
+      {
+        "row": 67,
+        "aviso": "S01312752/13",
+        "direccion": "HUMBOLDT 1420",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01312752/13: SAP no abrió el popup de crear orden. Dice: Antes de crear la orden debe guardar el Aviso",
+        "saltada": false
+      }
+    ]
+  }
+]

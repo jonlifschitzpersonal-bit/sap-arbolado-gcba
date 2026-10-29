@@ -1,0 +1,34 @@
+[
+  {
+    "inicio": "2026-10-09T10:00:08.669899",
+    "fin": "2026-10-09T10:03:56.541601",
+    "total_elegibles": 2,
+    "exitosos": [
+      {
+        "row": 118,
+        "aviso": "S01083492/26",
+        "direccion": "GORRITI 5770",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "bajo",
+        "arre": "408380030",
+        "arme": "408380031",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 122,
+        "aviso": "S01088609/26",
+        "direccion": "FIGUEROA ALCORTA, PRES. AV. 3266",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408380032",
+        "arme": "408380033",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

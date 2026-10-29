@@ -1,0 +1,22 @@
+[
+  {
+    "inicio": "2026-10-05T10:00:07.848434",
+    "fin": "2026-10-05T10:00:58.722647",
+    "total_elegibles": 1,
+    "exitosos": [
+      {
+        "row": 165,
+        "aviso": "",
+        "direccion": "BERUTI 3837 LD1",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408377934",
+        "arme": "408377935",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

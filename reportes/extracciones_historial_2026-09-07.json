@@ -1,0 +1,21 @@
+[
+  {
+    "inicio": "2026-09-07T13:44:33.836759",
+    "fin": "2026-09-07T13:44:37.468659",
+    "total_elegibles": 2,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 98,
+        "aviso": "S01312752/13",
+        "direccion": "HUMBOLDT 1420",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      }
+    ]
+  }
+]

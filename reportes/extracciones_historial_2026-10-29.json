@@ -1,0 +1,22 @@
+[
+  {
+    "inicio": "2026-10-29T10:00:09.038273",
+    "fin": "2026-10-29T10:02:29.537556",
+    "total_elegibles": 1,
+    "exitosos": [
+      {
+        "row": 145,
+        "aviso": "S01150693/26",
+        "direccion": "ZABALA 2056",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "alto",
+        "arre": "408386873",
+        "arme": "408386874",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

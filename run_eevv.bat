@@ -13,6 +13,25 @@ echo ============================================================ >> scheduler_e
 echo [%date% %time%] Inicio corrida programada EEVV >> scheduler_eevv.log
 echo ============================================================ >> scheduler_eevv.log
 
+REM --- Control de horario: descartar corridas atrasadas (22/09/2026) ---
+REM Ver ..\_alertas\control_horario.py. A mano: set GCBA_CORRIDA_MANUAL=1
+"C:\Windows\py.exe" "..\_alertas\control_horario.py" "Arbolado en espacios verdes" >> scheduler_eevv.log 2>&1
+if %ERRORLEVEL% EQU 3 (
+    echo [%date% %time%] ABORTADO - CORRIDA ATRASADA, no se ejecuta >> scheduler_eevv.log
+    echo ============================================================ >> scheduler_eevv.log
+    exit /b 0
+)
+
+REM --- Sheet: verificar que no le cambiaron los titulos (29/10/2026) ---
+REM Va ANTES del preflight de SAP: el Drive no depende de la VPN, asi que el
+REM aviso sale aunque SAP este caido. Ver ..\_alertas\verificar_sheet.py
+"C:\Windows\py.exe" "..\_alertas\verificar_sheet.py" "Arbolado en espacios verdes" >> scheduler_eevv.log 2>&1
+if %ERRORLEVEL% EQU 5 (
+    echo [%date% %time%] ABORTADO - cambio el Sheet, no se ejecuta >> scheduler_eevv.log
+    echo ============================================================ >> scheduler_eevv.log
+    exit /b 5
+)
+
 REM --- Paso 1: pre-flight check (VPN + SAP + Drive) ---
 echo. >> scheduler_eevv.log
 echo [%date% %time%] PASO 1/3 - preflight check >> scheduler_eevv.log
@@ -21,6 +40,7 @@ if %ERRORLEVEL% NEQ 0 (
     echo [%date% %time%] ABORTADO - preflight fallo con codigo %ERRORLEVEL% >> scheduler_eevv.log
     echo [%date% %time%] SAP no esta listo. Verificar VPN, SAP GUI y login. >> scheduler_eevv.log
     "C:\Windows\py.exe" _alertar.py --log scheduler_eevv.log --flujo eevv >> scheduler_eevv.log 2>&1
+    "C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Arbolado en espacios verdes" --log scheduler_eevv.log >> scheduler_eevv.log 2>&1
     echo ============================================================ >> scheduler_eevv.log
     exit /b %ERRORLEVEL%
 )
@@ -44,5 +64,6 @@ echo [%date% %time%] Fin corrida programada EEVV (exit=%MAIN_EXIT%) >> scheduler
 
 REM --- Alerta final: deja archivo en Escritorio + popup si hubo errores ---
 "C:\Windows\py.exe" _alertar.py --log scheduler_eevv.log --flujo eevv >> scheduler_eevv.log 2>&1
+"C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Arbolado en espacios verdes" --log scheduler_eevv.log >> scheduler_eevv.log 2>&1
 
 echo ============================================================ >> scheduler_eevv.log

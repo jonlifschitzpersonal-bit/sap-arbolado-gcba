@@ -1,0 +1,106 @@
+[
+  {
+    "inicio": "2026-09-18T10:00:07.860341",
+    "fin": "2026-09-18T10:16:02.674183",
+    "total_elegibles": 11,
+    "exitosos": [
+      {
+        "row": 107,
+        "aviso": "S01011534/26",
+        "direccion": "CARRANZA, ANGEL JUSTINIANO 1321",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "medio",
+        "arre": "408373447",
+        "arme": "408373448",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 108,
+        "aviso": "S01011499/26",
+        "direccion": "CASTEX 3263",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408373449",
+        "arme": "408373450",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 109,
+        "aviso": "S01011532/26",
+        "direccion": "CORDOBA AV. 5783",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "alto",
+        "arre": "408373451",
+        "arme": "408373452",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 110,
+        "aviso": "S01011699/26",
+        "direccion": "KENNEDY, JOHN FITZGERALD 2947",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408373453",
+        "arme": "408373454",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 112,
+        "aviso": "S01011509/26",
+        "direccion": "GARCIA, TEODORO 2370",
+        "clave_modelo": "AR-EA07",
+        "criticidad": "bajo",
+        "arre": "408373455",
+        "arme": "408373456",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 113,
+        "aviso": "S01011541/26",
+        "direccion": "GODOY CRUZ 3201",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408373457",
+        "arme": "408373458",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 115,
+        "aviso": "S01011692/26",
+        "direccion": "SARMIENTO AV. 2698",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "408373459",
+        "arme": "408373480",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 116,
+        "aviso": "S01011543/26",
+        "direccion": "SINCLAIR 3185",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "408373481",
+        "arme": "408373482",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

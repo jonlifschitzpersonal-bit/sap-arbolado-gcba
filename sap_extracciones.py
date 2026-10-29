@@ -70,6 +70,7 @@ VKEY_ENTER   = 0
 VKEY_BACK    = 3
 VKEY_SAVE    = 11
 VKEY_RELEASE = 8
+VKEY_CANCEL  = 12   # F12 — cerrar un popup SIN confirmarlo
 
 # ---------------------------------------------------------------------------
 # IDs IW31 — pantalla de acceso
@@ -89,6 +90,13 @@ ID_IW22_MENU_GRABAR  = "wnd[0]/mbar/menu[0]/menu[7]"
 # Popup "Crear orden desde aviso" (wnd[1])
 ID_POPUP_CO_AUART    = "wnd[1]/usr/ctxtRIWO00-AUART"
 ID_POPUP_CO_GEWRK    = "wnd[1]/usr/ctxtRIWO00-GEWRK"
+
+# Títulos con los que SAP abre ESE popup. El del camino feliz es 'Abrir orden';
+# "Crear orden desde aviso" es el nombre del paso en la spec, no el caption de
+# la ventana. Cualquier otro título significa que SAP interpuso otra cosa y los
+# campos de arriba no existen ahí (fila 98, 04/09/2026; el mismo caso que el de
+# corte de raíz del 01/09/2026, ..\docs\decisiones.md).
+TITULOS_POPUP_CREAR_ORDEN = ("abrir orden", "crear orden")
 
 # Popup "Fijar status de usuario" del aviso (wnd[1])
 TBL_STATUS_AVISO     = "wnd[1]/usr/tblSAPLBSVATC_E"
@@ -255,6 +263,173 @@ def _tipo_barra(session) -> str:
         return (session.findById("wnd[0]/sbar").MessageType or "").upper()
     except Exception:
         return ""
+
+
+# ---------------------------------------------------------------------------
+# Motivo del fallo — tiene que viajar hasta el reporte
+# ---------------------------------------------------------------------------
+# Sin esto el motivo real de SAP se quedaba en el log y el historial, el PDF y
+# la ALERTA decían "Creación ARRE falló" a secas: un texto que se clasifica como
+# falla técnica y no llega al PDF de Guido, que es donde tiene que aparecer si
+# la causa es un dato. Mismo mecanismo que ..\corte-raiz\sap_client.py.
+_ultimo_error: str = ""
+
+
+def _registrar_error(motivo: str) -> None:
+    """Loguea el motivo del fallo y lo deja disponible para main_extracciones.
+
+    El nº de fila NO va en el motivo guardado: `main_extracciones.py` ya le
+    antepone `[fila N]` al componer el resumen, y ponerlo en los dos lados lo
+    duplica.
+    """
+    global _ultimo_error
+    _ultimo_error = motivo
+    logger.error(motivo)
+
+
+def ultimo_error() -> str:
+    """Motivo del último fallo registrado ('' si no hubo)."""
+    return _ultimo_error
+
+
+def _quien(numero_aviso: str) -> str:
+    """Prefijo que identifica el caso en un mensaje que si no saldria anonimo.
+
+    Los dos puntos van PEGADOS al nº de aviso: es lo que hace que
+    `..\_alertas\incidencias.py` identifique la incidencia en vez de dejarla
+    "sin identificar", donde además de no decirle a Guido de qué caso habla,
+    cada línea anónima cuenta como un caso distinto. Y 'Aviso' va en MAYÚSCULA
+    por `RE_AVISO_INVALIDO` (ver `_neutralizar_aviso`).
+    """
+    return f"Aviso {numero_aviso}: " if numero_aviso else ""
+
+
+def _neutralizar_aviso(texto: str) -> str:
+    """
+    Escribe 'Aviso' en mayúscula en un texto que redacta SAP.
+
+    `..\\_alertas\\incidencias.py` lee `aviso ` en minúscula seguido de una
+    palabra como "el campo Aviso trae texto en vez de un número"
+    (`RE_AVISO_INVALIDO`): un popup que diga "el aviso tiene un status…" dejaría
+    de alertar por Telegram y encima llegaría al PDF pidiéndole a Guido que
+    corrija un dato que está perfecto. Vive en un helper, y no inline, para que
+    las dos puertas de entrada no puedan divergir.
+    """
+    return re.sub(r"\baviso\b", "Aviso", texto)
+
+
+def _texto_popup(session, wnd_id: str = "wnd[1]") -> str:
+    """
+    El CONTENIDO de un popup en una línea, no sólo su título: los textos de sus
+    controles, sin repetir y acotados.
+
+    Existe porque un popup inesperado se lleva la fila sin decir qué pedía. El
+    04/09/2026 la fila 98 (aviso S01312752/13, HUMBOLDT 1420) murió con un
+    'control could not be found by id' que no nombra la causa, y en el log no
+    quedó ni el título de lo que SAP había abierto.
+    """
+    textos: list[str] = []
+
+    def recorrer(obj, nivel: int = 0) -> None:
+        if nivel > 6 or len(textos) >= 25:
+            return
+        try:
+            texto = (obj.Text or "").strip()
+        except Exception:
+            texto = ""
+        if len(texto) > 2 and texto not in textos:
+            textos.append(texto)
+        try:
+            for j in range(obj.Children.Count):
+                recorrer(obj.Children(j), nivel + 1)
+        except Exception:
+            pass
+
+    try:
+        recorrer(session.findById(wnd_id))
+    except Exception:
+        return ""
+    return _neutralizar_aviso(" | ".join(textos))
+
+
+def _boton_por_texto(session, wnd_id: str, fragmento: str):
+    """El primer botón del popup cuyo texto contenga `fragmento`, o None.
+
+    Por texto y no por ID a propósito: de un popup que no esperábamos tampoco
+    conocemos los IDs, y este camino sólo corre cuando la fila ya va a abortar.
+    """
+    hallado = []
+
+    def recorrer(obj, nivel: int = 0) -> None:
+        if nivel > 6 or hallado:
+            return
+        try:
+            if ("button" in str(obj.Type).lower()
+                    and fragmento in (obj.Text or "").lower()):
+                hallado.append(obj)
+                return
+            for j in range(obj.Children.Count):
+                recorrer(obj.Children(j), nivel + 1)
+        except Exception:
+            pass
+
+    try:
+        recorrer(session.findById(wnd_id))
+    except Exception:
+        return None
+    return hallado[0] if hallado else None
+
+
+def _detalle_popup(session, wnd_id: str = "wnd[1]") -> str:
+    """
+    Lo que hay detrás de 'Info detallada' en un popup de rechazo por status: es
+    ahí donde SAP nombra el status que prohíbe la operación.
+
+    El popup de primer nivel sólo dice QUÉ función rechazó, no POR QUÉ, y sin el
+    por qué el caso no se puede mandar a corregir: diría qué pasó pero no qué hay
+    que arreglar.
+
+    Es un botón informativo y este camino sólo corre cuando la fila ya aborta,
+    así que no puede grabar nada. Si no está o falla, se sigue sin él.
+    """
+    boton = _boton_por_texto(session, wnd_id, "info detallada")
+    if boton is None:
+        return ""
+    antes = _texto_popup(session, wnd_id)
+    try:
+        boton.Press()
+        _pausa(PAUSA)
+    except Exception as e:
+        logger.warning(f"No se pudo abrir 'Info detallada' del popup: {e}")
+        return ""
+    # El detalle puede abrir una ventana nueva o reemplazar el contenido de ésta.
+    detalle = _texto_popup(session, "wnd[2]")
+    if detalle:
+        _cerrar_popup(session, "wnd[2]")
+        return detalle
+    ahora = _texto_popup(session, wnd_id)
+    return ahora if ahora and ahora != antes else ""
+
+
+def _cerrar_popup(session, wnd_id: str = "wnd[1]",
+                  numero_aviso: str = "") -> None:
+    """
+    Cierra un popup inesperado con Cancelar (F12), NUNCA con 'Sí' ni Enter.
+
+    `_manejar_popups` aprieta 'Sí' por defecto, que es lo correcto para los
+    popups del flujo normal ('¿tomar datos del modelo?'). Sobre un aviso a medio
+    cargar ese 'Sí' puede GRABAR y dejar basura en SAP.
+    """
+    try:
+        session.findById(wnd_id).sendVKey(VKEY_CANCEL)
+        _pausa(PAUSA)
+    except Exception as e:
+        # El nº de aviso va adelante y con los dos puntos pegados: sin él la
+        # línea llega a ..\_alertas\incidencias.py como "sin identificar" y
+        # cuenta como un caso más (el "5 caso/s tecnico/s" de dos casos reales,
+        # 08/09/2026).
+        quien = f"Aviso {numero_aviso}: " if numero_aviso else ""
+        logger.warning(f"{quien}no se pudo cerrar el popup {wnd_id} con Cancelar: {e}")
 
 
 def _confirmar_advertencias(session, max_intentos: int = 8) -> None:
@@ -513,7 +688,7 @@ def _fijar_status_aviso(session, codigo: str) -> bool:
 # ---------------------------------------------------------------------------
 # NUEVO: Setear Criticidad en IW22 (delta vs corte-raíz)
 # ---------------------------------------------------------------------------
-def _setear_criticidad(session, criticidad: str) -> bool:
+def _setear_criticidad(session, criticidad: str, numero_aviso: str = "") -> bool:
     """
     Setea el campo Riesgo de la solapa Criticidad del aviso (IW22) con el valor
     de col Q ya normalizado (bajo / medio / alto / extremo).
@@ -525,7 +700,8 @@ def _setear_criticidad(session, criticidad: str) -> bool:
     """
     valor_key = CRITICIDAD_CODIGO_SAP.get(criticidad, "")
     if not valor_key:
-        logger.error(f"Criticidad '{criticidad}' no mapeada a key SAP — revisar CRITICIDAD_CODIGO_SAP")
+        _registrar_error(f"{_quien(numero_aviso)}la criticidad '{criticidad}' no está "
+                         f"mapeada a ninguna opción de SAP — revisar CRITICIDAD_CODIGO_SAP")
         return False
 
     # 1. Activar la solapa Criticidad
@@ -533,7 +709,7 @@ def _setear_criticidad(session, criticidad: str) -> bool:
         session.findById(ID_CRITICIDAD_TAB).Select()
         _pausa(PAUSA_L)
     except Exception as e:
-        logger.error(f"No se pudo activar la solapa Criticidad: {e}")
+        _registrar_error(f"{_quien(numero_aviso)}no se pudo activar la solapa Criticidad: {e}")
         return False
 
     # 2. Leer valor actual del combo. Si ya coincide con valor_key, no
@@ -542,7 +718,7 @@ def _setear_criticidad(session, criticidad: str) -> bool:
     try:
         campo = session.findById(ID_CRITICIDAD_CAMPO)
     except Exception as e:
-        logger.error(f"No se encontró el combo de criticidad: {e}")
+        _registrar_error(f"{_quien(numero_aviso)}no se encontró el combo de criticidad: {e}")
         return False
 
     try:
@@ -573,13 +749,14 @@ def _setear_criticidad(session, criticidad: str) -> bool:
     except Exception as e:
         msg = str(e).lower()
         if "readonly" in msg:
-            logger.error(
-                f"Combo Riesgo en read-only y valor actual ('{actual_key or actual_text}') "
-                f"no matchea con criticidad esperada ('{valor_key}'). El aviso necesita "
-                f"intervención manual."
+            _registrar_error(
+                f"{_quien(numero_aviso)}el combo Riesgo está en read-only y el valor "
+                f"que tiene en SAP ('{actual_key or actual_text}') no coincide con la "
+                f"criticidad del Drive ('{valor_key}'). Hay que decidir cuál vale y "
+                f"destrabarlo en SAP."
             )
         else:
-            logger.error(f"No se pudo setear Riesgo='{valor_key}': {e}")
+            _registrar_error(f"{_quien(numero_aviso)}no se pudo setear Riesgo='{valor_key}': {e}")
         return False
 
 
@@ -855,10 +1032,12 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> str:
             return "error"
 
     # NUEVO: setear Criticidad antes de grabar
-    if not _setear_criticidad(session, criticidad):
-        logger.error(
-            f"No se pudo setear criticidad='{criticidad}' en aviso {numero_aviso} — "
-            f"abortando antes del Grabar (el aviso queda en VERI sin riesgo)"
+    if not _setear_criticidad(session, criticidad, numero_aviso):
+        # A INFO a propósito: `_setear_criticidad` ya registró el motivo real. Un
+        # ERROR acá sería una SEGUNDA incidencia del mismo caso, y sin causa.
+        logger.info(
+            f"Aviso {numero_aviso}: se aborta antes del Grabar, "
+            f"así que en SAP queda como estaba"
         )
         return "error"
 
@@ -870,13 +1049,35 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> str:
     _pausa(PAUSA_L)
     _manejar_popups(session)
 
-    # Verificar si SAP tiró error de campo obligatorio (criticidad no se aplicó bien)
-    if _barra_es_error(session):
-        barra = _barra_estado(session)
-        if "riesgo" in barra.lower() or "criticidad" in barra.lower() or "obligatorio" in barra.lower():
-            logger.error(f"SAP rechazó el Grabar del aviso por criticidad obligatoria: '{barra}'")
-            return "error"
-        logger.warning(f"Error en barra al grabar aviso (puede no ser fatal): '{barra}'")
+    # Verificar que SAP haya CONFIRMADO el grabado. Si no lo confirma, el aviso
+    # sigue como estaba y todo lo que viene después falla de forma opaca: al
+    # presionar 'Crear orden' SAP contesta "Antes de crear la orden debe guardar
+    # el Aviso" y, sin popup donde escribir, la fila moría con un `control could
+    # not be found by id` (fila 98, 08/09/2026).
+    #
+    # Portado de ..\corte-raiz\sap_client.py, que lo resolvió el 05/08/2026 con
+    # el aviso S00838158/26 ('El campo Riesgo de la solapa Criticidad es
+    # obligatorio') y cuyo `[diag]` es lo único que dejó ver la secuencia entera.
+    # Acá se miraba sólo `_barra_es_error` + tres palabras sueltas, y la barra no
+    # se logueaba nunca: el rechazo del Grabar era invisible. Son gemelos y ya
+    # divergieron una vez (..\CLAUDE.md).
+    barra_grabado, tipo_grabado = _barra_estado(session), _tipo_barra(session)
+    logger.info(f"IW22: tras grabar -> barra=[{tipo_grabado}] '{barra_grabado}'")
+    if tipo_grabado in ("E", "A"):
+        # Falta un dato que carga el área, no algo que el bot pueda resolver: se
+        # corta acá con el texto de SAP para que el renglón diga qué corregir.
+        _registrar_error(
+            f"Aviso {numero_aviso}: SAP rechazó el grabado: "
+            f"'{_neutralizar_aviso(barra_grabado)}'. Lo tiene que corregir el "
+            f"área — el robot no puede crearle la orden."
+        )
+        return "error"
+    if barra_grabado and not any(p in barra_grabado.lower()
+                                 for p in ("grabad", "modificad")):
+        logger.warning(
+            f"Aviso {numero_aviso}: no confirmó el grabado en la barra. "
+            f"SAP dice: [{tipo_grabado}] '{_neutralizar_aviso(barra_grabado)}'"
+        )
 
     # Reabrir el detalle del aviso
     _enter(session, 1)
@@ -887,9 +1088,58 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> str:
     try:
         session.findById(ID_IW22_BTN_ORDEN).Press()
     except Exception as e:
-        logger.error(f"No se pudo presionar btnXICON_ORDER: {e}")
+        _registrar_error(
+            f"Aviso {numero_aviso}: no se pudo presionar el icono Crear orden ({e})"
+        )
         return "error"
     _pausa(PAUSA_L)
+
+    # SAP puede interponer OTRO popup en vez del de crear orden. Sin esta guarda
+    # se escribía a ciegas en los campos del popup esperado, que ahí no existen,
+    # y la fila moría con un 'control could not be found by id' que no nombra la
+    # causa. Caso real 04/09/2026, fila 98 (S01312752/13); el mismo que el de
+    # corte de raíz del 01/09/2026, donde el popup decía 'Defecto en insp.status'.
+    # Cortar con lo que dice SAP, no con la excepción de COM.
+    try:
+        titulo_popup = (session.findById("wnd[1]").Text or "").strip()
+        hay_popup = True
+    except Exception:
+        titulo_popup = ""
+        hay_popup = False
+
+    # SAP puede rechazar la creación SIN abrir ningún popup: deja el motivo en la
+    # barra y se queda en el aviso. La guarda de arriba sólo cubría "abrió OTRO
+    # popup", así que este camino seguía de largo y escribía a ciegas en los
+    # campos del popup que no existe — el mismo `control could not be found by
+    # id` que no nombra la causa, con el agravante de que acá SAP la había dicho
+    # en castellano y en la barra. Caso real 08/09/2026, fila 98 (S01312752/13):
+    # 'Antes de crear la orden debe guardar el Aviso'.
+    if not hay_popup:
+        barra = _barra_estado(session)
+        _registrar_error(
+            f"Aviso {numero_aviso}: SAP no abrió el popup de crear orden"
+            + (f". Dice: {_neutralizar_aviso(barra.strip())}" if barra.strip()
+               else " y no dejó ningún mensaje en la barra")
+        )
+        return "error"
+
+    if titulo_popup and not any(t in titulo_popup.lower()
+                                for t in TITULOS_POPUP_CREAR_ORDEN):
+        detalle = _texto_popup(session)
+        # El popup de primer nivel dice qué función rechazó, no por qué. El por
+        # qué —el status que la prohíbe— está detrás de 'Info detallada', y es lo
+        # único con lo que alguien puede corregir el aviso.
+        info = _detalle_popup(session)
+        # Los dos puntos van PEGADOS al nº de aviso: es lo que hace que
+        # ..\\_alertas\\incidencias.py identifique el caso por aviso y no lo deje
+        # como "sin identificar", duplicando la línea buena.
+        _registrar_error(
+            f"Aviso {numero_aviso}: SAP no deja crear la orden y abre "
+            f"'{titulo_popup}'. Dice: {detalle or '(popup sin texto legible)'}"
+            + (f". Detalle: {info}" if info else "")
+        )
+        _cerrar_popup(session, numero_aviso=numero_aviso)
+        return "error"
 
     # Popup "Crear orden": ARRE + C14-0001
     try:
@@ -898,7 +1148,25 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> str:
         _pausa(0.2)
         session.findById("wnd[1]").sendVKey(VKEY_ENTER)
     except Exception as e:
-        logger.error(f"Error completando popup 'Crear orden desde aviso': {e}")
+        barra = _barra_estado(session).strip()
+        detalle = _texto_popup(session)
+        # El `repr` del error COM ('(-2147352567, ... sapfront.HLP ...)') NO va
+        # al motivo: ensucia el renglón del reporte y, como `sapfront` y
+        # `control could not be found` están en `PATRONES_TECNICOS` de
+        # ..\_alertas\incidencias.py, el token técnico le gana SIEMPRE a lo que
+        # haya dicho SAP. Para depurar sirve igual desde el log (08/09/2026).
+        logger.debug(f"Excepción COM al completar el popup de crear orden: {e}")
+        motivo = f"Aviso {numero_aviso}: SAP no deja crear la orden"
+        if barra:
+            motivo += f". SAP dice: '{_neutralizar_aviso(barra)}'"
+        if detalle:
+            motivo += f". Popup: {detalle}"
+        if not barra and not detalle:
+            # Sin barra ni popup el motivo quedaría vacío: ahí sí se dice el tipo
+            # de la excepción, que es lo único que queda, pero no su `repr`.
+            motivo += f" ({type(e).__name__})"
+        _registrar_error(motivo)
+        _cerrar_popup(session, numero_aviso=numero_aviso)
         return "error"
     _pausa(PAUSA_L)
     try:
@@ -975,6 +1243,12 @@ def crear_orden_arre(session, fila: FilaExtracciones, guardar: bool = True) -> s
     Devuelve el número de ARRE (10 dígitos), "(saltada)" si el aviso ya tiene
     orden / está cerrado (Q29), o "" si falló.
     """
+    # Se limpia por fila: si esta falla por un camino que no registra motivo,
+    # main_extracciones tiene que caer en su texto genérico y no heredar el
+    # motivo de la fila anterior.
+    global _ultimo_error
+    _ultimo_error = ""
+
     titulo_para_arme = ""
 
     # Avisos extra de la fila (Guido 21/08/2026): se llevan a VERI ANTES de

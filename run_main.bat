@@ -11,6 +11,29 @@ echo ============================================================ >> scheduler.l
 echo [%date% %time%] Inicio corrida programada >> scheduler.log
 echo ============================================================ >> scheduler.log
 
+REM --- Control de horario: descartar corridas atrasadas (22/09/2026) ---
+REM Con StartWhenAvailable, un trigger vencido se dispara al prender la maquina
+REM y se encima con los otros flujos sobre la sesion SAP unica (el 22/09 las 5
+REM tareas del lunes arrancaron juntas 08:11 y a las 08:20 se cayo el SAP GUI).
+REM Lo pendiente lo toma la proxima corrida del flujo.
+REM A mano: set GCBA_CORRIDA_MANUAL=1
+"C:\Windows\py.exe" "..\_alertas\control_horario.py" "Puntuales" >> scheduler.log 2>&1
+if %ERRORLEVEL% EQU 3 (
+    echo [%date% %time%] ABORTADO - CORRIDA ATRASADA, no se ejecuta >> scheduler.log
+    echo ============================================================ >> scheduler.log
+    exit /b 0
+)
+
+REM --- Sheet: verificar que no le cambiaron los titulos (29/10/2026) ---
+REM Va ANTES del preflight de SAP: el Drive no depende de la VPN, asi que el
+REM aviso sale aunque SAP este caido. Ver ..\_alertas\verificar_sheet.py
+"C:\Windows\py.exe" "..\_alertas\verificar_sheet.py" "Puntuales" >> scheduler.log 2>&1
+if %ERRORLEVEL% EQU 5 (
+    echo [%date% %time%] ABORTADO - cambio el Sheet, no se ejecuta >> scheduler.log
+    echo ============================================================ >> scheduler.log
+    exit /b 5
+)
+
 REM --- Paso 0: backup del Sheet (ANTES de tocar nada) ---
 REM No fatal: si el backup falla, la corrida sigue igual. Captura el estado
 REM "antes de" para poder volver hacia atras si la corrida rompe algo.
@@ -26,6 +49,7 @@ if %ERRORLEVEL% NEQ 0 (
     echo [%date% %time%] ABORTADO � preflight fallo con codigo %ERRORLEVEL% >> scheduler.log
     echo [%date% %time%] SAP no esta listo. Verificar VPN, SAP GUI y login. >> scheduler.log
     "C:\Windows\py.exe" _alertar.py --log scheduler.log --flujo puntuales >> scheduler.log 2>&1
+    "C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Puntuales" --log scheduler.log >> scheduler.log 2>&1
     echo ============================================================ >> scheduler.log
     exit /b %ERRORLEVEL%
 )
@@ -74,5 +98,6 @@ echo [%date% %time%] Reset final SAP a menu principal >> scheduler.log
 
 REM --- Alerta final: deja archivo en Escritorio + popup si hubo errores ---
 "C:\Windows\py.exe" _alertar.py --log scheduler.log --flujo puntuales >> scheduler.log 2>&1
+"C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Puntuales" --log scheduler.log >> scheduler.log 2>&1
 
 echo ============================================================ >> scheduler.log

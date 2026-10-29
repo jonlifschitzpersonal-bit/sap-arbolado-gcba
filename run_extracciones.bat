@@ -9,6 +9,25 @@ echo ============================================================ >> scheduler_e
 echo [%date% %time%] Inicio corrida programada Extracciones >> scheduler_extracciones.log
 echo ============================================================ >> scheduler_extracciones.log
 
+REM --- Control de horario: descartar corridas atrasadas (22/09/2026) ---
+REM Ver ..\_alertas\control_horario.py. A mano: set GCBA_CORRIDA_MANUAL=1
+"C:\Windows\py.exe" "..\_alertas\control_horario.py" "Extracciones" >> scheduler_extracciones.log 2>&1
+if %ERRORLEVEL% EQU 3 (
+    echo [%date% %time%] ABORTADO - CORRIDA ATRASADA, no se ejecuta >> scheduler_extracciones.log
+    echo ============================================================ >> scheduler_extracciones.log
+    exit /b 0
+)
+
+REM --- Sheet: verificar que no le cambiaron los titulos (29/10/2026) ---
+REM Va ANTES del preflight de SAP: el Drive no depende de la VPN, asi que el
+REM aviso sale aunque SAP este caido. Ver ..\_alertas\verificar_sheet.py
+"C:\Windows\py.exe" "..\_alertas\verificar_sheet.py" "Extracciones" >> scheduler_extracciones.log 2>&1
+if %ERRORLEVEL% EQU 5 (
+    echo [%date% %time%] ABORTADO - cambio el Sheet, no se ejecuta >> scheduler_extracciones.log
+    echo ============================================================ >> scheduler_extracciones.log
+    exit /b 5
+)
+
 REM --- Paso 1: pre-flight ---
 echo. >> scheduler_extracciones.log
 echo [%date% %time%] PASO 1/4 - preflight check >> scheduler_extracciones.log
@@ -16,6 +35,7 @@ echo [%date% %time%] PASO 1/4 - preflight check >> scheduler_extracciones.log
 if %ERRORLEVEL% NEQ 0 (
     echo [%date% %time%] ABORTADO - preflight fallo con codigo %ERRORLEVEL% >> scheduler_extracciones.log
     "C:\Windows\py.exe" _alertar.py --log scheduler_extracciones.log --flujo extracciones >> scheduler_extracciones.log 2>&1
+    "C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Extracciones" --log scheduler_extracciones.log >> scheduler_extracciones.log 2>&1
     echo ============================================================ >> scheduler_extracciones.log
     exit /b %ERRORLEVEL%
 )
@@ -50,5 +70,6 @@ REM --- Reset final ---
 
 REM --- Alerta final ---
 "C:\Windows\py.exe" _alertar.py --log scheduler_extracciones.log --flujo extracciones >> scheduler_extracciones.log 2>&1
+"C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Extracciones" --log scheduler_extracciones.log >> scheduler_extracciones.log 2>&1
 
 echo ============================================================ >> scheduler_extracciones.log

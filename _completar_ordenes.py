@@ -24,7 +24,7 @@ from types import SimpleNamespace
 import win32com.client
 
 from drive_client import (
-    _get_sheet, get_sheet_instance, _primer_aviso, _normalizar,
+    _get_sheet, get_sheet_instance, _primer_aviso, _normalizar, condicion_canonica,
     detectar_posiciones_huerfanas, leer_filas_blancas,
     DEFAULT_U, DEFAULT_V_POR_CONDICION,
     COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V,
@@ -145,7 +145,7 @@ def _leer_casos_incompletos():
         def col(c):
             return row[c].strip() if c < len(row) else ""
         av = _primer_aviso(col(COL_B))
-        condicion = _normalizar(col(COL_O))
+        condicion = condicion_canonica(_normalizar(col(COL_O)))
         por_aviso[av].append({
             "row": idx,
             "estado": col(COL_E),

@@ -1,0 +1,22 @@
+[
+  {
+    "inicio": "2026-09-28T10:00:07.313167",
+    "fin": "2026-09-28T10:02:00.108194",
+    "total_elegibles": 3,
+    "exitosos": [
+      {
+        "row": 149,
+        "aviso": "S01042540/26",
+        "direccion": "MIGUELETES 775",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "408375561",
+        "arme": "408375562",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

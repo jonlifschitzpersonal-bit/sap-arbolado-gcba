@@ -17,7 +17,7 @@ from collections import defaultdict
 
 from drive_client import (
     _get_sheet, _primer_aviso, _normalizar, detectar_posiciones_huerfanas,
-    leer_filas_blancas, ESTADOS_VALIDOS, COL_B, COL_C, COL_D, COL_O,
+    leer_filas_blancas, condicion_canonica, ESTADOS_VALIDOS, COL_B, COL_C, COL_D, COL_O,
 )
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
@@ -44,7 +44,7 @@ def main():
         def col(idx):
             return row[idx].strip() if idx < len(row) else ""
         aviso = _primer_aviso(col(COL_B))
-        if not aviso or _normalizar(col(COL_O)) not in ESTADOS_VALIDOS:
+        if not aviso or condicion_canonica(_normalizar(col(COL_O))) not in ESTADOS_VALIDOS:
             continue
         por_aviso[aviso].append({"row": i + 2, "condicion": col(COL_O),
                                  "orden": col(COL_C), "arme": col(COL_D)})

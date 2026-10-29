@@ -23,7 +23,7 @@ from extracciones_drive import (
     get_sheet_instance, verificar_estructura,
 )
 import _estructura
-from sap_extracciones import get_session, crear_orden_arre, crear_arme
+from sap_extracciones import get_session, crear_orden_arre, crear_arme, ultimo_error
 from report_extracciones_pdf import registrar_corrida
 
 
@@ -102,7 +102,12 @@ def procesar_fila(session, fila: FilaExtracciones, guardar_sap: bool, dry_run_dr
         if arre == "(no-guardada)":
             out["arre"] = "(no-guardada)"
             return out
-        out["error"] = "Creación ARRE falló"
+        # El motivo real lo deja sap_extracciones (lo que dijo SAP, cuando lo
+        # hay): sin él el historial, el PDF y la ALERTA decían "Creación ARRE
+        # falló" a secas, un texto que se clasifica como falla técnica y no llega
+        # al PDF de Guido — que es donde tiene que aparecer si la causa es un
+        # dato (fila 98, 04/09/2026).
+        out["error"] = ultimo_error() or "Creación ARRE falló"
         log.error(f"[fila {fila.row_index}] {out['error']}")
         return out
     out["arre"] = arre

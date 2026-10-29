@@ -80,6 +80,7 @@ AND col Estado SAP == "INIC"
 AND col Direccion  no vacía
 AND col ARRE y col ARME vacías                  <- guarda anti-duplicado (Sheet)
 AND la dirección no está en reposiciones_ordenes.json   <- guarda anti-duplicado (local)
+    (salvo que esa orden, completa, ya esté anotada en otra fila: ver abajo)
 AND col Clave modelo válida                     (no vacía, no #N/A / #REF!)
 ```
 
@@ -106,6 +107,24 @@ registro se acuerda aunque el Sheet no.
 
 Cuando eso pasa, la fila queda listada en el log con su dirección y su ARRE: hay que terminarla a
 mano en SAP y anotar el ARME en la col D.
+
+### La misma dirección puede volver como reposición nueva (26/10/2026)
+
+El registro va por dirección, y una dirección puede tener más de una reposición: otro árbol, otra
+fecha de plantación, otra fila. Pasó con `Darwin 1601 LA1`, `Darwin 1601 LA4` y `Céspedes 2280
+Exacta`: ARRE/ARME del 10/08 (filas 644, 643 y 487, en `REOK`) y recargadas en ago/sep como filas
+nuevas con la col D vacía. El registro las frenaba como si fueran la misma orden.
+
+Regla (pedido de Jonathan): **si la orden del registro está completa (ARRE + ARME) y ya figura
+anotada en OTRA fila del Sheet** (col `ARRE` o `ARME`), esa orden es de aquella fila y la nueva se
+carga con ARRE y ARME propios, fechados en el mes en curso. Queda en el log como `INFO`.
+
+Sigue frenando cuando al registro le falta el ARME (falló el IW36) o cuando su orden no está anotada
+en ninguna fila (se cayó antes de escribir al Drive): es el agujero para el que existe.
+
+Al crear la ARRE nueva, `registrar_orden` mueve la orden vieja a `anteriores` de la misma entrada:
+mezclar la ARRE nueva con el ARME viejo la haría parecer completa antes del IW36.
+Test: `test_reposicion_direccion_repetida.py`.
 
 ---
 

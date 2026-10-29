@@ -1,0 +1,27 @@
+[
+  {
+    "inicio": "2026-10-16T16:15:05.367149",
+    "fin": "2026-10-16T16:16:33.620466",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "fila": 709,
+        "caso": "A",
+        "direccion": "Fitz roy 1460",
+        "aviso": "",
+        "orden": "408382699",
+        "arme": "408382720"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 654,
+        "caso": "C",
+        "direccion": "BONPLAND 2376",
+        "aviso": "",
+        "orden": "408375039",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  }
+]

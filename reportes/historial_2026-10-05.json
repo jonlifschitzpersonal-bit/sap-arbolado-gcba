@@ -1,0 +1,65 @@
+[
+  {
+    "inicio": "2026-10-05T15:01:23.655507",
+    "fin": "2026-10-05T15:48:11.877630",
+    "total_pendientes": 7,
+    "exitosos": [
+      {
+        "aviso": "S01063316/26",
+        "orden": "408378159",
+        "arme": "408378280",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01064518/26",
+        "orden": "408378281",
+        "arme": "408378282",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01062211/26",
+        "orden": "408378283",
+        "arme": "408378284",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01067271/26",
+        "orden": "408378285",
+        "arme": "408378286",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01066643/26",
+        "orden": "408378287",
+        "arme": "408378288",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01071210/26",
+        "orden": "408378289",
+        "arme": "408378290",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01073036/26",
+        "error": "(-2147417848, 'El objeto invocado ha desconectado de sus clientes.', None, None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-05T17:01:53.088124",
+    "fin": "2026-10-05T17:03:47.217647",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "aviso": "S01073036/26",
+        "orden": "408378245",
+        "arme": "408378246",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  }
+]

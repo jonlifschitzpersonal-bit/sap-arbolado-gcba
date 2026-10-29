@@ -1,0 +1,43 @@
+[
+  {
+    "inicio": "2026-09-10T10:00:14.913605",
+    "fin": "2026-09-10T10:00:18.636610",
+    "total_elegibles": 3,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 46,
+        "aviso": "S00870152/26",
+        "direccion": "BONPLAND 1855",
+        "clave_modelo": "AR-RC09",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 55,
+        "aviso": "S00510507/26",
+        "direccion": "FRAY JUSTO SANTAMARIA DE ORO 1893 LD1",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "medio",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 67,
+        "aviso": "S01312752/13",
+        "direccion": "HUMBOLDT 1420",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      }
+    ]
+  }
+]

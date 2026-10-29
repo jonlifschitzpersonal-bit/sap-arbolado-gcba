@@ -1,0 +1,18 @@
+[
+  {
+    "inicio": "2026-10-28T16:15:05.888500",
+    "fin": "2026-10-28T16:15:18.650648",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 654,
+        "caso": "C",
+        "direccion": "BONPLAND 2376",
+        "aviso": "",
+        "orden": "408375039",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  }
+]

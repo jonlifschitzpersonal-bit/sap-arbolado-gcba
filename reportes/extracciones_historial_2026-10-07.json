@@ -1,0 +1,82 @@
+[
+  {
+    "inicio": "2026-10-07T10:00:07.658873",
+    "fin": "2026-10-07T10:11:54.547777",
+    "total_elegibles": 6,
+    "exitosos": [
+      {
+        "row": 162,
+        "aviso": "S01071776/26",
+        "direccion": "REPUBLICA ARABE SIRIA 2711",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "alto",
+        "arre": "408378802",
+        "arme": "408378803",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 168,
+        "aviso": "S01083509/26",
+        "direccion": "AGUADO, ALEJANDRO M. DE 2885 LD1",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "bajo",
+        "arre": "408378805",
+        "arme": "408378806",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 169,
+        "aviso": "S01083470/26",
+        "direccion": "ARAOZ 2958",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "medio",
+        "arre": "408378808",
+        "arme": "408378810",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 170,
+        "aviso": "S01083495/26",
+        "direccion": "BERUTI 3837 LD1",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408378811",
+        "arme": "408378812",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 171,
+        "aviso": "S01083483/26",
+        "direccion": "DIAZ, CNEL. AV. 1450",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "408378813",
+        "arme": "408378814",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 173,
+        "aviso": "S01083502/26",
+        "direccion": "MAURE 2383 LA2",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "408378815",
+        "arme": "408378816",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

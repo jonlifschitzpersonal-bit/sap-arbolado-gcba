@@ -1,0 +1,22 @@
+[
+  {
+    "inicio": "2026-09-25T10:00:07.924470",
+    "fin": "2026-09-25T10:02:10.012749",
+    "total_elegibles": 3,
+    "exitosos": [
+      {
+        "row": 150,
+        "aviso": "S01040707/26",
+        "direccion": "NICARAGUA 5584",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "408375114",
+        "arme": "408375115",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

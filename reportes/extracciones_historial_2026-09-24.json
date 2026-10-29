@@ -1,0 +1,154 @@
+[
+  {
+    "inicio": "2026-09-24T10:00:09.447863",
+    "fin": "2026-09-24T10:28:27.264451",
+    "total_elegibles": 14,
+    "exitosos": [
+      {
+        "row": 134,
+        "aviso": "S01032873/26",
+        "direccion": "BULNES 1431",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "408374782",
+        "arme": "408374783",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 135,
+        "aviso": "S01032890/26",
+        "direccion": "CABRERA, JOSE A. 5802",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408374785",
+        "arme": "408374786",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 136,
+        "aviso": "S01032896/26",
+        "direccion": "CABRERA, JOSE A. 5984",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "medio",
+        "arre": "408374788",
+        "arme": "408374789",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 137,
+        "aviso": "S01032900/26",
+        "direccion": "DORREGO 1829",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "medio",
+        "arre": "408374793",
+        "arme": "408374794",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 138,
+        "aviso": "S01032911/26",
+        "direccion": "EL SALVADOR 6073",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408374795",
+        "arme": "408374796",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 141,
+        "aviso": "S01032883/26",
+        "direccion": "DEL LIBERTADOR AV. 4205",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "bajo",
+        "arre": "408374798",
+        "arme": "408374799",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 142,
+        "aviso": "S01032879/26",
+        "direccion": "11 DE SEPTIEMBRE DE 1888 1006",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408374801",
+        "arme": "408374802",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 143,
+        "aviso": "S01037471/26",
+        "direccion": "ARAOZ 2323",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "alto",
+        "arre": "408374804",
+        "arme": "408374805",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 144,
+        "aviso": "S01037468/26",
+        "direccion": "AREVALO 1880",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "alto",
+        "arre": "408374806",
+        "arme": "408374807",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 145,
+        "aviso": "S01037479/26",
+        "direccion": "DORREGO AV. 3600",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "bajo",
+        "arre": "408374808",
+        "arme": "408374809",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 146,
+        "aviso": "S01037474/26",
+        "direccion": "MALABIA 2391",
+        "clave_modelo": "AR-EA07",
+        "criticidad": "alto",
+        "arre": "408374810",
+        "arme": "408374811",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 147,
+        "aviso": "S01037485/26",
+        "direccion": "TORNQUIST, ERNESTO AV. 6385 LD33",
+        "clave_modelo": "AR-EA07",
+        "criticidad": "bajo",
+        "arre": "408374812",
+        "arme": "408374813",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

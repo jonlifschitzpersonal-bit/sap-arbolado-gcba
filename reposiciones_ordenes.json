@@ -154,11 +154,19 @@
     "arme": "408360618"
   },
   "CESPEDES 2280 EXACTA": {
+    "anteriores": [
+      {
+        "fila": 530,
+        "actualizado": "2026-08-10T15:14:52",
+        "arre": "408360619",
+        "arme": "408360620"
+      }
+    ],
     "direccion": "Céspedes 2280 Exacta",
-    "fila": 530,
-    "actualizado": "2026-08-10T15:14:52",
-    "arre": "408360619",
-    "arme": "408360620"
+    "fila": 686,
+    "actualizado": "2026-10-26T10:26:48",
+    "arre": "408385442",
+    "arme": "408385443"
   },
   "CABELLO 3019 EXACTA": {
     "direccion": "Cabello 3019 Exacta",
@@ -1204,18 +1212,34 @@
     "arme": "408360976"
   },
   "DARWIN 1601 LA4": {
+    "anteriores": [
+      {
+        "fila": 701,
+        "actualizado": "2026-08-10T18:56:14",
+        "arre": "408360977",
+        "arme": "408360978"
+      }
+    ],
     "direccion": "Darwin 1601 LA4",
-    "fila": 701,
-    "actualizado": "2026-08-10T18:56:14",
-    "arre": "408360977",
-    "arme": "408360978"
+    "fila": 679,
+    "actualizado": "2026-10-26T10:25:32",
+    "arre": "408385440",
+    "arme": "408385441"
   },
   "DARWIN 1601 LA1": {
+    "anteriores": [
+      {
+        "fila": 702,
+        "actualizado": "2026-08-10T18:57:34",
+        "arre": "408360979",
+        "arme": "408360980"
+      }
+    ],
     "direccion": "Darwin 1601 LA1",
-    "fila": 702,
-    "actualizado": "2026-08-10T18:57:34",
-    "arre": "408360979",
-    "arme": "408360980"
+    "fila": 675,
+    "actualizado": "2026-10-26T10:24:14",
+    "arre": "408385418",
+    "arme": "408385419"
   },
   "SANTA FE AV. 3901 LA2": {
     "direccion": "Santa Fe Av. 3901 LA2",
@@ -1335,5 +1359,75 @@
     "actualizado": "2026-09-01T12:19:25",
     "arre": "408368607",
     "arme": "408368608"
+  },
+  "GUEMES 4223 EXACTA": {
+    "direccion": "Güemes 4223 Exacta",
+    "fila": 681,
+    "actualizado": "2026-09-28T09:01:27",
+    "arre": "408375524",
+    "arme": "408375525"
+  },
+  "SANTA FE AV. 3801 LA11": {
+    "direccion": "Santa Fe Av. 3801 LA11",
+    "fila": 682,
+    "actualizado": "2026-09-28T09:02:41",
+    "arre": "408375526",
+    "arme": "408375528"
+  },
+  "SANTA FE AV. 3801 LA2": {
+    "direccion": "Santa Fe Av. 3801 LA2",
+    "fila": 683,
+    "actualizado": "2026-09-28T09:03:53",
+    "arre": "408375529",
+    "arme": "408375531"
+  },
+  "URIARTE 1855 EXACTA": {
+    "direccion": "Uriarte 1855 Exacta",
+    "fila": 684,
+    "actualizado": "2026-09-28T09:05:06",
+    "arre": "408375533",
+    "arme": "408375534"
+  },
+  "URIARTE 1825 EXACTA": {
+    "direccion": "Uriarte 1825 Exacta",
+    "fila": 685,
+    "actualizado": "2026-09-28T09:06:18",
+    "arre": "408375535",
+    "arme": "408375536"
+  },
+  "DARWIN 1601 LA2": {
+    "direccion": "Darwin 1601 LA2",
+    "fila": 687,
+    "actualizado": "2026-09-28T09:07:31",
+    "arre": "408375537",
+    "arme": "408375538"
+  },
+  "HONDURAS 5083 EXACTA": {
+    "direccion": "Honduras 5083 Exacta",
+    "fila": 688,
+    "actualizado": "2026-09-28T09:08:45",
+    "arre": "408375539",
+    "arme": "408375541"
+  },
+  "FITZ ROY 1427 EXACTA": {
+    "direccion": "Fitz Roy 1427 Exacta",
+    "fila": 723,
+    "actualizado": "2026-09-28T09:09:56",
+    "arre": "408375542",
+    "arme": "408375543"
+  },
+  "3 DE FEBRERO 835 LA5": {
+    "direccion": "3 de Febrero 835 LA5",
+    "fila": 685,
+    "actualizado": "2026-10-20T12:18:38",
+    "arre": "408383494",
+    "arme": "408383495"
+  },
+  "VEGA NICETO CNEL. AV. 5646 EXACTA": {
+    "direccion": "Vega Niceto Cnel. Av. 5646 Exacta",
+    "fila": 687,
+    "actualizado": "2026-10-20T12:19:53",
+    "arre": "408383497",
+    "arme": "408383499"
   }
 }

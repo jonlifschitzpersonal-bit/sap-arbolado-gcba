@@ -1,0 +1,43 @@
+[
+  {
+    "inicio": "2026-10-13T16:15:03.548217",
+    "fin": "2026-10-13T16:17:05.861687",
+    "total_pendientes": 4,
+    "exitosos": [
+      {
+        "fila": 22,
+        "caso": "D",
+        "direccion": "NICARAGUA 4537 LD1",
+        "aviso": "S00848888/26",
+        "orden": "408361333",
+        "arme": "408361810"
+      },
+      {
+        "fila": 23,
+        "caso": "D",
+        "direccion": "ORTEGA Y GASSET 1886",
+        "aviso": "S00817733/26",
+        "orden": "408361332",
+        "arme": "408361811"
+      },
+      {
+        "fila": 625,
+        "caso": "D",
+        "direccion": "Cabrera José Antonio\t5435\tLD1",
+        "aviso": "",
+        "orden": "408375064",
+        "arme": "408375065"
+      }
+    ],
+    "errores": [
+      {
+        "fila": 654,
+        "caso": "C",
+        "direccion": "BONPLAND 2376",
+        "aviso": "",
+        "orden": "408375039",
+        "error": "ARME no creado (Caso C pendiente para próxima corrida)"
+      }
+    ]
+  }
+]

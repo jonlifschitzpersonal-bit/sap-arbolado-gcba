@@ -1,0 +1,96 @@
+[
+  {
+    "inicio": "2026-10-13T13:01:18.975595",
+    "fin": "2026-10-13T13:05:57.607662",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "aviso": "S01098149/26",
+        "orden": "408380860",
+        "arme": "408380861",
+        "posiciones": 3
+      },
+      {
+        "aviso": "S01098599/26",
+        "orden": "408380862",
+        "arme": "408380863",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-10-13T15:01:36.567130",
+    "fin": "2026-10-13T15:10:47.506916",
+    "total_pendientes": 5,
+    "exitosos": [
+      {
+        "aviso": "S01062879/26",
+        "orden": "408380982",
+        "arme": "408380984",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01075172/26",
+        "orden": "408380986",
+        "arme": "408380989",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01078304/26",
+        "orden": "408380992",
+        "arme": "408380993",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01077994/26",
+        "orden": "408380998",
+        "arme": "408380999",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01059175/26",
+        "error": "SAP no abrió el popup de clase de orden: es probable que ya exista una orden para este caso. No se sigue, para no tocar la orden existente ((-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None))"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-13T17:01:28.223573",
+    "fin": "2026-10-13T17:11:10.527382",
+    "total_pendientes": 5,
+    "exitosos": [
+      {
+        "aviso": "S01093332/26",
+        "orden": "408381054",
+        "arme": "408381055",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01099566/26",
+        "orden": "408381056",
+        "arme": "408381057",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01102033/26",
+        "orden": "408381058",
+        "arme": "408381059",
+        "posiciones": 3
+      },
+      {
+        "aviso": "S01107443/26",
+        "orden": "408381060",
+        "arme": "408381061",
+        "posiciones": 2
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01059175/26",
+        "error": "SAP no abrió el popup de clase de orden: es probable que ya exista una orden para este caso. No se sigue, para no tocar la orden existente ((-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None))"
+      }
+    ]
+  }
+]

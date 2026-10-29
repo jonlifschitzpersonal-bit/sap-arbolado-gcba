@@ -235,6 +235,28 @@ def es_condicion_no_se_carga(condicion: str) -> bool:
     return any(_distancia_osa(primera, p) <= 1 for p in PREFIJOS_NO_SE_CARGAN)
 
 
+def condicion_canonica(condicion: str) -> str:
+    """La condición con la que se compara contra `ESTADOS_VALIDOS`.
+
+    Recibe la condición YA normalizada por `_normalizar`.
+
+    Regla de Jonathan (13/10/2026): si la col O arranca con "aceptado", la fila
+    se carga, diga lo que diga después. El inspector agrega una nota al lado
+    (`ACEPTADO.`, `ACEPTADO. EI Y BC`, `ACEPTADO. EI CON EDIFICIO`) y pidiendo
+    el texto exacto esas filas no se cargaban: 5 avisos en el PDF de Guido,
+    12-14 veces cada uno, la semana del 05/10.
+
+    Se mira **sólo la primera palabra**: `denegado. ya esta aceptado con otro
+    reclamo` (2 filas ese día) sigue siendo un denegado. Lo que no arranca con
+    "aceptado" se devuelve igual que entró.
+    """
+    if not condicion or condicion in ESTADOS_VALIDOS:
+        return condicion
+    if condicion.split()[0].strip(".,;:()-") == "aceptado":
+        return "aceptado"
+    return condicion
+
+
 _PATRON_AVISO = re.compile(r"S\d{6,}/\d{2,}", re.IGNORECASE)
 
 
@@ -494,7 +516,7 @@ def detectar_posiciones_huerfanas(
             continue
         if col(COL_C) or col(COL_D):
             continue
-        if _normalizar(col(COL_O)) not in ESTADOS_VALIDOS:
+        if condicion_canonica(_normalizar(col(COL_O))) not in ESTADOS_VALIDOS:
             continue
         if filas_blancas is not None and (i + 2) not in filas_blancas:
             continue
@@ -548,7 +570,7 @@ def _parsear_fila(row: list[str], row_index: int) -> dict | None:
         "secundarios": avisos_celda[1:],
         "estado": get_col(COL_E),
         "condicion_raw": condicion_raw,
-        "condicion": _normalizar(condicion_raw),
+        "condicion": condicion_canonica(_normalizar(condicion_raw)),
         "direccion": get_col(COL_A),
         "especie": get_col(COL_Q),
         "altura": get_col(COL_R),

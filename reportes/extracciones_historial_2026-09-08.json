@@ -1,0 +1,32 @@
+[
+  {
+    "inicio": "2026-09-08T10:00:07.480748",
+    "fin": "2026-09-08T10:00:19.772995",
+    "total_elegibles": 3,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 57,
+        "aviso": "S00870152/26",
+        "direccion": "BONPLAND 1855",
+        "clave_modelo": "AR-RC09",
+        "criticidad": "extremo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 98,
+        "aviso": "S01312752/13",
+        "direccion": "HUMBOLDT 1420",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01312752/13: SAP no deja crear la orden. SAP dice: 'Antes de crear la orden debe guardar el Aviso' ((-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None))",
+        "saltada": false
+      }
+    ]
+  }
+]

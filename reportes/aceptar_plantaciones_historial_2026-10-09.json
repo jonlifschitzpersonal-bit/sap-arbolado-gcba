@@ -1,0 +1,41 @@
+[
+  {
+    "inicio": "2026-10-09T16:15:03.593531",
+    "fin": "2026-10-09T16:15:19.433063",
+    "total_pendientes": 4,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 22,
+        "caso": "D",
+        "direccion": "NICARAGUA 4537 LD1",
+        "aviso": "S00848888/26",
+        "orden": "408361333",
+        "error": "ARME 408361810 no quedó en ACEP (Drive intacto)"
+      },
+      {
+        "fila": 23,
+        "caso": "D",
+        "direccion": "ORTEGA Y GASSET 1886",
+        "aviso": "S00817733/26",
+        "orden": "408361332",
+        "error": "ARME 408361811 no quedó en ACEP (Drive intacto)"
+      },
+      {
+        "fila": 625,
+        "caso": "D",
+        "direccion": "Cabrera José Antonio\t5435\tLD1",
+        "aviso": "",
+        "orden": "408375064",
+        "error": "ARME 408375065 no quedó en ACEP (Drive intacto)"
+      },
+      {
+        "fila": 654,
+        "caso": "C",
+        "direccion": "BONPLAND 2376",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "inicio": "2026-09-22T08:11:23.723521",
+    "fin": "2026-09-22T08:11:48.080954",
+    "total_elegibles": 13,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 50,
+        "aviso": "S00891328/26",
+        "direccion": "URIARTE 1284",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "medio",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 114,
+        "aviso": "S01010126/26",
+        "direccion": "HUMBOLDT 1420",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 119,
+        "aviso": "S01022688/26",
+        "direccion": "AREVALO 1365",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 120,
+        "aviso": "S01022690/26",
+        "direccion": "AREVALO 1361",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 121,
+        "aviso": "S01022710/26",
+        "direccion": "AREVALO 2849",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 122,
+        "aviso": "S01022707/26",
+        "direccion": "CERVIÑO AV. 3201 LA2",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 124,
+        "aviso": "S01022702/26",
+        "direccion": "CHARCAS 3810",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 125,
+        "aviso": "S01022680/26",
+        "direccion": "CHARCAS 3930",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 126,
+        "aviso": "S01022686/26",
+        "direccion": "LACROZE, FEDERICO AV. 2252",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 128,
+        "aviso": "S01022711/26",
+        "direccion": "11 DE SEPTIEMBRE DE 1888 920",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 129,
+        "aviso": "S01022704/26",
+        "direccion": "FRAY JUSTO SANTAMARIA DE ORO 2773",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 130,
+        "aviso": "S01022693/26",
+        "direccion": "FRAY JUSTO SANTAMARIA DE ORO 2881",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "medio",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      }
+    ]
+  },
+  {
+    "inicio": "2026-09-22T10:00:07.513019",
+    "fin": "2026-09-22T10:12:24.751653",
+    "total_elegibles": 13,
+    "exitosos": [
+      {
+        "row": 119,
+        "aviso": "S01022688/26",
+        "direccion": "AREVALO 1365",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "alto",
+        "arre": "408374082",
+        "arme": "408374083",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 120,
+        "aviso": "S01022690/26",
+        "direccion": "AREVALO 1361",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "alto",
+        "arre": "408374084",
+        "arme": "408374085",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 121,
+        "aviso": "S01022710/26",
+        "direccion": "AREVALO 2849",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408374086",
+        "arme": "408374087",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 122,
+        "aviso": "S01022707/26",
+        "direccion": "CERVIÑO AV. 3201 LA2",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408374088",
+        "arme": "408374089",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 124,
+        "aviso": "S01022702/26",
+        "direccion": "CHARCAS 3810",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "alto",
+        "arre": "408374090",
+        "arme": "408374091",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": [
+      {
+        "row": 125,
+        "aviso": "S01022680/26",
+        "direccion": "CHARCAS 3930",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01022680/26: no se pudo presionar el icono Crear orden ((-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None))",
+        "saltada": false
+      },
+      {
+        "row": 126,
+        "aviso": "S01022686/26",
+        "direccion": "LACROZE, FEDERICO AV. 2252",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "medio",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01022686/26: no se pudo presionar el icono Crear orden ((-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None))",
+        "saltada": false
+      },
+      {
+        "row": 128,
+        "aviso": "S01022711/26",
+        "direccion": "11 DE SEPTIEMBRE DE 1888 920",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01022711/26: no se pudo presionar el icono Crear orden ((-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None))",
+        "saltada": false
+      },
+      {
+        "row": 129,
+        "aviso": "S01022704/26",
+        "direccion": "FRAY JUSTO SANTAMARIA DE ORO 2773",
+        "clave_modelo": "AR-EA13",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01022704/26: no se pudo presionar el icono Crear orden ((-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None))",
+        "saltada": false
+      },
+      {
+        "row": 130,
+        "aviso": "S01022693/26",
+        "direccion": "FRAY JUSTO SANTAMARIA DE ORO 2881",
+        "clave_modelo": "AR-EA12",
+        "criticidad": "medio",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01022693/26: no se pudo presionar el icono Crear orden ((-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None))",
+        "saltada": false
+      }
+    ]
+  }
+]

@@ -54,6 +54,8 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   filas del mismo PDF en la misma corrida). La guarda **frena, no avisa y sigue**: una orden de más
   se liquida y se paga. Recarga legítima: `py _seed_eevv_ordenes.py --olvidar <file_id>` — `skip_eevv.txt`
   **no** sirve de override, saltea la fila. Ver `docs/flujo-eevv.md` y `docs/decisiones.md`.
+- **EEVV: ESTADO sin título se reconoce por contenido** (única columna ≥ 90 % estados conocidos;
+  ninguna o dos ⇒ frena). Avisa una vez al canal operativo. Sólo ESTADO. Ver `docs/decisiones.md`.
 - **Los dos mensajes de la guarda de EEVV van a canales distintos — no unificarlos.** Fila trabada
   que destraba Ale → **PDF de Guido**; falla nuestra → **Telegram** con prefijo `DUPLICADO: el PDF`.
   Fijado en `..\_alertas\test_canal_duplicado.py`. Detalle: `docs/decisiones.md`.
@@ -69,6 +71,41 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   **no** abre el popup de clase de orden, el flujo aborta: es señal de que ya existe una. Los dos
   mensajes de guarda van al **PDF de Guido**; el del popup ausente, a **Telegram**
   (`..\_alertas\test_canal_guarda_orden.py`). Ver `docs/decisiones.md`.
+- **Puntuales: aviso cerrado en SAP (status de usuario fuera de `INIC`/`PLAN`/`VERI`, ej. `CANC`) ⇒ se
+  frena antes de tocarlo** y va al PDF de Guido (`AvisoCerradoEnSap`). **`MEAB` NO es cerrado**: es
+  "Mensaje abierto", lo tiene cualquier aviso sano — contarlo frenó todo puntuales del 14 al 16/10/2026. Y si al crear la orden SAP abre **otro** popup, se corta con su texto
+  (`SapRechazaOrden`), igual que extracciones. Lo fija `test_guarda_aviso_cerrado.py` (14/10/2026).
+- **Puntuales: el Grabar del aviso se verifica por la barra** (19/10/2026, portado de extracciones):
+  barra E/A ⇒ corta con el texto de SAP; sin popup y con barra E al crear la orden ⇒ corta con esa
+  barra y la del Grabar, en vez de adivinar "ya existe una orden". `test_guarda_grabado_puntuales.py`.
+- **Extracciones: al crear la orden hay TRES caminos, no dos.** Popup esperado (`Abrir orden`) →
+  sigue. **Otro** popup → cortar con lo que ese popup dice: `_texto_popup` baja al **contenido**,
+  `_detalle_popup` aprieta *Info detallada* —donde SAP nombra el status que prohíbe la operación— y
+  `_cerrar_popup` cierra con **Cancelar (F12), nunca con 'Sí'** (el `'Sí'` ciego de `_manejar_popups`
+  sobre un aviso a medio cargar graba). **Ningún** popup → SAP rechazó y dejó el motivo en la
+  **barra**: cortar con eso. Faltando el tercer camino el flujo escribía a ciegas en
+  `RIWO00-AUART`/`GEWRK` y la fila moría con un `control could not be found by id` que no nombra la
+  causa — aunque SAP la hubiera dicho en castellano (fila 98: 04/09/2026 el 2º camino, 08/09/2026 el
+  3º). Es el mismo arreglo que corte de raíz tuvo el 01/09/2026. Lo fijan
+  `test_guarda_popup_extracciones.py` y `test_guarda_sin_popup_extracciones.py`.
+- **"Antes de crear la orden debe guardar el Aviso" es la CONSECUENCIA de un Grabar rechazado**, no
+  una falla del robot: SAP no acepta grabar el aviso (campo obligatorio vacío), el aviso no persiste
+  y recién por eso el ícono *Crear orden* pide guardarlo. Se corta en el **Grabar**, mirando
+  `_tipo_barra` en `("E","A")` y logueando la barra **siempre** — portado de corte de raíz, que lo
+  resolvió el 05/08/2026 y cuyo `[diag]` es lo único que dejó ver la secuencia. **Estos casos van al
+  PDF de Guido, no a Telegram** (Jonathan, 08/09/2026): un dato que SAP exige en el aviso no lo
+  puede completar el robot sin inventarlo. Lo desconocido —barra que no reconocemos, o sin barra—
+  sigue yendo a Telegram: **causa conocida ⇒ es de Guido; causa desconocida ⇒ es nuestra hasta
+  demostrar lo contrario.**
+- **Extracciones: el motivo real de SAP viaja hasta el reporte** (`ultimo_error()`, igual que corte
+  de raíz). `main_extracciones.py` ponía `"Creación ARRE falló"` fijo: un texto que se clasifica como
+  falla técnica y nunca llega al PDF de Guido, aunque la causa sea un dato. Al redactarlo: los dos
+  puntos van **pegados** al nº de aviso (usar `_quien()`) o la incidencia queda `sin identificar`, que
+  no sólo no le dice a Guido de qué caso habla — **`sin identificar` no agrupa, así que cada línea
+  anónima cuenta como un caso más** (dos casos informados como "5 casos técnicos", 08/09/2026). Y
+  **nunca volcar el `repr` del error COM en el motivo**: además de ilegible, `sapfront` y `control
+  could not be found` están en `PATRONES_TECNICOS` y le ganan a lo que haya dicho SAP. Va a
+  `logger.debug`.
 - **Puntuales: la fila de 2ª/3ª posición viene con la col E VACÍA — no es un error.** Ale marca
   `INIC` sólo en la fila principal del reclamo. `agrupar_pendientes()` las suma en una 2ª pasada,
   pero **sólo si otra fila del mismo aviso está en INIC**: una fila con col E vacía nunca abre un
@@ -95,6 +132,9 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   pendiente. **Agregar redacciones a `ESTADOS_VALIDOS` es el último recurso, no el primero**
   (`tercer posicion`, `2da posicion` y `3ra posicion` están por evidencia): la lista blanca por
   texto no escala.
+- **Col O que ARRANCA con `aceptado` se carga, diga lo que diga después** (`ACEPTADO.`,
+  `ACEPTADO. EI Y BC`): `condicion_canonica()`, sólo la primera palabra — `DENEGADO. YA ESTA
+  ACEPTADO…` sigue siendo denegado. La nota no se interpreta. Jonathan, 13/10/2026.
 - **`denegado`/`cancelado` se comparan con `es_condicion_no_se_carga`, que tolera un typo** en la
   primera palabra, y **la usan `drive_client` y `_cancelar_denegados` los dos**. Si cada uno vuelve
   a tener criterio propio, la fila que uno descarta y el otro no reconoce queda en un limbo: no se

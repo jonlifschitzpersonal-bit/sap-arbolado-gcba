@@ -1,0 +1,58 @@
+[
+  {
+    "inicio": "2026-09-28T09:00:04.280003",
+    "fin": "2026-09-28T09:09:58.316876",
+    "total_pendientes": 8,
+    "exitosos": [
+      {
+        "fila": 681,
+        "direccion": "Güemes 4223 Exacta",
+        "arre": "408375524",
+        "arme": "408375525"
+      },
+      {
+        "fila": 682,
+        "direccion": "Santa Fe Av. 3801 LA11",
+        "arre": "408375526",
+        "arme": "408375528"
+      },
+      {
+        "fila": 683,
+        "direccion": "Santa Fe Av. 3801 LA2",
+        "arre": "408375529",
+        "arme": "408375531"
+      },
+      {
+        "fila": 684,
+        "direccion": "Uriarte 1855 Exacta",
+        "arre": "408375533",
+        "arme": "408375534"
+      },
+      {
+        "fila": 685,
+        "direccion": "Uriarte 1825 Exacta",
+        "arre": "408375535",
+        "arme": "408375536"
+      },
+      {
+        "fila": 687,
+        "direccion": "Darwin 1601 LA2",
+        "arre": "408375537",
+        "arme": "408375538"
+      },
+      {
+        "fila": 688,
+        "direccion": "Honduras 5083 Exacta",
+        "arre": "408375539",
+        "arme": "408375541"
+      },
+      {
+        "fila": 723,
+        "direccion": "Fitz Roy 1427 Exacta",
+        "arre": "408375542",
+        "arme": "408375543"
+      }
+    ],
+    "errores": []
+  }
+]

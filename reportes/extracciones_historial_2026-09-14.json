@@ -1,0 +1,21 @@
+[
+  {
+    "inicio": "2026-09-14T10:25:19.524827",
+    "fin": "2026-09-14T10:25:31.257652",
+    "total_elegibles": 3,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 67,
+        "aviso": "S01312752/13",
+        "direccion": "HUMBOLDT 1420",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "",
+        "arme": "",
+        "error": "Aviso S01312752/13: SAP no abrió el popup de crear orden. Dice: Antes de crear la orden debe guardar el Aviso",
+        "saltada": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "inicio": "2026-10-20T13:01:25.697216",
+    "fin": "2026-10-20T13:03:51.556105",
+    "total_pendientes": 2,
+    "exitosos": [
+      {
+        "aviso": "S01133473/26",
+        "orden": "408383544",
+        "arme": "408383545",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "Fila 150 (VILLANUEVA 1356 LA3 / S01123445/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-20T15:01:43.889916",
+    "fin": "2026-10-20T15:01:55.788331",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "Fila 150 (VILLANUEVA 1356 LA3 / S01123445/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  },
+  {
+    "inicio": "2026-10-20T17:01:44.412402",
+    "fin": "2026-10-20T17:08:45.750307",
+    "total_pendientes": 4,
+    "exitosos": [
+      {
+        "aviso": "S01135531/26",
+        "orden": "408383676",
+        "arme": "408383677",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01133789/26",
+        "orden": "408383678",
+        "arme": "408383679",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01134591/26",
+        "orden": "408383720",
+        "arme": "408383721",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01123445/26",
+        "error": "Fila 150 (VILLANUEVA 1356 LA3 / S01123445/26): el Sheet lo tiene para cargar, pero en SAP está cerrado (status 'CANC', sistema 'MEAB MEAB') y no admite orden — se OMITE. Revisar con Guido/Ale: si corresponde cargarlo, hay que reabrirlo en SAP; si no, marcar la col E como CANC."
+      }
+    ]
+  }
+]

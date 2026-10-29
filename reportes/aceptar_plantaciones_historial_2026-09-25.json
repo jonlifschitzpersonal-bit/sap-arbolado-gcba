@@ -1,0 +1,17 @@
+[
+  {
+    "inicio": "2026-09-25T16:15:03.548951",
+    "fin": "2026-09-25T16:15:14.283230",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "fila": 730,
+        "caso": "A",
+        "direccion": "Uriarte 1888 Exacta",
+        "aviso": "",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  }
+]
