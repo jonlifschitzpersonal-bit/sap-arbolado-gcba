@@ -205,7 +205,7 @@ Lineal (AR-RV37)",m² Mosaico (AR-RV35),Mes planificada
 203,niceto vega 5647,,,,,eliminar CE y plantar,,,,Agrandar Plantera,"4,8",,
 204,"GUTIERREZ, JUAN MARIA 3960",S00595138/26,408334930,408334931,CANC,le tiraron brea a la plantera,jacaranda,15,55,Agrandar Plantera,"5,8",,junio
 205,"SCALABRINI ORTIZ, RAUL 2751",S00749851/26,408345889,408345890,CANC,,fresno,9,20,Superficial,4,5,julio
-206,HONDURAS AV. 3882,S00828020/26,408358228,408358229,OPER,cambiar prestacion,gomero,12,110,Superficial con poda,6,,agosto
+206,HONDURAS AV. 3882,S00828020/26 S01174424/26,408358228,408358229,OPER,cambiar prestacion,gomero,12,110,Superficial con poda,6,,agosto
 207,GODOY CRUZ 1832,S00934405/25,408361036,408361037,OPER,Baldosas flojas y rotas ,Platanus x acerifolia,22,70,Agrandar Plantera,"6,8",1,agosto
 208,"DUMONT, SANTOS 2502",S00870094/26,,,CANC,creo que lo resolvio la cuadrilla de la comuna,,,,,,,
 209,El salvador 5651 LA1,,408366183,408366184,OPER,Agrandar plantera a 1.4x1.4 y desviar pluvial,liquidambar,30,6,Agrandar Plantera,"4,2",3,agosto
@@ -226,9 +226,9 @@ Lineal (AR-RV37)",m² Mosaico (AR-RV35),Mes planificada
 224,GOROSTIAGA 1565,S01017131/25,408368333,408368334,OPER,"	
 Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,40,Superficial con poda,"5,2",3,septiembre
 225,"CARRANZA, ANGEL JUSTINIANO 2081",S00871488/26,408368367,408368368,OPER,,Fraxinus pennsylvanica,12,50,Superficial con poda,"4,8",6,septiembre
-226,3 de febrero  824 LA2,900010008410,408370019,408370020,OPER,,Tilia moltkei,17,120,Superficial,8,62,septiembre
-227,3 de febrero  824 LA3,900010008410,,408370020,OPER,,tilo,15,55,Superficial,6,,septiembre
-228,3 de febrero  824 LA4,900010008410,,408370020,OPER,,tilo,17,85,Superficial,"6,8",,septiembre
+226,3 de febrero  824 LA2,900010008410,408370019,408370020,REOK,,Tilia moltkei,17,120,Superficial,8,62,septiembre
+227,3 de febrero  824 LA3,900010008410,,408370020,REOK,,tilo,15,55,Superficial,6,,septiembre
+228,3 de febrero  824 LA4,900010008410,,408370020,REOK,,tilo,17,85,Superficial,"6,8",,septiembre
 229,FITZ ROY 1797 LA1,S00950395/26,408370024,408370025,REOK,,gomero,18,180,Agrandar Plantera,"6,8",3,septiembre
 230,"SEGUI, JUAN FRANCISCO 4684",S00973507/26,,,REOK,"ya fue realizado con nro S00141989/26, se agrando una plantera, todo lo demas que pedia no era por raices",,,,,,,
 231,"GARCIA, TEODORO 2373",S00967434/26,,,CANC,denegado no se observan problemas con raices,,,,,,,
@@ -246,7 +246,7 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 243,fitz roy 1415  LD2,S01013209/26,,408373548,REOK,,tilo,13,35,Superficial,"4,8",,septiembre
 244,fitz roy 1415  LD3,S01013209/26,,408373548,REOK,,paraiso,14,50,Superficial,"6,4",,septiembre
 245,niceto vega 5599,S01013209/26,,408373548,OPER,PRIORITARIO,fresno,12,35,Superficial,5,,septiembre
-246,"CASTILLA, RAMON, MARISCAL 2952",S01015420/26,408373976,408373977,OPER,,liquidambar,15,40,Superficial,5,10,septiembre
+246,"CASTILLA, RAMON, MARISCAL 2952",S01015420/26,408373976,408373977,REOK,,liquidambar,15,40,Superficial,5,10,septiembre
 247,SAN BENITO DE PALERMO 1615,S01019558/26,408374186,408374187,REOK,,fresno,12,30,Agrandar Plantera,"4,2",6,septiembre
 248,ANCON 5302,S00980345/26,,,CANC,denegado el daño no es por raices,,,,,,,
 249,MAURE 1930,S00976820/26,,,CANC,"denegado no existe la chapa, no se ven problemas con raices",,,,,,,
@@ -333,11 +333,11 @@ S00746765/25",,,CANC,"denegado hay un sector hundido donde pusieron tapa de serv
 328,BONPLAND 1693,S00907574/26,,,INIC,,,,,,,,
 329,BONPLAND 1607,S00476370/26,,,INIC,,,,,,,,
 330,BONPLAND 1607,S00443395/26,,,INIC,,,,,,,,
-331,BULNES 2117,S00731970/26,,,INIC,denegado,,,,,,,
+331,BULNES 2117,S00731970/26,,,INIC,,,,,,,,
 332,"CABRERA, JOSE A. 3565",S00736705/26,,,INIC,,Fraxinus pennsylvanica,10,45,Superficial,4,21,
-333,"CABRERA, JOSE A. 3802",S00632478/25,,,INIC,Denegado,,,,,,,
+333,"CABRERA, JOSE A. 3802",S00632478/25,,,INIC,,,,,,,,
 334,"CARRANZA, ANGEL JUSTINIANO 2039",S00438130/26,,,INIC,,,,,,,,
-335,"CASTILLA, RAMON, MARISCAL 3076",S01148094/26,,,INIC,DENEGADO,,,,,,,
+335,"CASTILLA, RAMON, MARISCAL 3076",S01148094/26,,,INIC,,,,,,,,
 336,CERVIÑO AV. 3702,S00595865/26,,,INIC,no es por arbolado 8m2,,,,,,,
 337,CIUDAD DE LA PAZ 237,S00718474/25,,,INIC,"verificar el historial y el reclamo del vecino, la vereda esta hecha desde 2025",,,,,,,
 338,CLAY 2954,S01146213/26,,,INIC,,Platanus x acerifolia,22,115,Superficial con poda,"9,2",30,
@@ -353,7 +353,7 @@ S00746765/25",,,CANC,"denegado hay un sector hundido donde pusieron tapa de serv
 348,FITZ ROY 2424,S00877582/25,,,CANC,denegado,,,,,,,
 349,GASCON 1477,S00632462/25,,,INIC,,Tilia moltkei,18,60,Superficial,"5,6",23,
 350,GOROSTIAGA 2193,S00862767/26,,,INIC,,,,,,,,
-351,GORRITI 4309,S01024977/26,,,INIC,Denegado. Vereda en buen eTado,,,,,,,
+351,GORRITI 4309,S01024977/26,,,INIC,Vereda en buen eTado,,,,,,,
 352,GUATEMALA 4445,S00982762/26,,,INIC,,,,,,,,
 353,GUATEMALA 5641,S00584829/25,,,INIC,,,,,,,,
 354,GUATEMALA 6002,S00932603/26,,,INIC,,,,,,,,
@@ -362,8 +362,8 @@ S00746765/25",,,CANC,"denegado hay un sector hundido donde pusieron tapa de serv
 357,GUEMES 4841,S00664488/25,,,CANC,denegado el reclamo es de 2025,,,,,,,
 358,GURRUCHAGA 2159,S00412957/26,,,INIC,,,,,,,,
 359,GURRUCHAGA 2156,S00617223/25,,,INIC,,,,,,,,
-360,"GUTIERREZ, JUAN MARIA 3891",S00924059/26,,,INIC,Denegadom vereda en perfecto estado,,,,,,,
-361,HONDURAS AV. 3750,S00862216/26,,,INIC,denegado  ,,,,,,,
+360,"GUTIERREZ, JUAN MARIA 3891",S00924059/26,,,INIC,m vereda en perfecto estado,,,,,,,
+361,HONDURAS AV. 3750,S00862216/26,,,INIC,,,,,,,,
 362,HONDURAS 4613,S00890691/25,,,INIC,,,,,,,,
 363,HONDURAS 4762,S00907660/26,,,INIC,,,,,,,,
 364,HUMBOLDT 1351,S00911487/26,,,INIC,,,,,,,,
@@ -376,7 +376,7 @@ S00746765/25",,,CANC,"denegado hay un sector hundido donde pusieron tapa de serv
 371,"LACROZE, FEDERICO 1851",S00610107/25,,,INIC,,,,,,,,
 372,"LACROZE, FEDERICO 1853",S00615158/25,,,INIC,,,,,,,,
 373,"LACROZE, FEDERICO AV. 2201",S00862647/26,,,INIC,,,,,,,,
-374,LAFINUR 3257,S00830045/25,,,INIC,Denegado. Pertenece a obra de servicios publicos y rotura por autos en garage,,,,,,,
+374,LAFINUR 3257,S00830045/25,,,INIC,Pertenece a obra de servicios publicos y rotura por autos en garage,,,,,,,
 375,LAS HERAS GENERAL AV. 3940,S00320812/26,,,INIC,para RU,,,,,,,
 376,DEL LIBERTADOR AV. 4854,S00936751/26,,,INIC,,,,,,,,
 377,DEL LIBERTADOR AV. 5064,S00934953/26,,,INIC,,,,,,,,
@@ -397,25 +397,25 @@ S00746765/25",,,CANC,"denegado hay un sector hundido donde pusieron tapa de serv
 Frente completo",,,,,,,
 392,PARAGUAY 4292,S00367537/26,,,INIC,,,,,,,,
 393,PARAGUAY 4476,S00999931/26,,,INIC,,,,,,,,
-394,PAUNERO 2860,S00638862/25,,,INIC,,,,,,,,
+394,PAUNERO 2874 LD1,S00638862/25,,,INIC,,,,,,,,
 395,"RAVIGNANI, EMILIO, DR. 1549",S00624934/26,,,INIC,,,,,,,,
 396,"RAVIGNANI, EMILIO, DR. 2273",S00678807/26,,,INIC,,,,,,,,
 397,"RAVIGNANI, EMILIO, DR. 2237",S00769350/26,,,INIC,,,,,,,,
 398,"RAVIGNANI, EMILIO, DR.  2307",S00813795/26,,,INIC,,,,,,,,
-399,REPUBLICA DE LA INDIA 2945,S01083992/26 S00954155/26,,,INIC,Denegado. No se observa inconvenientes con vereda,,,,,,,
+399,REPUBLICA DE LA INDIA 2945,S01083992/26 S00954155/26,,,INIC,No se observa inconvenientes con vereda,,,,,,,
 400,REPUBLICA DE LA INDIA 3095,S00851998/26,,,INIC,,,,,,,,
 401,REPUBLICA DE LA INDIA 3095,S00655196/26,,,INIC,Rampa de acceso,,,,,,,
 402,"SALGUERO, JERONIMO 2207",S00836882/26,,,INIC,Para RU 3 m2,,,,,,,
 403,SANTA FE AV. 4320,S00647483/26,,,INIC,,,,,,,,
 404,"SEGUI, JUAN FRANCISCO 3672",S00366968/26,,,INIC,,,,,,,,
-405,"SEGUI, JUAN FRANCISCO 4690",S01453344/25,,,INIC,Denegado. Vereda en perfecto estado,,,,,,,
+405,"SEGUI, JUAN FRANCISCO 4690",S01453344/25,,,INIC,Vereda en perfecto estado,,,,,,,
 406,"BORGES, JORGE LUIS 1917",S00736891/25,,,INIC,,,,,,,,
 407,SINCLAIR 3045,S00469626/26,,,INIC,,,,,,,,
 408,SINCLAIR 3185,S00864111/26,,,INIC,,,,,,,,
 409,SINCLAIR 3276,S00285232/26,,,INIC,,,,,,,,
-410,SOLDADO DE LA INDEPENDENCIA 965,S00850794/25,,,INIC,,,,,,,,
+410,SOLDADO DE LA INDEPENDENCIA 965,S00850794/25,,,INIC,ACEPTADO. PASADO A ALEXIS PARA RU,,,,,,6,
 411,SOLDADO DE LA INDEPENDENCIA 945,S00918302/26,,,INIC,,,,,,,,
-412,SOLDADO DE LA INDEPENDENCIA 911,S00735730/25,,,INIC,,,,,,,,
+412,SOLDADO DE LA INDEPENDENCIA 913 LD1,S00735730/25,,,INIC,aceptado. Pasado a Alexis para RU,,,,,,3,
 413,SOLER 5873,S00805205/25,,,INIC,,,,,,,,
 414,SOLER 6001,S00637718/26,,,INIC,,,,,,,,
 415,SORIA 5008,S00889552/26,,,INIC,,,,,,,,
@@ -426,8 +426,8 @@ Frente completo",,,,,,,
 420,3 DE FEBRERO 1202,S00521386/26,,,INIC,,,,,,,,
 421,3 DE FEBRERO 1325,S00741913/26,,,INIC,,,,,,,,
 422,UGARTECHE 3339,S00680046/26,,,INIC,,,,,,,,
-423,URIARTE 1534,S00436750/26,,,INIC,Denegado. Vereda en buen estado,,,,,,,
-424,URIARTE 1617,S00750195/25,,,INIC,Denegado. Vereda en buen estado,,,,,,,
+423,URIARTE 1534,S00436750/26,,,INIC, Vereda en buen estado,,,,,,,
+424,URIARTE 1617,S00750195/25,,,INIC,Vereda en buen estado,,,,,,,
 425,"VEGA, NICETO, CNEL. AV. 5750",S00459028/26,,,INIC,,,,,,,,
 426,"VEGA, NICETO, CNEL. AV. 5752",S00267036/26,,,INIC,,,,,,,,
 427,VIDT 2047,S01004737/26,,,INIC,,,,,,,,
@@ -437,9 +437,9 @@ Frente completo",,,,,,,
 431,Niceto vega 5737,,,,INIC,,fresno,9,35,Superficial,"3,8",22,
 432,"SALGUERO, JERONIMO 1306 LA1",S01165733/26,,,INIC,,Platanus x acerifolia,15,50,Agrandar Plantera,"4,8",3,
 433,ORTIZ DE OCAMPO 2520,S01163397/26,,,INIC,,Fraxinus pennsylvanica,15,70,Superficial,"5,2",9,
-434,,,,,INIC,,,,,,,,
-435,,,,,INIC,,,,,,,,
-436,,,,,INIC,,,,,,,,
+434,"SALGUERO, JERONIMO 2099",S01155086/26,,,INIC,,,,,,,,
+435,,S01140284/26,,,INIC,,,,,,,,
+436,AV. DEL LIBERTADOR 5296 EXACTA,,,,INIC,,Tipa,14,55,Superficial,,2,noviembre
 437,,,,,INIC,,,,,,,,
 438,,,,,INIC,,,,,,,,
 439,,,,,INIC,,,,,,,,
