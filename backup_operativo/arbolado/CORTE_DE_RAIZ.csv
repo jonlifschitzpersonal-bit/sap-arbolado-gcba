@@ -215,14 +215,14 @@ Lineal (AR-RV37)",m² Mosaico (AR-RV35),Mes planificada
 213,DEL LIBERTADOR AV. 4800,S00659391/26,408372483,408372492,REOK,,Fraxinus pennsylvanica,9,50,Superficial,"4,8",,septiembre
 214,Maure 1516 LD2,S00659391/26,408372483,408372492,OPER,,Fraxinus pennsylvanica,9,50,Superficial,"4,8",,septiembre
 215,Maure	1944	LA6,S00615359/26,408368327,408368328,REOK,"Hay bajada a cordón. Casilla de gas, medidor de agua. A tener en cuenta desagote pasa por plantera",Platanus x acerifolia,20,100,Superficial,"54,2",173,septiembre
-216,Maure	1944	LA4,S00615359/26,,,REOK,Corte superficial de raices,Platanus x acerifolia,20,90,Superficial,"6,4",,septiembre
-217,Maure	1944	LA3,S00615359/26,,,REOK,Al lado de plantera hay poste de material,Platanus x acerifolia,20,120,Superficial,"6,8",,septiembre
-218,Maure	1944	LA2,S00615359/26,,,REOK,A tener en cuenta hay medidores de aysa,Platanus x acerifolia,20,95,Superficial,"6,4",,septiembre
-219,Maure	1944	Exacta,S00615359/26,,,REOK,Hay caño de sostén de cables al lado de plantera como columna de material,Fraxinus pennsylvanica,5,10,Superficial,"4,8",,septiembre
-220,Maure	1944	LD1,S00615359/26,,,REOK,"Corte superficial de raices, parte de la vereda está hundida, se debe rellenar",Platanus x acerifolia,20,80,Superficial,"5,2",,septiembre
-221,Maure	1944	LD2,S00615359/26,,,REOK,Agrandar plantera,Platanus x acerifolia,20,70,Agrandar Plantera,6,,septiembre
-222,Maure	1944	LD3,S00615359/26,,,REOK,Agrandar plantera,Platanus x acerifolia,20,80,Agrandar Plantera,6,,septiembre
-223,Maure	1944	LD4,S00615359/26,,,REOK,Agrandar plantera,Platanus x acerifolia,20,100,Agrandar Plantera,"5,6",,septiembre
+216,Maure	1944	LA4,S00615359/26,,408368328,REOK,Corte superficial de raices,Platanus x acerifolia,20,90,Superficial,"6,4",,septiembre
+217,Maure	1944	LA3,S00615359/26,,408368328,REOK,Al lado de plantera hay poste de material,Platanus x acerifolia,20,120,Superficial,"6,8",,septiembre
+218,Maure	1944	LA2,S00615359/26,,408368328,REOK,A tener en cuenta hay medidores de aysa,Platanus x acerifolia,20,95,Superficial,"6,4",,septiembre
+219,Maure	1944	Exacta,S00615359/26,,408368328,REOK,Hay caño de sostén de cables al lado de plantera como columna de material,Fraxinus pennsylvanica,5,10,Superficial,"4,8",,septiembre
+220,Maure	1944	LD1,S00615359/26,,408368328,REOK,"Corte superficial de raices, parte de la vereda está hundida, se debe rellenar",Platanus x acerifolia,20,80,Superficial,"5,2",,septiembre
+221,Maure	1944	LD2,S00615359/26,,408368328,REOK,Agrandar plantera,Platanus x acerifolia,20,70,Agrandar Plantera,6,,septiembre
+222,Maure	1944	LD3,S00615359/26,,408368328,REOK,Agrandar plantera,Platanus x acerifolia,20,80,Agrandar Plantera,6,,septiembre
+223,Maure	1944	LD4,S00615359/26,,408368328,REOK,Agrandar plantera,Platanus x acerifolia,20,100,Agrandar Plantera,"5,6",,septiembre
 224,GOROSTIAGA 1565,S01017131/25,408368333,408368334,OPER,"	
 Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,40,Superficial con poda,"5,2",3,septiembre
 225,"CARRANZA, ANGEL JUSTINIANO 2081",S00871488/26,408368367,408368368,OPER,,Fraxinus pennsylvanica,12,50,Superficial con poda,"4,8",6,septiembre
@@ -411,7 +411,7 @@ Frente completo",,,,,,,
 405,"SEGUI, JUAN FRANCISCO 4690",S01453344/25,,,INIC,Vereda en perfecto estado,,,,,,,
 406,"BORGES, JORGE LUIS 1917",S00736891/25,,,INIC,,,,,,,,
 407,SINCLAIR 3045,S00469626/26,,,INIC,,,,,,,,
-408,SINCLAIR 3185 LA1,S00864111/26,,,INIC,aceptado,Platano,25,80,Superficial,,,noviembre
+408,SINCLAIR 3185 LA1,S00864111/26,408388024,408388025,OPER,aceptado,Platano,25,80,Superficial,,,noviembre
 409,SINCLAIR 3276,S00285232/26,,,INIC,,,,,,,,
 410,SOLDADO DE LA INDEPENDENCIA 965,S00850794/25,,,INIC,ACEPTADO. PASADO A ALEXIS PARA RU,,,,,,6,
 411,SOLDADO DE LA INDEPENDENCIA 945,S00918302/26,,,INIC,,,,,,,,
@@ -438,10 +438,10 @@ Frente completo",,,,,,,
 432,"SALGUERO, JERONIMO 1306 LA1",S01165733/26,,,INIC,,Platanus x acerifolia,15,50,Agrandar Plantera,"4,8",3,
 433,ORTIZ DE OCAMPO 2520,S01163397/26,,,INIC,,Fraxinus pennsylvanica,15,70,Superficial,"5,2",9,
 434,"SALGUERO, JERONIMO 2099",S01155086/26,,,INIC,,,,,,,,
-435,,S01140284/26,,,INIC,,,,,,,,
-436,AV. DEL LIBERTADOR 5296 EXACTA,,,,INIC,,Tipa,14,55,Superficial,,2,noviembre
-437,,,,,INIC,,,,,,,,
-438,,,,,INIC,,,,,,,,
+435,OLLEROS AV. 1889,S01140284/26,,,INIC,,,,,,,,
+436,AV. DEL LIBERTADOR 5296 EXACTA,,408388026,408388027,OPER,,Tipa,14,55,Superficial,,2,noviembre
+437,NICARAGUA 5732,S01174302/26,,,INIC,,,,,,,,
+438,VILLANUEVA 1080,S01144916/26,,,INIC,,,,,,,,
 439,,,,,INIC,,,,,,,,
 440,,,,,INIC,,,,,,,,
 441,,,,,INIC,,,,,,,,
@@ -584,6 +584,3 @@ Frente completo",,,,,,,
 578,,,,,INIC,,,,,,,,
 579,,,,,INIC,,,,,,,,
 580,,,,,INIC,,,,,,,,
-581,,,,,INIC,,,,,,,,
-582,,,,,INIC,,,,,,,,
-583,,,,,INIC,,,,,,,,
