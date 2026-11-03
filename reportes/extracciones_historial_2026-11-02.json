@@ -1,0 +1,43 @@
+[
+  {
+    "inicio": "2026-11-02T10:00:13.169766",
+    "fin": "2026-11-02T10:00:16.862613",
+    "total_elegibles": 3,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 150,
+        "aviso": "S01168750/26",
+        "direccion": "CORDOBA AV. 5323",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 151,
+        "aviso": "S01168742/26",
+        "direccion": "GASCON 1254",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 152,
+        "aviso": "S01168751/26",
+        "direccion": "MIGUELETES 491",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      }
+    ]
+  }
+]

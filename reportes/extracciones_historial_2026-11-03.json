@@ -1,0 +1,87 @@
+[
+  {
+    "inicio": "2026-11-03T10:00:13.482834",
+    "fin": "2026-11-03T10:00:17.218726",
+    "total_elegibles": 3,
+    "exitosos": [],
+    "errores": [
+      {
+        "row": 150,
+        "aviso": "S01168750/26",
+        "direccion": "CORDOBA AV. 5323",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 151,
+        "aviso": "S01168742/26",
+        "direccion": "GASCON 1254",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      },
+      {
+        "row": 152,
+        "aviso": "S01168751/26",
+        "direccion": "MIGUELETES 491",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "",
+        "arme": "",
+        "error": "Creación ARRE falló",
+        "saltada": false
+      }
+    ]
+  },
+  {
+    "inicio": "2026-11-03T20:37:50.684311",
+    "fin": "2026-11-03T20:50:03.157875",
+    "total_elegibles": 3,
+    "exitosos": [
+      {
+        "row": 150,
+        "aviso": "S01168750/26",
+        "direccion": "CORDOBA AV. 5323",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "408389968",
+        "arme": "408389969",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 151,
+        "aviso": "S01168742/26",
+        "direccion": "GASCON 1254",
+        "clave_modelo": "AR-EA08",
+        "criticidad": "alto",
+        "arre": "408389970",
+        "arme": "408389971",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 152,
+        "aviso": "S01168751/26",
+        "direccion": "MIGUELETES 491",
+        "clave_modelo": "AR-EA11",
+        "criticidad": "alto",
+        "arre": "408389972",
+        "arme": "408389973",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

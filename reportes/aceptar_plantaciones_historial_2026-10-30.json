@@ -1,0 +1,18 @@
+[
+  {
+    "inicio": "2026-10-30T16:15:09.716460",
+    "fin": "2026-10-30T16:16:30.846022",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "fila": 725,
+        "caso": "A",
+        "direccion": "ARMENIA 1619",
+        "aviso": "",
+        "orden": "408387769",
+        "arme": "408387770"
+      }
+    ],
+    "errores": []
+  }
+]

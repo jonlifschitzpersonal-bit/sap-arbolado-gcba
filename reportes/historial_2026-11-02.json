@@ -1,0 +1,255 @@
+[
+  {
+    "inicio": "2026-11-02T13:02:25.827883",
+    "fin": "2026-11-02T13:02:51.875463",
+    "total_pendientes": 10,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01174373/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01172368/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01174366/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01172218/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01176104/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01176089/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01172911/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01172942/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01174689/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01183308/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-11-02T15:02:50.435366",
+    "fin": "2026-11-02T15:03:29.338759",
+    "total_pendientes": 17,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01174373/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01172368/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01174366/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01172218/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01176104/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01176089/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01172911/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01172942/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01174689/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01183308/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01183801/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01181641/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01181911/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01178710/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01179444/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01178834/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      },
+      {
+        "aviso": "S01177982/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-11-02T17:02:30.569243",
+    "fin": "2026-11-02T17:57:44.553089",
+    "total_pendientes": 18,
+    "exitosos": [
+      {
+        "aviso": "S01174373/26",
+        "orden": "408389050",
+        "arme": "408389051",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01172368/26",
+        "orden": "408389052",
+        "arme": "408389053",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01174366/26",
+        "orden": "408389054",
+        "arme": "408389055",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01172218/26",
+        "orden": "408389056",
+        "arme": "408389057",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01176104/26",
+        "orden": "408389058",
+        "arme": "408389059",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01176089/26",
+        "orden": "408389120",
+        "arme": "408389121",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01172911/26",
+        "orden": "408389122",
+        "arme": "408389123",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01172942/26",
+        "orden": "408389124",
+        "arme": "408389125",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01174689/26",
+        "orden": "408389126",
+        "arme": "408389127",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01183308/26",
+        "orden": "408389128",
+        "arme": "408389129",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01183801/26",
+        "orden": "408389130",
+        "arme": "408389131",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01182839/26",
+        "orden": "408389132",
+        "arme": "408389133",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01181641/26",
+        "orden": "408389134",
+        "arme": "408389135",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01181911/26",
+        "orden": "408389136",
+        "arme": "408389137",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01178710/26",
+        "orden": "408389138",
+        "arme": "408389139",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01179444/26",
+        "orden": "408389180",
+        "arme": "408389181",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01177982/26",
+        "orden": "408389182",
+        "arme": "408389183",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01178834/26",
+        "error": "(-2147352567, 'Ocurrió una excepción.', (619, 'SAP Frontend Server', 'The control could not be found by id.', 'C:\\\\Program Files (x86)\\\\SAP\\\\FrontEnd\\\\SAPgui\\\\sapfront.HLP', 393215, 0), None)"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-11-02T19:55:35.889206",
+    "fin": "2026-11-02T19:57:27.348319",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "aviso": "S01178834/26",
+        "orden": "408389184",
+        "arme": "408389185",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  }
+]
