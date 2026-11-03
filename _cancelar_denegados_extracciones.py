@@ -49,6 +49,7 @@ from extracciones_drive import (
     COL_L,
 )
 from sap_client import (
+    SapNoAbrioPantalla,
     _get_session,
     _ir_a_transaccion,
     _escribir_campo,
@@ -381,6 +382,11 @@ def main() -> None:
             escribir_cancelado(sheet, a["row_index"], a["aviso"])
             exitosos.append(a["aviso"])
             logger.info(f"OK: {a['aviso']} cancelado (extracciones)")
+        except SapNoAbrioPantalla as e:
+            logger.error(f"ERROR aviso {a['aviso']}: {e}")
+            errores.append({"aviso": a["aviso"], "error": str(e)})
+            logger.error("Corto: SAP no esta abriendo IW22. No sigo con los demas.")
+            break
         except Exception as e:
             logger.error(f"ERROR aviso {a['aviso']}: {e}", exc_info=True)
             errores.append({"aviso": a["aviso"], "error": str(e)})

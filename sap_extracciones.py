@@ -491,6 +491,37 @@ def _manejar_popups(session, max_intentos: int = 5) -> None:
             return
 
 
+def _diagnostico_pantalla(session) -> str:
+    """Foto de texto de dónde está SAP: tx, programa, barra y popup (todo en try).
+
+    Gemela de `sap_client._diagnostico_pantalla`: cada flujo tiene su motor. Existe
+    porque el 02/11/2026 este flujo falló 0/3 con 'control could not be found by id'
+    y no quedó dicho en qué pantalla estaba SAP.
+    """
+    partes = []
+    try:
+        info = session.Info
+        partes.append(f"tx={info.Transaction!r} programa={info.Program!r} pantalla={info.ScreenNumber}")
+    except Exception as e:
+        partes.append(f"info no disponible ({type(e).__name__})")
+    try:
+        sbar = session.findById("wnd[0]/sbar")
+        partes.append(f"barra=[{sbar.MessageType}] {sbar.Text!r}")
+    except Exception:
+        partes.append("barra no disponible")
+    try:
+        partes.append(f"ventanas={session.Children.Count}")
+        wnd1 = session.findById("wnd[1]")
+        partes.append(f"POPUP titulo={wnd1.Text!r}")
+        try:
+            partes.append(f"popup_texto={wnd1.findById('usr').Text!r}")
+        except Exception:
+            pass
+    except Exception:
+        pass
+    return " | ".join(partes)
+
+
 def _ir_a_transaccion(session, tcode: str) -> None:
     session.findById("wnd[0]/tbar[0]/okcd").Text = f"/n{tcode}"
     session.findById("wnd[0]").sendVKey(VKEY_ENTER)
@@ -826,6 +857,7 @@ def _preparar_aviso_secundario(session, numero_aviso: str) -> str:
         session.findById(ID_IW22_QMNUM).Text = numero_aviso
     except Exception as e:
         logger.error(f"No se encontró campo QMNUM en IW22 para {numero_aviso}: {e}")
+        logger.error(f"[diag] IW22 no abrio en la pantalla inicial: {_diagnostico_pantalla(session)}")
         return "error"
     _enter(session, 1)
     _manejar_popups(session)
@@ -992,6 +1024,7 @@ def _entrar_orden_via_aviso(session, numero_aviso: str, criticidad: str) -> str:
         session.findById(ID_IW22_QMNUM).Text = numero_aviso
     except Exception as e:
         logger.error(f"No se encontró campo QMNUM en IW22: {e}")
+        logger.error(f"[diag] IW22 no abrio en la pantalla inicial: {_diagnostico_pantalla(session)}")
         return "error"
     _enter(session, 1)
     _manejar_popups(session)

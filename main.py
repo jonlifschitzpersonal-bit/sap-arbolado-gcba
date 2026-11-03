@@ -30,7 +30,7 @@ def _cargar_skip() -> set[str]:
 from drive_client import leer_avisos_pendientes, escribir_resultados, get_sheet_instance, verificar_estructura
 import _estructura
 from sap_client import (procesar_iw22, procesar_iw36, OrdenYaExiste,
-                        AvisoCerradoEnSap, SapRechazaOrden)
+                        AvisoCerradoEnSap, SapRechazaOrden, SapNoAbrioPantalla)
 from report_pdf import registrar_corrida
 
 # ---------------------------------------------------------------------------
@@ -208,6 +208,14 @@ def main() -> None:
             logger.error(f"Aviso {aviso.numero}: {e}")
             errores.append({"aviso": aviso.numero, "error": str(e)})
 
+        except SapNoAbrioPantalla as e:
+            # SAP no abre IW22: seguir solo repite el mismo error por cada aviso
+            # (02/11/2026: 0/10 y 0/17). Se corta; lo pendiente lo toma la
+            # corrida siguiente.
+            logger.error(f"Aviso {aviso.numero}: ERROR — {e}")
+            errores.append({"aviso": aviso.numero, "error": str(e)})
+            logger.error("Corto la corrida: SAP no esta abriendo IW22. No sigo con los demas.")
+            break
         except Exception as e:
             logger.error(f"Aviso {aviso.numero}: ERROR — {e}", exc_info=True)
             errores.append({"aviso": aviso.numero, "error": str(e)})

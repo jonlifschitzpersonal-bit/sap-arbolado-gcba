@@ -93,11 +93,59 @@ def _pausa(seg: float = PAUSA) -> None:
     time.sleep(seg)
 
 
+class SapNoAbrioPantalla(Exception):
+    """Tras StartTransaction, SAP no mostró la pantalla inicial esperada."""
+
+
+def _diagnostico_pantalla(session) -> str:
+    """Foto de texto de dónde está SAP: tx, programa, barra de estado y popup.
+
+    Todo en try: es diagnóstico y no puede romper nada. Existe porque el 02/11/2026
+    puntuales y cancelaciones fallaron 0/N con 'control could not be found by id'
+    y no quedó nada que dijera en qué pantalla estaba SAP.
+    """
+    partes = []
+    try:
+        info = session.Info
+        partes.append(f"tx={info.Transaction!r} programa={info.Program!r} pantalla={info.ScreenNumber}")
+    except Exception as e:
+        partes.append(f"info no disponible ({type(e).__name__})")
+    try:
+        sbar = session.findById("wnd[0]/sbar")
+        partes.append(f"barra=[{sbar.MessageType}] {sbar.Text!r}")
+    except Exception:
+        partes.append("barra no disponible")
+    try:
+        partes.append(f"ventanas={session.Children.Count}")
+        wnd1 = session.findById("wnd[1]")
+        partes.append(f"POPUP titulo={wnd1.Text!r}")
+        try:
+            partes.append(f"popup_texto={wnd1.findById('usr').Text!r}")
+        except Exception:
+            pass
+    except Exception:
+        pass
+    return " | ".join(partes)
+
+
 def _ir_a_transaccion(session, tcode: str) -> None:
     session.StartTransaction(tcode)
     _pausa(PAUSA_L)
     # Si SAP abrió un popup de "¿Descartar cambios?" o similar, confirmarlo
     _descartar_popup_cambios(session)
+    if tcode == "IW22":
+        _verificar_pantalla_iw22(session)
+
+
+def _verificar_pantalla_iw22(session) -> None:
+    """IW22 arranca siempre en la pantalla con el campo del número de aviso."""
+    try:
+        session.findById("wnd[0]/usr/ctxtRIWO00-QMNUM")
+        return
+    except Exception:
+        diag = _diagnostico_pantalla(session)
+        logger.error(f"[diag] IW22 no abrio en la pantalla inicial: {diag}")
+        raise SapNoAbrioPantalla(f"IW22 no abrio en la pantalla inicial ({diag})")
 
 
 def _reset_a_menu_principal(session) -> None:
