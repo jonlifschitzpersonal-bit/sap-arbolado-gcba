@@ -122,7 +122,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 121,796,ZONA N°4,"Z4 – Plaza, Martín de Alzaga",EV-14-044,,11277,11.277 - Plaza Martin de Alzaga - Plantación.pdf,,,,PRESUPUESTO ENTREGADO
 122,798,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - R. González Fernández",EV-14-097,,11276,11.276 - Parque Gonzalez Fernandez - Provisión y colocación camara solenoide.pdf,"210.769,97",8/10/2026,09/10/2026,REALIZADO
 123,801,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11278,11.278 - Plaza Inmigrantes de Armenia - Plantación de pennisetum.pdf,,,,PRESUPUESTO ENTREGADO
-124,803,ZONA N°9,"Z9 – Cantero Central, Parque Tres de Febrero - Paseo de los Ombúes",EV-14-073,,4930,4930 - Ombues - Tareas de parquización (PRECIARIO) (V1).pdf,"54.637.678,80",,,CANCELADO
+124,,,,,,,,,,,
 125,804,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Ernesto Jaimovich",EV-14-081,,4929,4929 - Jaimovich - Tareas de parquización (PRECIARIO).pdf,"76.837.937,64",,,PRESUPUESTO ENTREGADO
 126,808,ZONA N°9,"Z9 – Boulevard, Parque Tres de Febrero - República de Croacia",EV-14-086,,4934,4934 - Croacia - Tareas de parquización (PRECIARIO).pdf,"12.206.164,22",,,REALIZADO
 127,809,ZONA N°9,"Z9 – Plaza, Parque Tres de Febrero - República de Bolivia",EV-14-082,,4935,4935 - Bolivia - Tareas de parquización (PRECIARIO).pdf,"7.671.710,31",25/9/2026,02/10/2026,REALIZADO
@@ -138,7 +138,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 137,836,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,11283,11.283 - Plaza Pita y Pedernera - Plantación.pdf,,,,PRESUPUESTO ENTREGADO
 138,841,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,4947,4947 - Unidad Latinoamericana - Solado cancha de basquet (V1).pdf,"57.960.612,76",5/10/2026,31/10/2026,REALIZADO
 139,846,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,11289,11.289 - Plaza Inmigrantes de Armenia - Plantación.pdf,,,,PRESUPUESTO ENTREGADO
-140,847,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,,,Realizado en ppto  11258,,,,CANCELADO
+140,,,,,,,,,,,
 141,854,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,REPOSICIÓN DE ESPECIES,11286,11.286 - Plaza Intendente Casares - Plantación de clivias.pdf,,,,PRESUPUESTO ENTREGADO
 142,861,ZONA N°2,"Z2 – Plazoleta, Güemes",EV-14-010,REPOSICIÓN DE ESPECIES,11284,11.284 - Parque Guemes - Plantación euryops.pdf,,,,PRESUPUESTO ENTREGADO
 143,862,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,REPOSICIÓN DE ESPECIES,11285,11.285 - Plaza Unidad Latinoamericana - Plantación euryops.pdf,,,,PRESUPUESTO ENTREGADO
@@ -151,13 +151,13 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 150,879,ZONA N°3,"Z3 – Plaza, Playa Ferroviaria",EV-14-113,,11279,11.279 - Playa Ferroviaria - Plantación de pennisetum.pdf,"383.154,66",,,PRESUPUESTO ENTREGADO
 151,881,ZONA N°3,"Z3 – Veredón, S/D Arévalo y Nicaragua",EV-14-064,,11294,11.294 - Veredon Arevalo y Nicaragua - Plantación.pdf,"459.517,38",,,PRESUPUESTO ENTREGADO
 152,882,ZONA N°3,"Z3 – Veredón, S/D Arévalo y Nicaragua",EV-14-064,,11295,11.295 - Veredon Arevalo y Nicaragua - Plantación de agapanthus.pdf,"293.236,44",,,PRESUPUESTO ENTREGADO
-153,887,ZONA N°2,"Z2 – Plazoleta, Güemes",EV-14-010,,4969,4969 - Guemes - Bolardos de hormigón (PRECIARIO).pdf,"3.276.794,67",,,CANCELADO
+153,,,,,,,,,,,
 154,891,ZONA N°5,"Z5 – Plazoleta, Cobián, Juan Carlos",EV-14-056,,,,,,,SOLICITADO
 155,895,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,4961,4961 - Peru - Entorno (PRECIARIO) V1.pdf,"60.705.810,56",,,PRESUPUESTO ENTREGADO
 156,897,ZONA N°8,"Z8 – Derivador de Tránsito, Derivador del Rosedal - Av. Libertador e Infanta Isabel",EV-14-137,,11265,11265 - Infanta -  Plantación y nivelación (PRECIARIO).pdf,,,,REALIZADO
 157,900,ZONA N°7,"Z7 – Parque, Parque Tres de Febrero - República Árabe de Egipto",EV-14-096,,,,,,,SOLICITADO
 158,903,ZONA N°1,"Z1 – Plaza, Italia",EV-14-014,,11298,11.298 - Plaza Italia - Plantación de Agapanthus.pdf,"366.545,55",,,PRESUPUESTO ENTREGADO
-159,905,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,,En presupuesto 4.961,,,,CANCELADO
+159,,,,,,,,,,,
 160,906,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,4962,4962 - Artigas - Vigilancia casa municipal (PRECIARIO).pdf,"20.635.160,34",1/10/2026,30/10/2026,REALIZADO
 161,911,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,11301,11.301 - Parque Gral. Las Heras - Plantación.pdf,"1.151.754,87",,,PRESUPUESTO ENTREGADO
 162,912,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Ernesto Jaimovich",EV-14-081,,,,,,,SOLICITADO
@@ -192,8 +192,8 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 191,947,ZONA N°4,"Z4 – Boulevard, Rizzuto, Francisco Antonio",EV-14-051,,,,,,,SOLICITADO
 192,948,ZONA N°2,"Z2 – Boulevard, Monte Ararat",EV-14-048,,11309,11.309 - Monte Ararat - Reparación reja perimetral.pdf,"669.483,47",,,REALIZADO
 193,949,ZONA N°2,"Z2 – Plaza, Casares, Intendente",EV-14-006,,11310,11.310 - Intendente Casares - Plantación.pdf,"3.103.960,13",,,REALIZADO
-194,950,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,11313,11.313 - Unidad Latinoamericana - Plantación de euryops.pdf,"63.859,11",,,CANCELADO
-195,951,ZONA N°1,"Z1 – Plaza, PM Plaza Ex Sastrería Militar",EV-14-129,,,,,,,CANCELADO
+194,,,,,,,,,,,
+195,,,,,,,,,,,
 196,952,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,,4973,4973 - LAS HERAS - Tareas de Parquización (PRECIARIO) (V2).pdf,"62.679.510,07",,,REALIZADO
 197,953,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,,,,,,SOLICITADO
 198,954,ZONA N°3,"Z3 – Plazoleta, Cortázar, Julio",EV-14-008,,,,,,,SOLICITADO
@@ -244,17 +244,17 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 243,999,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,,,,,SOLICITADO
 244,1000,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,,,,,SOLICITADO
 245,1001,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
-246,,ZONA N°4,"Z4 – Boulevard, Rizzuto, Francisco Antonio",EV-14-051,,,,,,,SOLICITADO
-247,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
-248,335,Zona 1 ,Parque Alemania,EV-14-001,OBRA,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
-249,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,OBRA,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"208.072.289,76",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
-250,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-251,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-252,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-253,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",24/8/2026,24/10/2026,PRESUPUESTO ENTREGADO OBRA
-254,,,,,,,,,,,
-255,,,,,,,,,,,
-256,,,,,,,,,,,
+246,1002,ZONA N°4,"Z4 – Boulevard, Rizzuto, Francisco Antonio",EV-14-051,,,,,,,SOLICITADO
+247,1003,ZONA N°4,"Z4 – Plazoleta, Ciudad de Pigüé",EV-14-043,,,,,,,SOLICITADO
+248,1004,ZONA N°4,"Z4 – Plazoleta, Ciudad de Pigüé",EV-14-043,,,,,,,SOLICITADO
+249,1005,ZONA N°4,"Z4 – Plazoleta, Ciudad de Pigüé",EV-14-043,,,,,,,SOLICITADO
+250,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
+251,335,Zona 1 ,Parque Alemania,EV-14-001,OBRA,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
+252,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,OBRA,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"208.072.289,76",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
+253,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+254,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+255,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+256,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",24/8/2026,24/10/2026,PRESUPUESTO ENTREGADO OBRA
 257,,,,,,,,,,,
 258,,,,,,,,,,,
 259,,,,,,,,,,,
@@ -1187,3 +1187,6 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 1186,,,,,,,,,,,
 1187,,,,,,,,,,,
 1188,,,,,,,,,,,
+1189,,,,,,,,,,,
+1190,,,,,,,,,,,
+1191,,,,,,,,,,,
