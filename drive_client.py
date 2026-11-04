@@ -232,7 +232,19 @@ def es_condicion_no_se_carga(condicion: str) -> bool:
     # Sólo la primera palabra, sin la puntuación que la suele seguir
     # ("denegado. no hay ...", "denegado, no explica ...").
     primera = condicion.split()[0].strip(".,;:()-")
-    return any(_distancia_osa(primera, p) <= 1 for p in PREFIJOS_NO_SE_CARGAN)
+    if any(_distancia_osa(primera, p) <= 1 for p in PREFIJOS_NO_SE_CARGAN):
+        return True
+    # "denegado" en CUALQUIER parte del texto, también con un typo. Regla de
+    # Jonathan (03/11/2026): "si tiene la palabra denegado hay que cargarlo [como
+    # denegado]". `Reclamo por semaforo. denegado.` (BULLRICH 300 /
+    # S01159434/26) no arrancaba con la palabra y llegó 9 veces al PDF de Guido
+    # como condición no reconocida, sin cargarse ni cancelarse.
+    # Riesgo medido sobre las 1054 filas del Sheet al 03/11/2026: cambia sólo
+    # esa fila, no hay ninguna palabra a distancia 1 de "denegado" que no lo
+    # sea, y ninguna celda dice "aceptado" y "denegado" a la vez.
+    # "cancelado" sigue mirando sólo la primera palabra: no se pidió más.
+    return any(_distancia_osa(w, "denegado") <= 1
+               for w in re.findall(r"[a-z0-9]+", condicion))
 
 
 def condicion_canonica(condicion: str) -> str:
@@ -251,6 +263,11 @@ def condicion_canonica(condicion: str) -> str:
     "aceptado" se devuelve igual que entró.
     """
     if not condicion or condicion in ESTADOS_VALIDOS:
+        return condicion
+    # Si además dice "denegado" (en cualquier lado), manda el denegado: la
+    # cancela `_cancelar_denegados.py`, y si acá se volviera "aceptado" la misma
+    # fila crearía una orden Y se cancelaría el aviso.
+    if es_condicion_no_se_carga(condicion):
         return condicion
     if condicion.split()[0].strip(".,;:()-") == "aceptado":
         return "aceptado"

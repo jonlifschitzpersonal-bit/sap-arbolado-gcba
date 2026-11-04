@@ -747,3 +747,28 @@ para que el watcher lo mande **una vez** por el canal operativo (🟡 + PDF de G
 Sheet que corrige una persona. `verificar_estructura` usa el mismo camino con `avisar=False` para no
 repetirlo. Tests: `test_columnas_eevv_por_nombre.py` (30/30) y
 `..\_alertas\test_canal_estado_sin_titulo.py` (6/6).
+
+**Cambio del 03/11/2026: el WARNING ya no va a ningún canal.** Llegó al PDF semanal de Guido del
+02/11 ("4 veces, 29/10 al 30/10") pidiéndole volver a escribir ESTADO en P1. Jonathan: "si Guido
+cambia el Excel o no, no pasa nada, porque el robot tendría que seguir reconociendo bien las celdas,
+así que eso nunca debería ir en el resumen semanal". Está en `incidencias.LISTA_BLANCA` (warnings
+que aparecen cuando la carga sale bien). Si la columna **no** se puede reconocer, la corrida frena
+con `ColumnasEEVVError`, que sigue alertando. `test_canal_estado_sin_titulo.py` fija el canal nuevo.
+
+## 03/11/2026 — Puntuales: `denegado` en cualquier parte de la col O
+
+**BULLRICH, INT. AV. 300 / S01159434/26** (fila 217) decía `Reclamo por semaforo. denegado.` y llegó
+**9 veces** al PDF semanal de Guido (27/10 al 30/10) como condición no reconocida: no arrancaba con
+`denegado`, así que ni se cargaba ni se cancelaba. Jonathan: "si tiene la palabra denegado hay que
+cargarlo [como cancelar denegado], no importa si después dice más cosas", y también si está mal
+escrita pero se entiende.
+
+`es_condicion_no_se_carga` ahora, además de la primera palabra, acepta **cualquier palabra** a
+distancia ≤ 1 de `denegado` (mismo `_distancia_osa`). Como la usan `drive_client` y
+`_cancelar_denegados`, los dos cambian juntos. `cancelado` sigue mirando sólo la primera palabra: no
+se pidió. Y `condicion_canonica` ya no convierte en `aceptado` una col O que también diga
+`denegado`: si no, la misma fila crearía una orden **y** se cancelaría el aviso.
+
+**Riesgo medido** sobre las 1054 filas del Sheet al 03/11/2026: cambia de destino **sólo la 217**;
+no hay ninguna palabra a distancia 1 de `denegado` que no lo sea, ni ninguna celda que diga
+`aceptado` y `denegado` a la vez. Test: `test_condiciones_mal_escritas.py`, sección 4.

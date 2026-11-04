@@ -209,6 +209,29 @@ check("y la condición que viaja es la que escribió el inspector",
 # --------------------------------------------------------------------------
 print()
 print("=" * 78)
+print("4. `denegado` en cualquier parte del texto (Jonathan, 03/11/2026)")
+print("=" * 78)
+# BULLRICH 300 / S01159434/26: llegó 9 veces al PDF como condición no reconocida.
+for texto in ("Reclamo por semaforo. denegado.",
+              "reclamo por semaforo, denegado por la empresa",
+              "no corresponde poda: DENEGADO",
+              "reclamo por semaforo. denegaod",       # typo, en el medio
+              "ya se poda la proxima semana. denegada"):
+    c = _normalizar(texto)
+    check(f"{texto!r} es denegado", es_condicion_no_se_carga(c), True)
+    check(f"{texto!r} no se alerta", _condicion_alertable(c), False)
+# Si dice "aceptado" y "denegado", manda el denegado: si no, la misma fila
+# crearía una orden (puntuales) Y se cancelaría el aviso (_cancelar_denegados).
+mixto = _normalizar("ACEPTADO. luego denegado por la empresa")
+check("'aceptado ... denegado' NO pasa a aceptado", condicion_canonica(mixto), mixto)
+check("'aceptado ... denegado' es denegado", es_condicion_no_se_carga(mixto), True)
+# "cancelado" sigue mirando sólo la primera palabra: no se pidió más.
+check("'ya fue cancelado' en el medio NO cuenta",
+      es_condicion_no_se_carga("reclamo ya fue cancelado"), False)
+
+# --------------------------------------------------------------------------
+print()
+print("=" * 78)
 print(f"{'TODO OK' if not fallos else f'*** {fallos} FALLO(S) ***'}")
 print("=" * 78)
 sys.exit(1 if fallos else 0)

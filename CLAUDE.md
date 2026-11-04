@@ -55,7 +55,8 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   se liquida y se paga. Recarga legítima: `py _seed_eevv_ordenes.py --olvidar <file_id>` — `skip_eevv.txt`
   **no** sirve de override, saltea la fila. Ver `docs/flujo-eevv.md` y `docs/decisiones.md`.
 - **EEVV: ESTADO sin título se reconoce por contenido** (única columna ≥ 90 % estados conocidos;
-  ninguna o dos ⇒ frena). Avisa una vez al canal operativo. Sólo ESTADO. Ver `docs/decisiones.md`.
+  ninguna o dos ⇒ frena). **No avisa por ningún canal** (`LISTA_BLANCA`, 03/11/2026): la carga sale
+  bien igual. Sólo ESTADO. Ver `docs/decisiones.md`.
 - **Los dos mensajes de la guarda de EEVV van a canales distintos — no unificarlos.** Fila trabada
   que destraba Ale → **PDF de Guido**; falla nuestra → **Telegram** con prefijo `DUPLICADO: el PDF`.
   Fijado en `..\_alertas\test_canal_duplicado.py`. Detalle: `docs/decisiones.md`.
@@ -136,7 +137,8 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   `ACEPTADO. EI Y BC`): `condicion_canonica()`, sólo la primera palabra — `DENEGADO. YA ESTA
   ACEPTADO…` sigue siendo denegado. La nota no se interpreta. Jonathan, 13/10/2026.
 - **`denegado`/`cancelado` se comparan con `es_condicion_no_se_carga`, que tolera un typo** en la
-  primera palabra, y **la usan `drive_client` y `_cancelar_denegados` los dos**. Si cada uno vuelve
+  primera palabra —y `denegado` en **cualquier** palabra (03/11/2026), que además le gana a
+  `aceptado`—, y **la usan `drive_client` y `_cancelar_denegados` los dos**. Si cada uno vuelve
   a tener criterio propio, la fila que uno descarta y el otro no reconoce queda en un limbo: no se
   carga, no se cancela y reaparece en el PDF para siempre (`denegaod`, 31/08/2026).
 - **Puntuales: el grupo planificador se fuerza a `ARP`** (SUACI a veces manda `ARS`), y las claves
