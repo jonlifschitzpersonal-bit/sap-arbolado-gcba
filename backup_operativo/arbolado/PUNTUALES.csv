@@ -269,7 +269,7 @@ S01174424/26",408389054,408389055,REOK,Aceptado,Gomero,12,AR-PP01,AR-RP01
 260,AREVALO 1643,S01221392/26,408394143,408394144,PROG,Aceptado,Fresno,10,,AR-RP01
 261,GURRUCHAGA 1538,S01221767/26,,,INIC,,,,,AR-RP01
 262,"CHENAUT, INDALESIO, GRAL. AV. 1960",S01216767/26,408394145,408394147,REOK,aceptado. ,Fresno,15,AR-PP01,AR-RP02
-263,SOLDADO DE LA INDEPENDENCIA 491,S01207739/26,408393616,408393617,PROG,aceptado. Emprolijar corte de rama quebrada,,,,AR-RP01
+263,SOLDADO DE LA INDEPENDENCIA 491,S01207739/26,408393616,408393617,PROG,ACEPTADO. reclamo 491 ejemplar realizado en 514.,Fraxinus sp. (Fresno),9,AR-PP01,AR-RP01
 264,Charcas 4093 Exacta,,408394013,408394014,INIC,ACEPTADO,Fraxinus pennsylvanica (Fresno americano),18,AR-PP01,AR-RP02
 265,Charcas 4093 LA1,,,,INIC,SEGUNDA POSICION,Fraxinus pennsylvanica (Fresno americano),18,AR-PP02,AR-RP02
 266,Charcas 4096 Exacta,,,,INIC,TERCER POSICION,Fraxinus pennsylvanica (Fresno americano),18,AR-PP02,AR-RP02
@@ -300,103 +300,103 @@ S01174424/26",408389054,408389055,REOK,Aceptado,Gomero,12,AR-PP01,AR-RP01
 291,García Teodoro 2215 Exacta,,,,INIC,ACEPTADO,Fraxinus sp. (Fresno),17,AR-PP01,AR-RP02
 292,García Teodoro 2292 Exacta,,,,INIC,ACEPTADO,Fraxinus sp. (Fresno),16,AR-PP01,AR-RP02
 293,García Teodoro 2310 Exacta,,,,INIC,ACEPTADO,Brachychiton sp. (Braquiquito),12,AR-PP01,AR-RP01
-294,Soldado de La Independencia 514 Exacta,,,,INIC,ACEPTADO,Fraxinus sp. (Fresno),9,AR-PP01,AR-RP01
-295,Gorostiaga 2250 Exacta,,,,INIC,,Fraxinus sp. (Fresno),9,,AR-RP01
-296,Gorostiaga 2248 Exacta,,,,INIC,,Fraxinus sp. (Fresno),13,,AR-RP02
-297,Gorostiaga 2248 LD1,,,,INIC,,Fraxinus sp. (Fresno),60,,AR-RP03
-298,Gorostiaga 2248 LD2,,,,INIC,,Fraxinus sp. (Fresno),12,,AR-RP01
-299,Gorostiaga 2248 LD3,,,,INIC,,Fraxinus sp. (Fresno),7,,AR-RP01
-300,Gorostiaga 2209 Exacta,,,,INIC,,Ficus benjamina (Ficus),9,,AR-RP01
-301,Maure 1615 Exacta,,,,INIC,,Fraxinus sp. (Fresno),16,,AR-RP02
-302,Arévalo 2785 Exacta,,,,INIC,,Fraxinus sp. (Fresno),6,,AR-RP01
-303,Juncal 4469 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),22,,AR-RP03
-304,Sinclair 3225 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),16,,AR-RP02
-305,Colombia Av. 4201 LA4,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
-306,Colombia Av. 2900 LA5,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
-307,Colombia Av. 2900 LA8,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
-308,Colombia Av. 2900 LA11,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
-309,Colombia Av. 2900 LA10,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
+294,Gorostiaga 2250 Exacta,,,,INIC,,Fraxinus sp. (Fresno),9,,AR-RP01
+295,Gorostiaga 2248 Exacta,,,,INIC,,Fraxinus sp. (Fresno),13,,AR-RP02
+296,Gorostiaga 2248 LD1,,,,INIC,,Fraxinus sp. (Fresno),60,,AR-RP03
+297,Gorostiaga 2248 LD2,,,,INIC,,Fraxinus sp. (Fresno),12,,AR-RP01
+298,Gorostiaga 2248 LD3,,,,INIC,,Fraxinus sp. (Fresno),7,,AR-RP01
+299,Gorostiaga 2209 Exacta,,,,INIC,,Ficus benjamina (Ficus),9,,AR-RP01
+300,Maure 1615 Exacta,,,,INIC,,Fraxinus sp. (Fresno),16,,AR-RP02
+301,Arévalo 2785 Exacta,,,,INIC,,Fraxinus sp. (Fresno),6,,AR-RP01
+302,Juncal 4469 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),22,,AR-RP03
+303,Sinclair 3225 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),16,,AR-RP02
+304,Colombia Av. 4201 LA4,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
+305,Colombia Av. 2900 LA5,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
+306,Colombia Av. 2900 LA8,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
+307,Colombia Av. 2900 LA11,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
+308,Colombia Av. 2900 LA10,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
+309,Parque Las heras 2359 FRENTE1,,,,INIC,,Tilia sp. (Tilo),12,,AR-RP01
 310,Parque Las heras 2359 FRENTE1,,,,INIC,,Tilia sp. (Tilo),12,,AR-RP01
-311,Parque Las heras 2359 FRENTE1,,,,INIC,,Tilia sp. (Tilo),12,,AR-RP01
-312,Charcas 4023 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),18,,AR-RP02
-313,Charcas 4037 Exacta,,,,INIC,,Ficus benjamina (Ficus),12,,AR-RP01
-314,Charcas 4028 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),10,,AR-RP01
-315,Charcas 4043 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),18,,AR-RP02
-316,Charcas 4041 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),14,,AR-RP02
-317,Charcas 4045 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),18,,AR-RP02
-318,Charcas 4049 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),18,,AR-RP02
-319,Charcas 4055 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),16,,AR-RP02
-320,Charcas 4069 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),17,,AR-RP02
-321,Charcas 4091 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),16,,AR-RP02
-322,Santa Fe Av. 5237 Exacta,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
-323,Dorrego Av. 1623 FRENTE4,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),5,,AR-RP01
-324,Huergo 201 Exacta,,,,INIC,,Fraxinus sp. (Fresno),14,,AR-RP02
-325,Huergo 210 LD1,,,,INIC,,Fraxinus sp. (Fresno),16,,AR-RP02
-326,Arévalo 2775 LA1,,,,INIC,,Tilia sp. (Tilo),12,,AR-RP01
-327,Arévalo 2771 Exacta,,,,INIC,,Ficus benjamina (Ficus),11,,AR-RP01
-328,Arévalo 2768 Exacta,,,,INIC,,Fraxinus sp. (Fresno),8,,AR-RP01
-329,Huergo 312 LD1,,,,INIC,,Acer negundo (Arce negundo),9,,AR-RP01
-330,Huergo 320 Exacta,,,,INIC,,Fraxinus sp. (Fresno),16,,AR-RP02
-331,Huergo 318 Exacta,,,,INIC,,Fraxinus sp. (Fresno),10,,AR-RP01
-332,Báez 299 LD1,,,,INIC,,Fraxinus sp. (Fresno),12,,AR-RP01
-333,Báez 283 Exacta,,,,INIC,,Fraxinus sp. (Fresno),12,,AR-RP01
-334,Arce 348 Exacta,,,,INIC,,Fraxinus sp. (Fresno),12,,AR-RP01
-335,Ortega y Gasset 1635 Exacta,,,,INIC,,Fraxinus sp. (Fresno),13,,AR-RP02
-336,Ortega y Gasset 1651 Exacta,,,,INIC,,Fraxinus sp. (Fresno),8,,AR-RP01
-337,Olleros Av. 2057 LD1,,,,INIC,,Fraxinus excelsior (Fresno - Fresno comun),10,,AR-RP01
-338,Olleros Av. 2028 Exacta,,,,INIC,,TIlia x moltkei (Tilo),10,,AR-RP01
-339,Olleros Av. 2021 Exacta,,,,INIC,,Cinnamomum camphora (Alcanforero),10,,AR-RP01
-340,Lacroze Federico Av. 2344 Exacta,,,,INIC,,Fraxinus sp. (Fresno),7,,AR-RP01
-341,Gorostiaga 2368 LA5,,,,INIC,,Melia azedarach (Paraiso),12,,AR-RP01
-342,Gorostiaga 2304 LD1,,,,INIC,,Fraxinus sp. (Fresno),14,,AR-RP02
-343,3 de Febrero 890 Exacta,,,,INIC,,Fraxinus sp. (Fresno),15,,AR-RP02
-344,Godoy Cruz 3056 LA7,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),14,,AR-RP02
-345,Godoy Cruz 3056 LD5,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),16,,AR-RP02
-346,Godoy Cruz 3085 LD7,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),14,,AR-RP02
-347,Godoy Cruz 3085 LD8,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),14,,AR-RP02
-348,Godoy Cruz 3085 LD9,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),14,,AR-RP02
-349,Sinclair 3244 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),15,,AR-RP02
-350,Sinclair 3241 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),9,,AR-RP01
-351,Sinclair 3196 Exacta,,,,INIC,,Platanus x acerifolia (Platano),29,,AR-RP03
-352,Sinclair 3202 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),16,,AR-RP02
-353,Dorrego Av. 3723 LD1,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
-354,Dorrego Av. 3723 Exacta,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
-355,Dorrego Av. 3723 LA1,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
-356,Dorrego Av. 3751 LA2,,,,INIC,,Tipuana Tipu (Tipa blanca),18,,AR-RP02
-357,Dorrego Av. 3751 LA3,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
-358,Dorrego Av. 3751 LA4,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
-359,Dorrego Av. 3751 LA5,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
-360,Dorrego Av. 3751 LA7,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
-361,Dorrego Av. 3751 LA6,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
-362,El Salvador 4961 Exacta,,,,INIC,,Platanus x acerifolia (Platano),18,,AR-RP02
-363,Thames 1578 Exacta,,,,INIC,,Ficus benjamina (Ficus),12,,AR-RP01
-364,Cabrera José Antonio 5176 LA2,,,,INIC,,Ficus benjamina (Ficus),15,,AR-RP02
-365,Costa Rica 4864 Exacta,,,,INIC,,Fraxinus sp. (Fresno),13,,AR-RP02
-366,Malabia 1662 LA1,,,,INIC,,Jacaranda mimosifolia (Jacaranda),13,,AR-RP02
-367,Malabia 1655 Exacta,,,,INIC,,Ficus benjamina (Ficus),15,,AR-RP02
-368,Costa Rica 5788 Exacta,,,,INIC,,Liquidambar styraciflua (Liquidambar),11,,AR-RP01
-369,Campos Luis María Av. 1 LA21,,,,INIC,,Jacaranda mimosifolia (Jacaranda),7,,AR-RP01
-370,Campos Luis María Av. 1 LA36,,,,INIC,,Jacaranda mimosifolia (Jacaranda),10,,AR-RP01
-371,Campos Luis María Av. 1 LA34,,,,INIC,,Jacaranda mimosifolia (Jacaranda),10,,AR-RP01
-372,Godoy Cruz 1574 Exacta,,,,INIC,ACEPTADO,Platanus x acerifolia (Platano),18,AR-PP01,AR-RP02
-373,Fray Justo Santa María de Oro 2127 Exacta,,,,INIC,ACEPTADO,Platanus x acerifolia (Platano),24,AR-PP01,AR-RP03
-374,DEL LIBERTADOR AV. 3590,S01229622/26,,,INIC,,,,,AR-RP01
-375,REPUBLICA ARABE SIRIA 3144,S01230590/26,,,INIC,,,,,AR-RP01
-376,VIDT 2190,S01230445/26,,,INIC,DERIVAR A SECTOR CORRESPONDIENTE,,,,AR-RP01
-377,ARCE 851,S01227887/26,,,INIC,,,,,AR-RP01
-378,AREVALO 2967,S01227809/26,,,INIC,,,,,AR-RP01
-379,FRENCH 3510,S01228061/26,,,INIC,,,,,AR-RP01
-380,GURRUCHAGA 2114,S01228059/26,,,INIC,,,,,AR-RP01
-381,URIARTE 2193,S01228075/26,,,INIC,,,,,AR-RP01
-382,ARAOZ 2663,S01225433/26,,,INIC,,,,,AR-RP01
-383,CHARCAS 4670,S01224232/26,,,INIC,,,,,AR-RP01
-384,"GARCIA, TEODORO 2200",S01223625/26,,,INIC,,,,,AR-RP01
-385,11 DE SEPTIEMBRE DE 1888 933,S01227009/26,,,INIC,,,,,AR-RP01
-386,11 DE SEPTIEMBRE DE 1888 1180,S01225624/26,,,INIC,,,,,AR-RP01
-387,PEREYRA LUCENA 2535,S01224584/26,,,INIC,,,,,AR-RP01
-388,THAMES 1507,S01224014/26,,,INIC,,,,,AR-RP01
-389,THAMES 1506,S01223998/26,,,INIC,,,,,AR-RP01
-390,UGARTECHE 3332,S01225127/26,,,INIC,,,,,AR-RP01
+311,Charcas 4023 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),18,,AR-RP02
+312,Charcas 4037 Exacta,,,,INIC,,Ficus benjamina (Ficus),12,,AR-RP01
+313,Charcas 4028 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),10,,AR-RP01
+314,Charcas 4043 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),18,,AR-RP02
+315,Charcas 4041 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),14,,AR-RP02
+316,Charcas 4045 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),18,,AR-RP02
+317,Charcas 4049 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),18,,AR-RP02
+318,Charcas 4055 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),16,,AR-RP02
+319,Charcas 4069 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),17,,AR-RP02
+320,Charcas 4091 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),16,,AR-RP02
+321,Santa Fe Av. 5237 Exacta,,,,INIC,,Jacaranda mimosifolia (Jacaranda),12,,AR-RP01
+322,Dorrego Av. 1623 FRENTE4,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),5,,AR-RP01
+323,Huergo 201 Exacta,,,,INIC,,Fraxinus sp. (Fresno),14,,AR-RP02
+324,Huergo 210 LD1,,,,INIC,,Fraxinus sp. (Fresno),16,,AR-RP02
+325,Arévalo 2775 LA1,,,,INIC,,Tilia sp. (Tilo),12,,AR-RP01
+326,Arévalo 2771 Exacta,,,,INIC,,Ficus benjamina (Ficus),11,,AR-RP01
+327,Arévalo 2768 Exacta,,,,INIC,,Fraxinus sp. (Fresno),8,,AR-RP01
+328,Huergo 312 LD1,,,,INIC,,Acer negundo (Arce negundo),9,,AR-RP01
+329,Huergo 320 Exacta,,,,INIC,,Fraxinus sp. (Fresno),16,,AR-RP02
+330,Huergo 318 Exacta,,,,INIC,,Fraxinus sp. (Fresno),10,,AR-RP01
+331,Báez 299 LD1,,,,INIC,,Fraxinus sp. (Fresno),12,,AR-RP01
+332,Báez 283 Exacta,,,,INIC,,Fraxinus sp. (Fresno),12,,AR-RP01
+333,Arce 348 Exacta,,,,INIC,,Fraxinus sp. (Fresno),12,,AR-RP01
+334,Ortega y Gasset 1635 Exacta,,,,INIC,,Fraxinus sp. (Fresno),13,,AR-RP02
+335,Ortega y Gasset 1651 Exacta,,,,INIC,,Fraxinus sp. (Fresno),8,,AR-RP01
+336,Olleros Av. 2057 LD1,,,,INIC,,Fraxinus excelsior (Fresno - Fresno comun),10,,AR-RP01
+337,Olleros Av. 2028 Exacta,,,,INIC,,TIlia x moltkei (Tilo),10,,AR-RP01
+338,Olleros Av. 2021 Exacta,,,,INIC,,Cinnamomum camphora (Alcanforero),10,,AR-RP01
+339,Lacroze Federico Av. 2344 Exacta,,,,INIC,,Fraxinus sp. (Fresno),7,,AR-RP01
+340,Gorostiaga 2368 LA5,,,,INIC,,Melia azedarach (Paraiso),12,,AR-RP01
+341,Gorostiaga 2304 LD1,,,,INIC,,Fraxinus sp. (Fresno),14,,AR-RP02
+342,3 de Febrero 890 Exacta,,,,INIC,,Fraxinus sp. (Fresno),15,,AR-RP02
+343,Godoy Cruz 3056 LA7,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),14,,AR-RP02
+344,Godoy Cruz 3056 LD5,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),16,,AR-RP02
+345,Godoy Cruz 3085 LD7,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),14,,AR-RP02
+346,Godoy Cruz 3085 LD8,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),14,,AR-RP02
+347,Godoy Cruz 3085 LD9,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),14,,AR-RP02
+348,Sinclair 3244 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),15,,AR-RP02
+349,Sinclair 3241 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),9,,AR-RP01
+350,Sinclair 3196 Exacta,,,,INIC,,Platanus x acerifolia (Platano),29,,AR-RP03
+351,Sinclair 3202 Exacta,,,,INIC,,Fraxinus pennsylvanica (Fresno americano),16,,AR-RP02
+352,Dorrego Av. 3723 LD1,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
+353,Dorrego Av. 3723 Exacta,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
+354,Dorrego Av. 3723 LA1,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
+355,Dorrego Av. 3751 LA2,,,,INIC,,Tipuana Tipu (Tipa blanca),18,,AR-RP02
+356,Dorrego Av. 3751 LA3,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
+357,Dorrego Av. 3751 LA4,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
+358,Dorrego Av. 3751 LA5,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
+359,Dorrego Av. 3751 LA7,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
+360,Dorrego Av. 3751 LA6,,,,INIC,,Tipuana Tipu (Tipa blanca),16,,AR-RP02
+361,El Salvador 4961 Exacta,,,,INIC,,Platanus x acerifolia (Platano),18,,AR-RP02
+362,Thames 1578 Exacta,,,,INIC,,Ficus benjamina (Ficus),12,,AR-RP01
+363,Cabrera José Antonio 5176 LA2,,,,INIC,,Ficus benjamina (Ficus),15,,AR-RP02
+364,Costa Rica 4864 Exacta,,,,INIC,,Fraxinus sp. (Fresno),13,,AR-RP02
+365,Malabia 1662 LA1,,,,INIC,,Jacaranda mimosifolia (Jacaranda),13,,AR-RP02
+366,Malabia 1655 Exacta,,,,INIC,,Ficus benjamina (Ficus),15,,AR-RP02
+367,Costa Rica 5788 Exacta,,,,INIC,,Liquidambar styraciflua (Liquidambar),11,,AR-RP01
+368,Campos Luis María Av. 1 LA21,,,,INIC,,Jacaranda mimosifolia (Jacaranda),7,,AR-RP01
+369,Campos Luis María Av. 1 LA36,,,,INIC,,Jacaranda mimosifolia (Jacaranda),10,,AR-RP01
+370,Campos Luis María Av. 1 LA34,,,,INIC,,Jacaranda mimosifolia (Jacaranda),10,,AR-RP01
+371,Godoy Cruz 1574 Exacta,,,,INIC,ACEPTADO,Platanus x acerifolia (Platano),18,AR-PP01,AR-RP02
+372,Fray Justo Santa María de Oro 2127 Exacta,,,,INIC,ACEPTADO,Platanus x acerifolia (Platano),24,AR-PP01,AR-RP03
+373,DEL LIBERTADOR AV. 3590,S01229622/26,,,INIC,,,,,AR-RP01
+374,REPUBLICA ARABE SIRIA 3144,S01230590/26,,,INIC,,,,,AR-RP01
+375,VIDT 2190,S01230445/26,,,INIC,DERIVAR A SECTOR CORRESPONDIENTE,,,,AR-RP01
+376,ARCE 851,S01227887/26,,,INIC,,,,,AR-RP01
+377,AREVALO 2967,S01227809/26,,,INIC,,,,,AR-RP01
+378,FRENCH 3510,S01228061/26,,,INIC,,,,,AR-RP01
+379,GURRUCHAGA 2114,S01228059/26,,,INIC,,,,,AR-RP01
+380,URIARTE 2193,S01228075/26,,,INIC,,,,,AR-RP01
+381,ARAOZ 2663,S01225433/26,,,INIC,,,,,AR-RP01
+382,CHARCAS 4670,S01224232/26,,,INIC,,,,,AR-RP01
+383,"GARCIA, TEODORO 2200",S01223625/26,,,INIC,,,,,AR-RP01
+384,11 DE SEPTIEMBRE DE 1888 933,S01227009/26,,,INIC,,,,,AR-RP01
+385,11 DE SEPTIEMBRE DE 1888 1180,S01225624/26,,,INIC,,,,,AR-RP01
+386,PEREYRA LUCENA 2535,S01224584/26,,,INIC,,,,,AR-RP01
+387,THAMES 1507,S01224014/26,,,INIC,,,,,AR-RP01
+388,THAMES 1506,S01223998/26,,,INIC,,,,,AR-RP01
+389,UGARTECHE 3332,S01225127/26,,,INIC,,,,,AR-RP01
+390,,,,,INIC,,,,,AR-RP01
 391,,,,,INIC,,,,,AR-RP01
 392,,,,,INIC,,,,,AR-RP01
 393,,,,,INIC,,,,,AR-RP01
@@ -896,4 +896,3 @@ S01174424/26",408389054,408389055,REOK,Aceptado,Gomero,12,AR-PP01,AR-RP01
 887,,,,,INIC,,,,,AR-RP01
 888,,,,,INIC,,,,,AR-RP01
 889,,,,,INIC,,,,,AR-RP01
-890,,,,,INIC,,,,,AR-RP01
