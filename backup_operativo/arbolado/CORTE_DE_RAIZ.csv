@@ -222,7 +222,8 @@ Agrandar plantera, Sacar cantero de material, y hacer plantera a nivel",ficus,9,
 219,Fitz roy 1925 Frente LD1,S01132222/26,408383943,408383944,OPER,"pedido de vecina, se intimo, el bar no hizo nada, hay que sacar cemento. prioritario",Palmera,7,20,Agrandar Plantera,"4,8",0,octubre
 220,Fitz roy 1925 Frente LD2,S01132222/26,,,INIC,"pedido de vecina, se intimo, el bar no hizo nada, hay que sacar cemento. prioritario",Palmera,6,20,Agrandar Plantera,"4,8",0,octubre
 221,BULNES 1919,S01058789/26,408377022,408377023,OPER,ACEPTADO,Liquidambar styraciflua,12,20,Agrandar Plantera,4.2,3,octubre
-222,CHARCAS 3335,S01060949/26,408377024,408377025,OPER,ACEPTADO,PALO BORRACHO,15,100,Superficial,5.6,21,octubre
+222,CHARCAS 3335,"S01060949/26
+S01142227/26",408377024,408377025,OPER,ACEPTADO,PALO BORRACHO,15,100,Superficial,5.6,21,octubre
 223,Juan F. Seguí 4684,S00141989/26 ,,408285876,REOK,ACEPTADO. EJEMPLAR UBICADO EN SINCLAIR 3185 LA1,PLATANO,25,80,Superficial,6.4,9,octubre
 224,VUELTA DE OBLIGADO 1184,S01074748/26,408377932,408377933,OPER,ACEPTADO,FRESNO,15,50,Superficial con poda,4.8,27,octubre
 225,OLLEROS AV. 1641,S01085390/26,408381114,408381115,OPER,ACEPTADO. Realizar corte de raiz contra el pluvial ,TIPA,24,80,Superficial,8,7,octubre
@@ -363,11 +364,11 @@ Frente completo",,,,,,,
 S01211780/26",,,INIC,ACEPTADO,Liquidambar ,16,60,Superficial,,35,
 357,REPUBLICA ARABE SIRIA 2659 LA1,"S01211870/26
 S01211780/26",,,,SEGUNDA POSICION,Tilo,15,65,Superficial,,,
-358,EL SALVADOR 4619,S01207700/26,,,INIC,,,,,,,,
+358,EL SALVADOR 4619,S01207700/26,,,INIC,aceptado,Fraxinus pennsylvanica,9,50,Superficial,,3,
 359,CERVIÑO AV. 3741,S01211182/26,,,INIC,aceptado. Sacar CE,,,,,,,
 360,"DEL LIBERTADOR, AV 5296",,408393618,408393619,OPER,ACEPTADO.,Tipa,14,55,Superficial,,2,noviembre
 361,"CAMPOS, LUIS M. AV. 1394",S01050840/26,,,INIC,,Jacaranda mimosifolia,12,60,Superficial con poda,"4,4",23,
-362,,,,,INIC,,,,,,,,
+362,"TEDIN, JUEZ 3196",S01228957/26,,,INIC,,,,,,,,
 363,,,,,INIC,,,,,,,,
 364,,,,,INIC,,,,,,,,
 365,,,,,INIC,,,,,,,,
