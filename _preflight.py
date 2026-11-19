@@ -71,11 +71,15 @@ def main() -> int:
     if entorno is None:
         return _chequeo_local()
 
+    # La VPN se chequea primero y corta sola: con el túnel caído el ping a S000
+    # igual contesta y el round-trip da OK (05/11/2026). "No sé" no corta.
     vpn = entorno.estado_vpn()
-    if not vpn.conectada:
-        # No se corta acá: el que manda es el estado de SAP. Se informa porque es
-        # la causa que hay que ir a mirar primero.
-        print(f"AVISO: la VPN figura caída ({vpn.detalle})")
+    if not vpn.conectada and not vpn.desconocido:
+        print(f"PREFLIGHT FAIL: la VPN está caída ({vpn.detalle}) — "
+              f"hay que reconectar FortiClient.")
+        return 5
+    if vpn.desconocido:
+        print(f"AVISO: no pude ver la VPN ({vpn.detalle}); decide el chequeo de SAP")
 
     sap = entorno.estado_sap(round_trip=True)
     if sap.utilizable:
@@ -83,8 +87,6 @@ def main() -> int:
         return 0
 
     print(f"PREFLIGHT FAIL: {sap.detalle}")
-    if sap.estado == entorno.SAP_SIN_SERVIDOR and not vpn.conectada:
-        print("PREFLIGHT FAIL: la VPN está caída — hay que reconectar FortiClient.")
     return _SALIDAS.get(sap.estado, 1)
 
 
