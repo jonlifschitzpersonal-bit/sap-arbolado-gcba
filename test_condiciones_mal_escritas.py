@@ -220,6 +220,11 @@ for texto in ("Reclamo por semaforo. denegado.",
     c = _normalizar(texto)
     check(f"{texto!r} es denegado", es_condicion_no_se_carga(c), True)
     check(f"{texto!r} no se alerta", _condicion_alertable(c), False)
+# Pegado a lo que sigue, con carácter raro o mal escrito (13/11/2026)
+for texto in ("ACEPTADO.MISMO RECLAMO QUE S00938196/26", "aceptado-ei", "*aceptado*",
+              "acpetado", "aceptdo. EI", "ACEPTADO,ver foto", "aseptado"):
+    check(f"{texto!r} se carga como aceptado",
+          condicion_canonica(_normalizar(texto)), "aceptado")
 # Si dice "aceptado" y "denegado", manda el denegado: si no, la misma fila
 # crearía una orden (puntuales) Y se cancelaría el aviso (_cancelar_denegados).
 mixto = _normalizar("ACEPTADO. luego denegado por la empresa")

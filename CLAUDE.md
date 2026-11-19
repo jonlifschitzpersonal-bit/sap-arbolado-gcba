@@ -135,7 +135,9 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   texto no escala.
 - **Col O que ARRANCA con `aceptado` se carga, diga lo que diga después** (`ACEPTADO.`,
   `ACEPTADO. EI Y BC`): `condicion_canonica()`, sólo la primera palabra — `DENEGADO. YA ESTA
-  ACEPTADO…` sigue siendo denegado. La nota no se interpreta. Jonathan, 13/10/2026.
+  ACEPTADO…` sigue siendo denegado. La nota no se interpreta. Jonathan, 13/10/2026. **Desde el
+  13/11/2026 también mal escrita (1 typo) o pegada a lo que sigue** (`ACEPTADO.MISMO…`): primer
+  tramo de letras, no primera palabra por espacios. `no aceptado` no carga.
 - **`denegado`/`cancelado` se comparan con `es_condicion_no_se_carga`, que tolera un typo** en la
   primera palabra —y `denegado` en **cualquier** palabra (03/11/2026), que además le gana a
   `aceptado`—, y **la usan `drive_client` y `_cancelar_denegados` los dos**. Si cada uno vuelve

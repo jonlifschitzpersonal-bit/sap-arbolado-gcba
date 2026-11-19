@@ -269,7 +269,16 @@ def condicion_canonica(condicion: str) -> str:
     # fila crearía una orden Y se cancelaría el aviso.
     if es_condicion_no_se_carga(condicion):
         return condicion
-    if condicion.split()[0].strip(".,;:()-") == "aceptado":
+    # Regla de Jonathan (13/11/2026): si arranca con "aceptado", o mal escrito
+    # (un paso de edición), se carga — no importa lo que venga después, ni que
+    # venga pegado o con un carácter raro. `ACEPTADO.MISMO RECLAMO QUE
+    # S00938196/26` (MATIENZO 1560 / S01158100/26) no se cargaba porque la
+    # "primera palabra" por espacios era `aceptado.mismo`: por eso se toma el
+    # primer tramo de letras. `no aceptado` sigue sin cargarse.
+    # Riesgo medido sobre el Sheet al 13/11/2026: cambia sólo esa fila y no hay
+    # ninguna palabra a distancia 1 de "aceptado".
+    primera = re.match(r"[^a-z]*([a-z]+)", condicion)
+    if primera and _distancia_osa(primera.group(1), "aceptado") <= 1:
         return "aceptado"
     return condicion
 
