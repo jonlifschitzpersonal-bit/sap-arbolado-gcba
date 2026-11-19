@@ -33,6 +33,11 @@ if %ERRORLEVEL% EQU 5 (
     exit /b 5
 )
 
+REM --- Foto de lo que esta listo al arrancar (19/11/2026) ---
+REM Al final, pendientes_sin_cargar.py avisa solo lo que ya estaba listo
+REM aca: lo que completan en el Sheet mientras corre no es un caso trabado.
+"C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Plantaciones" --foto >> scheduler_aceptar_plantaciones.log 2>&1
+
 REM --- Paso 1: pre-flight check ---
 echo. >> scheduler_aceptar_plantaciones.log
 echo [%date% %time%] PASO 1/3 - preflight check >> scheduler_aceptar_plantaciones.log

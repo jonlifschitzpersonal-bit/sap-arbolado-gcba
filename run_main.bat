@@ -34,6 +34,11 @@ if %ERRORLEVEL% EQU 5 (
     exit /b 5
 )
 
+REM --- Foto de lo que esta listo al arrancar (19/11/2026) ---
+REM Al final, pendientes_sin_cargar.py avisa solo lo que ya estaba listo
+REM aca: lo que completan en el Sheet mientras corre no es un caso trabado.
+"C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Puntuales" --foto >> scheduler.log 2>&1
+
 REM --- Paso 0: backup del Sheet (ANTES de tocar nada) ---
 REM No fatal: si el backup falla, la corrida sigue igual. Captura el estado
 REM "antes de" para poder volver hacia atras si la corrida rompe algo.
