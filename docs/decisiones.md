@@ -772,3 +772,31 @@ se pidió. Y `condicion_canonica` ya no convierte en `aceptado` una col O que ta
 **Riesgo medido** sobre las 1054 filas del Sheet al 03/11/2026: cambia de destino **sólo la 217**;
 no hay ninguna palabra a distancia 1 de `denegado` que no lo sea, ni ninguna celda que diga
 `aceptado` y `denegado` a la vez. Test: `test_condiciones_mal_escritas.py`, sección 4.
+
+## 17/11/2026 — Puntuales: el secundario que "quedó en VERI" y seguía en INIC
+
+**11 DE SEPTIEMBRE DE 1888 1180 / S01225624/26** (col B con S01223625/26 para vincular) falló
+igual a las 13, 15 y 17 h: al pegar el secundario en Objetos, SAP abrió el popup *Defecto en
+insp.status — no puede efectuarse: Asignar orden*. `_vincular_avisos` sólo miraba la barra, el popup
+quedó abierto, los status de la orden no abrieron y la orden murió sin grabarse con un "número de
+orden vacío" a Telegram que no decía la causa.
+
+La causa de fondo: el log dijo **"quedó en VERI" las tres veces**, pero leído en IW23 después de la
+corrida el secundario seguía en **INIC**. `_preparar_aviso_secundario` releía con un Enter sobre la
+**misma pantalla**: si el Grabar no se completa, el detalle sigue abierto mostrando el VERI recién
+marcado. Y no logueaba la barra del Grabar, así que no se sabe por qué SAP no lo grabó (el
+secundario tiene grupo `ARS`; el principal se fuerza a `ARP` y el secundario no — sin confirmar).
+Además el secundario es de **otra dirección** (GARCIA, TEODORO 2200): Jonathan pidió que el caso vaya
+al PDF de Guido.
+
+Cambios (`sap_client.py`, sólo puntuales):
+- El Grabar del secundario loguea **siempre** barra y popup; un popup se cierra con F12.
+- La relectura es **desde cero, en IW23** (visualizar, no bloquea). Si no da VERI, el secundario no
+  se vincula: la orden se crea con el principal (regla del 21/08/2026) y el caso va al PDF de Guido
+  con el **título que el secundario tiene en SAP** en vez de "ver el detalle arriba".
+- Popup al pegar en Objetos ⇒ se lee, `Info detallada`, F12 y `SapRechazaOrden` **sin grabar** la
+  orden: sacar el aviso de la lista no está calibrado. `rechazo_por_status` nombra al secundario
+  (`RE_SECUNDARIO_RECHAZADO`), no "este aviso", que mandaba a destrabar el principal.
+
+Test: `..\_alertas\test_canal_vinculacion.py` (25/25). `sap_extracciones._preparar_aviso_secundario`
+tiene la misma relectura sobre la misma pantalla: **no se tocó** (otro flujo).

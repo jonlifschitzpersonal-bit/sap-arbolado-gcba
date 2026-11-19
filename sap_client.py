@@ -681,6 +681,8 @@ ID_AVISO_ESTADO = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/txtRIWO00-ASTXT"
 # Status de sistema del aviso ('MEAB MEAB' en uno cancelado). Leído en vivo en
 # IW23 el 14/10/2026 sobre S01059175/26.
 ID_AVISO_STATUS_SISTEMA = "wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/txtRIWO00-STTXT"
+ID_AVISO_TITULO = ("wnd[0]/usr/subSCREEN_1:SAPLIQS0:1050/subNOTIF_TYPE:SAPLIQS0:1051"
+                   "/txtVIQMEL-QMTXT")
 
 
 def _celda_objetos(campo: str, col: int, fila: int) -> str:
@@ -762,12 +764,25 @@ def _preparar_aviso_secundario(session, numero_aviso: str) -> str:
     No le crea orden ni le toca el título: sólo el status, que es lo que SAP pide
     para aceptarlo en la lista de objetos. Devuelve "ok" / "skip" (ya tiene orden
     propia o está cerrado) / "error".
+
+    Deja el título del aviso en `_preparar_aviso_secundario.ultimo_titulo`: es lo
+    que le dice a Guido de qué aviso se trata cuando no se puede vincular.
     """
     logger.info(f"IW22: preparando aviso secundario {numero_aviso} (llevar a VERI)")
+    _preparar_aviso_secundario.ultimo_titulo = ""  # type: ignore[attr-defined]
+    # Lo que contestó SAP al rechazar el grabado, para que el renglón de Guido
+    # diga qué corregir y no sólo "no lo dejó pasar" (18/11/2026).
+    _preparar_aviso_secundario.ultimo_motivo = ""  # type: ignore[attr-defined]
     _reset_a_menu_principal(session)
     _ir_a_transaccion(session, "IW22")
     _escribir_campo(session, ID_AVISO_QMNUM_ACCESO, numero_aviso)
     _enter(session, 1)
+    try:
+        titulo = (_leer_campo(session, ID_AVISO_TITULO) or "").strip()
+    except Exception:
+        titulo = ""
+    _preparar_aviso_secundario.ultimo_titulo = titulo  # type: ignore[attr-defined]
+    logger.info(f"Título del aviso secundario {numero_aviso}: '{titulo}'")
 
     # Si ya tiene orden vinculada, no corresponde tocarlo: la misma guarda
     # anti-duplicado que protege al aviso principal.
@@ -810,24 +825,64 @@ def _preparar_aviso_secundario(session, numero_aviso: str) -> str:
         logger.error(f"No se pudo grabar el aviso {numero_aviso}: {e}")
         return "error"
 
-    if _barra_es_error(session):
+    # Lo que dijo SAP al grabar, SIEMPRE: sin esto el 17/11/2026 el grabado de
+    # S01223625/26 falló tres veces seguidas sin dejar rastro de por qué.
+    barra_grabado = _neutralizar_aviso(_barra_estado(session))
+    tipo_grabado = _tipo_barra(session)
+    logger.info(
+        f"IW22: tras grabar el secundario {numero_aviso} -> "
+        f"barra=[{tipo_grabado}] '{barra_grabado}'"
+    )
+    if _hay_popup(session):
+        try:
+            titulo_popup = (session.findById("wnd[1]").Text or "").strip()
+        except Exception:
+            titulo_popup = ""
+        texto_popup = _texto_popup(session)
+        _preparar_aviso_secundario.ultimo_motivo = (  # type: ignore[attr-defined]
+            titulo_popup or (texto_popup or "")[:150]).strip()
+        # Cancelar (F12), nunca 'Sí': sobre un aviso a medio cargar puede grabar.
+        _cerrar_popup(session, numero_aviso=numero_aviso)
         logger.error(
-            f"SAP rechazó el grabar del aviso {numero_aviso}: '{_barra_estado(session)}'"
+            f"La grabación del aviso {numero_aviso} en VERI no llegó a completarse: "
+            f"SAP abrió '{titulo_popup}'. Dice: "
+            f"{texto_popup or '(popup sin texto legible)'} — no se vincula."
         )
+        _reset_a_menu_principal(session)
         return "error"
 
-    # Verificar releyendo: el OK del log no es evidencia.
-    _enter(session, 1)
-    estado_post = _leer_campo(session, ID_AVISO_ESTADO)
+    if tipo_grabado in ("E", "A"):
+        _preparar_aviso_secundario.ultimo_motivo = barra_grabado  # type: ignore[attr-defined]
+        logger.error(
+            f"SAP rechazó el grabar del aviso {numero_aviso}: '{barra_grabado}'"
+        )
+        _reset_a_menu_principal(session)
+        return "error"
+
+    # Verificar releyendo DESDE CERO, en IW23 (visualizar, no bloquea). Releer la
+    # misma pantalla no prueba nada: si el Grabar no se completó, el detalle sigue
+    # abierto mostrando el VERI que se acaba de marcar. Así el 17/11/2026 el log
+    # dijo "quedó en VERI" tres veces sobre un aviso que en SAP seguía en INIC.
+    _reset_a_menu_principal(session)
+    try:
+        _ir_a_transaccion(session, "IW23")
+        _escribir_campo(session, ID_AVISO_QMNUM_ACCESO, numero_aviso)
+        _enter(session, 1)
+        estado_post = _leer_campo(session, ID_AVISO_ESTADO)
+    except Exception as e:
+        estado_post = f"<no leído: {e}>"
+    finally:
+        _reset_a_menu_principal(session)
     if "VERI" not in estado_post.upper():
         logger.error(
-            f"Releído el aviso {numero_aviso} después de grabar, quedó en "
+            f"Releído el aviso {numero_aviso} en IW23 después de grabar, quedó en "
             f"'{estado_post}' y no en VERI: la grabación no llegó a completarse "
-            f"— no se vincula."
+            f"— no se vincula. Tras grabar, la barra decía: [{tipo_grabado}] "
+            f"'{barra_grabado}'"
         )
         return "error"
 
-    logger.info(f"El aviso {numero_aviso} quedó en VERI ('{estado_post}')")
+    logger.info(f"El aviso {numero_aviso} quedó en VERI ('{estado_post}', releído en IW23)")
     return "ok"
 
 
@@ -878,6 +933,26 @@ def _vincular_avisos(session, avisos: list) -> list:
         except Exception as e:
             logger.error(f"  Objetos: error pegando {aviso_extra} en la fila {destino}: {e}")
             continue
+        # SAP también rechaza con un POPUP, no sólo con la barra (17/11/2026:
+        # 'Defecto en insp.status — Asignar orden'). Si queda abierto tapa todo lo
+        # que sigue y la orden muere sin grabarse con un "orden vacía" que no dice
+        # nada. Se cierra con Cancelar y se corta SIN grabar: sacar el aviso de la
+        # lista no está calibrado, y una orden a medias no se graba.
+        if _hay_popup(session):
+            try:
+                titulo_popup = (session.findById("wnd[1]").Text or "").strip()
+            except Exception:
+                titulo_popup = ""
+            texto_popup = _texto_popup(session)
+            info = _detalle_popup(session)
+            _cerrar_popup(session, numero_aviso=aviso_extra)
+            raise SapRechazaOrden(
+                f"SAP no acepta el aviso {aviso_extra} en la lista de objetos de la "
+                f"orden: abre '{titulo_popup}'. Dice: "
+                f"{texto_popup or '(popup sin texto legible)'}"
+                + (f". Detalle: {info}" if info else "")
+                + ". La orden no se grabó."
+            )
         if _barra_es_error(session):
             logger.error(f"  Objetos: SAP rechazó {aviso_extra}: '{_barra_estado(session)}'")
             continue
@@ -1007,9 +1082,15 @@ def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
             if estado_sec == "ok":
                 a_vincular.append(extra)
             else:
+                titulo_sec = getattr(_preparar_aviso_secundario, "ultimo_titulo", "")
+                motivo_sap = getattr(_preparar_aviso_secundario, "ultimo_motivo", "")
                 motivo = ("ya tiene orden propia o está cerrado en SAP"
                           if estado_sec == "skip"
-                          else "no se pudo llevar a VERI (ver el detalle arriba)")
+                          else "SAP no lo dejó pasar a VERI")
+                if estado_sec != "skip" and motivo_sap:
+                    motivo += f": SAP contestó '{motivo_sap}'"
+                if titulo_sec:
+                    motivo += f" (en SAP figura como '{titulo_sec}')"
                 procesar_iw22._ultimos_no_vinculados.append(  # type: ignore[attr-defined]
                     (extra, motivo))
                 logger.warning(f"El aviso {extra} no se va a vincular: {motivo}")
