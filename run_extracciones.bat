@@ -39,7 +39,8 @@ echo [%date% %time%] PASO 1/4 - preflight check >> scheduler_extracciones.log
 "C:\Windows\py.exe" _preflight.py >> scheduler_extracciones.log 2>&1
 if %ERRORLEVEL% NEQ 0 (
     echo [%date% %time%] ABORTADO - preflight fallo con codigo %ERRORLEVEL% >> scheduler_extracciones.log
-    "C:\Windows\py.exe" _alertar.py --log scheduler_extracciones.log --flujo extracciones >> scheduler_extracciones.log 2>&1
+    REM Sin _alertar.py: que no corrio lo avisa el watchdog, una vez (05/11/2026).
+    REM Pero lo que quedo listo sin cargar si se avisa: decision del 29/10, reafirmada el 19/11.
     "C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Extracciones" --log scheduler_extracciones.log >> scheduler_extracciones.log 2>&1
     echo ============================================================ >> scheduler_extracciones.log
     exit /b %ERRORLEVEL%
