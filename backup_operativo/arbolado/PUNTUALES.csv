@@ -432,7 +432,7 @@ Denegado",,,,AR-RP01
 421,THAMES 1810 LD1,S01238602/26,408395840,408395841,PROG,aceptado,platano,25,,AR-RP03
 422,VIDT 2024,S01238466/26,408395392,408395393,REOK,aceptado,Tilia sp. (Tilo),5,AR-PP01,AR-RP01
 423,SEVILLA 2970,S01143005/26,408384487,408384488,REOK,ACEPTADO,FRESNO,15,AR-PP01,AR-RP02
-424,DORREGO 1851,S01239441/26,,,INIC,aceptado,fresno,2,AR-PP01,AR-RP01
+424,DORREGO 1851,S01239441/26,408396433,408396434,PROG,aceptado,fresno,2,AR-PP01,AR-RP01
 425,CABILDO AV. 401,S01246012/26,408395953,408395954,REOK,aceptado,Peltophorum dubium (Ibira pita),12,AR-PP01,AR-RP01
 426,EL SALVADOR 5783,S01246001/26,408395955,408395956,REOK,aceptado,Fraxinus sp. (Fresno),3,AR-PP01,AR-RP01
 427,EL SALVADOR 5783,,,408395956,REOK,segunda posicion,Fraxinus sp. (Fresno),5,AR-PP02,AR-RP01
@@ -464,23 +464,23 @@ Denegado",,,,AR-RP01
 453,UGARTECHE 3338,S01243135/26,408396058,408396059,PROG,aceptado,tipa,23,,AR-RP03
 454,PALPA 2381,"S01213418/26 S01247411/26
 ",408395842,408395843,REOK,ACEPTADO,Acer sp. (Arce),9,AR-PP01,AR-RP01
-455,CHARCAS 5128 LD1,S01247864/26 S01247857/26,,,INIC,aceptado,platano,26,,AR-RP03
-456,CHARCAS 5142,S01247864/26,,,,segunda posicion,platano,27,,
-457,GUATEMALA 5765,S01247133/26,,,INIC,Denegado. No se observa conflicto con el arbolado,,,,AR-RP01
-458,DEL LIBERTADOR AV. 2846,S01247484/26,,,INIC,"denegado El ejmplar esta al 2828, la rama que va havia 2846 esta re lejos, como a 1 m",,,,AR-RP01
-459,MEDRANO 1592,S01247862/26,,,INIC,aceptado,platano,19,,AR-RP02
-460,11 DE SEPTIEMBRE DE 1888 1144,S01247345/26,,,INIC,aceptado,fresno,12,AR-PP01,AR-RP01
-461,"RAVIGNANI, EMILIO, DR. 1980",S01247271/26,,,INIC,Denegado. Visto 19/11/26. Podas ya realizadas en luminaria que está sobre 1986 ex y 1994ex,,,,AR-RP01
+455,CHARCAS 5128 LD1,S01247864/26 S01247857/26,408396435,408396436,PROG,aceptado,platano,26,,AR-RP03
+456,CHARCAS 5142,S01247864/26,408396435,408396436,PROG,segunda posicion,platano,27,,
+457,GUATEMALA 5765,S01247133/26,,,CANC,Denegado. No se observa conflicto con el arbolado,,,,AR-RP01
+458,DEL LIBERTADOR AV. 2846,S01247484/26,,,CANC,"denegado El ejmplar esta al 2828, la rama que va havia 2846 esta re lejos, como a 1 m",,,,AR-RP01
+459,MEDRANO 1592,S01247862/26,408396437,408396438,PROG,aceptado,platano,19,,AR-RP02
+460,11 DE SEPTIEMBRE DE 1888 1144,S01247345/26,408396481,408396482,PROG,aceptado,fresno,12,AR-PP01,AR-RP01
+461,"RAVIGNANI, EMILIO, DR. 1980",S01247271/26,,,CANC,Denegado. Visto 19/11/26. Podas ya realizadas en luminaria que está sobre 1986 ex y 1994ex,,,,AR-RP01
 462,Dr. Emilio Ravignani 1992,S01246234/26,408396060,408396061,REOK,ACEPTADO,fresno,9,AR-PP01,AR-RP01
 463,"SALGUERO, JERONIMO 1247",S01246491/26,408396062,408396063,REOK,ACEPTADO,anacahuita,5,AR-PP01,AR-RP01
-464,EL SALVADOR 4573,S01248620/26,,,INIC,"denegado No hay interferencia con propiedad y no hay luminaria en esa parte de la cuadra, la luminaria de la vereda del frente está totalmente despejada",,,,AR-RP01
-465,EL SALVADOR 5466,S01250640/26,,,INIC,aceptado,platano,18,AR-PP01,AR-RP02
-466,SANTA FE AV. 3585,S01249662/26,,,INIC,denegado Vecino no se encuentra en el lugar y le dijo al portero que en otro momento se vuelve a comunicar,,,,AR-RP01
+464,EL SALVADOR 4573,S01248620/26,,,CANC,"denegado No hay interferencia con propiedad y no hay luminaria en esa parte de la cuadra, la luminaria de la vereda del frente está totalmente despejada",,,,AR-RP01
+465,EL SALVADOR 5466,S01250640/26,408396483,408396484,PROG,aceptado,platano,18,AR-PP01,AR-RP02
+466,SANTA FE AV. 3585,S01249662/26,,,CANC,denegado Vecino no se encuentra en el lugar y le dijo al portero que en otro momento se vuelve a comunicar,,,,AR-RP01
 467,"SEGUI, JUAN FRANCISCO 3569",S01249617/26,,,INIC,,,,,AR-RP01
-468,SERRANO 1391,S01248643/26,,,INIC,aceptado,fresno,15,,AR-RP02
-469,TAGLE 2554,S01248928/26,,,INIC,aceptado,fresno,12,AR-PP01,AR-RP01
-470,"VEGA, NICETO, CNEL. 4932",S01250017/26,,,INIC,aceptado,fresno,14,,AR-RP02
-471,"VEGA, NICETO, CNEL. AV. 5598",S01249226/26,,,INIC,denegado Poda domiciliaria. Igual hablé con la vecina para explicarle y me dijo que ya lo habían retirado ,,,,AR-RP01
+468,SERRANO 1391,S01248643/26,408396487,408396488,PROG,aceptado,fresno,15,,AR-RP02
+469,TAGLE 2554,S01248928/26,408396490,408396491,PROG,aceptado,fresno,12,AR-PP01,AR-RP01
+470,"VEGA, NICETO, CNEL. 4932",S01250017/26,408396493,408396494,PROG,aceptado,fresno,14,,AR-RP02
+471,"VEGA, NICETO, CNEL. AV. 5598",S01249226/26,,,CANC,denegado Poda domiciliaria. Igual hablé con la vecina para explicarle y me dijo que ya lo habían retirado ,,,,AR-RP01
 472,,,,,INIC,,,,,AR-RP01
 473,,,,,INIC,,,,,AR-RP01
 474,,,,,INIC,,,,,AR-RP01
