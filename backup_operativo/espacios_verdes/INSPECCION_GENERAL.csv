@@ -180,7 +180,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 179,935,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,,,,,,SOLICITADO
 180,936,ZONA N°3,"Z3 – Veredón, Veredón Darwin",EV-14-128,,11330,11.330 - Veredon Darwin - Plantación.pdf,"807.571,80",,,PRESUPUESTO ENTREGADO
 181,937,ZONA N°3,"Z3 – Plazoleta, S/D Av. Santa Fe - Arévalo - vías del FFCC Mitre",EV-14-120,,,,,,,SOLICITADO
-182,938,ZONA N°9,"Z9 – Veredón, Alcorta",EV-14-125,,4980,4980 - Alcorta - Retiros  (PRECIARIO).pdf,"807.571,80",,,PRESUPUESTO ENTREGADO
+182,938,ZONA N°9,"Z9 – Veredón, Alcorta",EV-14-125,,4980,4980 - Alcorta - Retiros  (PRECIARIO).pdf,"55.483.150,00",,,PRESUPUESTO ENTREGADO
 183,939,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,11321,11.321 - Parque Carrasco - Provisión y colocación de tapa.pdf,"495.467,28",,,PRESUPUESTO ENTREGADO
 184,940,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
 185,941,ZONA N°6,"Z6 – Corredor, ORSNA",EV-14-114,,,,,,,SOLICITADO
@@ -226,7 +226,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 225,981,ZONA N°4,"Z4 – Plazoleta, Varela, Héctor",EV-14-055,,,,,,,SOLICITADO
 226,982,ZONA N°2,"Z2 – Calle Verde, S/D Charcas e/ Bulnes y Guise",EV-14-052,,4989,4989 - Charcas - Ploteo (PRECIARIO).pdf,"197.436,00",,,PRESUPUESTO ENTREGADO
 227,983,ZONA N°2,"Z2 – Calle Verde, S/D Charcas e/ Bulnes y Guise",EV-14-052,,,,,,,SOLICITADO
-228,984,ZONA N°8,"Z8 – Plaza, Parque Tres de Febrero - Cmte. Andrés Guacurarí y Artigas",EV-14-101,,4981,4981 - Artigas - Vigilancia (PRECIARIO).pdf,,1/11/2026,30/11/2026,PENDIENTE DE EJECUCIÓN
+228,984,ZONA N°8,0,,,4981,4981 - Artigas - Vigilancia (PRECIARIO).pdf,,1/11/2026,30/11/2026,PENDIENTE DE EJECUCIÓN
 229,985,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Wysocki, Jordan Czeslaw, Cnel.",EV-14-088,,11331,11.331 - Parque Wysocki - Provisión y colocación de cesto de varillas.pdf,"495.929,74",,,PRESUPUESTO ENTREGADO
 230,986,ZONA N°2,"Z2 – Plazoleta, Güemes",EV-14-010,,4983,4983 - Guemes - Acrilicos  (PRECIARIO).pdf,,16/11/2026,17/11/2026,PRESUPUESTO ENTREGADO
 231,987,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,4984,4984 - Inmigrantes de Armenia - Acrilicos (PRECIARIO).pdf,,16/11/2026,17/11/2026,PRESUPUESTO ENTREGADO
@@ -240,9 +240,9 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 239,995,ZONA N°3,"Z3 – Patio Urbano, Jacarandá",EV-14-050,REPOSICIÓN DE ESPECIES,11318,11.318 - Patio Jacaranda - Plantación de calatheas.pdf,"822.436,44",,,PRESUPUESTO ENTREGADO
 240,996,ZONA N°2,"Z2 – Parque, Gral. Juan G. Las Heras",EV-14-015,REPOSICIÓN DE ESPECIES,11317,11.317 - Parque Gral Las Heras - Plantación de Penissetum.pdf,"383.154,66",,,PRESUPUESTO ENTREGADO
 241,997,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,4988,4988 - Alemania - Reparación bebederos (PRECIARIO).pdf,,13/11/2026,14/11/2026,PRESUPUESTO ENTREGADO
-242,998,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,tarea contemplada en presupuesto 11337,,,,PRESUPUESTO ENTREGADO
+242,998,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,tarea contemplada en presupuesto 11337,,,,CANCELADO
 243,999,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,11337,11.337 - Plaza Republica de Chile - Puesta en valor juegos.pdf,,,,PENDIENTE DE EJECUCIÓN
-244,1000,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,tarea contemplada en presupuesto 11337,,,,PRESUPUESTO ENTREGADO
+244,1000,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,tarea contemplada en presupuesto 11337,,,,CANCELADO
 245,1001,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 246,1002,ZONA N°4,"Z4 – Boulevard, Rizzuto, Francisco Antonio",EV-14-051,,,,,,,SOLICITADO
 247,1003,ZONA N°4,"Z4 – Plazoleta, Ciudad de Pigüé",EV-14-043,,,,,,,SOLICITADO
@@ -265,7 +265,7 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 264,1020,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,4991,4991 - Inmigrantes de armenia - Panel adaptado.pdf,"10.901.689,55$",,,PENDIENTE DE EJECUCIÓN
 265,1021,ZONA N°3,"Z3 – Plazoleta, Cortázar, Julio",EV-14-008,,4990,4990 - Cortazar - Monolito.pdf,"18.109.368,29$",13/11/2026,27/11/2026,PENDIENTE DE EJECUCIÓN
 266,1022,ZONA N°4,"Z4 – Plazoleta, Alfaro, Eloy",EV-14-040,,,,,,,SOLICITADO
-267,1023,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11338,11.338 - Parque del Rosedal - Provisión y colocación de base de cartel.pdf,,,,PRESUPUESTO ENTREGADO
+267,1023,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11338,11.338 - Parque del Rosedal - Provisión y colocación de base de cartel.pdf,"1.007.913,21",,,PENDIENTE DE EJECUCIÓN
 268,1024,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 269,1025,ZONA N°7,"Z7 – Veredón, Parque Tres de Febrero - Vereda Benjamín Gould",EV-14-099,,4979,"4979 - Veredón Gould - Cordones, retiros y nivelación.pdf","268.235.035,57$",,,PRESUPUESTO ENTREGADO
 270,1026,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,,,,,,SOLICITADO
