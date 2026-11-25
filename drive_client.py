@@ -486,6 +486,61 @@ def msg_condicion_no_reconocida(
     )
 
 
+# Altura de copa (col R) que SAP acepta en USR05, que es un campo de cantidad. Vacía
+# también pasa: la orden se graba igual (fila 499, 25/11/2026).
+RE_ALTURA_VALIDA = re.compile(r"^\d+([.,]\d+)?$")
+
+
+def altura_valida(altura: str) -> bool:
+    """¿SAP va a aceptar esta altura en la Ampliación?
+
+    USR05 es numérico. Con texto (`?`, `bc`) el `.Text` entra y hasta se relee bien,
+    pero al salir con F3 SAP no deja abandonar la Ampliación: el flujo pierde las
+    pestañas de la orden, no la graba y aborta con "nº de orden vacío" — que se lee
+    como falla técnica aunque la causa sea el dato. Pasó el 10/06/2026 (`bc`) y el
+    24-25/11/2026 (`?`, CABRERA, JOSE A. 5650), dos corridas seguidas cada vez.
+    """
+    a = (altura or "").strip()
+    return not a or bool(RE_ALTURA_VALIDA.match(a))
+
+
+def msg_altura_invalida(
+    fila: int, direccion: str, aviso: str, altura: str, filas_caso: list[int]
+) -> str:
+    r"""Texto del salteo por altura no numérica. Va al PDF de Guido: la col R la carga
+    el inspector, así que la corrige él o Ale — no es una falla nuestra.
+
+    Mismo formato `Fila N (dato del caso): motivo` que `msg_condicion_no_reconocida`,
+    sin `aviso ` en minúscula seguido de palabra (`RE_AVISO_INVALIDO`) y sin ningún
+    token de `PATRONES_TECNICOS`: lo fija `..\_alertas\test_canal_altura_invalida.py`.
+    """
+    return (
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): la col R (altura de "
+        f"copa) dice \"{altura}\", que no es un número, y SAP no graba la orden con eso "
+        f"— se OMITE el caso completo (filas {filas_caso}). Hay que poner la altura en "
+        f"metros en la col R."
+    )
+
+
+def filtrar_altura_invalida(avisos: list[Aviso]) -> list[Aviso]:
+    """Saca los avisos con alguna posición de altura no numérica, ANTES de tocar SAP.
+
+    Se saltea el aviso entero, no sólo la fila: la orden lleva todas las posiciones
+    del reclamo y una sola Ampliación trabada la deja sin grabar.
+    """
+    quedan = []
+    for av in avisos:
+        malas = [p for p in av.posiciones if not altura_valida(p.altura)]
+        if not malas:
+            quedan.append(av)
+            continue
+        filas_caso = sorted(p.row_index for p in av.posiciones)
+        for p in malas:
+            logger.warning(msg_altura_invalida(
+                p.row_index, p.direccion, av.numero, p.altura, filas_caso))
+    return quedan
+
+
 def msg_posicion_huerfana(
     fila: int, direccion: str, aviso: str, orden: str, condicion: str
 ) -> str:
@@ -739,6 +794,10 @@ def leer_avisos_pendientes(dry_run: bool = False) -> list[Aviso]:
     # Guarda anti-duplicado: un aviso que ya tiene orden NO se vuelve a cargar,
     # aunque su col E siga en INIC.
     result = filtrar_ya_cargados(avisos, data_rows)
+
+    # Altura no numérica: SAP traba la Ampliación y la orden no se graba. Al PDF
+    # de Guido en vez de un intento fallido por corrida.
+    result = filtrar_altura_invalida(result)
 
     # Posiciones que le faltan a una orden ya creada: no las carga nadie y son
     # invisibles para el resto del flujo. Se informan para que las completen.

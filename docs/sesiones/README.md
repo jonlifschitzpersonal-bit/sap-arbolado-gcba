@@ -15,6 +15,9 @@ quedan en esta carpeta.
 
 ## Índice
 
+### Noviembre 2026
+- [Sesión 64 — 25/11](sesion-64_2026-11-25.md) — alerta técnica de puntuales (CABRERA, JOSE A. 5650, `S01257274/26`, dos corridas seguidas): la col R traía `?` y SAP no deja salir de la Ampliación. Sin orden creada. Altura no numérica ahora se saltea antes de SAP y va al PDF de Guido
+
 ### Septiembre 2026
 - [Sesión 63 — 13/10](sesion-63_2026-10-13.md) — alerta 🔴 del backup del Sheet por 429 de Google (87 veces desde junio): los reintentos sumaban 15 s contra una cuota por minuto; ahora suman 65 s
 - [Sesión 62 — 22/09](sesion-62_2026-09-22.md) — el lunes no laborable lanzó 5 corridas juntas el martes 08:11 y tiró el SAP GUI; con SAP lento, 6 cancelaciones sí aplicadas se reportaron como fallidas y al PDF de Guido. Control de corridas atrasadas + token técnico nuevo

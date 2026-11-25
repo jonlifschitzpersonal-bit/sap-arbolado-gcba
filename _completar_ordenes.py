@@ -26,6 +26,7 @@ import win32com.client
 from drive_client import (
     _get_sheet, get_sheet_instance, _primer_aviso, _normalizar, condicion_canonica,
     detectar_posiciones_huerfanas, leer_filas_blancas,
+    altura_valida, msg_altura_invalida,
     DEFAULT_U, DEFAULT_V_POR_CONDICION,
     COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V,
 )
@@ -162,6 +163,15 @@ def _leer_casos_incompletos():
         orden, arme = datos_orden.get(av, ("", ""))
         if not orden:
             logger.warning(f"Aviso {av}: sin nº de orden en el Sheet — skip")
+            continue
+        # Altura no numérica: SAP traba la Ampliación sobre una orden que YA existe.
+        # Mismo criterio y mismo mensaje (al PDF de Guido) que la carga normal.
+        malas = [f for f in faltantes if not altura_valida(f["altura"])]
+        if malas:
+            filas_caso = sorted(f["row"] for f in faltantes)
+            for f in malas:
+                logger.warning(msg_altura_invalida(
+                    f["row"], f["direccion"], av, f["altura"], filas_caso))
             continue
         casos.append({"aviso": av, "orden": orden, "arme": arme,
                       "faltantes": sorted(faltantes, key=lambda f: f["row"])})

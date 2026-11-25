@@ -162,6 +162,10 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   un problema a resolver, así que no hay que "arreglarlo" ni mapear a nombre común. 9 órdenes ese
   día; evidencia en `docs/decisiones.md`.
 - **Reset a menú principal entre avisos** (`_reset_a_menu_principal`): aísla cada aviso del estado
+- **Puntuales: altura de copa (col R) no numérica ⇒ se saltea el aviso entero antes de SAP y va al
+  PDF de Guido** (`drive_client.altura_valida` / `msg_altura_invalida`, también en
+  `_completar_ordenes.py`). Con texto en `USR05` SAP no deja salir de la Ampliación y la orden no
+  se graba; se leía como falla técnica. Vacía sí carga. `..\_alertas\test_canal_altura_invalida.py`.
   residual del anterior.
 - **Escritura al Drive por contenido** (`_localizar_fila_para_escribir`): verifica la col B antes de
   escribir por número de fila.

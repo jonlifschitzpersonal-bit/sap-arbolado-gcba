@@ -800,3 +800,34 @@ Cambios (`sap_client.py`, sólo puntuales):
 
 Test: `..\_alertas\test_canal_vinculacion.py` (25/25). `sap_extracciones._preparar_aviso_secundario`
 tiene la misma relectura sobre la misma pantalla: **no se tocó** (otro flujo).
+
+## 25/11/2026 — Puntuales: altura de copa no numérica se saltea antes de SAP
+
+La fila 503 (CABRERA, JOSE A. 5650 LA1 / `S01257274/26`) traía **`?` en la col R**. `USR05` (altura de
+copa, Ampliación de la operación) es un campo de cantidad: el `.Text` entra y la relectura da bien,
+pero al salir con F3 SAP **no deja abandonar la Ampliación**. Desde ahí el flujo no encuentra
+`tabpILOA` ni `tabpIHKZ` ni el botón de status, no graba la orden y aborta con "número de orden
+vacío". Falló igual el 24/11 a las 17:37 y el 25/11 a las 13:08. Las dos veces llegó a Telegram como
+"5 casos técnicos", aunque era uno solo y la causa era un dato. **No quedó orden**: el 25/11 SAP volvió
+a abrir el popup "Abrir orden", y la relectura final del aviso en IW22 tenía el campo Orden vacío.
+El aviso sí quedó en VERI / `ARP` / título con ` PPU` desde el 24/11, que es lo normal antes de crear
+la orden.
+
+Ya había pasado el **10/06/2026** con `bc` (fila 260, `S00686676`, sesión 18): mismo punto, mismas
+dos corridas fallidas. Entonces se resolvió pidiéndole el dato a Ale, sin guarda.
+
+Medido el 25/11 sobre las 915 filas: la col R trae enteros de 2 a 60; lo único no numérico era el `?`
+(y el título "Altura"). La altura **vacía** sí carga (fila 499, mismo día, orden `408397794`).
+
+Decisión (Jonathan): **al PDF semanal de Guido**, no a Telegram, y que quede para futuros casos.
+- `drive_client.altura_valida()`: vacía o número (`\d+` con decimal opcional, `,` o `.`).
+- `filtrar_altura_invalida()` corre en `leer_avisos_pendientes` después de `filtrar_ya_cargados`:
+  saca el **aviso entero** (todas las posiciones van en una orden y una Ampliación trabada la deja
+  sin grabar) y loguea `msg_altura_invalida` con el formato `Fila N (dirección / aviso): …`, que
+  `incidencias.py` clasifica operativo. Como el caso ya no figura como listo,
+  `pendientes_sin_cargar.py` tampoco lo cuenta como nuestro.
+- `_completar_ordenes.py` aplica el mismo criterio y el mismo mensaje: ahí la Ampliación trabada
+  sería sobre una orden **que ya existe**.
+
+Test: `..\_alertas\test_canal_altura_invalida.py` (20/20). **Extracciones también escribe `USR05`**
+(col P) y no tiene esta guarda; no se tocó (otro flujo, sin incidente).
