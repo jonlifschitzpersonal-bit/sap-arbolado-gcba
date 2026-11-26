@@ -863,9 +863,20 @@ es correcto. La V de la 1ª no la mencionó: **no se completa** (no inventar; 0 
 - `DEFAULT_V_POR_CONDICION` sigue existiendo **sólo** porque la importa `puntuales_sin_aviso_client`
   (otro flujo, que todavía la usa y no se tocó).
 
-Órdenes ya cargadas: Guido pidió corregir **las que no están aceptadas**. Las que siguen con U/V
-vacías en el Sheet (11 DE SEPTIEMBRE DE 1888 1364, 3 DE FEBRERO 1201, GASCON 1716, ARAOZ 2535) no se
-pueden corregir sin el dato.
+Órdenes ya cargadas: Guido pidió corregir **las que no están aceptadas**. Relevadas en IW33 el 26/11
+(`_reparar_claves_posiciones_2026-11-26.py --relevar`, sólo lectura) las 32 órdenes del log:
+- **26 con la ARME en `ACEP` y las claves ya corregidas a mano en la ARME** (PP02 en 2ª/3ª, V por
+  altura; a veces con otra cantidad de operaciones). La ARRE quedó en `TFIN` con las claves del robot.
+  OLLEROS 2325 incluida: el 25/11 estaba en EJEC y para el 26/11 ya estaba corregida y aceptada.
+  **No se tocó ninguna** — por pedido de Guido y porque una `TFIN` no se modifica sin él.
+- **2 canceladas** (S01083513/26, S01247864/26).
+- **5 en `EJEC`, sin corregir:** cuatro tienen U/V **vacías** en el Sheet todavía (11 DE SEPTIEMBRE
+  DE 1888 1364 / `408381058`, 3 DE FEBRERO 1201 / `408396056`, GASCON 1716 / `408397456`, ARAOZ 2535 /
+  `408398098`) y no se inventan; y AREVALO 2706 (`S01198773/26`, `408391577`) no cierra: se cargó con
+  2 posiciones, hoy el Sheet tiene 3 y la ARRE tiene 3 operaciones contra 4 de la ARME.
+
+Nada se modificó en SAP. Las tareas de carga estuvieron deshabilitadas de 11:44 a 11:59 (sin
+ningún horario vencido en el medio).
 
 Test: `..\_alertas\test_canal_claves_faltantes.py` (18/18). Se actualizaron las aserciones de la regla
 vieja en `test_condiciones_mal_escritas.py` y `test_posiciones_hermanas.py`.
