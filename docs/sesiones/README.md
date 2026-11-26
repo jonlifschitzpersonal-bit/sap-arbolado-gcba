@@ -16,6 +16,7 @@ quedan en esta carpeta.
 ## Índice
 
 ### Noviembre 2026
+- [Sesión 65 — 26/11](sesion-65_2026-11-26.md) — la 2ª posición de OLLEROS 2325 salió con las claves de la 1ª: no era un pisado, era el autocompletado de junio (PP01 + V por condición) sobre U/V vacías. Guido: sólo se completa la U de la 1ª; lo demás espera y va al PDF. 38 posiciones viejas a corregir si la ARME no está aceptada
 - [Sesión 64 — 25/11](sesion-64_2026-11-25.md) — alerta técnica de puntuales (CABRERA, JOSE A. 5650, `S01257274/26`, dos corridas seguidas): la col R traía `?` y SAP no deja salir de la Ampliación. Sin orden creada. Altura no numérica ahora se saltea antes de SAP y va al PDF de Guido
 
 ### Septiembre 2026

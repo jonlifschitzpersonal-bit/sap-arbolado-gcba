@@ -143,8 +143,11 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   `aceptado`—, y **la usan `drive_client` y `_cancelar_denegados` los dos**. Si cada uno vuelve
   a tener criterio propio, la fila que uno descarta y el otro no reconoce queda en un limbo: no se
   carga, no se cancela y reaparece en el PDF para siempre (`denegaod`, 31/08/2026).
-- **Puntuales: el grupo planificador se fuerza a `ARP`** (SUACI a veces manda `ARS`), y las claves
-  U/V vacías se autocompletan (`U=AR-PP01`, `V=AR-RP0X` según condición). Confirmado con Guido.
+- **Puntuales: el grupo planificador se fuerza a `ARP`** (SUACI a veces manda `ARS`). Confirmado con Guido.
+- **Puntuales: de las claves U/V vacías SÓLO se completa la U de la 1ª posición (`AR-PP01`)**; cualquier
+  otra vacía ⇒ el caso entero espera y va al PDF de Guido (`drive_client.completar_claves`, también en
+  `_completar_ordenes.py`). Guido, 26/11/2026: la tabla vieja le ponía "primer árbol" a la 2ª/3ª y la
+  V por condición, cuando va por altura — 38 posiciones mal. `..\_alertas\test_canal_claves_faltantes.py`.
 - **Títulos: los campos topan en 40 y el sufijo (` PPU`, ` PLAN`) NO se recorta — cede la base.**
   Pasarse hace fallar el `.Text` con `invalid argument` (613) y aborta el aviso. Usar
   `sap_client._escribir_titulo_con_sufijo` (puntuales, IW22 + IW36); truncar el texto entero deja el
@@ -161,11 +164,11 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   **Guido confirmó el 27/08/2026: se recorta lo que entre y no se avisa nada** — es lo acordado, no
   un problema a resolver, así que no hay que "arreglarlo" ni mapear a nombre común. 9 órdenes ese
   día; evidencia en `docs/decisiones.md`.
-- **Reset a menú principal entre avisos** (`_reset_a_menu_principal`): aísla cada aviso del estado
 - **Puntuales: altura de copa (col R) no numérica ⇒ se saltea el aviso entero antes de SAP y va al
   PDF de Guido** (`drive_client.altura_valida` / `msg_altura_invalida`, también en
   `_completar_ordenes.py`). Con texto en `USR05` SAP no deja salir de la Ampliación y la orden no
   se graba; se leía como falla técnica. Vacía sí carga. `..\_alertas\test_canal_altura_invalida.py`.
+- **Reset a menú principal entre avisos** (`_reset_a_menu_principal`): aísla cada aviso del estado
   residual del anterior.
 - **Escritura al Drive por contenido** (`_localizar_fila_para_escribir`): verifica la col B antes de
   escribir por número de fila.

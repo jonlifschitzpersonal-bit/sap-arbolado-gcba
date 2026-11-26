@@ -26,8 +26,7 @@ import win32com.client
 from drive_client import (
     _get_sheet, get_sheet_instance, _primer_aviso, _normalizar, condicion_canonica,
     detectar_posiciones_huerfanas, leer_filas_blancas,
-    altura_valida, msg_altura_invalida,
-    DEFAULT_U, DEFAULT_V_POR_CONDICION,
+    altura_valida, msg_altura_invalida, completar_claves, msg_claves_faltantes,
     COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V,
 )
 from sap_client import (
@@ -105,10 +104,11 @@ def _leer_casos_incompletos():
     11 casos del 25/08/2026: las hermanas de 2ª/3ª posición vienen con la col E
     **vacía** o ya en `REOK`.
 
-    Las claves U/V se auto-rellenan con la misma regla que la carga normal
-    (`DEFAULT_U` / `DEFAULT_V_POR_CONDICION`): en el Drive suelen venir vacías y
-    `completar_orden` saltea la fila de Oper si la clave está vacía, con lo cual la
-    posición quedaría a medio agregar.
+    Las claves U/V vacías siguen la misma regla que la carga normal
+    (`drive_client.completar_claves`, Guido 26/11/2026): sólo la U de la 1ª
+    posición se completa. Una posición que sigue sin U o sin V NO se agrega —
+    `completar_orden` saltearía la fila de Oper y la posición quedaría a medio
+    agregar—: el caso espera y va al PDF de Guido.
     """
     sheet = _get_sheet()
     todas = sheet.get_all_values()
@@ -147,6 +147,7 @@ def _leer_casos_incompletos():
             return row[c].strip() if c < len(row) else ""
         av = _primer_aviso(col(COL_B))
         condicion = condicion_canonica(_normalizar(col(COL_O)))
+        u, v, faltan = completar_claves(condicion, col(COL_U), col(COL_V))
         por_aviso[av].append({
             "row": idx,
             "estado": col(COL_E),
@@ -154,8 +155,9 @@ def _leer_casos_incompletos():
             "direccion": col(COL_A),
             "especie": col(COL_Q),
             "altura": col(COL_R),
-            "U": col(COL_U) or DEFAULT_U,
-            "V": col(COL_V) or DEFAULT_V_POR_CONDICION.get(condicion, "AR-RP01"),
+            "U": u,
+            "V": v,
+            "faltan": faltan,
         })
 
     casos = []
@@ -172,6 +174,14 @@ def _leer_casos_incompletos():
             for f in malas:
                 logger.warning(msg_altura_invalida(
                     f["row"], f["direccion"], av, f["altura"], filas_caso))
+            continue
+        # Clave U/V vacía que la regla no completa: no se inventa (Guido, 26/11/2026).
+        sin_clave = [f for f in faltantes if f["faltan"]]
+        if sin_clave:
+            filas_caso = sorted(f["row"] for f in faltantes)
+            for f in sin_clave:
+                logger.warning(msg_claves_faltantes(
+                    f["row"], f["direccion"], av, f["condicion"], f["faltan"], filas_caso))
             continue
         casos.append({"aviso": av, "orden": orden, "arme": arme,
                       "faltantes": sorted(faltantes, key=lambda f: f["row"])})

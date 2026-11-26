@@ -129,8 +129,10 @@ fitzroy = [
 av = agrupar_pendientes(fitzroy)
 check("las 3 filas del aviso entran juntas",
       filas_de(av, "S00938693/26"), [2, 3, 4])
-check("la 2da lleva AR-RP02", av[0].posiciones[1].clave_retiro, "AR-RP02")
-check("la 3ra lleva AR-RP03", av[0].posiciones[2].clave_retiro, "AR-RP03")
+# Desde el 26/11/2026 (Guido) la 2ª/3ª posición NO se autocompleta: U y V
+# vacías quedan vacías y `filtrar_claves_faltantes` frena el caso.
+check("la 2da y la 3ra no inventan claves",
+      [(p.clave_poda, p.clave_retiro) for p in av[0].posiciones[1:]], [("", ""), ("", "")])
 
 # --------------------------------------------------------------------------
 print()
@@ -202,7 +204,10 @@ oct13 = [
 av = agrupar_pendientes(oct13)
 check("entran las dos aceptadas y nada más",
       [a.numero for a in av], ["S01059175/26", "S01075172/26"])
-check("con AR-RP01", [a.posiciones[0].clave_retiro for a in av], ["AR-RP01", "AR-RP01"])
+# 1ª posición (Guido, 26/11/2026): la U vacía se completa con AR-PP01; la V no.
+check("con U=AR-PP01 y la V sin inventar",
+      [(a.posiciones[0].clave_poda, a.posiciones[0].clave_retiro) for a in av],
+      [("AR-PP01", ""), ("AR-PP01", "")])
 check("y la condición que viaja es la que escribió el inspector",
       av[1].posiciones[0].condicion, "ACEPTADO. EI Y BC")
 

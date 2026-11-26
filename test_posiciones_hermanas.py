@@ -72,8 +72,10 @@ malabia = [fila("", "", "", "")] * 203 + [
 av = agrupar_pendientes(malabia)
 check("las dos filas entran como UNA orden de 2 posiciones",
       filas_de(av, "S00922183/26"), [205, 206])
-check("la V de la 2ª posición se auto-rellena con AR-RP02",
-      [p.clave_retiro for p in av[0].posiciones], ["AR-RP02", "AR-RP02"])
+# Desde el 26/11/2026 (Guido) la 2ª/3ª posición NO se autocompleta: U y V
+# vacías quedan vacías y `filtrar_claves_faltantes` frena el caso.
+check("la V de la 2ª posición queda vacía (no se inventa)",
+      [p.clave_retiro for p in av[0].posiciones], ["AR-RP02", ""])
 check("no hay posiciones huérfanas: el aviso todavía no tiene orden",
       detectar_posiciones_huerfanas(malabia), [])
 
@@ -121,8 +123,10 @@ charcas = [
 av = agrupar_pendientes(charcas)
 check("la variante entra igual que 'tercera posicion'",
       filas_de(av, "S00730288/26"), [2, 3])
-check("y le corresponde AR-RP03",
-      av[0].posiciones[1].clave_retiro, "AR-RP03")
+# Desde el 26/11/2026 (Guido) la 2ª/3ª posición NO se autocompleta: U y V
+# vacías quedan vacías y `filtrar_claves_faltantes` frena el caso.
+check("y no se le inventan claves",
+      (av[0].posiciones[1].clave_poda, av[0].posiciones[1].clave_retiro), ("", ""))
 
 # --------------------------------------------------------------------------
 print()

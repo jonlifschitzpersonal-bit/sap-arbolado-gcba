@@ -67,6 +67,7 @@ VPN / SAP, desde `Startup`) y **watchdog de corridas** (avisa si una corrida no 
 |---|---|---|
 | **EEVV: decidir la anulación del duplicado** — `4709801`/`4709802` (07/08) duplican `4707448`/`4707449` (30/07, en ACEP). Confirmado con IW33 | 08/08 | Guido |
 | **Puntuales: 3 filas en `INIC` con una condición que el flujo no carga** — fila 90 (`asociar a S00336339/26…`), 146 (`lineal con hidro`), 219 (`cambiar prestacion, es adentro de un colegio`). Desde el 25/08 se avisan al PDF en vez de descartarse en silencio | 25/08 | Guido/Ale |
+| **Puntuales: ~30 órdenes con la 2ª/3ª posición cargada con la regla vieja (AR-PP01 + V por condición)** — Guido pidió corregir las que no estén aceptadas. Falta relevarlas en SAP y corregirlas; 4 no tienen todavía las claves en el Sheet. Ver `decisiones.md` (26/11) | 26/11 | Jonathan |
 | **Puntuales: fila 503 (CABRERA, JOSE A. 5650 LA1 / `S01257274/26`) con altura `?` en col R** — SAP no graba la orden así; desde el 25/11 se saltea y va al PDF. Poner la altura en metros | 25/11 | Ale |
 | **EEVV: fila 4 sigue sin orden** — col K dice `PRESUPUESTANDO` y comparte PDF con una fila ya cargada; si corresponde, copiarle el nº a col T | 30/07 | Guido/Ale |
 | **Aceptar plantaciones: falta la especie (col T) en 1032 filas** — es lo que deja col V en `#N/A`. Medido el 25/08; reemplaza la estimación vieja de "17 filas" | 24/06 | Ale |

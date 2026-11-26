@@ -145,7 +145,8 @@ caso que apareció una vez. Hasta entonces: **si una corrida deja un error de "n
 Confirmado con Guido:
 
 - **El grupo planificador se fuerza a `ARP`.** SUACI a veces manda `ARS`.
-- **Las claves U/V vacías se autocompletan:** `U=AR-PP01`, y `V=AR-RP0X` según condición.
+- ~~**Las claves U/V vacías se autocompletan:** `U=AR-PP01`, y `V=AR-RP0X` según condición.~~
+  **Reemplazada el 26/11/2026**: sólo se completa la U de la 1ª posición. Ver la entrada de esa fecha.
 
 ---
 
@@ -831,3 +832,40 @@ Decisión (Jonathan): **al PDF semanal de Guido**, no a Telegram, y que quede pa
 
 Test: `..\_alertas\test_canal_altura_invalida.py` (20/20). **Extracciones también escribe `USR05`**
 (col P) y no tiene esta guarda; no se tocó (otro flujo, sin incidente).
+
+## 26/11/2026 — Puntuales: las claves U/V vacías ya no se inventan (salvo la U de la 1ª)
+
+Alexis le marcó a Guido la ARME `408397463` (OLLEROS 2325, `S01251626/26`): la 2ª posición (tilo,
+5 m) salió con `AR-PP01` / `AR-RP02`, iguales a la 1ª. **El robot no pisó claves cargadas**: el backup
+del Sheet de las 17:02 del 24/11 tiene la fila de la 2ª posición con U y V **vacías**. Se cargó a las
+17:34 con la regla del 03/06 (sesión 11): U=`AR-PP01` siempre y V por condición (2ª ⇒ RP02, 3ª ⇒ RP03).
+`AR-PP02` / `AR-RP01` se escribieron en el Drive el 25/11, entre las 15:02 y las 17:02, con la orden
+ya hecha.
+
+La regla no coincide con cómo cargan ellos. En las ~20 filas de 2ª/3ª posición que hoy tienen las
+claves completas, sin excepción:
+- **U = `AR-PP02`** (`AR-PP01` es "Poda primer árbol" en el texto de la operación);
+- **V por altura**: ≤ 12 m ⇒ RP01, 12–20 m ⇒ RP02 ("Poda árbol desde 12 hasta 20 m de h."), > 20 m ⇒ RP03.
+
+Alcance medido sobre `arbolado.log`: **38 posiciones de 2ª/3ª, en ~30 órdenes, desde el 31/08**
+(cuando empezaron a sumarse las 2ª/3ª con col E vacía), todas con PP01 y varias con la V que no
+corresponde a la altura. En la 1ª posición la V por condición (RP01) se usó en 22 cargas, 3 de ellas en
+árboles de más de 12 m (CHARCAS 5042, MANSILLA, OLLEROS 2141); desde el 26/10 no volvió a pasar.
+
+Guido eligió (WhatsApp, 26/11 11:24 y 11:34): **no completar nada en 2ª/3ª posición, y en la 1ª seguir
+poniendo `AR-PP01` si la U viene vacía** — en el último mes 130 de 179 cargas usaron ese default, y ahí
+es correcto. La V de la 1ª no la mencionó: **no se completa** (no inventar; 0 casos desde el 26/10).
+
+- `drive_client.completar_claves(condicion, u, v)` → `(U, V, faltan)`; la usan la carga y
+  `_completar_ordenes.py`, para que no diverjan.
+- `filtrar_claves_faltantes()` corre en `leer_avisos_pendientes`, después de la de altura: saca el
+  **aviso entero** y loguea `msg_claves_faltantes` (operativo → PDF de Guido).
+- `DEFAULT_V_POR_CONDICION` sigue existiendo **sólo** porque la importa `puntuales_sin_aviso_client`
+  (otro flujo, que todavía la usa y no se tocó).
+
+Órdenes ya cargadas: Guido pidió corregir **las que no están aceptadas**. Las que siguen con U/V
+vacías en el Sheet (11 DE SEPTIEMBRE DE 1888 1364, 3 DE FEBRERO 1201, GASCON 1716, ARAOZ 2535) no se
+pueden corregir sin el dato.
+
+Test: `..\_alertas\test_canal_claves_faltantes.py` (18/18). Se actualizaron las aserciones de la regla
+vieja en `test_condiciones_mal_escritas.py` y `test_posiciones_hermanas.py`.

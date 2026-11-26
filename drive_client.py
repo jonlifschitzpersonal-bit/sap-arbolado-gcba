@@ -68,9 +68,16 @@ def verificar_estructura(sheet) -> list[str]:
 ESTADOS_VALIDOS = {"aceptado", "segunda posicion", "tercera posicion",
                    "tercer posicion", "2da posicion", "3ra posicion"}
 
-# Regla confirmada por Guido (03/06/2026): si U/V vienen vacíos en el Drive,
-# rellenar según condición. U siempre AR-PP01; V según posición.
+# Claves vacías (Guido, 26/11/2026): SÓLO se completa la U de la 1ª posición
+# (`aceptado`), con AR-PP01 = "poda primer árbol". Todo lo demás —la V de
+# cualquier posición, la U de la 2ª/3ª— NO se inventa: el caso espera y va al PDF
+# de Guido (`completar_claves` + `filtrar_claves_faltantes`). La tabla vieja del
+# 03/06 le ponía "primer árbol" a la 2ª posición y la V por condición, cuando ellos
+# la cargan por altura: 38 posiciones mal cargadas desde el 31/08.
 DEFAULT_U = "AR-PP01"
+CONDICION_PRIMERA_POSICION = "aceptado"
+# OJO: puntuales ya NO usa esta tabla. Queda sólo porque la importa
+# `puntuales_sin_aviso_client` (otro flujo) — no volver a usarla en puntuales.
 DEFAULT_V_POR_CONDICION = {
     "aceptado": "AR-RP01",
     "segunda posicion": "AR-RP02",
@@ -660,19 +667,70 @@ def _parsear_fila(row: list[str], row_index: int) -> dict | None:
     }
 
 
+def completar_claves(condicion: str, u: str, v: str) -> tuple[str, str, list[str]]:
+    """(U, V, columnas que siguen vacías) según la regla de Guido del 26/11/2026.
+
+    `condicion` es la canónica (`condicion_canonica`). Sólo la U de la 1ª posición
+    se completa (AR-PP01); lo que quede vacío lo devuelve en la lista para que el
+    caso no se cargue. Lo usan `main.py` (vía `agrupar_pendientes`) y
+    `_completar_ordenes.py`, para que no puedan volver a divergir.
+    """
+    u, v = (u or "").strip(), (v or "").strip()
+    if not u and condicion == CONDICION_PRIMERA_POSICION:
+        u = DEFAULT_U
+    return u, v, [col for col, val in (("U", u), ("V", v)) if not val]
+
+
+def msg_claves_faltantes(
+    fila: int, direccion: str, aviso: str, condicion: str, faltan: list[str],
+    filas_caso: list[int],
+) -> str:
+    r"""Texto del salteo por clave U/V vacía. Va al PDF de Guido: las claves las
+    carga Ale, y desde el 26/11/2026 el robot ya no las completa por su cuenta.
+
+    Mismo formato y mismas precauciones que `msg_altura_invalida`; lo fija
+    `..\_alertas\test_canal_claves_faltantes.py`.
+    """
+    cols = " y ".join(f"col {c}" for c in faltan)
+    varias = len(faltan) > 1
+    que = "las claves" if varias else "la clave"
+    vacia = "están vacías" if varias else "está vacía"
+    return (
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): {que} de la {cols} "
+        f"{vacia} ({condicion or 'sin condición'}) — se OMITE el caso completo "
+        f"(filas {filas_caso}) hasta que se cargue. Hay que completar {que} en el Drive."
+    )
+
+
+def filtrar_claves_faltantes(avisos: list[Aviso]) -> list[Aviso]:
+    """Saca los avisos con alguna posición sin U o sin V, ANTES de tocar SAP.
+
+    El aviso entero: la orden lleva todas las posiciones del reclamo, y cargarla
+    sin una dejaría una posición faltante que después hay que agregar a mano.
+    """
+    quedan = []
+    for av in avisos:
+        malas = [p for p in av.posiciones if not p.clave_poda or not p.clave_retiro]
+        if not malas:
+            quedan.append(av)
+            continue
+        filas_caso = sorted(p.row_index for p in av.posiciones)
+        for p in malas:
+            faltan = [c for c, val in (("U", p.clave_poda), ("V", p.clave_retiro)) if not val]
+            logger.warning(msg_claves_faltantes(
+                p.row_index, p.direccion, av.numero, p.condicion, faltan, filas_caso))
+    return quedan
+
+
 def _construir_posicion(f: dict) -> Posicion:
-    """Posicion lista para cargar, con las claves U/V auto-rellenadas si venían vacías."""
-    clave_poda = f["clave_poda"]
-    clave_retiro = f["clave_retiro"]
-    if not clave_poda:
-        clave_poda = DEFAULT_U
+    """Posicion lista para cargar. Las claves vacías se completan según
+    `completar_claves`; las que siguen vacías las frena `filtrar_claves_faltantes`."""
+    clave_poda, clave_retiro, _ = completar_claves(
+        f["condicion"], f["clave_poda"], f["clave_retiro"])
+    if clave_poda and not f["clave_poda"]:
         logger.info(
-            f"Fila {f['row_index']} ({f['aviso']}): U vacia -> auto-rellenada con {DEFAULT_U}")
-    if not clave_retiro:
-        clave_retiro = DEFAULT_V_POR_CONDICION.get(f["condicion"], "AR-RP01")
-        logger.info(
-            f"Fila {f['row_index']} ({f['aviso']}): V vacia -> auto-rellenada con "
-            f"{clave_retiro} (condicion='{f['condicion']}')")
+            f"Fila {f['row_index']} ({f['aviso']}): U vacia -> auto-rellenada con "
+            f"{clave_poda} (1ª posición)")
     return Posicion(
         row_index=f["row_index"],
         aviso=f["aviso"],
@@ -798,6 +856,9 @@ def leer_avisos_pendientes(dry_run: bool = False) -> list[Aviso]:
     # Altura no numérica: SAP traba la Ampliación y la orden no se graba. Al PDF
     # de Guido en vez de un intento fallido por corrida.
     result = filtrar_altura_invalida(result)
+
+    # Clave U/V vacía que la regla no completa: el caso espera (Guido, 26/11/2026).
+    result = filtrar_claves_faltantes(result)
 
     # Posiciones que le faltan a una orden ya creada: no las carga nadie y son
     # invisibles para el resto del flujo. Se informan para que las completen.
