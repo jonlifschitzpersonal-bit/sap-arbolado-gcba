@@ -77,7 +77,18 @@ CAMPOS_EMPLAZ = (("emplazamiento", "ctxtILOA-STORT", EMPLAZAMIENTO),
 
 
 class OrdenNoCreada(Exception):
-    """SAP no devolvió nº de orden: no se creó nada que anotar."""
+    """Falló ANTES de grabar (o SAP rechazó el Grabar): no hay orden que recordar."""
+
+
+class OrdenIncierta(Exception):
+    """Se cortó grabando o grabó sin devolver número: la ARRE PUEDE existir.
+
+    Sin aviso no hay nada en SAP que frene una segunda orden para las mismas
+    filas (en puntuales lo frena el aviso), así que el grupo queda trabado en la
+    memoria del flujo hasta que alguien verifique en SAP. 04/12/2026: la VPN se
+    cayó a las 13:18 justo en el Grabar de un ARME; en el de una ARRE, la
+    corrida siguiente habría creado otra.
+    """
 
 
 def _texto_sap(session) -> str:
@@ -138,7 +149,23 @@ def crear_arre(aviso: Aviso, titulo_base: str,
     `periodo_orden` = (fecha_ini, fecha_fin, 'MM/AAAA') del mes de liquidación de la
     fila (`GrupoSinAviso.periodo`). Sin él, el mes en curso. Jonathan, 04/12/2026:
     una fila de noviembre cargada en diciembre lleva noviembre.
+
+    Levanta `OrdenNoCreada` si falló antes de grabar y `OrdenIncierta` si se
+    cortó grabando: quien llama decide distinto en cada caso.
     """
+    paso = {"grabando": False}
+    try:
+        return _crear_arre(aviso, titulo_base, periodo_orden, paso)
+    except (OrdenNoCreada, OrdenIncierta):
+        raise
+    except Exception as e:
+        if paso["grabando"]:
+            raise OrdenIncierta(f"IW31 se cortó grabando la ARRE: {e}") from e
+        raise OrdenNoCreada(f"IW31 no llegó a grabar: {e}") from e
+
+
+def _crear_arre(aviso: Aviso, titulo_base: str,
+                periodo_orden: tuple[str, str, str] | None, paso: dict) -> tuple[str, str]:
     session = _get_session()
     if periodo_orden:
         fecha_ini, fecha_fin, periodo = periodo_orden
@@ -185,14 +212,18 @@ def crear_arre(aviso: Aviso, titulo_base: str,
     _fijar_status_orden(session, "PROG")
 
     numero = _leer_campo(session, ID_AUFNR_LECTURA).strip()
+    paso["grabando"] = True          # desde acá, un corte puede dejar la ARRE grabada
     _guardar(session)
     barra = _texto_sap(session)
     logger.info(f"IW31: tras grabar -> {barra}")
     if not numero or numero.startswith("%"):
         numero = _extraer_numero_orden(_barra_estado(session))
     if not numero:
+        rechazo = _tipo_barra(session) in ("E", "A")
         _reset_a_menu_principal(session)
-        raise OrdenNoCreada(f"IW31 no devolvió nº de orden. SAP dice: {barra}")
+        if rechazo:                  # SAP rechazó el Grabar: no quedó nada
+            raise OrdenNoCreada(f"IW31 rechazó el grabado. SAP dice: {barra}")
+        raise OrdenIncierta(f"IW31 grabó sin devolver nº de orden. SAP dice: {barra}")
     logger.info(f"IW31: ARRE creada = {numero} ('{titulo}')")
     return numero, titulo
 

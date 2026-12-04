@@ -24,6 +24,16 @@ if %ERRORLEVEL% EQU 3 (
     exit /b 0
 )
 
+REM --- Turno de SAP: una corrida de carga a la vez (04/12/2026) ---
+REM Si otra carga esta usando la sesion unica de SAP, espera hasta 25 min;
+REM si no se libera, no corre para no encimarse. Ver ..\_alertas\turno_sap.py
+"C:\Windows\py.exe" "..\_alertas\turno_sap.py" "Puntuales" >> scheduler.log 2>&1
+if %ERRORLEVEL% EQU 6 (
+    echo [%date% %time%] ABORTADO - SAP OCUPADO por otra corrida, no se ejecuta >> scheduler.log
+    echo ============================================================ >> scheduler.log
+    exit /b 6
+)
+
 REM --- Sheet: verificar que no le cambiaron los titulos (29/10/2026) ---
 REM Va ANTES del preflight de SAP: el Drive no depende de la VPN, asi que el
 REM aviso sale aunque SAP este caido. Ver ..\_alertas\verificar_sheet.py

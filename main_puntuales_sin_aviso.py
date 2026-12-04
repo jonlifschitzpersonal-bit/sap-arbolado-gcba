@@ -90,23 +90,84 @@ def _describir(grupo: GrupoSinAviso) -> str:
                          for f in grupo.filas))
 
 
+class GrupoTrabado(Exception):
+    """El grupo no se puede cargar sin que alguien mire SAP. NO corta la corrida:
+    se frena antes de tocar SAP, así que los grupos siguientes pueden seguir."""
+
+
+def _retomar(grupo: GrupoSinAviso, sheet, registro: dict, clave: str) -> dict:
+    """El grupo ya está en la memoria pero el Drive no lo muestra (col C vacía).
+
+    Nunca se crea otra ARRE. Si la memoria tiene la orden completa, se verifica
+    en SAP releyendo y se re-anota en el Drive: es el caso de una corrida que se
+    cortó escribiendo el Drive. Si la ARRE quedó incierta (corte grabando), el
+    grupo se traba hasta que alguien verifique en SAP.
+    """
+    import sap_puntuales_sin_aviso as sap
+    previo = registro[clave]
+    arre, arme = previo.get("arre", ""), previo.get("arme", "")
+    if not arre:
+        raise GrupoTrabado(
+            f"{grupo.ident()}: según la memoria del flujo la corrida del {previo.get('fecha')} "
+            f"se cortó grabando la ARRE ({previo.get('estado', 'sin detalle')}) y puede haber "
+            f"quedado creada. NO se crea otra: buscarla en SAP (IW39, título "
+            f"'{grupo.principal.direccion} PPU'); si existe, anotarla en la col C, y si no, "
+            f"borrar el grupo de {REGISTRO.name} para que se cargue.")
+    problemas = sap.verificar_arre(arre, grupo.como_aviso())
+    if problemas:
+        raise GrupoTrabado(f"{grupo.ident()}: la memoria del flujo dice ARRE {arre} pero al "
+                           f"releerla {'; '.join(problemas)}. NO se crea otra: revisar a mano.")
+    if not arme:
+        # Se cortó antes del ARME (verificación o Drive): no se llegó a abrir IW36,
+        # así que seguir es seguro. Se anota la ARRE y continúa el camino normal.
+        fallidas = escribir(sheet, grupo, arre, None, None)
+        if fallidas:
+            raise GrupoTrabado(f"{grupo.ident()}: ARRE {arre} verificada pero no se pudo "
+                               f"anotar en el Drive ({', '.join(fallidas)})")
+        logger.info(f"{grupo.ident()}: retomo la ARRE {arre} de la memoria del flujo")
+        return _crear_y_anotar_arme(grupo, sheet, registro, clave, arre, previo.get("titulo")
+                                    or f"{grupo.principal.direccion}{sap.SUFIJO_TITULO}")
+    problemas = sap.verificar_arme(arme)
+    if problemas:
+        raise GrupoTrabado(f"{grupo.ident()}: la memoria del flujo dice ARME {arme} pero "
+                           f"{'; '.join(problemas)}. NO se crea otro: revisar a mano.")
+    fallidas = escribir(sheet, grupo, arre, arme, ESTADO_FINAL)
+    if fallidas:
+        raise GrupoTrabado(f"{grupo.ident()}: orden {arre} / ARME {arme} OK en SAP pero no se "
+                           f"pudo anotar en el Drive ({', '.join(fallidas)})")
+    logger.info(f"{grupo.ident()}: re-anotada en el Drive desde la memoria del flujo "
+                f"(orden {arre} / ARME {arme}, verificadas en SAP)")
+    return {"filas": [f.row_index for f in grupo.filas], "direccion": grupo.principal.direccion,
+            "arre": arre, "arme": arme, "reanotada": True}
+
+
 def procesar_grupo(grupo: GrupoSinAviso, sheet, registro: dict) -> dict:
     """Carga un grupo. Devuelve un dict de resultado; levanta si hay que frenar."""
     import sap_puntuales_sin_aviso as sap
 
     clave = grupo.clave_registro()
     if clave in registro:
-        previo = registro[clave]
-        raise RuntimeError(
-            f"{grupo.ident()}: según la memoria del flujo este grupo ya tiene la orden "
-            f"{previo.get('arre')} (creada {previo.get('fecha')}), pero el Drive no la "
-            f"muestra. NO se crea otra: anotar la orden a mano en la col C.")
+        return _retomar(grupo, sheet, registro, clave)
 
     aviso = grupo.como_aviso()
     periodo = grupo.periodo()            # el mes de la fila, no el de hoy
-    arre, titulo = sap.crear_arre(aviso, grupo.principal.direccion, periodo)
-    registro[clave] = {"arre": arre, "arme": "", "fecha": datetime.now().isoformat(timespec="seconds"),
-                       "filas": [f.row_index for f in grupo.filas]}
+    # La marca va ANTES de IW31: si la corrida se corta grabando, la siguiente
+    # encuentra el grupo en la memoria y no crea otra ARRE (sin aviso, nada en SAP
+    # lo frenaría). Se borra sólo si IW31 no llegó a grabar.
+    registro[clave] = {"arre": "", "arme": "", "fecha": datetime.now().isoformat(timespec="seconds"),
+                       "filas": [f.row_index for f in grupo.filas], "estado": "grabando la ARRE"}
+    _guardar_registro(registro)
+    try:
+        arre, titulo = sap.crear_arre(aviso, grupo.principal.direccion, periodo)
+    except sap.OrdenNoCreada:
+        registro.pop(clave, None)
+        _guardar_registro(registro)
+        raise
+    except Exception as e:
+        registro[clave]["estado"] = f"ARRE incierta: {str(e)[:200]}"
+        _guardar_registro(registro)
+        raise
+    registro[clave].update({"arre": arre, "titulo": titulo, "estado": ""})
     _guardar_registro(registro)
 
     problemas = sap.verificar_arre(arre, aviso)
@@ -117,12 +178,29 @@ def procesar_grupo(grupo: GrupoSinAviso, sheet, registro: dict) -> dict:
     if problemas:
         raise RuntimeError(f"{grupo.ident()}: la ARRE {arre} no quedó como se cargó: "
                            f"{'; '.join(problemas)}. No se crea el ARME — revisar a mano")
+    return _crear_y_anotar_arme(grupo, sheet, registro, clave, arre, titulo)
 
-    arme = sap.crear_arme_aceptado(arre, titulo, periodo[2])
+
+def _crear_y_anotar_arme(grupo: GrupoSinAviso, sheet, registro: dict, clave: str,
+                         arre: str, titulo: str) -> dict:
+    """IW36 -> ARME aceptado, verificado, y col D + col E. La ARRE ya está anotada."""
+    import sap_puntuales_sin_aviso as sap
+    registro[clave]["estado"] = "grabando el ARME"
+    _guardar_registro(registro)
+    try:
+        arme = sap.crear_arme_aceptado(arre, titulo, grupo.periodo()[2])
+    except Exception as e:
+        # Puede haber quedado grabado: la ARRE ya está en la col C, así que el grupo
+        # no vuelve a ser candidato y `ordenes_sin_arme` lo recuerda en cada corrida.
+        registro[clave]["estado"] = f"ARME incierto: {str(e)[:200]}"
+        _guardar_registro(registro)
+        raise
     if not arme:
+        registro[clave]["estado"] = "ARME no creado (IW36 no devolvió número)"
+        _guardar_registro(registro)
         raise RuntimeError(f"{grupo.ident()}: ARRE {arre} creada y anotada, pero el ARME no "
                            f"se creó — crearlo a mano (IW36) y anotarlo en la col D")
-    registro[clave]["arme"] = arme
+    registro[clave].update({"arme": arme, "estado": ""})
     _guardar_registro(registro)
 
     problemas = sap.verificar_arme(arme)
@@ -137,6 +215,41 @@ def procesar_grupo(grupo: GrupoSinAviso, sheet, registro: dict) -> dict:
                            f"pudo anotar en el Drive ({', '.join(fallidas)})")
     return {"filas": [f.row_index for f in grupo.filas], "direccion": grupo.principal.direccion,
             "arre": arre, "arme": arme}
+
+
+def ordenes_sin_arme(registro: dict, all_rows: list[list[str]]) -> list[str]:
+    """Órdenes con ARRE en la col C y sin ARME, para recordarlas en cada corrida.
+
+    Una vez anotada la ARRE el grupo deja de ser candidato, así que si el ARME no
+    se grabó (04/12/2026: la VPN se cayó en el Grabar de IW36) nada vuelve a
+    mirarlo: avisaba una vez y quedaba a medias en silencio. Si alguien ya lo
+    completó a mano en el Drive (col D con número), se toma de ahí y no se avisa.
+    Devuelve los mensajes; actualiza `registro` en el lugar.
+    """
+    from puntuales_sin_aviso_client import COL_A, COL_C, COL_D, ident_caso
+
+    def col(r, i):
+        return r[i].strip() if i < len(r) else ""
+
+    mensajes = []
+    for clave, dato in registro.items():
+        arre = dato.get("arre", "")
+        if not arre or dato.get("arme"):
+            continue
+        filas = [(i + 1, r) for i, r in enumerate(all_rows) if col(r, COL_C) == arre]
+        if not filas:
+            continue                     # el grupo sigue candidato: lo retoma `_retomar`
+        arme_drive = next((col(r, COL_D) for _, r in filas if col(r, COL_D)), "")
+        if arme_drive:
+            dato.update({"arme": arme_drive, "estado": "ARME tomado del Drive"})
+            continue
+        fila, r = filas[0]
+        mensajes.append(
+            f"{ident_caso(fila, col(r, COL_A))}: la orden {arre} quedó sin ARME desde el "
+            f"{dato.get('fecha', '?')[:10]} ({dato.get('estado') or 'sin detalle'}) — crearlo a "
+            f"mano (IW36) y anotarlo en la col D. Antes, confirmar en SAP que no se haya "
+            f"grabado (ver _alertas\\SOLUCIONES_CONOCIDAS.md)")
+    return mensajes
 
 
 def _guardar_historial(inicio: datetime, ok: list, errores: list) -> None:
@@ -177,6 +290,16 @@ def main() -> int:
     for a in avisos:
         logger.warning(a)
 
+    registro = _leer_registro()
+    if any(d.get("arre") and not d.get("arme") for d in registro.values()):
+        try:
+            for m in ordenes_sin_arme(registro, get_sheet().get_all_values()):
+                logger.error(m)
+            if not args.dry_run:
+                _guardar_registro(registro)
+        except Exception as e:
+            logger.error(f"{FLUJO}: no pude leer el Drive para revisar las órdenes sin ARME: {e}")
+
     skip = _cargar_skip()
     salteados = [g for g in grupos if _salteado(g, skip)]
     grupos = [g for g in grupos if not _salteado(g, skip)]
@@ -197,7 +320,6 @@ def main() -> int:
         return 0
 
     sheet = get_sheet()
-    registro = _leer_registro()
     ok, errores = [], []
     for g in grupos:
         logger.info(f"--- {_describir(g)}")
@@ -205,10 +327,21 @@ def main() -> int:
             r = procesar_grupo(g, sheet, registro)
             ok.append(r)
             logger.info(f"{g.ident()}: OK — orden {r['arre']} / ARME {r['arme']} aceptado")
-        except Exception as e:
-            logger.error(str(e), exc_info=True)
+        except GrupoTrabado as e:
+            # Se frenó antes de crear nada: los grupos siguientes pueden seguir. Sin
+            # esto, un solo grupo trabado cortaba todas las corridas siguientes.
+            logger.error(str(e))
             errores.append({"filas": [f.row_index for f in g.filas],
                             "direccion": g.principal.direccion, "error": str(e)})
+            continue
+        except Exception as e:
+            # Los datos se validan antes de SAP (`agrupar`): lo que falla acá es
+            # nuestro, y va con el caso para que el watcher no lo mande al PDF de
+            # Guido como "sin identificar".
+            msg = str(e) if str(e).startswith(g.ident()) else f"{g.ident()}: falla al cargar en SAP — {e}"
+            logger.error(msg, exc_info=True)
+            errores.append({"filas": [f.row_index for f in g.filas],
+                            "direccion": g.principal.direccion, "error": msg})
             if not args.seguir_en_error:
                 logger.error(f"{FLUJO}: se corta la corrida en el primer error")
                 break

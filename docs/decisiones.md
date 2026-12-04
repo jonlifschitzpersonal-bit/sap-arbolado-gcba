@@ -924,3 +924,27 @@ caída del SAP GUI ("desconectado de sus clientes") son técnicos: tokens en `PA
 Medido sobre el log del 04/12: 19 casos al PDF, 8 líneas técnicas a Telegram.
 
 Test: `test_col_o_vacia_se_avisa`.
+
+## 04/12/2026 — Puntuales sin aviso: un corte no duplica, no traba y no se olvida
+
+**Qué faltaba.** Sin aviso, nada en SAP frena una segunda orden para las mismas filas (en puntuales
+la frena el aviso): lo único es `puntuales_sin_aviso_ordenes.json`. Y se escribía **después** de
+IW31, así que un corte en el Grabar de la ARRE —el 04/12 a las 13:18 pasó en el del ARME— dejaba la
+orden creada sin memoria y la corrida siguiente creaba otra. Además, un grupo en la memoria con el
+Drive vacío cortaba **todas** las corridas siguientes, y una ARRE sin ARME avisaba una vez y quedaba
+a medias en silencio (el grupo deja de ser candidato al anotarse la col C).
+
+**Qué se hizo.**
+- La marca va **antes** de IW31. El motor distingue `OrdenNoCreada` (falló antes de grabar o SAP
+  rechazó el Grabar: se borra la marca) de `OrdenIncierta` (se cortó grabando: el grupo queda
+  trabado hasta que alguien mire SAP).
+- Grupo en la memoria con el Drive vacío ⇒ `_retomar`: si la memoria está completa, verifica en IW33
+  y re-anota; si sólo tiene la ARRE, verifica, anota y sigue con el ARME (no se había abierto IW36);
+  si la ARRE es incierta, `GrupoTrabado`, que **no corta la corrida**: se frenó antes de crear nada.
+- `ordenes_sin_arme`: en cada corrida, 🔴 por cada ARRE de la memoria sin ARME y con la col D vacía.
+  Si alguien la completó a mano, toma el ARME del Drive y se calla.
+- Un error de SAP sale con el caso (`Fila N (dirección): falla al cargar en SAP — …`) y es técnico:
+  antes salía como "sin identificar", que el watcher manda al PDF de Guido.
+- Cómo se resuelve una orden a medias: `..\_alertas\SOLUCIONES_CONOCIDAS.md`.
+
+Test: `test_puntuales_sin_aviso_memoria.py` (19 casos, con SAP y Drive simulados).
