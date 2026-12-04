@@ -1,0 +1,130 @@
+"""Agrupado de puntuales sin aviso (fenómeno del Niño). No toca Drive ni SAP.
+
+    py test_puntuales_sin_aviso.py
+"""
+from puntuales_sin_aviso_client import agrupar
+
+
+# Claves completas por defecto: lo que prueba cada test es el agrupado. Las
+# claves vacías las prueba `test_clave_vacia_frena_el_grupo`, pasando u="" / v="".
+def fila(a="", b="", c="", e="INIC", o="", t="noviembre", u="AR-PP01", v="AR-RP01"):
+    r = [""] * 22
+    r[0], r[1], r[2], r[4], r[14], r[19], r[20], r[21] = a, b, c, e, o, t, u, v
+    return r
+
+
+CABECERA = [[""] * 22, [""] * 22]
+
+
+def test_aceptado_abre_y_suma_hasta_tres():
+    rows = CABECERA + [
+        fila("Calle 1", o="ACEPTADO"),
+        fila("Calle 2", o="SEGUNDA POSICION"),
+        fila("Calle 3", o="TERCER POSICION"),
+        fila("Calle 4", o="segunda posicion"),          # sería la 4ª
+        fila("Calle 5", o="aceptado"),
+    ]
+    grupos, avisos = agrupar(rows, "noviembre")
+    assert [[f.row_index for f in g.filas] for g in grupos] == [[3, 4, 5], [7]]
+    assert any("4ª posición" in a and "Fila 6" in a for a in avisos)
+
+
+def test_segunda_sin_aceptado_no_abre_orden():
+    rows = CABECERA + [
+        fila("Con aviso", b="S01234567/26", o="ACEPTADO"),  # corta el bloque
+        fila("Huérfana", o="SEGUNDA POSICION"),
+    ]
+    grupos, avisos = agrupar(rows, "noviembre")
+    assert grupos == []
+    assert any("Fila 4 (Huérfana)" in a for a in avisos)
+
+
+def test_filtros_mes_orden_y_estado():
+    rows = CABECERA + [
+        fila("Otro mes", o="ACEPTADO", t="octubre"),
+        fila("Ya cargada", o="ACEPTADO", c="408000001"),
+        fila("Sin INIC", o="ACEPTADO", e=""),
+        fila("Denegada", o="DENEGADO"),
+        fila("Buena", o="aceptado. oficio"),
+    ]
+    grupos, avisos = agrupar(rows, "noviembre")
+    assert [g.principal.direccion for g in grupos] == ["Buena"]
+    assert any("Sin INIC" in a for a in avisos)
+
+
+def test_claves_por_defecto_y_orden_de_posiciones():
+    # Guido, 26/11/2026: sólo la U vacía de la 1ª se completa (AR-PP01). Una 2ª
+    # posición sin U/V frena el grupo entero y va al informe.
+    rows = CABECERA + [
+        fila("Calle 1", o="ACEPTADO", u="", v="AR-RP01"),     # U vacía -> AR-PP01
+        fila("Calle 2", o="SEGUNDA POSICION", u="AR-PP02", v="AR-RP02"),
+    ]
+    grupos, _ = agrupar(rows, "noviembre")
+    aviso = grupos[0].como_aviso()
+    assert [p.clave_poda for p in aviso.posiciones] == ["AR-PP01", "AR-PP02"]
+    assert [p.clave_retiro for p in aviso.posiciones] == ["AR-RP01", "AR-RP02"]
+    assert aviso.numero == ""
+
+
+def test_clave_vacia_frena_el_grupo():
+    rows = CABECERA + [
+        fila("Calle 1", o="ACEPTADO", u="AR-PP01", v="AR-RP01"),
+        fila("Calle 2", o="SEGUNDA POSICION", u="", v=""),   # U/V vacías
+        fila("Calle 3", o="ACEPTADO", v=""),                 # V vacía en la 1ª
+        fila("Otra", o="ACEPTADO", v="AR-RP03"),              # sana
+    ]
+    grupos, avisos = agrupar(rows, "noviembre")
+    assert [g.principal.direccion for g in grupos] == ["Otra"]
+    assert any("Calle 2" in a and "col U y col V" in a for a in avisos)
+    assert any("Calle 3" in a and "col V" in a for a in avisos)
+
+
+def test_mes_en_curso_y_anterior():
+    # Jonathan, 04/12/2026: el 02/12 Ale marcó 204 filas de noviembre y el flujo,
+    # que sólo miraba diciembre, dio "0 órdenes a crear" en silencio.
+    from datetime import date
+    from puntuales_sin_aviso_client import meses_a_cargar
+    assert meses_a_cargar(date(2026, 12, 4)) == ["noviembre", "diciembre"]
+    assert meses_a_cargar(date(2027, 1, 10)) == ["diciembre", "enero"]
+    rows = CABECERA + [
+        fila("De noviembre", o="ACEPTADO", t="noviembre"),
+        fila("De diciembre", o="ACEPTADO", t="Diciembre"),
+        fila("De octubre", o="ACEPTADO", t="octubre"),      # dos meses atrás: no
+    ]
+    grupos, _ = agrupar(rows, meses_a_cargar(date(2026, 12, 4)))
+    assert [g.principal.direccion for g in grupos] == ["De noviembre", "De diciembre"]
+
+
+def test_una_orden_no_mezcla_meses():
+    rows = CABECERA + [
+        fila("Calle 1", o="ACEPTADO", t="noviembre"),
+        fila("Calle 2", o="SEGUNDA POSICION", t="diciembre"),   # otro mes: no se suma
+    ]
+    grupos, avisos = agrupar(rows, ["noviembre", "diciembre"])
+    assert [[f.row_index for f in g.filas] for g in grupos] == [[3]]
+    assert any("Fila 4 (Calle 2)" in a for a in avisos)
+
+
+def test_la_orden_lleva_el_mes_de_la_fila():
+    from datetime import date
+    from puntuales_sin_aviso_client import periodo_de
+    hoy = date(2026, 12, 4)
+    assert periodo_de("noviembre", hoy) == ("01.11.2026", "30.11.2026", "11/2026")
+    assert periodo_de("Diciembre", hoy) == ("01.12.2026", "31.12.2026", "12/2026")
+    # En enero, "diciembre" es el del año anterior; febrero bisiesto
+    assert periodo_de("diciembre", date(2027, 1, 5)) == ("01.12.2026", "31.12.2026", "12/2026")
+    assert periodo_de("febrero", date(2028, 3, 1)) == ("01.02.2028", "29.02.2028", "02/2028")
+    try:
+        periodo_de("nov", hoy)
+        assert False, "un mes que no se reconoce no se adivina"
+    except ValueError:
+        pass
+    grupos, _ = agrupar(CABECERA + [fila("Calle 1", o="ACEPTADO", t="noviembre")], "noviembre")
+    assert grupos[0].periodo()[2].startswith("11/")
+
+
+if __name__ == "__main__":
+    for nombre, fn in list(globals().items()):
+        if nombre.startswith("test_"):
+            fn()
+            print(f"OK  {nombre}")

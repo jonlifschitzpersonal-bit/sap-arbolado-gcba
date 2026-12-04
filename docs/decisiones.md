@@ -880,3 +880,26 @@ ningún horario vencido en el medio).
 
 Test: `..\_alertas\test_canal_claves_faltantes.py` (18/18). Se actualizaron las aserciones de la regla
 vieja en `test_condiciones_mal_escritas.py` y `test_posiciones_hermanas.py`.
+
+## 04/12/2026 — Puntuales sin aviso: se carga el mes en curso Y el anterior
+
+**Qué pasó.** La regla del 24/11 era "col T = mes en curso". Entre el backup del 01/12 y el del
+02/12, Ale completó la col T con `noviembre` en ~165 filas (110 que estaban vacías + filas nuevas) y
+reorganizó la solapa (936 → 769 filas). Para entonces el flujo ya buscaba `diciembre`: desde el
+01/12 todas las corridas dieron "0 orden(es) a crear" **sin avisar a nadie**, con 204 filas
+esperando (121 órdenes / 179 posiciones; 19 filas al PDF de Guido, 2 que esperan la clave V de su
+2ª posición y 4 con la col O vacía, 667–670, que no se cargan ni se avisan).
+
+**Decisión (Jonathan, 04/12/2026).** "Cargar siempre las del mes en curso y también las del mes
+anterior, porque ponen avisos que corresponden al mes anterior." Y la orden lleva **el mes de la
+fila**: fechas 01–fin de ese mes y campo de clasificación `MM/AAAA` de ese mes, no el de hoy
+(`periodo_de`, `GrupoSinAviso.periodo`). En enero, `diciembre` es el del año anterior. Una orden no
+mezcla meses: el cambio de mes corta el bloque, y la 2ª posición de otro mes va al PDF como huérfana.
+
+**Calibrado.** ARRE 408403426 / ARME 408403427 (filas 137–138, noviembre): SAP sólo advierte "fecha
+de inicio/fin en el pasado" (el robot las confirma), el EQFNR queda `11/2026` y el ARME lo hereda.
+
+**Lote.** Las 121 se cargaron el 04/12 con todas las tareas que usan SAP pausadas desde las 09:37.
+
+Test: `test_puntuales_sin_aviso.py` (`test_mes_en_curso_y_anterior`, `test_una_orden_no_mezcla_meses`,
+`test_la_orden_lleva_el_mes_de_la_fila`).
