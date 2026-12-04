@@ -90,6 +90,14 @@ escrito por una persona y hay observaciones que hablan de una reposición que **
 observación menciona una reposición pero no matchea exacto se **listan en el log** para revisión
 manual — no se cargan solas ni se descartan en silencio.
 
+**Desde el 04/12/2026 esa lista va al PDF de Guido** (WARNING): antes era INFO y no la veía nadie
+(12 filas ese día, de `"reposicion"` a `"REQUIERE REPOSICION DE EJEMPLAR"`). Si la reposición ya se
+hizo, se cambia la observación a `REPOSICION REALIZADA` y entra el lunes siguiente. Las que dicen
+**`NO ES REPOSICION`** no se listan: ya son la respuesta de Ale (5 filas). Ídem la fila marcada
+como reposición pero **sin dirección**: va al PDF con el **N° de la col A** (`n`, opcional), porque
+no tiene otro dato que la identifique. Lo traduce `..\_alertas\incidencias.py` y lo fijan
+`test_canal_reposicion_sin_direccion.py` y `test_canal_reposiciones_agrupadas.py`.
+
 ---
 
 ## Las dos guardas anti-duplicado

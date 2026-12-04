@@ -81,6 +81,10 @@ FILA_PRIMER_DATO = 4
 # Las filas que se le parecen pero no matchean se loguean para revisión manual.
 OBSERVACION_REPOSICION = "REPOSICION REALIZADA"
 
+# Observación que menciona una reposición para NEGARLA ("NO ES REPOSICION", "no
+# es reposicion/ Sacar unos buxus..."): no se carga ni se lista para revisar.
+NEGACION_REPOSICION = "NO ES REPOSICION"
+
 # Estado de la col F que se procesa. Al 10/08/2026: 178 filas en INIC (el lote
 # pendiente) y 358 ya en REOK (las que se cargaron a mano).
 ESTADO_PROCESABLE = "INIC"
@@ -488,10 +492,18 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaReposicion]:
             continue
 
         if not _es_reposicion(observaciones):
-            # Filas que hablan de una reposición pero no son el valor exacto:
-            # se listan para que Guido/Ale las miren, NO se cargan solas.
-            if "REPOSICION" in _normalizar(observaciones):
-                parecidas.append(f"'{direccion}' (fila {row_index}): '{observaciones}'")
+            # Filas que hablan de una reposición pero no son el valor exacto: NO
+            # se cargan solas. Van al PDF de Guido para que diga si la reposición
+            # ya se hizo (Jonathan, 04/12/2026): hasta entonces eran INFO y no
+            # las veía nadie. Sin dirección se identifican por el nº de la col A.
+            # "NO ES REPOSICION" ya es la respuesta de Ale: no se pregunta (5
+            # filas así el 04/12/2026, que si no iban al PDF todas las semanas).
+            obs_norm = _normalizar(observaciones)
+            if "REPOSICION" in obs_norm and NEGACION_REPOSICION not in obs_norm:
+                nro = col(idx_numero) if idx_numero is not None else ""
+                extra = f", nro {nro}" if not direccion and nro else ""
+                obs = " ".join(observaciones.split())
+                parecidas.append(f"'{direccion}' (fila {row_index}{extra}): '{obs}'")
             continue
 
         if not direccion:
@@ -600,13 +612,15 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaReposicion]:
             logger.warning(f"  {txt}")
 
     if parecidas:
-        logger.info(
+        # WARNING y no INFO: es lo que lleva cada renglón al PDF de Guido
+        # (`incidencias.py` lo traduce; el título está en su LISTA_BLANCA).
+        logger.warning(
             f"{len(parecidas)} fila(s) en INIC mencionan una reposición pero la "
             f"observación no es exactamente '{OBSERVACION_REPOSICION}' — quedan "
             f"fuera del lote, revisar a mano:"
         )
         for txt in parecidas:
-            logger.info(f"  {txt}")
+            logger.warning(f"  {txt}")
 
     logger.info(f"REPOSICIONES: {len(resultado)} fila(s) pendiente(s) para cargar")
 
