@@ -321,10 +321,15 @@ def agrupar(all_rows: list[list[str]], meses) -> tuple[list[GrupoSinAviso], list
             actual.filas.append(f)
             continue
 
-        # Col O vacía o con otra redacción: corta el bloque.
+        # Col O vacía o con otra redacción: corta el bloque, y las dos van al
+        # informe de Guido. La vacía también (Jonathan, 04/12/2026: un dato que
+        # falta se avisa solo, no se descarta callado — filas 667-670).
         if f.condicion_raw:
             avisos.append(f"{f.ident()}: la col O dice \"{f.condicion_raw}\", que no es "
                           f"aceptado ni segunda/tercera posición — no se carga")
+        else:
+            avisos.append(f"{f.ident()}: la col O (condición) está vacía — no se sabe si "
+                          f"está aceptada o es 2ª/3ª posición, no se carga hasta que se complete")
         actual = None
 
     return _sin_claves_faltantes(grupos, avisos), avisos

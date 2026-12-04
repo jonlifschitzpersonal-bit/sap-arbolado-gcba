@@ -123,6 +123,20 @@ def test_la_orden_lleva_el_mes_de_la_fila():
     assert grupos[0].periodo()[2].startswith("11/")
 
 
+def test_col_o_vacia_se_avisa():
+    # Jonathan, 04/12/2026: las filas 667-670 (col O vacía) se salteaban sin que
+    # nadie se enterara. Un dato que falta va al informe de Guido.
+    rows = CABECERA + [
+        fila("Sin condición", o=""),
+        fila("Calle 2", o="SEGUNDA POSICION"),     # el bloque se cortó: huérfana
+    ]
+    grupos, avisos = agrupar(rows, "noviembre")
+    assert grupos == []
+    assert any("Fila 3 (Sin condición)" in a and "col O (condición) está vacía" in a
+               for a in avisos)
+    assert any("Fila 4 (Calle 2)" in a for a in avisos)
+
+
 if __name__ == "__main__":
     for nombre, fn in list(globals().items()):
         if nombre.startswith("test_"):

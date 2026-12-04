@@ -900,6 +900,27 @@ mezcla meses: el cambio de mes corta el bloque, y la 2ª posición de otro mes v
 de inicio/fin en el pasado" (el robot las confirma), el EQFNR queda `11/2026` y el ARME lo hereda.
 
 **Lote.** Las 121 se cargaron el 04/12 con todas las tareas que usan SAP pausadas desde las 09:37.
+~1,9 min por orden y sin degradarse. A las 13:18 se cayó la VPN en el medio del ARME de la orden
+118 (ARRE 408403914, Vuelta de Obligado 1118): se confirmó en IW33 que el ARME no había grabado
+(los nº siguientes eran de otra comuna) y se creó aparte (408403930); las 2 restantes, 2/2.
 
 Test: `test_puntuales_sin_aviso.py` (`test_mes_en_curso_y_anterior`, `test_una_orden_no_mezcla_meses`,
 `test_la_orden_lleva_el_mes_de_la_fila`).
+
+## 04/12/2026 — Puntuales sin aviso: lo que no carga llega al PDF de Guido
+
+**Qué pasó.** El flujo dejaba sus avisos (huérfanas, claves U/V vacías, col O que no entiende) en
+`puntuales_sin_aviso.log`, pero ese log **no estaba entre las fuentes** de `..\_alertas\watcher.py`:
+ni el PDF semanal ni el 🟡 los veían, y sus fallas tampoco llegaban a Telegram. Y la col O vacía
+(filas 667–670) ni siquiera se avisaba.
+
+**Decisión (Jonathan, 04/12/2026).** "Siempre que haya filas con datos que falten van al PDF semanal,
+tiene que ser algo automático." Sin preguntar caso por caso.
+
+**Qué se hizo.** La col O vacía se avisa (`agrupar`). El log entra a `FUENTES` como flujo
+`puntuales_sin_aviso` ("Puntuales sin aviso"), con lector en `estado_sheet.py` para que el lunes se
+saque lo ya corregido. Los errores propios del flujo (orden a medio crear, Drive sin anotar) y la
+caída del SAP GUI ("desconectado de sus clientes") son técnicos: tokens en `PATRONES_TECNICOS`.
+Medido sobre el log del 04/12: 19 casos al PDF, 8 líneas técnicas a Telegram.
+
+Test: `test_col_o_vacia_se_avisa`.
