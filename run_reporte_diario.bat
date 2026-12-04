@@ -16,4 +16,15 @@ set REP_EXIT=%ERRORLEVEL%
 
 echo [%date% %time%] generar_reporte_diario.py exit=%REP_EXIT% >> scheduler_reporte.log
 echo ============================================================ >> scheduler_reporte.log
+
+REM --- Dashboard online (01/12/2026): genera dist\ y lo publica en Vercel. ---
+REM Va con LOG PROPIO a proposito: el watchdog lee el primer ".py exit=" y las
+REM palabras de aborto de scheduler_reporte.log, y el dashboard no tiene que
+REM poder contaminar ese chequeo. Tampoco cambia REP_EXIT: si el dashboard
+REM falla, el reporte diario salio igual (publicar.py avisa por Telegram).
+set DASH_LOG=C:\Users\GCBA\Desktop\claude\dashboard\scheduler_dashboard.log
+echo [%date% %time%] Inicio dashboard >> "%DASH_LOG%"
+"C:\Windows\py.exe" "C:\Users\GCBA\Desktop\claude\dashboard\publicar.py" --generar >> "%DASH_LOG%" 2>&1
+echo [%date% %time%] dashboard publicar.py exit=%ERRORLEVEL% >> "%DASH_LOG%"
+
 exit /b %REP_EXIT%

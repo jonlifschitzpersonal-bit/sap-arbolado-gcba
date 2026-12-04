@@ -1,0 +1,18 @@
+[
+  {
+    "inicio": "2026-12-01T13:22:46.538998",
+    "fin": "2026-12-01T13:23:18.628330",
+    "total_casos": 1,
+    "posiciones_agregadas": 1,
+    "exitosos": [
+      {
+        "aviso": "S01274401/26",
+        "orden": "408399272",
+        "arme": "408399273",
+        "posiciones": 1
+      }
+    ],
+    "errores": [],
+    "omitidos_por_status": []
+  }
+]

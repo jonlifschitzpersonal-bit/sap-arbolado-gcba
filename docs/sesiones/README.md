@@ -15,6 +15,9 @@ quedan en esta carpeta.
 
 ## Índice
 
+### Diciembre 2026
+- [Sesión 66 — 01/12](sesion-66_2026-12-01.md) — dashboard online de cargas (Vercel, datos cifrados con contraseña, sin técnicos): carpeta `..\dashboard\`, último paso del reporte de las 17:30 con log propio. Cargas = mensual 45/45; casos sin cargar fusionados 438 → 200. Online en cargas-sap-comuna14.vercel.app
+
 ### Noviembre 2026
 - [Sesión 65 — 26/11](sesion-65_2026-11-26.md) — la 2ª posición de OLLEROS 2325 salió con las claves de la 1ª: no era un pisado, era el autocompletado de junio (PP01 + V por condición) sobre U/V vacías. Guido: sólo se completa la U de la 1ª; lo demás espera y va al PDF. 38 posiciones viejas a corregir si la ARME no está aceptada
 - [Sesión 64 — 25/11](sesion-64_2026-11-25.md) — alerta técnica de puntuales (CABRERA, JOSE A. 5650, `S01257274/26`, dos corridas seguidas): la col R traía `?` y SAP no deja salir de la Ampliación. Sin orden creada. Altura no numérica ahora se saltea antes de SAP y va al PDF de Guido

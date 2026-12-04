@@ -1,0 +1,166 @@
+[
+  {
+    "inicio": "2026-11-17T13:02:04.472382",
+    "fin": "2026-11-17T13:30:20.488455",
+    "total_pendientes": 12,
+    "exitosos": [
+      {
+        "aviso": "S01089535/26",
+        "orden": "408394694",
+        "arme": "408394695",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01229622/26",
+        "orden": "408394696",
+        "arme": "408394697",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01230590/26",
+        "orden": "408394726",
+        "arme": "408394728",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01227887/26",
+        "orden": "408394736",
+        "arme": "408394737",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01228061/26",
+        "orden": "408394738",
+        "arme": "408394739",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01228059/26",
+        "orden": "408394760",
+        "arme": "408394761",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01225433/26",
+        "orden": "408394762",
+        "arme": "408394763",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01224232/26",
+        "orden": "408394764",
+        "arme": "408394765",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01227009/26",
+        "orden": "408394766",
+        "arme": "408394767",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01224584/26",
+        "orden": "408394768",
+        "arme": "408394769",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01225127/26",
+        "orden": "408394770",
+        "arme": "408394771",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01225624/26",
+        "error": "orden no creada en SAP (valor='')"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-11-17T15:02:05.667672",
+    "fin": "2026-11-17T15:03:58.329628",
+    "total_pendientes": 1,
+    "exitosos": [],
+    "errores": [
+      {
+        "aviso": "S01225624/26",
+        "error": "orden no creada en SAP (valor='')"
+      }
+    ]
+  },
+  {
+    "inicio": "2026-11-17T17:02:11.889006",
+    "fin": "2026-11-17T17:27:21.078433",
+    "total_pendientes": 11,
+    "exitosos": [
+      {
+        "aviso": "S01234293/26",
+        "orden": "408394960",
+        "arme": "408394961",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01231740/26",
+        "orden": "408394962",
+        "arme": "408394963",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01236061/26",
+        "orden": "408394964",
+        "arme": "408394965",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01234278/26",
+        "orden": "408394966",
+        "arme": "408394967",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01236125/26",
+        "orden": "408394968",
+        "arme": "408394969",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01234009/26",
+        "orden": "408394970",
+        "arme": "408394971",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01232871/26",
+        "orden": "408394972",
+        "arme": "408394973",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01233180/26",
+        "orden": "408394974",
+        "arme": "408394975",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01232860/26",
+        "orden": "408394976",
+        "arme": "408394977",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01234952/26",
+        "orden": "408394978",
+        "arme": "408394979",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01225624/26",
+        "error": "orden no creada en SAP (valor='')"
+      }
+    ]
+  }
+]

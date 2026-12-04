@@ -1,0 +1,1464 @@
+[
+ {
+  "cargado": "2026-08-31 15:06",
+  "aviso": "S00947438/26",
+  "arre": "408368072",
+  "arme": "408368073",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 258,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 259,
+    "direccion": "ARAOZ 2323",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'ARAOZ 2323' / 'segunda posicion' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-09-01 13:08",
+  "aviso": "S00947368/26",
+  "arre": "408368793",
+  "arme": "408368794",
+  "n": 3,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 263,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 264,
+    "direccion": "SOLER 5581 LA3",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'SOLER 5581 LA3' / 'segunda posicion' (0)"
+   },
+   {
+    "k": 2,
+    "fila_carga": 265,
+    "direccion": "SOLER 5581 LA4",
+    "condicion": "tercera posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP03"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'SOLER 5581 LA4' / 'tercera posicion' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-09-23 13:04",
+  "aviso": "S01036481/26",
+  "arre": "408374553",
+  "arme": "408374555",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 130,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 131,
+    "direccion": "ARMENIA 2479 LA2",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'ARMENIA 2479 LA2' / 'segunda posicion' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-09-23 13:09",
+  "aviso": "S01036721/26",
+  "arre": "408374561",
+  "arme": "408374562",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 133,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 134,
+    "direccion": "KENNEDY, JOHN FITZGERALD 2970 LA2",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'KENNEDY, JOHN FITZGERALD 2970 LA2' / 'segunda posicion' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-09-29 15:06",
+  "aviso": "S01050942/26",
+  "arre": "408376483",
+  "arme": "408376484",
+  "n": 3,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 143,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 144,
+    "direccion": "AMENABAR 30 LA1",
+    "condicion": "Segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'AMENABAR 30 LA1' / 'Segunda posicion' (0)"
+   },
+   {
+    "k": 2,
+    "fila_carga": 145,
+    "direccion": "AMENABAR 30 LD1",
+    "condicion": "Tercera posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP03"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'AMENABAR 30 LD1' / 'Tercera posicion' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-10-06 13:04",
+  "aviso": "S01076952/26",
+  "arre": "408378531",
+  "arme": "408378532",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 175,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 176,
+    "direccion": "AREVALO 1327",
+    "condicion": "SEGUNDA POSICION",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'AREVALO 1327' / 'SEGUNDA POSICION' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-10-07 13:04",
+  "aviso": "S01083513/26",
+  "arre": "408379070",
+  "arme": "408379071",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 93,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 94,
+    "direccion": "AGUADO, ALEJANDRO M. DE 2871 LD1",
+    "condicion": "SEGUNDA POSICION",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'AGUADO, ALEJANDRO M. DE 2871 LD1' / 'SEGUNDA POSICION' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-10-13 13:03",
+  "aviso": "S01098149/26",
+  "arre": "408380860",
+  "arme": "408380861",
+  "n": 3,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 115,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 116,
+    "direccion": "MALABIA 1738 EXACTA",
+    "condicion": "SEGUNDA POSICION",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     }
+    ],
+    "fila_hoy": 49,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP02"
+    }
+   },
+   {
+    "k": 2,
+    "fila_carga": 117,
+    "direccion": "MALABIA 1738 LA1",
+    "condicion": "TERCERA POSICION",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP03"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 2,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 5,
+      "de": "AR-RP03",
+      "a": "AR-RP02"
+     }
+    ],
+    "fila_hoy": 50,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP02"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-10-13 15:06",
+  "aviso": "S01075172/26",
+  "arre": "408380986",
+  "arme": "408380989",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 88,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 89,
+    "direccion": "MALABIA",
+    "condicion": "SEGUNDA POSICION",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     }
+    ],
+    "fila_hoy": 40,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP02"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-10-13 17:08",
+  "aviso": "S01102033/26",
+  "arre": "408381058",
+  "arme": "408381059",
+  "n": 3,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 122,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 123,
+    "direccion": "11 DE SEPTIEMBRE DE 1888 1364 EXACTA",
+    "condicion": "SEGUNDA POSICION",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "fila_hoy": 52,
+    "sheet_hoy": {
+     "U": "",
+     "V": ""
+    },
+    "sin_dato": [
+     "U",
+     "V"
+    ]
+   },
+   {
+    "k": 2,
+    "fila_carga": 124,
+    "direccion": "11 DE SEPTIEMBRE DE 1888 1364 LD1",
+    "condicion": "TERCERA POSICION",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP03"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "fila_hoy": 53,
+    "sheet_hoy": {
+     "U": "",
+     "V": ""
+    },
+    "sin_dato": [
+     "U",
+     "V"
+    ]
+   }
+  ]
+ },
+ {
+  "cargado": "2026-10-19 13:15",
+  "aviso": "S01117079/26",
+  "arre": "408383113",
+  "arme": "408383114",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 139,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 140,
+    "direccion": "11 DE SEPTIEMBRE 909",
+    "condicion": "SEGUNDA POSICION",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con '11 DE SEPTIEMBRE 909' / 'SEGUNDA POSICION' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-10-26 13:04",
+  "aviso": "S01150370/26",
+  "arre": "408385511",
+  "arme": "408385512",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 199,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 200,
+    "direccion": "FRAY JUSTO SANTAMARIA DE ORO 2607 ex",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'FRAY JUSTO SANTAMARIA DE ORO 2607 ex' / 'segunda posicion' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-10-26 13:06",
+  "aviso": "S01148025/26",
+  "arre": "408385513",
+  "arme": "408385514",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 203,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 204,
+    "direccion": "CASTILLA, RAMON, MARISCAL 3076 EX",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 3,
+      "de": "AR-RP02",
+      "a": "AR-RP01"
+     }
+    ],
+    "fila_hoy": 77,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP01"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-10-26 13:08",
+  "aviso": "S01147349/26",
+  "arre": "408385517",
+  "arme": "408385518",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 205,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 206,
+    "direccion": "CHARCAS 3884 LD1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 3,
+      "de": "AR-RP02",
+      "a": "AR-RP01"
+     }
+    ],
+    "fila_hoy": 79,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP01"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-10-29 17:19",
+  "aviso": "S01162952/26",
+  "arre": "408387293",
+  "arme": "408387294",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 236,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 237,
+    "direccion": "ARAOZ 2438 LA1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     }
+    ],
+    "fila_hoy": 107,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP02"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-02 17:32",
+  "aviso": "S01183801/26",
+  "arre": "408389130",
+  "arme": "408389131",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 269,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 270,
+    "direccion": "HONDURAS 5699 LA2",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 3,
+      "de": "AR-RP02",
+      "a": "AR-RP01"
+     }
+    ],
+    "fila_hoy": 136,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP01"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-05 17:44",
+  "aviso": "S01197480/26",
+  "arre": "408391209",
+  "arme": "408391210",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 314,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 315,
+    "direccion": "AGUADO, ALEJANDRO M. DE 2871 LD1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     }
+    ],
+    "fila_hoy": 175,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP02"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-06 13:11",
+  "aviso": "S01198773/26",
+  "arre": "408391577",
+  "arme": "408391579",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 341,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 342,
+    "direccion": "AREVALO 2706 LD1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'AREVALO 2706 LD1' / 'segunda posicion' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-06 13:17",
+  "aviso": "S01199250/26",
+  "arre": "408391623",
+  "arme": "408391625",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 1,
+    "fila_carga": 350,
+    "direccion": "MATIENZO, BENJAMIN, TENIENTE 2622",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": true,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 3,
+      "de": "AR-RP02",
+      "a": "AR-RP01"
+     }
+    ],
+    "fila_hoy": 198,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP01"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-16 13:11",
+  "aviso": "S01215575/26",
+  "arre": "408394007",
+  "arme": "408394010",
+  "n": 3,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 387,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 388,
+    "direccion": "SEGUI, JUAN FRANCISCO 4602 LA1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 4,
+      "de": "AR-RP02",
+      "a": "AR-RP01"
+     }
+    ],
+    "fila_hoy": 228,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP01"
+    }
+   },
+   {
+    "k": 2,
+    "fila_carga": 389,
+    "direccion": "SEGUI, JUAN FRANCISCO 4602 LA2",
+    "condicion": "tercera posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP03"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 2,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 5,
+      "de": "AR-RP03",
+      "a": "AR-RP01"
+     }
+    ],
+    "fila_hoy": 229,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP01"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-16 13:20",
+  "aviso": "S01213107/26",
+  "arre": "408394022",
+  "arme": "408394023",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 393,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 394,
+    "direccion": "MALABIA 1305 LA1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 3,
+      "de": "AR-RP02",
+      "a": "AR-RP01"
+     }
+    ],
+    "fila_hoy": 234,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP01"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-16 13:24",
+  "aviso": "S01212317/26",
+  "arre": "408394029",
+  "arme": "408394030",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 399,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 400,
+    "direccion": "SCALABRINI ORTIZ, RAUL AV. 1685",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "problema": "no se encontró una única fila en el Sheet con 'SCALABRINI ORTIZ, RAUL AV. 1685' / 'segunda posicion' (0)"
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-16 13:47",
+  "aviso": "S01204885/26",
+  "arre": "408394106",
+  "arme": "408394107",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 414,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 415,
+    "direccion": "SEGUI,JUAN FRANCISCO 4647 LD1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     }
+    ],
+    "fila_hoy": 254,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP02"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-17 13:11",
+  "aviso": "S01227887/26",
+  "arre": "408394736",
+  "arme": "408394737",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 382,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 383,
+    "direccion": "ARCE 851 LA1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     }
+    ],
+    "fila_hoy": 380,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": ""
+    },
+    "sin_dato": [
+     "V"
+    ]
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-17 13:16",
+  "aviso": "S01228059/26",
+  "arre": "408394760",
+  "arme": "408394761",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 386,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 387,
+    "direccion": "GURRUCHAGA 2114 LA1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 3,
+      "de": "AR-RP02",
+      "a": "AR-RP03"
+     }
+    ],
+    "fila_hoy": 385,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP03"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-17 13:28",
+  "aviso": "S01224584/26",
+  "arre": "408394768",
+  "arme": "408394769",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 392,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 393,
+    "direccion": "PEREYRA LUCENA 2535 la1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 3,
+      "de": "AR-RP02",
+      "a": "AR-RP03"
+     }
+    ],
+    "fila_hoy": 391,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP03"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-17 17:18",
+  "aviso": "S01234009/26",
+  "arre": "408394970",
+  "arme": "408394971",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 407,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 408,
+    "direccion": "PARAGUAY 3671 LD1",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 3,
+      "de": "AR-RP02",
+      "a": "AR-RP01"
+     }
+    ],
+    "fila_hoy": 404,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP01"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-19 17:32",
+  "aviso": "S01244490/26",
+  "arre": "408396056",
+  "arme": "408396057",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 450,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 451,
+    "direccion": "3 DE FEBRERO 1201 LA1",
+    "condicion": "SEGUNDA POSICION",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "fila_hoy": 451,
+    "sheet_hoy": {
+     "U": "",
+     "V": ""
+    },
+    "sin_dato": [
+     "U",
+     "V"
+    ]
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-20 13:07",
+  "aviso": "S01247864/26",
+  "arre": "408396435",
+  "arme": "408396436",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 455,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 456,
+    "direccion": "CHARCAS 5142",
+    "condicion": "segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 3,
+      "de": "AR-RP02",
+      "a": "AR-RP03"
+     }
+    ],
+    "fila_hoy": 456,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP03"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-24 17:27",
+  "aviso": "S01252429/26",
+  "arre": "408397456",
+  "arme": "408397457",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 491,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 492,
+    "direccion": "GASCON 1716 LD1",
+    "condicion": "Segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "fila_hoy": 495,
+    "sheet_hoy": {
+     "U": "",
+     "V": ""
+    },
+    "sin_dato": [
+     "U",
+     "V"
+    ]
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-24 17:34",
+  "aviso": "S01251626/26",
+  "arre": "408397462",
+  "arme": "408397463",
+  "n": 2,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 497,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 498,
+    "direccion": "OLLEROS 2325 LD2",
+    "condicion": "Segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [
+     {
+      "col": "U",
+      "op_idx": 1,
+      "de": "AR-PP01",
+      "a": "AR-PP02"
+     },
+     {
+      "col": "V",
+      "op_idx": 3,
+      "de": "AR-RP02",
+      "a": "AR-RP01"
+     }
+    ],
+    "fila_hoy": 501,
+    "sheet_hoy": {
+     "U": "AR-PP02",
+     "V": "AR-RP01"
+    }
+   }
+  ]
+ },
+ {
+  "cargado": "2026-11-25 17:08",
+  "aviso": "S01267273/26",
+  "arre": "408398098",
+  "arme": "408398099",
+  "n": 3,
+  "posiciones": [
+   {
+    "k": 0,
+    "fila_carga": 505,
+    "direccion": "",
+    "condicion": "",
+    "auto": {
+     "U": "AR-PP01"
+    },
+    "k_inferido": false,
+    "correcciones": []
+   },
+   {
+    "k": 1,
+    "fila_carga": 506,
+    "direccion": "ARAOZ 2535 LD1",
+    "condicion": "Segunda posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP02"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "fila_hoy": 508,
+    "sheet_hoy": {
+     "U": "",
+     "V": ""
+    },
+    "sin_dato": [
+     "U",
+     "V"
+    ]
+   },
+   {
+    "k": 2,
+    "fila_carga": 507,
+    "direccion": "ARAOZ 2535 LA1",
+    "condicion": "tercera posicion",
+    "auto": {
+     "U": "AR-PP01",
+     "V": "AR-RP03"
+    },
+    "k_inferido": false,
+    "correcciones": [],
+    "fila_hoy": 509,
+    "sheet_hoy": {
+     "U": "",
+     "V": ""
+    },
+    "sin_dato": [
+     "U",
+     "V"
+    ]
+   }
+  ]
+ }
+]

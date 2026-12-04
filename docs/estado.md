@@ -18,6 +18,7 @@ en el log es una corrida sana.
 | Agrandar plantera | 16:00 | `reportes/plantaciones_historial_*.json` |
 | Plantaciones (aceptación) | 16:15 | `reportes/aceptar_plantaciones_historial_*.json` |
 | Reporte consolidado | 17:30 | `..\reportes\reporte_consolidado_*.pdf` |
+| Dashboard online (desde 01/12/2026) | 17:30, después del reporte | `..\dashboard\scheduler_dashboard.log` · https://cargas-sap-comuna14.vercel.app — ver `..\dashboard\README.md` |
 
 **Reposiciones** (`main_reposiciones.py`) empezó como **corrida única a mano** (177/177 el
 10/08/2026) y desde el 01/09/2026 está **programada los lunes 09:00**, para que un lote nuevo se

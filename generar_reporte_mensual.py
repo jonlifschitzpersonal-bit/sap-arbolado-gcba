@@ -7,6 +7,7 @@ reporte de junio, el 01/08 el de julio, etc.
 A diferencia del reporte historico (acumulado desde la 1ra corrida), este filtra
 TODAS las metricas por el mes objetivo usando fuentes con fecha:
   - arbolado/reportes/historial_*.json                     -> Puntuales (poda)
+  - reportes/puntuales_sin_aviso_historial_*.json          -> Puntuales - Fenómeno del Niño
   - corte-raiz/reportes/historial_*.json                   -> Corte de raiz
   - arbolado/reportes/extracciones_historial_*.json        -> Extracciones
   - arbolado/reportes/plantaciones_historial_*.json        -> Agrandar plantera
@@ -78,9 +79,16 @@ MESES_ES = [
     "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
 ]
 
+LBL_NINO = "Puntuales - Fenómeno del Niño"
+
 # Flujos con historial JSON: nombre -> (carpeta, glob, color)
 FLUJOS_JSON = [
     ("Puntuales (poda)",          ARB_REP, "historial_*.json",                     "#4C72B0"),
+    # Puntuales SIN aviso (main_puntuales_sin_aviso.py, desde el 24/11/2026). Corre
+    # dentro de la tarea de puntuales, pero en el reporte va como flujo propio
+    # (pedido de Jonathan, 01/12/2026). Su historial vive en claude/reportes/,
+    # no en arbolado/reportes/. Sólo deja historial cuando tuvo algo que crear.
+    (LBL_NINO,                    OUT_DIR, "puntuales_sin_aviso_historial_*.json", "#2E8B8B"),
     ("Corte de raiz",             CR_REP,  "historial_*.json",                     "#CCB974"),
     ("Extracciones",              ARB_REP, "extracciones_historial_*.json",        "#DD8452"),
     ("Agrandar plantera",         ARB_REP, "plantaciones_historial_*.json",        "#55A868"),
@@ -94,6 +102,25 @@ COLOR_EEVV = "#64B5CD"
 LBL_EEVV = "Arbolado en espacios verdes"
 LBL_CANCELADOS = "Cancelar denegados (puntuales)"
 LBL_CANCELADOS_EXT = "Cancelar denegados (extracciones)"
+
+# Los flujos de CARGA, en el orden de la tabla de la pag. 3. La tabla los lista
+# siempre (con 0 si el mes no cargaron) y el KPI "Flujos automatizados" sale de
+# aca: va en TRES lugares del PDF (portada, Beneficios y el texto de
+# Escalabilidad) y antes estaba hardcodeado en cada uno. Las cancelaciones NO
+# cuentan: son parte de puntuales y de extracciones. 9 desde el 01/12/2026, con
+# el fenomeno del Nino como flujo propio.
+FLUJOS_DE_CARGA = (
+    "Corte de raiz",
+    "Extracciones",
+    "Rubro B: Espacios Verdes",
+    "Agrandar plantera",
+    "Puntuales (poda)",
+    LBL_NINO,
+    LBL_EEVV,
+    "Plantaciones",
+    "Reposiciones ejecutadas",
+)
+FLUJOS_AUTOMATIZADOS = len(FLUJOS_DE_CARGA)
 # Ambas categorias son cancelaciones, no cargas de ordenes: se excluyen del total
 # de "cargadas" y de la tasa de exito, y se cuentan aparte como total_cancel.
 LABELS_CANCEL = (LBL_CANCELADOS, LBL_CANCELADOS_EXT)
@@ -105,6 +132,7 @@ HORARIOS = {
     "Rubro B: Espacios Verdes":      "11:00",
     "Agrandar plantera":             "11:30",
     "Puntuales (poda)":              "13:00, 15:00 y 17:00",
+    LBL_NINO:                        "junto a puntuales",
     LBL_CANCELADOS:                  "junto a puntuales",
     LBL_CANCELADOS_EXT:              "junto a extracciones (10:00)",
     LBL_EEVV:                        "14:30",
@@ -450,7 +478,7 @@ def _seccion_beneficios(pdf: FPDF, nombre_mes, total_ok):
         (str(incidencias), "Incidencias procesadas", (52, 73, 94)),
         ("100%", "Sin errores manuales", (196, 78, 82)),
         (f"~{horas} hs", "De trabajo ahorradas", (76, 114, 176)),
-        ("8", "Flujos automatizados", (85, 168, 104)),
+        (str(FLUJOS_AUTOMATIZADOS), "Flujos automatizados", (85, 168, 104)),
     ]
     for i, (val, et, col) in enumerate(cajas):
         _kpi(pdf, margen + i * (w + gap), y, w, val, et, col)
@@ -479,7 +507,7 @@ def _seccion_beneficios(pdf: FPDF, nombre_mes, total_ok):
          "Reportes diarios y este reporte mensual documentan que se cargo, que no, "
          "y por que, listos para auditoria o seguimiento."),
         ("Escalabilidad",
-         "El mismo enfoque ya cubre 8 prestaciones distintas y se extiende a nuevas "
+         f"El mismo enfoque ya cubre {FLUJOS_AUTOMATIZADOS} prestaciones distintas y se extiende a nuevas "
          "sin rehacer el trabajo, multiplicando el impacto."),
     ]
     for titulo, desc in beneficios:
@@ -547,7 +575,7 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
     y = pdf.get_y()
     _kpi(pdf, margen + 0 * (w + 5), y, w, total_corridas, "Corridas", (52, 73, 94))
     _kpi(pdf, margen + 1 * (w + 5), y, w, total_ok, "Cargadas + canceladas", (76, 114, 176))
-    _kpi(pdf, margen + 2 * (w + 5), y, w, 8, "Flujos automatizados", (85, 168, 104))
+    _kpi(pdf, margen + 2 * (w + 5), y, w, FLUJOS_AUTOMATIZADOS, "Flujos automatizados", (85, 168, 104))
     pdf.ln(30)
 
     # El grafico de barras queda solo y centrado: la torta de tasa de exito se
@@ -573,18 +601,12 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
     pdf.cell(40, 8, "Cargadas/Cancel.", border=1, fill=True, align="C")
     pdf.ln()
     pdf.set_font("Helvetica", "", 10)
-    orden_flujos = [
-        "Corte de raiz",
-        "Extracciones",
-        "Rubro B: Espacios Verdes",
-        "Agrandar plantera",
-        "Puntuales (poda)",
-        LBL_CANCELADOS,
-        LBL_CANCELADOS_EXT,
-        LBL_EEVV,
-        "Plantaciones",
-        "Reposiciones ejecutadas",
-    ]
+    # Los flujos de carga van SIEMPRE, aunque el mes no hayan cargado nada (con 0):
+    # son los que cuenta el KPI "Flujos automatizados" y la tabla tiene que mostrar
+    # los mismos (Jonathan, 01/12/2026: la portada decia 9 y la tabla tenia 8).
+    # Las cancelaciones van debajo y solo si hubo actividad: son parte de puntuales
+    # y de extracciones, no flujos aparte.
+    orden_flujos = list(FLUJOS_DE_CARGA) + [LBL_CANCELADOS, LBL_CANCELADOS_EXT]
     # Cualquier flujo con datos que no este en la lista va igual al final: si no,
     # la tabla no suma a los KPIs de la portada y volvemos al problema original.
     con_datos = set(m["por_flujo_ok"]) | set(m["por_flujo_err"]) | set(m["por_flujo_corridas"])
@@ -594,7 +616,7 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
         ok = m["por_flujo_ok"].get(nombre, 0)
         err = m["por_flujo_err"].get(nombre, 0)
         cor = m["por_flujo_corridas"].get(nombre, 0)
-        if not (ok or err or cor):
+        if nombre not in FLUJOS_DE_CARGA and not (ok or err or cor):
             continue
         pdf.cell(86, 7, _limpiar(nombre), border=1)
         pdf.cell(64, 7, _limpiar(HORARIOS.get(nombre, "-")), border=1, align="C")

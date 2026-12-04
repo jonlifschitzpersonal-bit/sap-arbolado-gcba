@@ -1,0 +1,1013 @@
+[
+ {
+  "aviso": "S00947438/26",
+  "arre": {
+   "orden": "408368072",
+   "status_usuario": "TFIN",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "ARAOZ 2315 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408368073",
+   "status_usuario": "ACEP",
+   "status_sistema": "LIB. DMNV KKMP PREC",
+   "titulo": "ARAOZ 2315 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP02",
+     "texto": "Poda árbol complementario (hasta 2 por c"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S00947368/26",
+  "arre": {
+   "orden": "408368793",
+   "status_usuario": "TFIN",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "SOLER 5589 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 4,
+     "op": "0050",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    },
+    {
+     "fila": 5,
+     "op": "0060",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408368794",
+   "status_usuario": "ACEP",
+   "status_sistema": "LIB. DMNV KKMP PREC",
+   "titulo": "SOLER 5589 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP02",
+     "texto": "Poda árbol complementario (hasta 2 por c"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-PP02",
+     "texto": "Poda árbol complementario (hasta 2 por c"
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01036481/26",
+  "arre": {
+   "orden": "408374553",
+   "status_usuario": "TFIN",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "ARMENIA 2493 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408374555",
+   "status_usuario": "ACEP",
+   "status_sistema": "LIB. DMNV KKMP PREC",
+   "titulo": "ARMENIA 2493 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP02",
+     "texto": "Poda árbol complementario (hasta 2 por c"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01036721/26",
+  "arre": {
+   "orden": "408374561",
+   "status_usuario": "TFIN",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "KENNEDY, JOHN FITZGERALD 2980 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408374562",
+   "status_usuario": "ACEP",
+   "status_sistema": "LIB. DMNV KKMP PREC",
+   "titulo": "KENNEDY, JOHN FITZGERALD 2980 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP02",
+     "texto": "Poda árbol complementario (hasta 2 por c"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01050942/26",
+  "arre": {
+   "orden": "408376483",
+   "status_usuario": "TFIN",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "AMENABAR 30 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 4,
+     "op": "0050",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    },
+    {
+     "fila": 5,
+     "op": "0060",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408376484",
+   "status_usuario": "ACEP",
+   "status_sistema": "LIB. DMNV KKMP PREC",
+   "titulo": "AMENABAR 30 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP02",
+     "texto": "Poda árbol complementario (hasta 2 por c"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-PP02",
+     "texto": "Poda árbol complementario (hasta 2 por c"
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01076952/26",
+  "arre": {
+   "orden": "408378531",
+   "status_usuario": "TFIN",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "AREVALO 1325 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408378532",
+   "status_usuario": "ACEP",
+   "status_sistema": "LIB. DMNV KKMP PREC",
+   "titulo": "AREVALO 1325 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP02",
+     "texto": "Poda árbol complementario (hasta 2 por c"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01083513/26",
+  "arre": {
+   "orden": "408379070",
+   "status_usuario": "CANC",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "AGUADO, ALEJANDRO M. DE 2871 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 2,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408379071",
+   "status_usuario": "CANC",
+   "status_sistema": "LIB. KKMP PREC",
+   "titulo": "AGUADO, ALEJANDRO M. DE 2871 PPU Orden r",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01102033/26",
+  "arre": {
+   "orden": "408381058",
+   "status_usuario": "EJEC",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "11 DE SEPTIEMBRE DE 1888 1320 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    },
+    {
+     "fila": 4,
+     "op": "0050",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    },
+    {
+     "fila": 5,
+     "op": "0060",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408381059",
+   "status_usuario": "EJEC",
+   "status_sistema": "LIB. KKMP PREC",
+   "titulo": "11 DE SEPTIEMBRE DE 1888 1320 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    },
+    {
+     "fila": 4,
+     "op": "0050",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    },
+    {
+     "fila": 5,
+     "op": "0060",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01117079/26",
+  "arre": {
+   "orden": "408383113",
+   "status_usuario": "TFIN",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "11 DE SEPTIEMBRE DE 1888 919 - PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408383114",
+   "status_usuario": "ACEP",
+   "status_sistema": "LIB. DMNV KKMP PREC",
+   "titulo": "11 DE SEPTIEMBRE DE 1888 919 - PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01150370/26",
+  "arre": {
+   "orden": "408385511",
+   "status_usuario": "TFIN",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "FRAY JUSTO SANTAMARIA DE ORO 2607 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408385512",
+   "status_usuario": "ACEP",
+   "status_sistema": "LIB. DMNV KKMP PREC",
+   "titulo": "FRAY JUSTO SANTAMARIA DE ORO 2607 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01198773/26",
+  "arre": {
+   "orden": "408391577",
+   "status_usuario": "EJEC",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "AREVALO 2706 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0030",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    },
+    {
+     "fila": 2,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408391579",
+   "status_usuario": "EJEC",
+   "status_sistema": "LIB. KKMP PREC",
+   "titulo": "AREVALO 2706 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01212317/26",
+  "arre": {
+   "orden": "408394029",
+   "status_usuario": "TFIN",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "SCALABRINI ORTIZ, RAUL AV. 1641 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408394030",
+   "status_usuario": "ACEP",
+   "status_sistema": "LIB. DMNV KKMP PREC",
+   "titulo": "SCALABRINI ORTIZ, RAUL AV. 1641 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01244490/26",
+  "arre": {
+   "orden": "408396056",
+   "status_usuario": "EJEC",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "3 DE FEBRERO 1201 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408396057",
+   "status_usuario": "EJEC",
+   "status_sistema": "LIB. KKMP PREC",
+   "titulo": "3 DE FEBRERO 1201 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01252429/26",
+  "arre": {
+   "orden": "408397456",
+   "status_usuario": "EJEC",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "GASCON 1716 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408397457",
+   "status_usuario": "EJEC",
+   "status_sistema": "LIB. KKMP PREC",
+   "titulo": "GASCON 1716 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-RP01",
+     "texto": "Poda árbol  hasta 12 m. de h."
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    }
+   ]
+  }
+ },
+ {
+  "aviso": "S01267273/26",
+  "arre": {
+   "orden": "408398098",
+   "status_usuario": "EJEC",
+   "status_sistema": "ABIE DMNV KKMP PREC",
+   "titulo": "ARAOZ 2500 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    },
+    {
+     "fila": 4,
+     "op": "0050",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    },
+    {
+     "fila": 5,
+     "op": "0060",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    }
+   ]
+  },
+  "arme": {
+   "orden": "408398099",
+   "status_usuario": "EJEC",
+   "status_sistema": "LIB. KKMP PREC",
+   "titulo": "ARAOZ 2500 PPU",
+   "ops": [
+    {
+     "fila": 0,
+     "op": "0010",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 1,
+     "op": "0020",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 2,
+     "op": "0030",
+     "clave": "AR-PP01",
+     "texto": "Poda primer árbol"
+    },
+    {
+     "fila": 3,
+     "op": "0040",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    },
+    {
+     "fila": 4,
+     "op": "0050",
+     "clave": "AR-RP02",
+     "texto": "Poda árbol desde 12  hasta 20 m. de h."
+    },
+    {
+     "fila": 5,
+     "op": "0060",
+     "clave": "AR-RP03",
+     "texto": "Poda  árbol  > 20 m de altura"
+    }
+   ]
+  }
+ }
+]

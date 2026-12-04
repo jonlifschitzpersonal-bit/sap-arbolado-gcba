@@ -1,0 +1,22 @@
+[
+  {
+    "inicio": "2026-11-19T10:00:15.792669",
+    "fin": "2026-11-19T10:02:28.373189",
+    "total_elegibles": 1,
+    "exitosos": [
+      {
+        "row": 93,
+        "aviso": "S01204636/26",
+        "direccion": "SCALABRINI ORTIZ, RAUL 2820",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "extremo",
+        "arre": "408395580",
+        "arme": "408395581",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

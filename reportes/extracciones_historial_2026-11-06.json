@@ -1,0 +1,22 @@
+[
+  {
+    "inicio": "2026-11-06T10:00:20.824517",
+    "fin": "2026-11-06T10:02:19.962446",
+    "total_elegibles": 1,
+    "exitosos": [
+      {
+        "row": 148,
+        "aviso": "S01163836/26",
+        "direccion": "BULNES 1929",
+        "clave_modelo": "AR-EA09",
+        "criticidad": "bajo",
+        "arre": "408391199",
+        "arme": "408391320",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

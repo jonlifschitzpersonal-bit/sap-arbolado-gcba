@@ -165,8 +165,15 @@ corridas sobre los mismos casos trabados:
   errores y el de tasa de éxito.
 - **"Flujos automatizados" está hardcodeado en TRES lugares** de `generar_reporte_mensual.py` (KPI de
   la portada, KPI de la pág. 2 "Beneficios e impacto" y el texto de Escalabilidad): al cambiarlo hay
-  que tocar los tres o el mismo PDF se contradice. Vale **8** desde el 01/09/2026, cuando
-  reposiciones pasó a programada (lunes 09:00). El histórico sigue en 7, a propósito.
+  que tocar los tres o el mismo PDF se contradice. Desde el 01/12/2026 salen de una sola constante,
+  `FLUJOS_AUTOMATIZADOS = len(FLUJOS_DE_CARGA)`, y **la tabla de la pág. 3 lista siempre esos
+  mismos flujos** (con 0 si el mes no cargaron), con las cancelaciones debajo y sólo si hubo
+  actividad: la portada decía 9 y la tabla tenía 8 renglones. Vale **9**: 8 desde el 01/09/2026 (reposiciones programada, lunes 09:00) y
+  9 con el fenómeno del Niño. El histórico sigue en 7, a propósito.
+- **Puntuales - Fenómeno del Niño** (`main_puntuales_sin_aviso.py`, desde el 24/11/2026) va como
+  **flujo propio** en el mensual aunque corre dentro de la tarea de puntuales (paso 3b). Lee
+  `claude\reportes\puntuales_sin_aviso_historial_*.json` (no `arbolado\reportes\`), que sólo se
+  escribe cuando la corrida tuvo algo que crear. El diario y el histórico todavía no lo muestran.
 - **Un solo gráfico, de barras horizontales** (`barras_ordenes_por_flujo`), centrado y a 165 mm,
   ordenado de mayor a menor y con el valor al final de cada barra. Título: **"Ordenes cargadas con
   IA"**. Era una dona: con 9 flujos los porcentajes se encimaban y no se leía. La torta de tasa de

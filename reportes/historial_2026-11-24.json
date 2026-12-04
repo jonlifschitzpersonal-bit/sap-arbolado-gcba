@@ -1,0 +1,119 @@
+[
+  {
+    "inicio": "2026-11-24T13:02:27.757664",
+    "fin": "2026-11-24T13:04:47.166860",
+    "total_pendientes": 1,
+    "exitosos": [
+      {
+        "aviso": "S01257437/26",
+        "orden": "408397015",
+        "arme": "408397017",
+        "posiciones": 1
+      }
+    ],
+    "errores": []
+  },
+  {
+    "inicio": "2026-11-24T17:02:09.888674",
+    "fin": "2026-11-24T17:38:01.323191",
+    "total_pendientes": 16,
+    "exitosos": [
+      {
+        "aviso": "S01259176/26",
+        "orden": "408397416",
+        "arme": "408397417",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01261094/26",
+        "orden": "408397418",
+        "arme": "408397419",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01261220/26",
+        "orden": "408397440",
+        "arme": "408397441",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01257885/26",
+        "orden": "408397442",
+        "arme": "408397443",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01258066/26",
+        "orden": "408397444",
+        "arme": "408397445",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01257942/26",
+        "orden": "408397446",
+        "arme": "408397447",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01255422/26",
+        "orden": "408397448",
+        "arme": "408397449",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01251614/26",
+        "orden": "408397450",
+        "arme": "408397451",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01252567/26",
+        "orden": "408397452",
+        "arme": "408397453",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01251802/26",
+        "orden": "408397454",
+        "arme": "408397455",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01252429/26",
+        "orden": "408397456",
+        "arme": "408397457",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01253531/26",
+        "orden": "408397458",
+        "arme": "408397459",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01252418/26",
+        "orden": "408397460",
+        "arme": "408397461",
+        "posiciones": 1
+      },
+      {
+        "aviso": "S01251626/26",
+        "orden": "408397462",
+        "arme": "408397463",
+        "posiciones": 2
+      },
+      {
+        "aviso": "S01252674/26",
+        "orden": "408397464",
+        "arme": "408397465",
+        "posiciones": 1
+      }
+    ],
+    "errores": [
+      {
+        "aviso": "S01257274/26",
+        "error": "orden no creada en SAP (valor='')"
+      }
+    ]
+  }
+]

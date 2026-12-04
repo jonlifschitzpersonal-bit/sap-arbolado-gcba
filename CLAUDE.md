@@ -15,6 +15,7 @@ spec.** Nunca reusar código de un flujo en otro sin confirmarlo con Guido.
 | Flujo (nombre de cara al cliente) | Main | Módulos | Spec | Skip | Horario | Estado final |
 |---|---|---|---|---|---|---|
 | **Puntuales** (poda por reclamo) | `main.py` | `drive_client` · `sap_client` | `Flujo_Completo_Arbolado_Puntuales.md` | `skip_avisos.txt` | 13 / 15 / 17 h | col E = `PROG` |
+| **Puntuales sin aviso** (fenómeno del Niño) | `main_puntuales_sin_aviso.py` | `puntuales_sin_aviso_client` · `sap_puntuales_sin_aviso` | docstrings de los módulos | `skip_puntuales_sin_aviso.txt` | paso 3b de `run_main.bat` (13 / 15 / 17 h) | C = ARRE, D = ARME aceptado, E = `REOK` |
 | **Extracciones** | `main_extracciones.py` | `extracciones_drive` · `sap_extracciones` | `docs/flujo-extracciones.md` | `skip_extracciones.txt` | 10:00 | col E = `OPER` |
 | **Agrandar plantera** | `main_plantaciones.py` | `plantaciones_client` · `sap_plantaciones` | `docs/flujo-plantaciones.md` | `skip_plantaciones.txt` | 16:00 | col F = `OPER` |
 | **Plantaciones** (aceptación) | `main_aceptar_plantaciones.py` | `aceptar_plantaciones_client` · `sap_aceptar_plantaciones` | `docs/flujo-aceptar-plantaciones.md` | `skip_aceptar_plantaciones.txt` | 16:15 | col F = `REOK` |
