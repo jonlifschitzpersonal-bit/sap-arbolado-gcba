@@ -90,6 +90,13 @@ ESTADO_PROCESABLE = "INIC"
 # una segunda corrida de reposiciones ni la corrida de las 16:15.
 ESTADO_FINAL_REOK = "REOK"
 
+# Col A (header 'n'): el número correlativo de la fila. La carga NO lo usa: sólo
+# identifica en el log la fila que se saltea por no tener dirección, que va al PDF
+# de Guido y no puede ir con el nº de fila solo (se corre cuando reordenan el
+# Sheet). Es OPCIONAL a propósito: si el header no está, la corrida sigue igual y
+# el aviso sale sin él — no es motivo para frenar una carga.
+HEADER_NUMERO = "N"
+
 # Duración fija de la operación (Guido 10/08/2026: "en duración va uno").
 DURACION_OPER = "1"
 
@@ -439,6 +446,8 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaReposicion]:
     )
 
     data_rows = all_rows[FILA_PRIMER_DATO - 1:]
+    idx_numero = next(
+        (i for i, h in enumerate(header) if _norm_header(h) == HEADER_NUMERO), None)
 
     # Nº de orden anotado (col ARRE o ARME) -> filas donde aparece.
     filas_por_orden: dict[str, set[int]] = {}
@@ -486,8 +495,17 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaReposicion]:
             continue
 
         if not direccion:
+            # Sin dirección no hay con qué identificar el caso: se suma el nº de
+            # la col A y el aviso, si los tiene ("nro" en ASCII: los logs del
+            # .bat rompen la °). `incidencias.py` lo traduce para el PDF.
+            datos = []
+            if idx_numero is not None and col(idx_numero):
+                datos.append(f"nro {col(idx_numero)}")
+            if col(cols.aviso):
+                datos.append(f"aviso {' '.join(col(cols.aviso).split())}")
+            quien = f" ({', '.join(datos)})" if datos else ""
             logger.warning(
-                f"Fila {row_index}: matchea el filtro de reposiciones pero la "
+                f"Fila {row_index}{quien}: matchea el filtro de reposiciones pero la "
                 f"columna Direccion está vacía — se omite"
             )
             continue
