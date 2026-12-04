@@ -948,3 +948,12 @@ a medias en silencio (el grupo deja de ser candidato al anotarse la col C).
 - Cómo se resuelve una orden a medias: `..\_alertas\SOLUCIONES_CONOCIDAS.md`.
 
 Test: `test_puntuales_sin_aviso_memoria.py` (19 casos, con SAP y Drive simulados).
+
+**Y se completa sola (04/12/2026, a pedido de Jonathan).** `completar_ordenes_sin_arme`, al principio
+de cada corrida y antes de cargar nada nuevo: relee la ARRE en IW33; busca si el ARME quedó grabado
+mirando los 40 números siguientes (clase ARME y **el mismo título**, que IW36 copia); si está, lo
+verifica y lo anota; si no, relee la ARRE de nuevo —un "no existe" sólo vale si IW33 anduvo toda la
+búsqueda— y lo crea. Se miran siempre los 40, sin cortar en números que no existen: cortar en un hueco
+de la numeración podría no ver un ARME ya grabado y crear otro. Calibrado en SAP el 04/12: desde la
+408403914 encontró la 408403930 en el número 16 (178 s, ~11 s por orden); un número inexistente vuelve
+vacío en 5 s sin trabar nada.

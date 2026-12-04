@@ -197,6 +197,78 @@ def test_un_grupo_trabado_no_frena_a_los_demas():
     check("exit 3 (hubo un error)", code == 3, code)
 
 
+def _sap_con_numeracion(ordenes: dict):
+    """SapFalso con IW33: `ordenes` = {nº: (clase, título)}; lo demás no existe."""
+    sap, escrito = preparar()
+    sap.CLASE_ORDEN_ARRE = "ARRE"
+    sap.leidas = []
+
+    def leer_orden(n):
+        sap.leidas.append(n)
+        if n not in ordenes:
+            return {"aufnr": "", "clase": "", "titulo": ""}
+        clase, titulo = ordenes[n]
+        return {"aufnr": n, "clase": clase, "titulo": titulo}
+    sap.leer_orden = leer_orden
+    return sap, escrito
+
+
+def test_buscar_arme_el_caso_real_del_04_12():
+    # ARRE 408403914; 915 y 916 de otra comuna; el ARME nuestro quedó en 930.
+    t = "Vuelta de Obligado 1118 LD1 PPU"
+    ordenes = {str(n): ("ARRE", f"otra {n}") for n in range(408403915, 408403940)}
+    ordenes["408403915"] = ("ARRE", "ROCA, AV. 3959-TROCEO RUBRO B")
+    ordenes["408403916"] = ("ARME", "ROCA, AV. 3959-TROCEO RUBRO B")
+    ordenes["408403930"] = ("ARME", t)
+    sap, _ = _sap_con_numeracion(ordenes)
+    check("encuentra el ARME grabado aunque haya otros en el medio",
+          m.buscar_arme_grabado("408403914", t, sap.leer_orden) == ("408403930", 16))
+    del ordenes["408403930"]
+    arme, mirados = m.buscar_arme_grabado("408403914", t, sap.leer_orden)
+    check("si no está, mira los 40 siguientes (sin cortar en huecos) y dice que no",
+          arme == "" and mirados == m.ARME_BUSCAR_SIGUIENTES, (arme, mirados))
+
+
+def test_completa_sola_la_orden_a_medias():
+    t = "Vuelta de Obligado 1118 LD1 PPU"
+    sap, escrito = _sap_con_numeracion({"408403914": ("ARRE", t), "408403915": ("ARRE", "otra")})
+    rows = [[""] * 22, [""] * 22, fila("Vuelta de Obligado 1118 LD1", "ACEPTADO", c="408403914")]
+    reg = {"k": {"arre": "408403914", "arme": "", "fecha": "2026-12-04T13:16:08",
+                 "estado": "ARME incierto: desconectado de sus clientes"}}
+    resueltas = m.completar_ordenes_sin_arme(reg, None, rows)
+    check("no estaba grabado: lo crea", sap.creados_arme == ["408403915"] and resueltas == ["408403914"],
+          (sap.creados_arme, resueltas))
+    check("y anota D y E", escrito == [("408403914", "408403915", m.ESTADO_FINAL)], escrito)
+    check("y la memoria ya no lo avisa", m.ordenes_sin_arme(reg, rows) == [])
+
+    # Con números salteados en el medio (915-919 no existen): igual lo encuentra.
+    sap, escrito = _sap_con_numeracion({"408403914": ("ARRE", t), "408403920": ("ARME", t)})
+    reg = {"k": {"arre": "408403914", "arme": "", "fecha": "2026-12-04T13:16:08"}}
+    m.completar_ordenes_sin_arme(reg, None, rows)
+    check("si ya estaba grabado (aunque haya huecos) NO crea otro: lo anota", sap.creados_arme == []
+          and escrito == [("408403914", "408403920", m.ESTADO_FINAL)], (sap.creados_arme, escrito))
+
+    # IW33 deja de responder a mitad de la búsqueda: no se crea nada.
+    sap, escrito = _sap_con_numeracion({"408403914": ("ARRE", t)})
+    lecturas = {"n": 0}
+    original = sap.leer_orden
+
+    def leer_que_se_cae(n):
+        lecturas["n"] += 1
+        return original(n) if lecturas["n"] == 1 else {"aufnr": "", "clase": "", "titulo": ""}
+    sap.leer_orden = leer_que_se_cae
+    reg = {"k": {"arre": "408403914", "arme": "", "fecha": "2026-12-04T13:16:08"}}
+    m.completar_ordenes_sin_arme(reg, None, rows)
+    check("si IW33 se cae buscando, NO crea el ARME (podría duplicar)",
+          sap.creados_arme == [] and escrito == [], (sap.creados_arme, escrito))
+
+    sap, escrito = _sap_con_numeracion({})          # IW33 no encuentra la ARRE
+    reg = {"k": {"arre": "408403914", "arme": "", "fecha": "2026-12-04T13:16:08"}}
+    m.completar_ordenes_sin_arme(reg, None, rows)
+    check("si la ARRE no se puede releer, no toca nada y queda avisada",
+          sap.creados_arme == [] and escrito == [] and len(m.ordenes_sin_arme(reg, rows)) == 1)
+
+
 def test_mensajes_de_falla_van_a_telegram():
     for msg in ("Fila 5 (X): falla al cargar en SAP — IW31 no llegó a grabar: algo",
                 "Fila 5 (X): según la memoria del flujo la corrida del 2026-12-04 se cortó grabando"):

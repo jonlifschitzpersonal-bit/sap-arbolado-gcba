@@ -252,6 +252,105 @@ def ordenes_sin_arme(registro: dict, all_rows: list[list[str]]) -> list[str]:
     return mensajes
 
 
+# Cuántos números de orden siguientes a la ARRE se miran buscando su ARME. El Grabar
+# del ARME ocurre ~1 min después del de la ARRE y en SAP se crean ~1,3 órdenes por
+# minuto en todo el GCBA (04/12/2026: ARRE 408403914 13:17, nuestra siguiente
+# 408403930 13:27): 40 cubren media hora. Se miran SIEMPRE los 40, aunque haya
+# números que no existen: cortar en un hueco de la numeración podría no ver un ARME
+# grabado más adelante y crear otro (una orden de más se liquida y se paga).
+ARME_BUSCAR_SIGUIENTES = 40
+
+
+def buscar_arme_grabado(arre: str, titulo: str, leer) -> tuple[str, int]:
+    """(nº del ARME de `arre` si quedó grabado, o "", cuántos números se miraron).
+
+    Un ARME nuestro es de clase ARME y tiene EXACTAMENTE el título de la ARRE (IW36
+    lo copia). `leer` es `sap_puntuales_sin_aviso.leer_orden`.
+    """
+    mirados = 0
+    for n in range(int(arre) + 1, int(arre) + 1 + ARME_BUSCAR_SIGUIENTES):
+        d = leer(str(n))
+        mirados += 1
+        if d.get("clase") == "ARME" and d.get("titulo", "").strip().upper() == titulo.strip().upper():
+            return str(n), mirados
+    return "", mirados
+
+
+def completar_ordenes_sin_arme(registro: dict, sheet, all_rows: list[list[str]]) -> list[str]:
+    """Completa sola cada ARRE que quedó sin ARME por un corte. Devuelve las resueltas.
+
+    Pedido de Jonathan (04/12/2026), después de completar a mano la 408403914:
+      1. relee la ARRE en IW33 (tiene que ser ARRE y estar);
+      2. busca si el ARME quedó grabado (`buscar_arme_grabado`);
+      3. si está, lo verifica; si no, lo crea (IW36, aceptado, con el mes de la fila);
+      4. anota col D y col E y lo guarda en la memoria.
+    Lo que falle queda como estaba: `ordenes_sin_arme` lo sigue avisando.
+    """
+    import sap_puntuales_sin_aviso as sap
+    from puntuales_sin_aviso_client import COL_C, COL_D, _fila_de, periodo_de
+
+    def col(r, i):
+        return r[i].strip() if i < len(r) else ""
+
+    resueltas = []
+    for clave, dato in registro.items():
+        arre = dato.get("arre", "")
+        if not arre or dato.get("arme"):
+            continue
+        filas = [_fila_de(r, i + 1) for i, r in enumerate(all_rows)
+                 if col(r, COL_C) == arre and not col(r, COL_D)]
+        if not filas:
+            continue
+        grupo = GrupoSinAviso(filas=filas)
+        try:
+            d = sap.leer_orden(arre)
+            if d.get("aufnr") != arre.lstrip("0") or d.get("clase") != sap.CLASE_ORDEN_ARRE:
+                logger.error(f"{grupo.ident()}: la orden {arre} sin ARME no se pudo releer como "
+                             f"ARRE en IW33 ({d}) — no la completo sola, crearlo a mano")
+                continue
+            titulo = d.get("titulo") or dato.get("titulo") or ""
+            arme, mirados = buscar_arme_grabado(arre, titulo, sap.leer_orden)
+            if arme:
+                logger.info(f"{grupo.ident()}: el ARME de {arre} SÍ se había grabado: {arme} "
+                            f"(lo encontré mirando {mirados} números)")
+            else:
+                # "No está" sólo vale si IW33 anduvo durante toda la búsqueda: una
+                # lectura fallida también vuelve vacía. Se relee la ARRE al final.
+                d2 = sap.leer_orden(arre)
+                if d2.get("aufnr") != arre.lstrip("0"):
+                    logger.error(f"{grupo.ident()}: IW33 dejó de responder mientras buscaba el "
+                                 f"ARME de {arre} — no lo creo, crearlo a mano si no está")
+                    continue
+                logger.info(f"{grupo.ident()}: el ARME de {arre} no se grabó (miré {mirados} "
+                            f"números siguientes): lo creo")
+                arme = sap.crear_arme_aceptado(arre, titulo, periodo_de(grupo.principal.mes)[2])
+                if not arme:
+                    raise RuntimeError("IW36 no devolvió número")
+            problemas = sap.verificar_arme(arme)
+            if problemas:
+                # Igual que el camino normal: se anota sin el estado final y se avisa.
+                dato.update({"arme": arme, "estado": f"ARME con problemas: {'; '.join(problemas)}"})
+                _guardar_registro(registro)
+                escribir(sheet, grupo, arre, arme, None)
+                logger.error(f"{grupo.ident()}: ARME {arme} de la orden {arre}: "
+                             f"{'; '.join(problemas)} — se anotó la orden sin marcar "
+                             f"{ESTADO_FINAL}; revisar a mano")
+                continue
+            dato.update({"arme": arme, "estado": "ARME completado solo"})
+            _guardar_registro(registro)
+            fallidas = escribir(sheet, grupo, arre, arme, ESTADO_FINAL)
+            if fallidas:
+                logger.error(f"{grupo.ident()}: orden {arre} / ARME {arme} OK en SAP pero no se "
+                             f"pudo anotar en el Drive ({', '.join(fallidas)})")
+                continue
+            logger.info(f"{grupo.ident()}: orden a medias completada — {arre} / ARME {arme} aceptado")
+            resueltas.append(arre)
+        except Exception as e:
+            logger.error(f"{grupo.ident()}: falla al cargar en SAP — no pude completar el ARME "
+                         f"de {arre}: {e}", exc_info=True)
+    return resueltas
+
+
 def _guardar_historial(inicio: datetime, ok: list, errores: list) -> None:
     ruta = Path("..") / "reportes" / f"puntuales_sin_aviso_historial_{inicio:%Y-%m-%d}.json"
     datos = []
@@ -293,7 +392,14 @@ def main() -> int:
     registro = _leer_registro()
     if any(d.get("arre") and not d.get("arme") for d in registro.values()):
         try:
-            for m in ordenes_sin_arme(registro, get_sheet().get_all_values()):
+            hoja = get_sheet()
+            filas = hoja.get_all_values()
+            if not args.dry_run:
+                # Primero se intenta completar sola (busca si el ARME se grabó y, si
+                # no, lo crea); lo que no se pudo queda avisado abajo.
+                if completar_ordenes_sin_arme(registro, hoja, filas):
+                    filas = hoja.get_all_values()
+            for m in ordenes_sin_arme(registro, filas):
                 logger.error(m)
             if not args.dry_run:
                 _guardar_registro(registro)
