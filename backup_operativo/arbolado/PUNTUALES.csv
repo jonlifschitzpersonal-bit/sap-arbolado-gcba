@@ -485,7 +485,7 @@ S01174424/26",408389054,408389055,REOK,Aceptado,Gomero,12,AR-PP01,AR-RP01
 473,"CABRERA, JOSE A. 5588",S01252567/26,408397452,408397453,REOK,Aceptado,Fraxinus sp. (Fresno),11,AR-PP01,AR-RP01
 474,"CABRERA, JOSE A. 5588",S01252567/26,408397452,408397453,REOK,segunda posicion,fresno,11,AR-PP02,AR-RP01
 475,CHARCAS 5042,S01251802/26,408397454,408397455,REOK,Aceptado,platano,25,AR-PP01,AR-RP03
-476,"3 DE FEBRERO Y GARCIA, TEODORO",S01252921/26,,,INIC,denegado,,,,AR-RP01
+476,"3 DE FEBRERO Y GARCIA, TEODORO",S01252921/26,,,CANC,denegado,,,,AR-RP01
 477,GASCON 1716,S01252429/26,408397456,408397457,REOK,aceptado,fresno,8,AR-PP01,AR-RP01
 478,GASCON 1716 LD1,S01252429/26,408397456,408397457,REOK,Segunda posicion,fresno,5,AR-PP02,
 479,"MANSILLA, LUCIO NORBERTO, GENERAL 3812",S01113127/26,408383111,408383112,REOK,ACEPTADO,TECOMA,8,AR-PP01,AR-RP01
@@ -520,7 +520,7 @@ S01174424/26",408389054,408389055,REOK,Aceptado,Gomero,12,AR-PP01,AR-RP01
 508,,11133255,,408398833,REOK,tercera posicion,TIlia x moltkei (Tilo),16,AR-PP02,AR-RP02
 509,ANCON 5225,S01275735/26,408402308,408402309,REOK,ACEPTADO,Ficus benjamina (Ficus),13,AR-PP01,AR-RP02
 510,ANCON 5242,S01275735/26,408402308,408402309,REOK,segUNDA POSICION,Nerium oleander (Laurel de jardin - Laurel de flor),6,AR-PP02,AR-RP01
-511,dorrego 3723 ESCUELA,11133311,,,INIC,denegado,,,,AR-RP01
+511,dorrego 3723 ESCUELA,11133311,,,CANC,denegado,,,,AR-RP01
 512,"CABRERA, JOSE A. 5012",S01270443/26,408398598,408398599,REOK,aceptado,tilo,11,AR-PP01,AR-RP01
 513,"RAVIGNANI, EMILIO, DR. 1970",S01238767/26,408395390,408395391,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),13,AR-PP01,AR-RP02
 514,COSTA RICA 4692,S01271287/26,408402163,408402164,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),10,AR-PP01,AR-RP01
@@ -577,7 +577,7 @@ S01174424/26",408389054,408389055,REOK,Aceptado,Gomero,12,AR-PP01,AR-RP01
 565,VIDT 2024,S01238466/26,408395392,408395393,REOK,aceptado,Tilia sp. (Tilo),5,AR-PP01,AR-RP01
 566,Vega Niceto Cnel. Av. 5074,S01294571/26,408402173,408402174,REOK,ACEPTADO,Fraxinus pennsylvanica (Fresno americano),11,AR-PP01,AR-RP01
 567,Vega Niceto Cnel. Av. 5066,,,408402174,REOK,SEGUNDA POSICION,Fraxinus pennsylvanica (Fresno americano),15,AR-PP02,AR-RP02
-568,GASCON 1477,S01280831/26,,,INIC,Denegado. Ya se realizo la poda correspondiente,,,,AR-RP01
+568,GASCON 1477,S01280831/26,,,CANC,Denegado. Ya se realizo la poda correspondiente,,,,AR-RP01
 569,BULNES 1937,S01279662/26,408400496,408400497,REOK,Aceptado,ficus,14,AR-PP01,AR-RP02
 570,"DIAZ, CNEL. AV. 2581",S01277321/26,408400498,408400499,REOK,Aceptado,Tilia sp. (Tilo),12,AR-PP01,AR-RP01
 571,,S01277321/26,408400498,408400499,REOK,Segunda posicion,Fraxinus sp. (Fresno),12,AR-PP02,AR-RP01
@@ -723,9 +723,9 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 710,Malabia 1340 Exacta,,,,INIC,aceptado,Fraxinus pennsylvanica (Fresno americano),15,AR-PP01,AR-RP02
 711,Malabia 1343,,,,INIC,segunda posicion,,,AR-PP02,
 712,Malabia 1550 Exacta,,408403832,408403833,REOK,aceptado,Melia azedarach (Paraiso),13,AR-PP01,AR-RP02
-713,Malabia 2282/84,,,,INIC,aceptado,Fraxinus pennsylvanica (Fresno americano),15,AR-PP01,AR-RP02
-714,Malabia 2292,,,,INIC,segunda posicion,Acer buergerianum (Arce tridente),13,AR-PP02,AR-RP02
-715,Malabia 2293,,,,INIC,tercer posicion,Fraxinus pennsylvanica (Fresno americano),18,AR-PP02,AR-RP02
+713,Malabia 2282/84,,408404059,408404100,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),15,AR-PP01,AR-RP02
+714,Malabia 2292,,408404059,408404100,REOK,segunda posicion,Acer buergerianum (Arce tridente),13,AR-PP02,AR-RP02
+715,Malabia 2293,,408404059,408404100,REOK,tercer posicion,Fraxinus pennsylvanica (Fresno americano),18,AR-PP02,AR-RP02
 716,Malabia 2293,,408403835,408403836,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),13,AR-PP01,AR-RP02
 717,Mansilla Lucio N. Gral. 3993 Exacta,,408403838,408403839,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),10,AR-PP01,AR-RP01
 718,Nicaragua 4579 Exacta,,408403860,408403862,REOK,aceptado,Jacaranda mimosifolia (Jacaranda),10,AR-PP01,AR-RP01
@@ -778,15 +778,15 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 765,Vuelta de Obligado 1184,,408403935,408403936,REOK,aceptado,Fraxinus sp. (Fresno),6,AR-PP01,AR-RP01
 766,Vuelta de Obligado 1190,,408403935,408403936,REOK,segunda posicion,Fraxinus sp. (Fresno),15,AR-PP02,AR-RP02
 767,gorostiaga 1800 ld1,S01292844/26,408403081,408403082,PROG,aceptado,tilo,15,AR-PP01,AR-RP02
-768,Honduras y J.Alvarez,11135304,,,INIC,aceptado,Erythrina crista-galli (Ceibo),5,AR-PP01,AR-RP01
-769,"ALVAREZ, JULIAN 1631",S01297645/26,,,INIC,Aceptado,Fraxinus pennsylvanica (Fresno americano),6,AR-PP01,AR-RP01
-770,,S01297645/26,,,INIC,segunda posicion,Fraxinus pennsylvanica (Fresno americano),10,AR-PP02,AR-RP01
-771,ARAOZ 2929,S01296426/26,,,INIC,Aceptado,Ficus elastica (Gomero),16,AR-PP01,AR-RP02
+768,Honduras y J.Alvarez,11135304,408404047,408404048,PROG,aceptado,Erythrina crista-galli (Ceibo),5,AR-PP01,AR-RP01
+769,"ALVAREZ, JULIAN 1631",S01297645/26,408404051,408404053,PROG,Aceptado,Fraxinus pennsylvanica (Fresno americano),6,AR-PP01,AR-RP01
+770,,S01297645/26,408404051,408404053,PROG,segunda posicion,Fraxinus pennsylvanica (Fresno americano),10,AR-PP02,AR-RP01
+771,ARAOZ 2929,S01296426/26,408404054,408404055,PROG,Aceptado,Ficus elastica (Gomero),16,AR-PP01,AR-RP02
 772,,,,,,segunda posicion,Platanus x acerifolia (Platano),19,AR-PP02,AR-RP02
 773,,,,,,tercer posicion,Platanus x acerifolia (Platano),21,AR-PP02,AR-RP03
-774,ARAOZ 2923,S01296412/26,,,INIC,Aceptado,Platanus x acerifolia (Platano),21,AR-PP01,AR-RP03
+774,ARAOZ 2923,S01296412/26,408404056,408404058,PROG,Aceptado,Platanus x acerifolia (Platano),21,AR-PP01,AR-RP03
 775,COSTA RICA 4485,S01296818/26,,,INIC,"Poda de rf para deapejar el cartel y bc leve, no hay arbol ni altura en el mapa",,,,AR-RP01
-776,COSTA RICA 4550,S01297159/26,,,INIC,"Denegado, no hay problemas con el arbolado, es un ejemplar joven y no se pudo comunicar con la vecina para más especificaciones",,,,AR-RP01
+776,COSTA RICA 4550,S01297159/26,,,CANC,"Denegado, no hay problemas con el arbolado, es un ejemplar joven y no se pudo comunicar con la vecina para más especificaciones",,,,AR-RP01
 777,"SCALABRINI ORTIZ, RAUL AV. 1263",S01296145/26,,,,aceptado,Fraxinus pennsylvanica (Fresno americano),10,AR-PP01,AR-RP01
 778,THAMES 1538,S01295805/26,,,,"denegado No hay invasion, los platanos son de la vereda de enfrente",,,,
 779,ARMENIA 2040,S01302772/26,,,,,,,,
