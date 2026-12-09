@@ -187,8 +187,8 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 186,968,ZONA N°6,"Z6 – Parque, PM Parque Carrasco",EV-14-005,,,,,,,SOLICITADO
 187,969,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - República del Ecuador",EV-14-083,,,,,,,SOLICITADO
 188,970,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - República del Ecuador",EV-14-083,,4986,4986 - Ecuador - Tocones (PRECIARIO).pdf,,,,PENDIENTE DE EJECUCIÓN
-189,971,ZONA N°1,"Z1 – Plaza, Italia",EV-14-014,,11344,11.344 - Plaza Italia - Reparación de escalinatas.pdf,,,,PRESUPUESTO ENTREGADO
-190,972,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,11345,11.345 - Plaza Rep. de Perú  - Reparación de tocon metalico.pdf,"735.000,00",,,PENDIENTE DE EJECUCIÓN
+189,971,ZONA N°1,"Z1 – Plaza, Italia",EV-14-014,,11344,11.344 - Plaza Italia - Reparación de escalinatas.pdf,"6.289.500,00",,,PRESUPUESTO ENTREGADO
+190,972,ZONA N°5,"Z5 – Plaza, República del Perú",EV-14-023,,11345,11.345 - Plaza Rep. de Perú  - Reparación de tocon metalico.pdf,"735.000,00",15/12/2026,15/12/2026,PENDIENTE DE EJECUCIÓN
 191,973,ZONA N°1,"Z1 – Parque, Alemania",EV-14-001,,,,,,,SOLICITADO
 192,974,ZONA N°1,"Z1 – Parque, República de Chile",EV-14-022,,,,,,,SOLICITADO
 193,975,ZONA N°5,"Z5 – Plaza, Sobral, José María, Alférez",EV-14-033,,,,,,,SOLICITADO
@@ -223,15 +223,15 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 222,1011,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
 223,1012,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
 224,1013,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
-225,1014,ZONA N°9,"Z9 – Corredor, Parque Tres de Febrero - Entorno Golf",EV-14-093,,11328,11.328 - Entorno Golf - Provisión y colocación de griferia en baño.pdf,"173.426,69",,,PENDIENTE DE EJECUCIÓN
+225,1014,ZONA N°9,"Z9 – Corredor, Parque Tres de Febrero - Entorno Golf",EV-14-093,,11328,11.328 - Entorno Golf - Provisión y colocación de griferia en baño.pdf,"173.426,69",23/11/2026,24/11/2026,PENDIENTE DE EJECUCIÓN
 226,1015,ZONA N°9,"Z9 – Corredor, Parque Tres de Febrero - Entorno Golf",EV-14-093,,,,,,,SOLICITADO
 227,1017,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 228,1018,ZONA N°8,"Z8 – Veredón, Ciclovía Libertador de dorrego hasta olleros",EV-14-131,,,,,,,SOLICITADO
 229,1019,ZONA N°4,"Z4 – Parque, Seeber, Francisco, Intendente",EV-14-032,,,,,,,SOLICITADO
-230,1020,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,4991,4991 - Inmigrantes de armenia - Panel adaptado.pdf,"10.901.689,55$",,,PENDIENTE DE EJECUCIÓN
+230,1020,ZONA N°2,"Z2 – Plaza, Inmigrantes de Armenia",EV-14-013,,4991,4991 - Inmigrantes de armenia - Panel adaptado.pdf,"10.901.689,55$",20/11/2026,21/11/2026,PENDIENTE DE EJECUCIÓN
 231,1021,ZONA N°3,"Z3 – Plazoleta, Cortázar, Julio",EV-14-008,,4990,4990 - Cortazar - Monolito.pdf,"18.109.368,29$",13/11/2026,27/11/2026,PENDIENTE DE EJECUCIÓN
 232,1022,ZONA N°4,"Z4 – Plazoleta, Alfaro, Eloy",EV-14-040,,,,,,,SOLICITADO
-233,1023,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11338,11.338 - Parque del Rosedal - Provisión y colocación de base de cartel.pdf,"1.007.913,21",,,PENDIENTE DE EJECUCIÓN
+233,1023,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,11338,11.338 - Parque del Rosedal - Provisión y colocación de base de cartel.pdf,"1.007.913,21",20/11/2026,21/11/2026,PENDIENTE DE EJECUCIÓN
 234,1024,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - del Rosedal",EV-14-103,,,,,,,SOLICITADO
 235,1025,ZONA N°7,"Z7 – Veredón, Parque Tres de Febrero - Vereda Benjamín Gould",EV-14-099,,4979,"4979 - Veredón Gould - Cordones, retiros y nivelación.pdf","268.235.035,57$",,,PRESUPUESTO ENTREGADO
 236,1026,ZONA N°4,"Z4 – Plaza, Pita, Hernán C. Cnel. y Pedernera, Federico A. J. Tte. Cnel.",EV-14-020,,,,,,,SOLICITADO
@@ -274,15 +274,15 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 273,1063,ZONA N°9,"Z9 – Parque, Parque Tres de Febrero - Pakistan",EV-14-078,,,,,,,SOLICITADO
 274,1064,ZONA N°9,"Z9 – Boulevard, Parque Tres de Febrero - República de Croacia",EV-14-086,,,,,,,SOLICITADO
 275,1065,ZONA N°8,"Z8 – Parque, Parque Tres de Febrero - Jardines de Invierno",EV-14-106,,4999,4999 - JARDINES DE INVIERNO - DAÑO POR EVENTO (PRECIARIO).pdf,,,,PENDIENTE DE EJECUCIÓN
-276,,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,,11.346 - Unidad Latinoamericana  - Provisión y colocación de columna de cesto.pdf,"438.359,06",,,PRESUPUESTO ENTREGADO
-277,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
-278,335,Zona 1 ,Parque Alemania,EV-14-001,OBRA,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
-279,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,OBRA,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"208.072.289,76",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
-280,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-281,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-282,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
-283,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",24/8/2026,24/10/2026,PRESUPUESTO ENTREGADO OBRA
-284,,,,,,,,,,,
+276,1066,ZONA N°2,"Z2 – Plaza, Unidad Latinoamericana",EV-14-035,,,11.346 - Unidad Latinoamericana  - Provisión y colocación de columna de cesto.pdf,"438.359,06",,,PRESUPUESTO ENTREGADO
+277,1067,ZONA N°4,"Z4 – Plazoleta, Riego y Núñez, Rafael de, Gral.",EV-14-063,,,,,,,SOLICITADO
+278,147,Zona 6,Parque Benito J. Carrasco,EV-14-005,OBRA,4833,4833 - PARQUE CARRASCO - SISTEMA DE RIEGO.pdf,"217.550.109,38$",31/8/2026,21/09/2026,PRESUPUESTO ENTREGADO OBRA
+279,335,Zona 1 ,Parque Alemania,EV-14-001,OBRA,4803,4803 - Plaza Alemania - Cancha de futbol.pdf,"259.836.828,42$",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
+280,341,Zona 8,Plaza Cmte Andres Guacurari y Artigas,EV-14-101,OBRA,4804,4804 - PLAZA ARTIGAS - RENOVACIÓN POSTA (V1) (1).pdf,"208.072.289,76",18/8/2026,18/10/2026,PRESUPUESTO ENTREGADO OBRA
+281,538,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. INFANTA ISABEL,EV-14-137,OBRA,4830,4830 - DERIVADORES DEL ROSEDAL - INFANTA ISABEL.pdf,"66.652.186,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+282,539,Zona 8,DERIVADOR DEL ROSEDAL -  AV. LIBERTADOR Y AV. IRAOLA,EV-14-136,OBRA,4831,4831 - DERIVADORES DEL ROSEDAL - IRAOLA.pdf,"52.517.065,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+283,540,Zona 8,DERIVADOR DEL ROSEDAL - AV. LIBERTADOR Y AV. KENNEDY,EV-14-135,OBRA,4832,4832 - DERIVADORES DEL ROSEDAL - KENNEDY.pdf,"47.679.232,99$",24/8/2026,24/09/2026,PRESUPUESTO ENTREGADO OBRA
+284,580,Zona 2,Plaza Inmigrantes de Armenia,EV-14-013,OBRA,4844,4844 - Inmigrantes de armenia - Canil.pdf,"156.849.303,94$",24/8/2026,24/10/2026,PRESUPUESTO ENTREGADO OBRA
 285,,,,,,,,,,,
 286,,,,,,,,,,,
 287,,,,,,,,,,,
@@ -1217,3 +1217,4 @@ _fila,B,C,E,F,N,Q,R,V,W,X,Y
 1216,,,,,,,,,,,
 1217,,,,,,,,,,,
 1218,,,,,,,,,,,
+1219,,,,,,,,,,,
