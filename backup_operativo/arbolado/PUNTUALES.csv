@@ -369,7 +369,7 @@ S01060949/26",408384598,408384599,PROG,"aceptado. cambio de prestacion, ya relev
 362,GODOY CRUZ 2495,S01245281/26,408395981,408395982,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),14,AR-PP01,AR-RP02
 363,VIDT 2190,S01230445/26,,,CANC,DERIVAR A SECTOR CORRESPONDIENTE,,,,AR-RP01
 364,ARCE 851 ex,S01227887/26,408394736,408394737,REOK,aceptado,tilo,13,AR-PP01,AR-RP02
-365,ARCE 851 LA1,S01227887/26,408394736,408394737,REOK,segunda posicion,tilo,14,AR-PP02,
+365,ARCE 851 LA1,S01227887/26,408394736,408394737,REOK,segunda posicion,tilo,14,AR-PP02,AR-RP02
 366,AREVALO 2967,S01227809/26,,,CANC,Denegado. Retiro de pods domiciliaria ya programada,,,,AR-RP01
 367,GODOY CRUZ 2495,,,408395982,REOK,segunda posicion,Fraxinus pennsylvanica (Fresno americano),10,AR-PP02,AR-RP01
 368,GODOY CRUZ 2495,,,408395982,REOK,tercer posicion,Fraxinus pennsylvanica (Fresno americano),11,AR-PP02,AR-RP01
@@ -384,7 +384,7 @@ S01060949/26",408384598,408384599,PROG,"aceptado. cambio de prestacion, ya relev
 377,THAMES 1507,S01224014/26,,,CANC,denegado  ,,,,AR-RP01
 378,THAMES 1506,S01223998/26,,,CANC,denegado  ,,,,AR-RP01
 379,UGARTECHE 3332,S01225127/26,408394770,408394771,REOK,aceptado,tipa,23,AR-PP01,AR-RP03
-380,gorriti 3807,,,,INIC,aceptado,palto,12,AR-PP01,AR-RP01
+380,gorriti 3807,,408404636,408404637,REOK,aceptado,palto,12,AR-PP01,AR-RP01
 381,BAEZ 455,S01234293/26,408394960,408394961,PROG,aceptado,gomero,17,AR-PP01,AR-RP02
 382,GUATEMALA 4408,S01179444/26,408389180,408389181,REOK,aceptado,sofora,8,AR-PP01,AR-RP01
 383,DORREGO AV. 3510 LA3,S01236061/26,408394964,408394965,PROG,aceptado,fresno,13,AR-PP01,AR-RP02
@@ -447,7 +447,7 @@ S01174424/26",408389054,408389055,REOK,Aceptado,Gomero,12,AR-PP01,AR-RP01
 ",408395842,408395843,REOK,ACEPTADO,Acer sp. (Arce),9,AR-PP01,AR-RP01
 437,CHARCAS 5128 LD1,S01247864/26 S01247857/26,408394974,408394975,REOK,aceptado,platano,26,AR-PP01,AR-RP03
 438,CHARCAS 5142,S01247864/26,408394974,408394975,REOK,segunda posicion,platano,27,AR-PP02,AR-RP03
-439,Godoy Cruz 1574 Exacta,,408394974,408394975,REOK,tercer posicion,Platanus x acerifolia (Platano),18,AR-PP01,AR-RP02
+439,Godoy Cruz 1574 Exacta,,408394974,408394975,REOK,tercer posicion,Platanus x acerifolia (Platano),18,AR-PP02,AR-RP02
 440,GUATEMALA 5765,S01247133/26,,,CANC,Denegado. No se observa conflicto con el arbolado,,,,AR-RP01
 441,DEL LIBERTADOR AV. 2846,S01247484/26,,,CANC,"denegado El ejmplar esta al 2828, la rama que va havia 2846 esta re lejos, como a 1 m",,,,AR-RP01
 442,MEDRANO 1592,S01247862/26,408396437,408396438,REOK,aceptado,platano,19,AR-PP01,AR-RP02
@@ -484,7 +484,7 @@ S01174424/26",408389054,408389055,REOK,Aceptado,Gomero,12,AR-PP01,AR-RP01
 473,CHARCAS 5042,S01251802/26,408397454,408397455,REOK,Aceptado,platano,25,AR-PP01,AR-RP03
 474,"3 DE FEBRERO Y GARCIA, TEODORO",S01252921/26,,,CANC,denegado,,,,AR-RP01
 475,GASCON 1716,S01252429/26,408397456,408397457,REOK,aceptado,fresno,8,AR-PP01,AR-RP01
-476,GASCON 1716 LD1,S01252429/26,408397456,408397457,REOK,Segunda posicion,fresno,5,AR-PP02,
+476,GASCON 1716 LD1,S01252429/26,408397456,408397457,REOK,Segunda posicion,fresno,5,AR-PP02,AR-RP01
 477,"MANSILLA, LUCIO NORBERTO, GENERAL 3812",S01113127/26,408383111,408383112,REOK,ACEPTADO,TECOMA,8,AR-PP01,AR-RP01
 478,DEL LIBERTADOR AV. 4715,S01252731/26,,,CANC,Denegado. No se observan ramas riesgosas en la direccion,,,,AR-RP01
 479,NICARAGUA 4323,S01252418/26,408397460,408397461,REOK,Aceptado,fresno,11,AR-PP01,AR-RP01
@@ -674,10 +674,10 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 662,Costa Rica 4451 Exacta,,408403710,408403712,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),11,AR-PP01,AR-RP01
 663,COSTA RICA 4615,,408403713,408403714,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),10,AR-PP01,AR-RP01
 664,Costa Rica 4733,,408403715,408403716,REOK,aceptado,Platanus x acerifolia (Platano),25,AR-PP01,AR-RP03
-665,Costanera 0,,,,INIC,,Tipuana Tipu (Tipa blanca),22,AR-PP01,AR-RP03
-666,Costanera 0,,,,INIC,,Tipuana Tipu (Tipa blanca),22,AR-PP02,AR-RP03
-667,Costanera 0,,,,INIC,,Tipuana Tipu (Tipa blanca),18,AR-PP02,AR-RP02
-668,Costanera 0,,,,INIC,,Tipuana Tipu (Tipa blanca),18,AR-PP01,AR-RP02
+665,Costanera 0,,408404759,408404791,REOK,aceptado,Tipuana Tipu (Tipa blanca),22,AR-PP01,AR-RP03
+666,Costanera 0,,408404759,408404791,REOK,segunda posicion,Tipuana Tipu (Tipa blanca),22,AR-PP02,AR-RP03
+667,Costanera 0,,408404789,408404790,REOK,aceptado,Tipuana Tipu (Tipa blanca),18,AR-PP01,AR-RP02
+668,Costanera 0,,408404789,408404790,REOK,segunda posicion,Tipuana Tipu (Tipa blanca),18,AR-PP02,AR-RP02
 669,Dardo Rocha 2976,,408403717,408403718,REOK,aceptado,jacaranda,8,AR-PP01,AR-RP01
 670,Demaria 4617,,408403720,408403721,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),12,AR-PP01,AR-RP01
 671,Díaz Cnel. Av. 2280,,408403722,408403724,REOK,aceptado,Melia azedarach (Paraiso),8,AR-PP01,AR-RP01
@@ -717,8 +717,8 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 705,Jean Mermoz,,408403826,408403827,REOK,aceptado,Tipa,9,AR-PP01,AR-RP01
 706,julian alvarez 1250,,408403828,408403830,REOK,aceptado,fresno,9,AR-PP01,AR-RP01
 707,julian alvarez 1308,,408391219,408391240,REOK,aceptado,cedrela,10,AR-PP01,AR-RP01
-708,Malabia 1340 Exacta,,,,INIC,aceptado,Fraxinus pennsylvanica (Fresno americano),15,AR-PP01,AR-RP02
-709,Malabia 1343,,,,INIC,segunda posicion,Bauhinia forficata (Pata de vaca - Pezuña de vaca),5,AR-PP02,AR-RP01
+708,Malabia 1340 Exacta,,408404638,408404680,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),15,AR-PP01,AR-RP02
+709,Malabia 1343,,408404638,408404680,REOK,segunda posicion,Bauhinia forficata (Pata de vaca - Pezuña de vaca),5,AR-PP02,AR-RP01
 710,Malabia 1550 Exacta,,408403832,408403833,REOK,aceptado,Melia azedarach (Paraiso),13,AR-PP01,AR-RP02
 711,Malabia 2282/84,,408404059,408404100,REOK,aceptado,Fraxinus pennsylvanica (Fresno americano),15,AR-PP01,AR-RP02
 712,Malabia 2292,,408404059,408404100,REOK,segunda posicion,Acer buergerianum (Arce tridente),13,AR-PP02,AR-RP02
