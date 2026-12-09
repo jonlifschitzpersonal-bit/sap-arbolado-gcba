@@ -16,6 +16,9 @@ echo ============================================================ >> scheduler_a
 
 REM --- Control de horario: descartar corridas atrasadas (22/09/2026) ---
 REM Ver ..\_alertas\control_horario.py. A mano: set GCBA_CORRIDA_MANUAL=1
+REM Centinela 97: si otra instancia tiene tomado el log, cmd SALTEA el comando
+REM redirigido y ERRORLEVEL queda en 97 -> se aborta en vez de seguir (09/12/2026).
+cmd /c exit /b 97
 "C:\Windows\py.exe" "..\_alertas\control_horario.py" "Plantaciones" >> scheduler_aceptar_plantaciones.log 2>&1
 if %ERRORLEVEL% EQU 3 (
     echo [%date% %time%] ABORTADO - CORRIDA ATRASADA, no se ejecuta >> scheduler_aceptar_plantaciones.log
@@ -26,6 +29,13 @@ if %ERRORLEVEL% EQU 3 (
 REM --- Turno de SAP: una corrida de carga a la vez (04/12/2026) ---
 REM Si otra carga esta usando la sesion unica de SAP, espera hasta 25 min;
 REM si no se libera, no corre para no encimarse. Ver ..\_alertas\turno_sap.py
+if %ERRORLEVEL% EQU 97 (
+    echo [%date% %time%] ABORTADO - LOG OCUPADO por otra instancia de este flujo - dos disparos juntos - no se ejecuta >> scheduler_aceptar_plantaciones.log
+    exit /b 97
+)
+REM Centinela 97: si otra instancia tiene tomado el log, cmd SALTEA el comando
+REM redirigido y ERRORLEVEL queda en 97 -> se aborta en vez de seguir (09/12/2026).
+cmd /c exit /b 97
 "C:\Windows\py.exe" "..\_alertas\turno_sap.py" "Plantaciones" >> scheduler_aceptar_plantaciones.log 2>&1
 if %ERRORLEVEL% EQU 6 (
     echo [%date% %time%] ABORTADO - SAP OCUPADO por otra corrida, no se ejecuta >> scheduler_aceptar_plantaciones.log
@@ -36,6 +46,10 @@ if %ERRORLEVEL% EQU 6 (
 REM --- Sheet: verificar que no le cambiaron los titulos (29/10/2026) ---
 REM Va ANTES del preflight de SAP: el Drive no depende de la VPN, asi que el
 REM aviso sale aunque SAP este caido. Ver ..\_alertas\verificar_sheet.py
+if %ERRORLEVEL% EQU 97 (
+    echo [%date% %time%] ABORTADO - LOG OCUPADO por otra instancia de este flujo - dos disparos juntos - no se ejecuta >> scheduler_aceptar_plantaciones.log
+    exit /b 97
+)
 "C:\Windows\py.exe" "..\_alertas\verificar_sheet.py" "Plantaciones" >> scheduler_aceptar_plantaciones.log 2>&1
 if %ERRORLEVEL% EQU 5 (
     echo [%date% %time%] ABORTADO - cambio el Sheet, no se ejecuta >> scheduler_aceptar_plantaciones.log
@@ -51,6 +65,7 @@ REM aca: lo que completan en el Sheet mientras corre no es un caso trabado.
 REM --- Paso 1: pre-flight check ---
 echo. >> scheduler_aceptar_plantaciones.log
 echo [%date% %time%] PASO 1/3 - preflight check >> scheduler_aceptar_plantaciones.log
+cmd /c exit /b 97
 "C:\Windows\py.exe" _preflight.py >> scheduler_aceptar_plantaciones.log 2>&1
 if %ERRORLEVEL% NEQ 0 (
     echo [%date% %time%] ABORTADO - preflight fallo con codigo %ERRORLEVEL% >> scheduler_aceptar_plantaciones.log
