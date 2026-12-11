@@ -22,8 +22,11 @@ Lo que NO se hace a propósito:
   - Una fila de 2ª/3ª posición nunca abre una orden por su cuenta: si no tiene
     un ACEPTADO arriba en el mismo bloque, se avisa y no se carga (es el mismo
     criterio que `drive_client.agrupar_pendientes`).
-  - La col T NO TIENE TÍTULO en el Sheet. Por eso se valida por CONTENIDO
-    (`verificar_estructura`): si deja de traer nombres de mes, el flujo frena.
+  - La col T se reconoce por su TÍTULO ('MES DE LIQUIDACION'). Hasta diciembre de
+    2026 no tenía: si se lo borran, se valida por CONTENIDO y, si tampoco trae
+    nombres de mes, el flujo frena (`verificar_estructura`).
+  - Una fila lista (INIC + aceptado / 2ª / 3ª) sin un mes que se entienda en la
+    col T no se carga, pero se avisa: no se descarta callada.
 
 Escritura al Drive: col C = ARRE, col D = ARME, col E = estado final. Por
 contenido (col A + col B vacía), nunca por nº de fila solo.
@@ -56,7 +59,8 @@ logger = logging.getLogger(__name__)
 
 SHEET_NAME = "PUNTUALES"
 
-# Col T: mes de liquidación. Sin título en el Sheet (al 24/11/2026).
+# Col T: mes de liquidación. Sin título hasta diciembre de 2026; al 11/12/2026,
+# 'MES DE LIQUIDACION'.
 COL_T = 19
 
 # La 1ª fila de datos: fila 1 = banner, fila 2 = headers.
@@ -91,9 +95,12 @@ HEADERS_ESPERADOS.update({
     COL_V: "Clave RP",
 })
 
-# Para reconocer la col T por contenido: al menos esta fracción de sus valores
-# no vacíos tiene que ser un nombre de mes.
+# Para reconocer la col T por contenido (sólo si no tiene título): al menos esta
+# fracción de sus valores no vacíos tiene que ser un nombre de mes. Los reclamos
+# cancelados llevan 'Cancelado' en vez del mes y no cuentan: son una parte chica
+# del Sheet lleno, pero el 11/12/2026, con noviembre recién archivado, eran 18 de 85.
 UMBRAL_MESES_COL_T = 0.9
+COL_T_SIN_MES = {"cancelado", "cancelada"}
 
 
 def _normalizar(texto: str) -> str:
@@ -216,19 +223,26 @@ def get_sheet() -> gspread.Worksheet:
 
 def verificar_estructura(sheet=None, all_rows=None) -> list[str]:
     """Discrepancias de estructura ([] = OK). Se corre SIEMPRE, no sólo con 0 pendientes:
-    la col T no tiene título y se reconoce por contenido."""
+    sin la col T bien ubicada no se sabe qué filas son de este mes.
+
+    Con su título en la fila 2 la col T está identificada y no se mira cuántos meses
+    trae (recién archivado un mes puede venir casi vacía). Sin título, por contenido."""
     import _estructura
     sheet = sheet or get_sheet()
     problemas = list(_estructura.verificar_headers(sheet, HEADERS_ESPERADOS, FILA_HEADER))
     if all_rows is None:
         all_rows = sheet.get_all_values()
     header_t = all_rows[FILA_HEADER - 1][COL_T].strip() if len(all_rows) >= FILA_HEADER and COL_T < len(all_rows[FILA_HEADER - 1]) else ""
-    if header_t and "liquid" not in _normalizar(header_t) and "mes" not in _normalizar(header_t):
+    titulo = _normalizar(header_t)
+    if "mes" in titulo and "liquid" in titulo:
+        return problemas
+    if header_t and "liquid" not in titulo and "mes" not in titulo:
         problemas.append(
             f"col T: el título es '{header_t}' y este flujo la lee como MES DE "
             f"LIQUIDACIÓN — ¿se movió una columna?")
     valores = [r[COL_T].strip() for r in all_rows[FILA_PRIMER_DATO - 1:]
-               if COL_T < len(r) and r[COL_T].strip()]
+               if COL_T < len(r) and r[COL_T].strip()
+               and _normalizar(r[COL_T]) not in COL_T_SIN_MES]
     if not valores:
         problemas.append("col T (mes de liquidación) vacía en todo el Sheet")
     else:
@@ -273,6 +287,25 @@ def _candidata(row: list[str], meses: set[str]) -> bool:
             and _normalizar(col(COL_T)) in meses)
 
 
+def _msg_mes_faltante(row: list[str], row_index: int) -> Optional[str]:
+    """Aviso de la fila que está lista para cargar salvo por el mes (col T), o None.
+
+    Sin esto quedaba afuera en silencio: las dos de 11 de Septiembre de 1888 1306
+    estaban en INIC y aceptadas, sin mes, en todos los backups del 09 al 11/12/2026.
+    """
+    f = _fila_de(row, row_index)
+    mes = _normalizar(f.mes)
+    if mes in MESES_ES[1:] or mes in COL_T_SIN_MES:
+        return None
+    if not _candidata(row, {mes}):      # con aviso, con orden o sin dirección
+        return None
+    if f.estado != ESTADO_INIC or f.condicion not in COND_ABRE | COND_SUMA:
+        return None
+    que = (f"dice \"{f.mes}\", que no es un mes" if f.mes else "está vacía")
+    return (f"{f.ident()}: la col T (mes de liquidación) {que} — no se sabe en qué "
+            f"mes va la orden, no se carga hasta que se complete")
+
+
 def agrupar(all_rows: list[list[str]], meses) -> tuple[list[GrupoSinAviso], list[str]]:
     """Grupos a cargar + avisos para el informe (filas que no se pueden cargar).
 
@@ -289,6 +322,9 @@ def agrupar(all_rows: list[list[str]], meses) -> tuple[list[GrupoSinAviso], list
         row = all_rows[i]
         if not _candidata(row, meses):
             actual = None              # el bloque se corta en cualquier otra fila
+            falta_mes = _msg_mes_faltante(row, row_index)
+            if falta_mes:
+                avisos.append(falta_mes)
             continue
         f = _fila_de(row, row_index)
         if actual is not None and _normalizar(f.mes) != _normalizar(actual.principal.mes):

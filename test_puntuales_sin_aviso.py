@@ -137,6 +137,74 @@ def test_col_o_vacia_se_avisa():
     assert any("Fila 4 (Calle 2)" in a for a in avisos)
 
 
+class _Hoja:
+    """Sheet simulado: sólo lo que usa `verificar_estructura`."""
+    def __init__(self, rows):
+        self.rows = rows
+
+    def row_values(self, n):
+        return self.rows[n - 1]
+
+
+def _estructura_con(titulo_t, valores_t):
+    from puntuales_sin_aviso_client import HEADERS_ESPERADOS, verificar_estructura
+    headers = [""] * 22
+    for i, nombre in HEADERS_ESPERADOS.items():
+        headers[i] = nombre
+    headers[19] = titulo_t
+    rows = [[""] * 22, headers] + [fila(f"Calle {i}", t=v) for i, v in enumerate(valores_t)]
+    return verificar_estructura(_Hoja(rows), rows)
+
+
+def test_cancelados_no_son_columna_movida():
+    # 11/12/2026 14:09: Ale archivó noviembre y quedaron 67 'diciembre' y 18
+    # 'Cancelado' -> "sólo 67 de 85 valores son nombres de mes" y 🔴 falso.
+    real = ["diciembre"] * 67 + ["Cancelado"] * 18
+    assert _estructura_con("MES DE LIQUIDACION", real) == []
+    assert _estructura_con("", real) == []                       # y sin título también
+    assert _estructura_con("MES DE LIQUIDACION", [""] * 5) == []  # mes recién archivado
+
+
+def test_columna_movida_sigue_frenando():
+    assert _estructura_con("INTERVENCION", ["diciembre"] * 10)          # otro título
+    assert _estructura_con("", ["Refaldado"] * 10)                      # sin título, otra cosa
+    assert _estructura_con("", ["diciembre"] * 5 + ["Refaldado"] * 5)
+    assert _estructura_con("", ["Cancelado"] * 10)                      # ningún mes
+    assert _estructura_con("", [""] * 10)
+
+
+def test_mes_faltante_se_avisa():
+    rows = CABECERA + [
+        fila("Sin mes", o="ACEPTADO. oficio", t=""),
+        fila("Sin mes LD1", o="SEGUNDA POSICION", t=""),
+        fila("Mal escrito", o="aceptado", t="dicimbre"),
+        fila("Cancelada", o="aceptado", t="Cancelado"),
+        fila("Otro mes", o="aceptado", t="octubre"),
+        fila("Con número", b="S01234567/26", o="aceptado", t=""),
+        fila("Ya cargada", c="408000001", o="aceptado", t=""),
+        fila("Sin INIC", e="", o="tercer posicion", t=""),
+        fila("Sin condición", o="", t=""),
+    ]
+    grupos, avisos = agrupar(rows, ["noviembre", "diciembre"])
+    assert grupos == []
+    assert [a.split(":")[0] for a in avisos] == [
+        "Fila 3 (Sin mes)", "Fila 4 (Sin mes LD1)", "Fila 5 (Mal escrito)"]
+    assert "está vacía" in avisos[0] and '"dicimbre"' in avisos[2]
+
+
+def test_mes_faltante_va_al_pdf_de_guido():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_alertas"))
+    from incidencias import extraer, separar_por_canal
+    _, avisos = agrupar(CABECERA + [
+        fila("11 DE SEPTIEMBRE DE 1888 1306 EXACTA", o="ACEPTADO. oficio", t="")], "diciembre")
+    incs = extraer(f"2026-12-11 15:02:00,000 [WARNING] {avisos[0]}")
+    tecnicas, operativas = separar_por_canal(incs, "puntuales_sin_aviso")
+    assert tecnicas == [] and len(operativas) == 1
+    assert "1888 1306" in operativas[0].ident, operativas[0]
+
+
 if __name__ == "__main__":
     for nombre, fn in list(globals().items()):
         if nombre.startswith("test_"):

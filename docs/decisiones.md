@@ -957,3 +957,26 @@ búsqueda— y lo crea. Se miran siempre los 40, sin cortar en números que no e
 de la numeración podría no ver un ARME ya grabado y crear otro. Calibrado en SAP el 04/12: desde la
 408403914 encontró la 408403930 en el número 16 (178 s, ~11 s por orden); un número inexistente vuelve
 vacío en 5 s sin trabar nada.
+
+## 11/12/2026 — Puntuales sin aviso: la col T se reconoce por su título, y el mes que falta se avisa
+
+**Qué pasó.** A las 14:09 el flujo frenó con "estructura del Excel: movieron columnas" (🔴). No se
+había movido ninguna. Entre el 10/12 y el 11/12 Ale archivó unas 620 filas de PUNTUALES (la solapa
+pasó de 813 a 191) y en la col T quedaron 67 `diciembre` y 18 `Cancelado`, que es lo que llevan los
+denegados en vez del mes. El control pedía que el 90 % de los valores fueran meses, porque el 24/11 la
+columna no tenía título: con el Sheet lleno los cancelados eran pocos; recién archivado, 67 de 85 = 79 %.
+
+**Qué se hizo.**
+- La col T ya tiene título (`MES DE LIQUIDACION`, fila 2): con él queda identificada y no se cuentan
+  meses, así que tampoco frena si el mes recién archivado la deja vacía. Si le borran el título
+  vuelve el control por contenido, sin contar los `Cancelado`. Con otro título, frena como antes.
+- Una fila en INIC, aceptada (o 2ª/3ª), sin aviso ni orden y con la col T vacía o con algo que no es
+  un mes se avisa (PDF de Guido). Antes quedaba afuera en silencio: 11 de Septiembre de 1888 1306
+  EXACTA y LD1 figuran sin cargar en todos los backups del 09 al 11/12. Es la regla del 04/12
+  ("siempre que haya filas con datos que falten van al PDF semanal").
+
+**Medido contra el Sheet de ese día (14:25).** Antes: frenado, "sólo 74 de 92". Después: estructura OK,
+0 órdenes a crear y esas 2 filas avisadas. La corrida de las 14:08 no dejó nada sin cargar.
+
+Test: `test_puntuales_sin_aviso.py` (`test_cancelados_no_son_columna_movida`,
+`test_columna_movida_sigue_frenando`, `test_mes_faltante_se_avisa`, `test_mes_faltante_va_al_pdf_de_guido`).
