@@ -3,17 +3,19 @@
     py test_puntuales_sin_aviso.py
 """
 from puntuales_sin_aviso_client import agrupar
+from drive_client import COL_O, COL_Q, COL_R, COL_T, COL_U, COL_V  # índices vigentes del Sheet
+ANCHO_PUNTUALES = 24   # A..X (ESTADO insertado en la O el 14/12/2026)
 
 
 # Claves completas por defecto: lo que prueba cada test es el agrupado. Las
 # claves vacías las prueba `test_clave_vacia_frena_el_grupo`, pasando u="" / v="".
 def fila(a="", b="", c="", e="INIC", o="", t="noviembre", u="AR-PP01", v="AR-RP01"):
-    r = [""] * 22
-    r[0], r[1], r[2], r[4], r[14], r[19], r[20], r[21] = a, b, c, e, o, t, u, v
+    r = [""] * ANCHO_PUNTUALES
+    r[0], r[1], r[2], r[4], r[COL_O], r[COL_T], r[COL_U], r[COL_V] = a, b, c, e, o, t, u, v
     return r
 
 
-CABECERA = [[""] * 22, [""] * 22]
+CABECERA = [[""] * ANCHO_PUNTUALES, [""] * ANCHO_PUNTUALES]
 
 
 def test_aceptado_abre_y_suma_hasta_tres():
@@ -148,11 +150,11 @@ class _Hoja:
 
 def _estructura_con(titulo_t, valores_t):
     from puntuales_sin_aviso_client import HEADERS_ESPERADOS, verificar_estructura
-    headers = [""] * 22
+    headers = [""] * ANCHO_PUNTUALES
     for i, nombre in HEADERS_ESPERADOS.items():
         headers[i] = nombre
-    headers[19] = titulo_t
-    rows = [[""] * 22, headers] + [fila(f"Calle {i}", t=v) for i, v in enumerate(valores_t)]
+    headers[COL_T] = titulo_t
+    rows = [[""] * ANCHO_PUNTUALES, headers] + [fila(f"Calle {i}", t=v) for i, v in enumerate(valores_t)]
     return verificar_estructura(_Hoja(rows), rows)
 
 

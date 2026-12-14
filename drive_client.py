@@ -15,20 +15,38 @@ load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-# Índices de columna (base 0)
+# Índices de columna (base 0).
+#
+# 14/12/2026 (Guido, después de la videollamada): se INSERTÓ la col O "ESTADO",
+# un desplegable (Aceptado / segunda posicion / tercer posicion / Cambiar
+# prestacion y aceptado / Denegado), y todo lo que estaba de la O en adelante se
+# corrió un lugar. La condición del relevamiento se lee ahora de ESTADO; el
+# texto libre del inspector quedó en "Observaciones" (col P).
+#
+# OJO con los nombres: COL_Q / COL_R / COL_U / COL_V son nombres HISTÓRICOS
+# (los importan varios módulos); hoy apuntan a las columnas R / S / V / W. Lo que
+# manda es el header: TODAS las columnas que se leen están en HEADERS_ESPERADOS,
+# y `..\_alertas\verificar_sheet.py` (primer paso de run_main.bat) frena la
+# corrida con 🛑 si cualquiera se mueve — nunca se lee una columna corrida.
 COL_A = 0   # Dirección (sólo para identificar el caso en logs y reportes)
 COL_B = 1   # Número de aviso
 COL_C = 2   # Número de orden ARRE
 COL_D = 3   # Número de ARME
 COL_E = 4   # Estado (INIC / PROG)
-COL_O = 14  # Condición del relevamiento
-COL_Q = 16  # Especie
-COL_R = 17  # Altura
-COL_U = 20  # Clave operación poda
-COL_V = 21  # Clave retiro de poda
+COL_O = 14  # ESTADO: condición del relevamiento (desplegable, desde el 14/12/2026)
+COL_P = 15  # Observaciones: texto libre del inspector (antes era la condición)
+COL_Q = 17  # Especie            (col R desde el 14/12/2026)
+COL_R = 18  # Altura             (col S)
+# Mes de liquidación (col U desde el 14/12/2026). La lee el reparto entre
+# puntuales (`main.py`) y puntuales aceptados (`main_puntuales_aceptados.py`):
+# ver `aviso_se_acepta`. Puntuales sin aviso la valida además por contenido.
+COL_T = 20
+HEADER_COL_T = "MES DE LIQUIDACION"
+COL_U = 21  # Clave operación poda  (col V)
+COL_V = 22  # Clave retiro de poda  (col W)
 
-# Verificacion de estructura (se usa SOLO cuando una corrida da 0 pendientes, para
-# confirmar que el "0 pendientes" no es por columnas movidas). Headers en fila 2.
+# Verificación de estructura: la hace `verificar_sheet.py` al arrancar cada
+# corrida y `main.py` cuando da 0 pendientes. Headers en fila 2.
 FILA_HEADER = 2
 HEADERS_ESPERADOS = {
     COL_A: "Direccion",
@@ -37,10 +55,22 @@ HEADERS_ESPERADOS = {
     # (`_avisos_que_ya_tienen_orden`): si se moviera, la guarda dejaría de ver la
     # orden ya cargada y el flujo podría crear una segunda. Ver sesión del 18/08/2026.
     COL_C: "ARRE",
+    COL_D: "ARME",
     COL_E: "Estado SAP",
-    COL_O: "Observaciones",
+    COL_O: "ESTADO",
+    COL_P: "Observaciones",
     COL_Q: "Especie",
+    COL_R: "Altura",
+    COL_T: HEADER_COL_T,
+    COL_U: "Clave Modelo",
+    COL_V: "Clave RP",
 }
+
+
+def letra(col_idx0: int) -> str:
+    """La letra de la columna, para los mensajes que lee una persona."""
+    import _estructura
+    return _estructura.col_letra(col_idx0 + 1)
 
 
 def verificar_estructura(sheet) -> list[str]:
@@ -405,6 +435,7 @@ class Posicion:
     condicion: str      # col O
     estado: str         # col E
     direccion: str = ""  # col A — para identificar el caso ante una persona
+    mes_liquidacion: str = ""  # col T — decide si la orden se crea ya aceptada
 
 
 @dataclass
@@ -474,6 +505,21 @@ def msg_orden_ya_cargada(
     )
 
 
+def msg_estado_vacio(fila: int, direccion: str, aviso: str, observaciones: str) -> str:
+    """ESTADO vacío con texto en Observaciones (14/12/2026). Va al PDF de Guido.
+
+    Desde que la condición es el desplegable ESTADO, una fila que sólo trae texto
+    en Observaciones no se carga. Antes ese texto era la condición y, si no se
+    entendía, se avisaba (`msg_condicion_no_reconocida`): sin esto, esos casos
+    quedaban en silencio. Mismo formato y mismas precauciones que ese mensaje.
+    """
+    return (
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): la col ESTADO está "
+        f"vacía y Observaciones dice \"{observaciones}\" — la fila se OMITE hasta que "
+        f"se elija el ESTADO en el desplegable."
+    )
+
+
 def msg_condicion_no_reconocida(
     fila: int, direccion: str, aviso: str, condicion: str
 ) -> str:
@@ -486,7 +532,7 @@ def msg_condicion_no_reconocida(
     lo leería como campo mal cargado y el caso dejaría de alertar por Telegram.
     """
     return (
-        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): la col O dice "
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): la col ESTADO dice "
         f"\"{condicion}\", que no es ninguna de las condiciones que el flujo carga "
         f"(aceptado, segunda posición, tercera posición) — la fila se OMITE. "
         f"Revisar con Guido/Ale cómo corresponde tratarla."
@@ -522,10 +568,10 @@ def msg_altura_invalida(
     token de `PATRONES_TECNICOS`: lo fija `..\_alertas\test_canal_altura_invalida.py`.
     """
     return (
-        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): la col R (altura de "
-        f"copa) dice \"{altura}\", que no es un número, y SAP no graba la orden con eso "
-        f"— se OMITE el caso completo (filas {filas_caso}). Hay que poner la altura en "
-        f"metros en la col R."
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): la col {letra(COL_R)} "
+        f"(altura de copa) dice \"{altura}\", que no es un número, y SAP no graba la "
+        f"orden con eso — se OMITE el caso completo (filas {filas_caso}). Hay que poner "
+        f"la altura en metros en la col {letra(COL_R)}."
     )
 
 
@@ -653,6 +699,7 @@ def _parsear_fila(row: list[str], row_index: int) -> dict | None:
         return None
     condicion_raw = get_col(COL_O)
     return {
+        "observaciones": get_col(COL_P),
         "row_index": row_index,
         "aviso": avisos_celda[0],
         "secundarios": avisos_celda[1:],
@@ -664,6 +711,7 @@ def _parsear_fila(row: list[str], row_index: int) -> dict | None:
         "altura": get_col(COL_R),
         "clave_poda": get_col(COL_U),
         "clave_retiro": get_col(COL_V),
+        "mes_liquidacion": get_col(COL_T),
     }
 
 
@@ -691,7 +739,10 @@ def msg_claves_faltantes(
     Mismo formato y mismas precauciones que `msg_altura_invalida`; lo fija
     `..\_alertas\test_canal_claves_faltantes.py`.
     """
-    cols = " y ".join(f"col {c}" for c in faltan)
+    # `faltan` trae los nombres históricos U/V (`completar_claves`): al mensaje va
+    # la letra real (desde el 14/12/2026 son la V y la W).
+    real = {"U": letra(COL_U), "V": letra(COL_V)}
+    cols = " y ".join(f"col {real.get(c, c)}" for c in faltan)
     varias = len(faltan) > 1
     que = "las claves" if varias else "la clave"
     vacia = "están vacías" if varias else "está vacía"
@@ -741,6 +792,7 @@ def _construir_posicion(f: dict) -> Posicion:
         clave_retiro=clave_retiro,
         condicion=f["condicion_raw"],
         estado=f["estado"],
+        mes_liquidacion=f.get("mes_liquidacion", ""),
     )
 
 
@@ -795,6 +847,10 @@ def agrupar_pendientes(
             if _condicion_alertable(f["condicion"]):
                 logger.warning(msg_condicion_no_reconocida(
                     f["row_index"], f["direccion"], f["aviso"], f["condicion_raw"]))
+            elif (not f["condicion"] and f.get("observaciones")
+                  and _condicion_alertable(_normalizar(f["observaciones"]))):
+                logger.warning(msg_estado_vacio(
+                    f["row_index"], f["direccion"], f["aviso"], f["observaciones"]))
             else:
                 logger.debug(
                     f"Fila {f['row_index']}: aviso {f['aviso']} omitido "
@@ -827,10 +883,104 @@ def agrupar_pendientes(
     return list(avisos.values())
 
 
-def leer_avisos_pendientes(dry_run: bool = False) -> list[Aviso]:
+# ------------------------------------------------- puntuales aceptados (14/12)
+#
+# Guido, 14/12/2026: el puntual que entra a SAP con aviso y con mes de
+# liquidación en la col T se acepta en el mismo paso en que se crea la orden.
+# Jonathan, 14/12/2026: es un flujo PROPIO (`main_puntuales_aceptados.py`), y
+# cuenta el mes en curso o el anterior (como sin aviso).
+#
+# El reparto entre ese flujo y `main.py` vive en UNA sola función, que usan los
+# dos: así una fila no la pueden tomar ambos ni quedar sin que la tome ninguno.
+
+def _mes_normalizado(texto: str) -> str:
+    return _normalizar(texto)
+
+
+def clasificar_aceptacion(aviso: Aviso, hoy=None) -> tuple[bool, str]:
+    """(se acepta, detalle si la col T es inconsistente — "" si no lo es).
+
+    Se acepta si TODAS las posiciones traen en la col T el mismo mes y es el mes
+    en curso o el anterior. Si ninguna trae mes, no se acepta y no hay nada que
+    avisar (es lo normal hasta que Ale lo completa). Si unas sí y otras no, o
+    traen meses distintos, o algo que no es un mes, no se acepta y se devuelve
+    el detalle para avisarlo: no se adivina cuál vale.
+    """
+    # Import diferido: puntuales_sin_aviso_client importa este módulo.
+    from puntuales_sin_aviso_client import meses_a_cargar, MESES_ES
+
+    meses = [_mes_normalizado(p.mes_liquidacion) for p in aviso.posiciones]
+    if not any(meses):
+        return False, ""
+    distintos = sorted(set(meses))
+    if len(distintos) == 1 and distintos[0] in meses_a_cargar(hoy):
+        return True, ""
+    if len(distintos) == 1 and distintos[0] in MESES_ES[1:]:
+        # Un mes de liquidación viejo (ni el en curso ni el anterior): la orden
+        # se crea como siempre, en PROG. No es un dato mal cargado.
+        return False, ""
+    detalle = ", ".join(
+        f"fila {p.row_index} = '{p.mes_liquidacion or 'vacía'}'" for p in aviso.posiciones)
+    return False, detalle
+
+
+def aviso_se_acepta(aviso: Aviso, hoy=None) -> bool:
+    """¿Lo carga puntuales aceptados (True) o puntuales (`main.py`, False)?"""
+    return clasificar_aceptacion(aviso, hoy)[0]
+
+
+def msg_mes_liquidacion_inconsistente(aviso: Aviso, detalle: str) -> str:
+    """Va al PDF de Guido: el mes lo carga Ale, y el robot no elige cuál vale."""
+    p = aviso.posiciones[0]
+    return (
+        f"Fila {p.row_index} ({p.direccion or 'sin direccion'} / {aviso.numero}): el mes "
+        f"de liquidación de la col {letra(COL_T)} no es el mismo en todas las filas del reclamo "
+        f"({detalle}) — la orden se carga sin aceptar (queda en PROG). Para que salga "
+        f"aceptada, poner el mismo mes en todas sus filas antes de la carga."
+    )
+
+
+def col_t_es_mes_de_liquidacion(all_rows: list[list[str]]) -> bool:
+    """¿La col T sigue siendo 'MES DE LIQUIDACION' (fila 2)? Si la movieron, el
+    reparto no se hace: todo va a `main.py` como siempre, y puntuales aceptados
+    frena con alerta de estructura."""
+    if len(all_rows) < FILA_HEADER:
+        return False
+    fila = all_rows[FILA_HEADER - 1]
+    titulo = fila[COL_T] if COL_T < len(fila) else ""
+    return _normalizar(titulo) == _normalizar(HEADER_COL_T)
+
+
+def repartir_aceptados(avisos: list[Aviso], aceptados: bool, col_t_ok: bool,
+                       hoy=None, avisar: bool = False) -> list[Aviso]:
+    """Los avisos que le tocan a cada flujo.
+
+    `aceptados=True` -> los de puntuales aceptados; `False` -> los de `main.py`.
+    Con la col T fuera de lugar (`col_t_ok=False`) todo es de `main.py`.
+    `avisar`: loguea las col T inconsistentes (sólo `main.py`, para que el aviso
+    salga una vez y por el log de puntuales).
+    """
+    if not col_t_ok:
+        return [] if aceptados else list(avisos)
+    quedan = []
+    for av in avisos:
+        se_acepta, detalle = clasificar_aceptacion(av, hoy)
+        if detalle and avisar:
+            logger.warning(msg_mes_liquidacion_inconsistente(av, detalle))
+        if se_acepta == aceptados:
+            quedan.append(av)
+    return quedan
+
+
+def leer_avisos_pendientes(dry_run: bool = False,
+                           aceptados: Optional[bool] = None) -> list[Aviso]:
     """
     Lee la planilla y devuelve una lista de Aviso con sus posiciones,
     filtrando las filas sin procesar con condición válida (ver `agrupar_pendientes`).
+
+    `aceptados`: None = todos (como siempre); False = sólo los que carga `main.py`
+    (sin mes de liquidación aceptable); True = sólo los de puntuales aceptados.
+    Ver `aviso_se_acepta`.
     """
     sheet = _get_sheet()
     all_rows = sheet.get_all_values()
@@ -865,6 +1015,19 @@ def leer_avisos_pendientes(dry_run: bool = False) -> list[Aviso]:
     for mensaje in detectar_posiciones_huerfanas(data_rows, blancas):
         logger.warning(mensaje)
 
+    # Reparto con puntuales aceptados (14/12/2026). Lo de arriba (huérfanas,
+    # altura, claves) ya se avisó: puntuales aceptados no lo repite.
+    if aceptados is not None:
+        col_t_ok = col_t_es_mes_de_liquidacion(all_rows)
+        if not col_t_ok and aceptados:
+            logger.error(
+                f"La col T de PUNTUALES no dice '{HEADER_COL_T}' — puntuales aceptados no "
+                f"carga nada hasta que se revise la estructura del Sheet")
+        result = repartir_aceptados(result, aceptados, col_t_ok,
+                                    avisar=(aceptados is False))
+        cuales = "a aceptar al crear" if aceptados else "a cargar sin aceptar"
+        logger.info(f"De esos, {cuales}: {len(result)}")
+
     logger.info(f"Avisos pendientes encontrados: {len(result)}")
     if dry_run:
         for av in result:
@@ -880,13 +1043,16 @@ def escribir_resultados(
     numero_orden: str,
     numero_arme: str,
     dry_run: bool = False,
+    estado: str = "PROG",
 ) -> None:
     """
-    Actualiza col C (orden), col D (ARME) y col E (PROG) para todas las posiciones del aviso.
+    Actualiza col C (orden), col D (ARME) y col E (`estado`) para todas las posiciones
+    del aviso. `PROG` en puntuales; `REOK` en puntuales aceptados, sólo con el ARME
+    releído en ACEP.
     """
     if dry_run:
         for p in posiciones:
-            logger.info(f"[DRY-RUN] fila {p.row_index}: C={numero_orden} | D={numero_arme} | E=PROG")
+            logger.info(f"[DRY-RUN] fila {p.row_index}: C={numero_orden} | D={numero_arme} | E={estado}")
         return
 
     if not posiciones:
@@ -903,7 +1069,7 @@ def escribir_resultados(
         raise RuntimeError(
             f"Aviso {posiciones[0].aviso}: la orden {numero_orden} (+ARME {numero_arme}) "
             f"se creó en SAP pero NO se pudo ubicar la fila en el Sheet sin riesgo de "
-            f"corromper filas vecinas. Cargar a mano: C={numero_orden} D={numero_arme} E=PROG."
+            f"corromper filas vecinas. Cargar a mano: C={numero_orden} D={numero_arme} E={estado}."
         )
 
     updates = []
@@ -911,7 +1077,7 @@ def escribir_resultados(
     for row in filas:
         updates.append({"range": f"C{row}", "values": [[numero_orden]]})
         updates.append({"range": f"D{row}", "values": [[numero_arme]]})
-        updates.append({"range": f"E{row}", "values": [["PROG"]]})
+        updates.append({"range": f"E{row}", "values": [[estado]]})
         bold_ranges.append(f"C{row}:D{row}")
 
     sheet.batch_update(updates)
@@ -921,7 +1087,7 @@ def escribir_resultados(
     for rng in bold_ranges:
         sheet.format(rng, fmt_bold)
 
-    logger.info(f"Drive actualizado: orden={numero_orden} ARME={numero_arme} en fila(s) {filas}")
+    logger.info(f"Drive actualizado: orden={numero_orden} ARME={numero_arme} E={estado} en fila(s) {filas}")
 
 
 def get_sheet_instance() -> gspread.Worksheet:

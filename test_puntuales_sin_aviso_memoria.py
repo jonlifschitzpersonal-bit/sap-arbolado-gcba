@@ -13,6 +13,8 @@ import types
 from pathlib import Path
 
 import main_puntuales_sin_aviso as m
+from drive_client import COL_O, COL_Q, COL_R, COL_T, COL_U, COL_V  # índices vigentes del Sheet
+ANCHO_PUNTUALES = 24   # A..X (ESTADO insertado en la O el 14/12/2026)
 from puntuales_sin_aviso_client import agrupar
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_alertas"))
@@ -28,13 +30,13 @@ def check(nombre, cond, detalle=""):
 
 
 def fila(a, o, c=""):
-    r = [""] * 22
-    r[0], r[2], r[4], r[14], r[19], r[20], r[21] = a, c, "INIC", o, "noviembre", "AR-PP01", "AR-RP01"
+    r = [""] * ANCHO_PUNTUALES
+    r[0], r[2], r[4], r[COL_O], r[COL_T], r[COL_U], r[COL_V] = a, c, "INIC", o, "noviembre", "AR-PP01", "AR-RP01"
     return r
 
 
 def grupo(direccion="Calle Falsa 123"):
-    rows = [[""] * 22, [""] * 22, fila(direccion, "ACEPTADO")]
+    rows = [[""] * ANCHO_PUNTUALES, [""] * ANCHO_PUNTUALES, fila(direccion, "ACEPTADO")]
     return agrupar(rows, "noviembre")[0][0]
 
 
@@ -157,7 +159,7 @@ def test_arre_sin_arme_se_recuerda_en_cada_corrida():
         pass
     dato = reg[g.clave_registro()]
     check("la memoria dice que el ARME quedó incierto", dato["arme"] == "" and "ARME incierto" in dato["estado"], dato)
-    rows = [[""] * 22, [""] * 22, fila("Vuelta de Obligado 1118 LD1", "ACEPTADO", c=dato["arre"])]
+    rows = [[""] * ANCHO_PUNTUALES, [""] * ANCHO_PUNTUALES, fila("Vuelta de Obligado 1118 LD1", "ACEPTADO", c=dato["arre"])]
     msgs = m.ordenes_sin_arme(reg, rows)
     check("se avisa con la dirección", len(msgs) == 1 and msgs[0].startswith(
         "Fila 3 (Vuelta de Obligado 1118 LD1)"), msgs)
@@ -170,7 +172,7 @@ def test_arre_sin_arme_se_recuerda_en_cada_corrida():
 
 def test_un_grupo_trabado_no_frena_a_los_demas():
     sap, escrito = preparar()
-    rows = [[""] * 22, [""] * 22, fila("Trabada 1", "ACEPTADO"), fila("", ""), fila("Sana 2", "ACEPTADO")]
+    rows = [[""] * ANCHO_PUNTUALES, [""] * ANCHO_PUNTUALES, fila("Trabada 1", "ACEPTADO"), fila("", ""), fila("Sana 2", "ACEPTADO")]
     grupos, _ = agrupar(rows, "noviembre")
     reg = {grupos[0].clave_registro(): {"arre": "", "arme": "", "fecha": "2026-12-04T13:18:00",
                                         "estado": "ARRE incierta: corte"}}
@@ -232,7 +234,7 @@ def test_buscar_arme_el_caso_real_del_04_12():
 def test_completa_sola_la_orden_a_medias():
     t = "Vuelta de Obligado 1118 LD1 PPU"
     sap, escrito = _sap_con_numeracion({"408403914": ("ARRE", t), "408403915": ("ARRE", "otra")})
-    rows = [[""] * 22, [""] * 22, fila("Vuelta de Obligado 1118 LD1", "ACEPTADO", c="408403914")]
+    rows = [[""] * ANCHO_PUNTUALES, [""] * ANCHO_PUNTUALES, fila("Vuelta de Obligado 1118 LD1", "ACEPTADO", c="408403914")]
     reg = {"k": {"arre": "408403914", "arme": "", "fecha": "2026-12-04T13:16:08",
                  "estado": "ARME incierto: desconectado de sus clientes"}}
     resueltas = m.completar_ordenes_sin_arme(reg, None, rows)

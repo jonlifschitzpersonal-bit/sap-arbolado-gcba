@@ -65,9 +65,11 @@ SPREADSHEETS = [
         "label": "arbolado",
         "abrir": ("nombre", "Seguimiento Arbolado 2026"),
         "tabs_operativas": {
-            # PUNTUALES: A dir, B aviso, C orden, D arme, E estado, O cond,
-            #            Q especie, R altura, U clave poda, V clave retiro
-            "PUNTUALES":     [0, 1, 2, 3, 4, 14, 16, 17, 20, 21],
+            # PUNTUALES (desde el 14/12/2026, con ESTADO insertado en la O):
+            #   A dir, B aviso, C orden, D arme, E estado, O ESTADO (condición),
+            #   P observaciones, R especie, S altura, U mes liq., V clave poda,
+            #   W clave retiro
+            "PUNTUALES":     [0, 1, 2, 3, 4, 14, 15, 17, 18, 20, 21, 22],
             # PLANTACIONES: A n, B dir, C aviso, D arre, E arme, F estado,
             #               L fecha lib, X cant, Y clave, AA cant, AB clave
             "PLANTACIONES":  [0, 1, 2, 3, 4, 5, 11, 23, 24, 26, 27],

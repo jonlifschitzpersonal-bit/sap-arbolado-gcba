@@ -15,6 +15,7 @@ spec.** Nunca reusar código de un flujo en otro sin confirmarlo con Guido.
 | Flujo (nombre de cara al cliente) | Main | Módulos | Spec | Skip | Horario | Estado final |
 |---|---|---|---|---|---|---|
 | **Puntuales** (poda por reclamo) | `main.py` | `drive_client` · `sap_client` | `Flujo_Completo_Arbolado_Puntuales.md` | `skip_avisos.txt` | 13:00 / 15:45 | col E = `PROG` |
+| **Puntuales aceptados** (con aviso + mes de liquidación) | `main_puntuales_aceptados.py` | `drive_client` · `sap_puntuales_aceptados` | docstrings de los módulos + `docs/transcripcion-videollamada-guido.md` (videollamada 4) | `skip_puntuales_aceptados.txt` | paso 3c de `run_main.bat` (13:00 / 15:45) | C = ARRE, D = ARME aceptado, E = `REOK` |
 | **Puntuales sin aviso** (fenómeno del Niño) | `main_puntuales_sin_aviso.py` | `puntuales_sin_aviso_client` · `sap_puntuales_sin_aviso` | docstrings de los módulos | `skip_puntuales_sin_aviso.txt` | paso 3b de `run_main.bat` (13:00 / 15:45) | C = ARRE, D = ARME aceptado, E = `REOK` |
 | **Extracciones** | `main_extracciones.py` | `extracciones_drive` · `sap_extracciones` | `docs/flujo-extracciones.md` | `skip_extracciones.txt` | 11:45 | col E = `OPER` |
 | **Agrandar plantera** | `main_plantaciones.py` | `plantaciones_client` · `sap_plantaciones` | `docs/flujo-plantaciones.md` | `skip_plantaciones.txt` | 12:45 | col F = `OPER` |
@@ -142,6 +143,13 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   `aceptado`—, y **la usan `drive_client` y `_cancelar_denegados` los dos**. Si cada uno vuelve
   a tener criterio propio, la fila que uno descarta y el otro no reconoce queda en un limbo: no se
   carga, no se cancela y reaparece en el PDF para siempre (`denegaod`, 31/08/2026).
+- **Puntuales: la condición es la col O `ESTADO` (desplegable, insertado por Guido el 14/12/2026);
+  `Observaciones` pasó a la P y es texto libre.** Todo lo de la O en adelante se corrió: los `COL_*` de
+  `drive_client` tienen nombres HISTÓRICOS y TODAS las columnas leídas están en `HEADERS_ESPERADOS`,
+  así `verificar_sheet.py` frena la corrida si se mueve una. ESTADO vacío + Observaciones con texto ⇒ PDF.
+- **Puntuales vs. puntuales aceptados: el reparto es UNA función** (`drive_client.aviso_se_acepta`).
+  Todas las filas del reclamo con el mismo mes en la col T, en curso o anterior ⇒ aceptados (ARME en
+  ACEP/AR3, `REOK`); si no, `main.py` (`PROG`). Col T mixta ⇒ `main.py` + PDF de Guido. `test_puntuales_aceptados.py`.
 - **Puntuales: el grupo planificador se fuerza a `ARP`** (SUACI a veces manda `ARS`). Confirmado con Guido.
 - **Puntuales: de las claves U/V vacías SÓLO se completa la U de la 1ª posición (`AR-PP01`)**; cualquier
   otra vacía ⇒ el caso entero espera y va al PDF de Guido (`drive_client.completar_claves`, también en

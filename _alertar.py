@@ -70,6 +70,11 @@ def analizar(bloque: str) -> tuple[bool, list[str]]:
         # Sin la palabra suelta en minúscula (ver RE_AVISO_INVALIDO en el CLAUDE.md raíz).
         motivos.append(f"main_puntuales_sin_aviso.py (fenómeno del Niño) terminó con "
                        f"exit={m.group(1)} — ver arbolado\\puntuales_sin_aviso.log")
+    # Puntuales aceptados (paso 3c, 14/12/2026): misma idea que sin aviso.
+    m = re.search(r"main_puntuales_aceptados\.py exit=(-?\d+)", bloque)
+    if m and int(m.group(1)) != 0:
+        motivos.append(f"main_puntuales_aceptados.py (puntuales aceptados) terminó con "
+                       f"exit={m.group(1)} — ver arbolado\\puntuales_aceptados.log")
     if re.search(r"\[ERROR\]", bloque):
         if not any("reportó" in mo for mo in motivos):
             motivos.append("hubo entradas [ERROR] en el log")

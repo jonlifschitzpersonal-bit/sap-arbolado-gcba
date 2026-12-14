@@ -1004,3 +1004,64 @@ además tiene el video). Lo que Guido **no dijo** se sacó de las órdenes manua
 - **Salir sin grabar con el popup leído**: `_descartar_popup_cambios` aprieta 'Sí' en cualquier popup;
   sobre un "¿grabar?" eso graba. `salir_sin_grabar` lo lee antes. En la calibración del 13/12 el `/n`
   salió sin popup.
+
+## 14/12/2026 — Puntuales aceptados: flujo propio, reparto en una sola función
+
+Guido, videollamada del 14/12 (`transcripcion-videollamada-guido.md`, videollamada 4): el puntual que
+entra a SAP con aviso y con mes de liquidación se acepta **en el mismo paso** en que se crea la orden
+(*"una vez que vos generás en el 36 la orden, ahí ya directamente lo aceptás"*). Pasos del ARME: ARC →
+AR3, EJEC → TFIN → ACEP, liberar, grabar — los mismos que puntuales sin aviso, así que
+`sap_puntuales_aceptados` usa `crear_arme_aceptado` / `verificar_arme` de ese motor en vez de copiarlos.
+
+Decisiones de Jonathan (14/12):
+- **Flujo propio** (`main_puntuales_aceptados.py`, paso 3c de `run_main.bat`), no un cambio de `main.py`.
+- **Mes en curso o el anterior**, como sin aviso (04/12). La orden lleva el mes de la fila
+  (`procesar_iw22(..., periodo_orden=)`; sin el parámetro, el mes actual de siempre).
+- **Sólo órdenes nuevas.** Las 7 filas que el 14/12 ya estaban en PROG con `diciembre` (PARAGUAY 5205,
+  DUMONT, SANTOS 2453, SOLER 4501, soler 4514) no se tocan. CHARCAS 4599 la aceptó Guido a mano en la
+  llamada (ARME `408406197`).
+
+**El reparto vive en una sola función** (`drive_client.aviso_se_acepta`), que usan los dos flujos, y se
+aplica **después** de las guardas de datos: así `main.py` sigue avisando una sola vez (huérfanas,
+claves, altura) y el flujo nuevo no lo repite (silencia el logger de `drive_client`). Es la misma
+lección de `denegaod` (31/08): dos criterios para la misma fila dejan casos en un limbo. Medido sobre
+el Sheet del 14/12 a las 11:13: 5 avisos pendientes, 4 para `main.py` y 1 para aceptados (GUATEMALA
+4477), disjuntos y completos.
+
+- **Col T mixta** (una fila con mes y otra sin, o meses distintos) ⇒ `main.py` (`PROG`) + PDF de Guido:
+  el robot no elige cuál vale.
+- **Col del mes fuera de lugar** ⇒ todo a `main.py`, como antes del 14/12, y aceptados frena con
+  alerta de estructura. Desde el cambio de columnas de ese mismo día el mes SÍ está en
+  `HEADERS_ESPERADOS` de puntuales; sin aviso lo saca de su copia porque lo valida por su cuenta (por
+  contenido si le borran el título, 11/12).
+- **ARME que no quedó en ACEP al releer** ⇒ se anotan C y D con `PROG` (lo que es verdad) y 🔴 a
+  Telegram. El nº de orden no se pierde.
+
+## 14/12/2026 — PUNTUALES: la condición pasa a la col O `ESTADO` (columna insertada)
+
+Pedido en la videollamada del 14/12 (Guido: *"ponerlo en esta misma columna, insertar acá"*). Esa
+mañana Guido **insertó** la col O `ESTADO`, un desplegable con `Aceptado`, `segunda posicion`,
+`tercer posicion`, `Cambiar prestacion y aceptado` y `Denegado`, y la completó para todas las filas
+abiertas (91 Aceptado, 41 Denegado, 27 segunda, 12 tercer, 1 cambiar prestación; 32 vacías). Las
+`Observaciones` pasaron a la P, y todo lo de la O en adelante se corrió un lugar: especie R, altura
+S, mes de liquidación U, claves V/W.
+
+Por qué no se migró a lectura dinámica por header en el momento: eran las 11:40, la corrida de las
+13:00 la habría frenado `verificar_sheet.py` (🛑, sin cargar) y la migración toca cinco módulos que
+importan las constantes. Se hizo lo que da la misma garantía con menos riesgo: índices nuevos y
+**todas** las columnas leídas en `HEADERS_ESPERADOS`, que `verificar_sheet.py` chequea al principio
+de cada corrida. Si vuelven a mover una, la corrida frena ruidosamente antes de SAP; nunca lee una
+columna corrida en silencio. Los nombres `COL_Q/R/T/U/V` quedan como históricos (los importan los
+módulos de puntuales, sin aviso, completar y cancelar). Los mensajes al PDF calculan la letra real
+(`drive_client.letra`): decían "col R" para la altura, que ahora es la S.
+
+- **ESTADO vacío con texto en Observaciones ⇒ PDF de Guido** (`msg_estado_vacio`). Antes ese texto era
+  la condición y, si no se entendía, se avisaba: sin esto, 7 casos (filas 28, 31, 34, 35, 61, 68,
+  180) habrían quedado en silencio. Con las dos vacías no se avisa (reclamo recién bajado, sin relevar).
+- `Denegado` lo sigue cancelando `_cancelar_denegados.py` (mismo `es_condicion_no_se_carga`).
+- `Cambiar prestacion y aceptado` no se carga: va al PDF hasta que Guido diga quién cambia la prestación.
+- El backup a git conserva ESTADO, Observaciones y el mes (whitelist actualizada).
+
+Verificado contra el Sheet a las 11:43: `verificar_sheet.py` OK, los mismos 5 avisos pendientes que
+antes del cambio, con especie, altura, claves y mes bien leídos, y el reparto con aceptados disjunto y
+completo. Tests: todos los de `arbolado\` y los 42 de `_alertas\`.

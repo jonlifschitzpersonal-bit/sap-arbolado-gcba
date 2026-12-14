@@ -44,7 +44,7 @@ from typing import Optional
 import gspread
 
 from drive_client import (
-    COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V,
+    COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V, COL_T,
     HEADERS_ESPERADOS as HEADERS_PUNTUALES,
     FILA_HEADER,
     Aviso,
@@ -59,9 +59,9 @@ logger = logging.getLogger(__name__)
 
 SHEET_NAME = "PUNTUALES"
 
-# Col T: mes de liquidación. Sin título hasta diciembre de 2026; al 11/12/2026,
-# 'MES DE LIQUIDACION'.
-COL_T = 19
+# Mes de liquidación: sin título hasta diciembre de 2026; al 11/12/2026,
+# 'MES DE LIQUIDACION'. Desde el 14/12/2026 es la col U (se insertó ESTADO en la
+# O): el índice viene de drive_client (`COL_T`, nombre histórico).
 
 # La 1ª fila de datos: fila 1 = banner, fila 2 = headers.
 FILA_PRIMER_DATO = 3
@@ -88,6 +88,9 @@ MESES_ES = ["", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
 # Headers que se verifican por nombre (fila 2). Los mismos de puntuales más las
 # columnas que este flujo lee y puntuales no chequea.
 HEADERS_ESPERADOS = dict(HEADERS_PUNTUALES)
+# El mes de liquidación se valida acá aparte (`verificar_estructura`): por título
+# y, si se lo borran, por contenido. No se pide estricto.
+HEADERS_ESPERADOS.pop(COL_T, None)
 HEADERS_ESPERADOS.update({
     COL_D: "ARME",
     COL_R: "Altura",
@@ -302,7 +305,8 @@ def _msg_mes_faltante(row: list[str], row_index: int) -> Optional[str]:
     if f.estado != ESTADO_INIC or f.condicion not in COND_ABRE | COND_SUMA:
         return None
     que = (f"dice \"{f.mes}\", que no es un mes" if f.mes else "está vacía")
-    return (f"{f.ident()}: la col T (mes de liquidación) {que} — no se sabe en qué "
+    from drive_client import letra
+    return (f"{f.ident()}: la col {letra(COL_T)} (mes de liquidación) {que} — no se sabe en qué "
             f"mes va la orden, no se carga hasta que se complete")
 
 

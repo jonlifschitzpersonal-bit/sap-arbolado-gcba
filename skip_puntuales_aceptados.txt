@@ -1,0 +1,3 @@
+# Avisos que puntuales aceptados (main_puntuales_aceptados.py) NO debe cargar.
+# Un número de aviso por línea (ej. S01305166/26). Se aceptan comentarios con #.
+# Al resolverse el problema del caso, sacarlo de acá.

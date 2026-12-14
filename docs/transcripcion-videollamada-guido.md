@@ -193,3 +193,122 @@ en orden de fila + 5 AF (dur 1), Emplaz `0022`/`C14`/`11/2026`, ARRE en `TFIN`; 
   tercera posición / cambiar prestación + aceptado) en lugar de interpretar observaciones libres.
 - Cambio de prestación desde puntuales: misma columna, con macheo a la prestación destino en SAP.
 - Próxima reunión: viernes 18/12/2026. Jonathan manda antes avisos de prueba de los dos flujos.
+
+---
+
+## Videollamada 4 — 14/12/2026 — Desplegable de puntuales, puntuales aceptados y bajada diaria
+
+Con Guido Villaverde y Alexis Galimberti. Fuente: transcripción literal de Granola (pegada por
+Jonathan el 14/12) + 33 capturas de pantalla de la llamada. El resumen automático de Granola
+(`https://notes.granola.ai/t/7bf3cdf6-0fe8-494e-a056-d077b75f3f2d-009c2hma`) tiene errores de
+transcripción: donde dice "1996" es **2026**, y "AR Teléfono" es **`AR*`** (se ve en la captura).
+
+### 1. Col O "Observaciones" de PUNTUALES con desplegable (lo hace Guido)
+
+Guido, literal: *"va a figurar aceptado, segunda posición, tercera posición. Cancelado y cambiar de
+prestación y aceptado cuando es de, no sé, un reclamo de extracción que viene puntual"*. Lo pone él
+después de la llamada; el detalle que hoy escriben en la col O lo va a borrar *"cosa de que quede
+solo el detalle de lo que pone"*. En la captura, Sheets le ofrece "Convertir en desplegables" sobre
+la misma col O: no parece una columna nueva (confirmar).
+
+*"Lo único que vas a tener que modificar, o que va a tener que hacerla ella, es cuando dice cambiar
+prestación, que vaya y cambie la prestación a poda. Y después le genere la orden"*. **No queda claro
+quién cambia la prestación** (Ale a mano o el robot): pregunta abierta para Guido.
+
+Nota: la fila 136 (`SEgunda posicion`) que se mencionó en la llamada **sí la tomaba el robot**
+(`_normalizar` saca mayúsculas). Las que no se toman son las de typo (`tercer posciion`, 2 filas al
+14/12): el desplegable lo resuelve.
+
+### 2. Puntuales aceptados: la orden se crea ya aceptada
+
+Guido: *"Habría que agregarle al flujo de los puntuales, una vez que hace la orden y ya lo carga en
+SAP, que lo acepte directamente."* — *"una vez que vos generás en el 36 la orden, ahí ya
+directamente lo aceptás. No hace falta pasarlo primero a OPER y después entrar al 32 y ahí volverlo
+a poner. Eso lo hace todo junto."*
+
+Pasos en el ARME (IW36): *"en ARC cambiarlo a AR3. Y es lo único que modificás. Después de EJEC lo
+pasás a TFIN. Y de TFIN acepta. Volvés para atrás. Bueno, no vas a tener la banderita liberada, así
+que lo liberás. Y lo guardás."* O sea: grupo planificador `ARC` → `AR3`, status INIC → EJEC → TFIN →
+ACEP, liberar, grabar. Es la misma mecánica de puntuales sin aviso.
+
+**Condición**: *"lo vas a aceptar en los que tengan el mes de liquidación de diciembre"* — *"que
+tenga el mes de liquidación diciembre. Y que tenga número de aviso. Y ya se quedaría aceptado. Eso
+es en el día."* Jonathan (14/12): cuenta el mes en curso **o el anterior** (mismo criterio que sin
+aviso); se aceptan sólo las órdenes **nuevas** (las que ya están en PROG con mes no se tocan); y es
+un **flujo propio** ("puntuales aceptados"), no un cambio de `main.py`.
+
+En la llamada Guido aceptó a mano el ARME `408406197` (CHARCAS 4599) como ejemplo: antes estaba en
+`ARC`, `AR-MA-14`, `LIB. KKMP PREC`, EJEC, esquema `PM-ORD10`; ACEP es el status nº 80 ("Medición
+Aceptada"). Hoy la fila 173 está en `REOK`.
+
+### 3. Bajada diaria de reclamos (Alexis)
+
+Hoy la hace Alexis a mano. **IW66** ("Modificar medidas: Selección avisos"):
+
+| Campo | Valor |
+|---|---|
+| Fecha de aviso | desde **01.01.2026** (trae `15.09.2026` por default); *"a veces usamos el 2025 porque nos derivan reclamos viejos de corte raíz"*. Hasta: hoy (automático) |
+| Sólo medidas sin concluir | tildado (default) |
+| Grupo planificación | **`AR*`** |
+| Área de empresa | `C14` |
+| Layout | **`/MEO_AVI_66`** |
+
+Ejecutar (F8). La lista ("Lista avisos") trae `Aviso · ArE · Orden · Cl. · GP · Fecha de aviso ·
+CdMed · Texto código medidas · Descripción · Modificado el · Calle`. Se filtra la columna *Texto
+código medidas* por prestación y se ordena por *Fecha de aviso* para ver los últimos: *"mañana yo
+hago la bajada y me fijo los reclamos que entraron el día de hoy"*.
+
+Por cada aviso nuevo se copia a la solapa de su prestación: **aviso (col B), dirección (la
+*Descripción*, col A), fecha de aviso (col F) y comentario del vecino (col L)**; `Estado SAP` queda
+en `INIC` (captura: fila 206, COSTA RICA 4186). La fecha límite (col G) se calcula sola. Los datos
+del vecino (nombre, teléfono) no están en SAP y quedan vacíos (*"que ponga solo los comentarios"*).
+
+- **Comentario**: en IW22 del aviso, pestaña *Aviso* → *Circunstancias* → caja
+  **"Circunst.txt.explic."** (el robot lo lee en IW23, sin modificar).
+- **Corte de raíz**: la fecha que importa es **"Modificado el"**, no la de aviso (les derivan
+  reclamos viejos).
+- **Problemas de intervención**: entran por **3 códigos** (selección múltiple): PROBLEMAS CON
+  INTERVENCION DE ARBOLADO (6.13), ARBOL: ENFERMEDADES (6.02) y RAMAS Y TRONCOS: SOLICITUD DE
+  RETIRO DE (6.12). Van a su solapa: dirección, aviso, fecha (col C) y comentario (col F); la
+  `estado en sap` queda vacía.
+- **Sin duplicados**: *"si se puede controlar para que los reclamos no estén repetidos en el Drive,
+  bienvenido"* — Jonathan: sí se puede.
+- **Horario**: Alexis pidió 8:00 y 12:00 (los inspectores salen a las 8 y al mediodía se les manda
+  lo nuevo); Jonathan: no antes de las 9 (la VPN se cae cada 4-5 h). Quedó **09:00 y 12:15** (a las
+  12:00 corre corte de raíz).
+- **A qué solapa va cada prestación** (WhatsApp de Alexis al grupo "Consultas SAP IA", 14/12
+  10:51, pasado por Jonathan):
+
+  | Texto código medidas | Solapa |
+  |---|---|
+  | ARBOL: PODA DE RAMAS INTEGRAL Y DESPEJES | `PUNTUALES` |
+  | ARBOL: SOLICITUD DE EXTRACCION | `EXTRACCIONES` |
+  | ARBOL: CORTE DE RAICES QUE PRODUCEN ROTU | `CORTE DE RAIZ` |
+  | PROBLEMAS CON INTERVENCION DE ARBOLADO | `Problemas de intervención de ar` |
+  | RAMAS Y TRONCOS: SOLICITUD DE RETIRO DE | `Problemas de intervención de ar` |
+  | ARBOL: SOLICITUD DE PLANTACIONES | `PLANTACIONES` |
+  | ARBOL: ENFERMEDADES | `Problemas de intervención de ar` |
+
+  `Resoluciones Urbanas - Veredas` y `CORDON: ROTO Y/O FALTANTE` no están en la lista: no se bajan.
+
+Los 9 valores de *Texto código medidas* que ofrece el filtro: PODA DE RAMAS INTEGRAL Y DESPEJES,
+SOLICITUD DE EXTRACCION, CORTE DE RAICES QUE PRODUCEN ROTU, PROBLEMAS CON INTERVENCION DE ARBOLADO,
+RAMAS Y TRONCOS: SOLICITUD DE RETIRO DE, SOLICITUD DE PLANTACIONES, ENFERMEDADES, `Resoluciones
+Urbanas - Veredas` y `CORDON: ROTO Y/O FALTANTE`.
+
+Lo que dice la grilla y no se habló: los GP son `ARS` (puntual recién entrado de SUACI,
+"Ssgcom-Poda"), `ARP` (ya tiene orden) y `AR1` (corte de raíz, intervención, lineal); las clases son
+`SU`, `OF` (avisos `110xxxxx`) y `RE`; la lista trae avisos abiertos **desde 2025**, así que hace
+falta una ventana de fechas además del control de duplicados.
+
+### Preguntas abiertas
+
+1. **Guido**: con `cambiar de prestación y aceptado`, ¿la prestación a 6.06 la cambia Ale a mano y
+   el robot espera, o la cambia el robot? Mientras tanto no se carga y va al PDF.
+2. ~~**Guido**: texto exacto de los valores del desplegable~~ — **respondido** ese mismo día: Guido
+   INSERTÓ la col O `ESTADO` (Aceptado / segunda posicion / tercer posicion / Cambiar prestacion y
+   aceptado / Denegado); `Observaciones` pasó a la P. Ver `decisiones.md` (14/12/2026).
+3. ~~**Alexis**: el mapeo prestación → solapa~~ — **respondido** por WhatsApp (tabla de arriba).
+   Sigue abierto: un 6.06 con grupo AR1 (poda lineal), ¿va igual a PUNTUALES?
+4. **Alexis**: ¿se bajan los avisos de clase `OF` y `RE`, o sólo `SU`? ¿Qué es el ` C` al final de
+   la descripción de algunos avisos?

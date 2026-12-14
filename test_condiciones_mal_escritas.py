@@ -34,7 +34,7 @@ from drive_client import (
     COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V,
 )
 
-ANCHO = 22
+ANCHO = 24   # A..X (ESTADO insertado en la O el 14/12/2026)
 fallos = 0
 
 

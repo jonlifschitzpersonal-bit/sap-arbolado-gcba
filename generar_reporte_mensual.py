@@ -84,6 +84,7 @@ MESES_ES = [
 # si la orden queda programada, "Aceptación · X" si queda aceptada (REOK/ACEP).
 LBL_NINO = "Aceptación · Puntuales sin aviso (fenómeno del Niño)"
 LBL_PODA_LINEAL = "Aceptación · Poda lineal"
+LBL_ACEPTADOS = "Aceptación · Puntuales aceptados"
 LBL_PUNTUALES = "Carga de órdenes · Puntuales"
 LBL_CORTE_RAIZ = "Carga de órdenes · Corte de raíz"
 LBL_EXTRACCIONES = "Carga de órdenes · Extracciones"
@@ -102,6 +103,8 @@ FLUJOS_JSON = [
     (LBL_NINO,                    OUT_DIR, "puntuales_sin_aviso_historial_*.json", "#2E8B8B"),
     # Poda lineal (main_poda_lineal.py, desde el 13/12/2026): historial en claude/reportes/.
     (LBL_PODA_LINEAL,             OUT_DIR, "poda_lineal_historial_*.json",         "#7A9E3B"),
+    # Puntuales aceptados (main_puntuales_aceptados.py, desde el 14/12/2026).
+    (LBL_ACEPTADOS,               OUT_DIR, "puntuales_aceptados_historial_*.json", "#3B6E9E"),
     (LBL_CORTE_RAIZ,             CR_REP,  "historial_*.json",                     "#CCB974"),
     (LBL_EXTRACCIONES,              ARB_REP, "extracciones_historial_*.json",        "#DD8452"),
     (LBL_PLANTERA,         ARB_REP, "plantaciones_historial_*.json",        "#55A868"),
@@ -121,7 +124,8 @@ LBL_CANCELADOS_EXT = "Cancelar denegados (extracciones)"
 # aca: va en TRES lugares del PDF (portada, Beneficios y el texto de
 # Escalabilidad) y antes estaba hardcodeado en cada uno. Las cancelaciones NO
 # cuentan: son parte de puntuales y de extracciones. 9 desde el 01/12/2026, con
-# el fenomeno del Nino como flujo propio; 10 desde el 13/12/2026, con poda lineal.
+# el fenomeno del Nino como flujo propio; 10 desde el 13/12/2026, con poda lineal;
+# 11 desde el 14/12/2026, con puntuales aceptados.
 FLUJOS_DE_CARGA = (
     LBL_CORTE_RAIZ,
     LBL_EXTRACCIONES,
@@ -129,6 +133,7 @@ FLUJOS_DE_CARGA = (
     LBL_PLANTERA,
     LBL_PUNTUALES,
     LBL_NINO,
+    LBL_ACEPTADOS,
     LBL_EEVV,
     LBL_PLANTACIONES,
     LBL_REPOSICIONES,
@@ -146,6 +151,7 @@ HORARIOS = {
     LBL_PLANTERA:                    "12:45",
     LBL_PUNTUALES:                   "13:00 y 15:45",
     LBL_NINO:                        "junto a puntuales",
+    LBL_ACEPTADOS:                   "junto a puntuales",
     LBL_CANCELADOS:                  "junto a puntuales",
     LBL_CANCELADOS_EXT:              "junto a extracciones (11:45)",
     LBL_PODA_LINEAL:                 "14:15",

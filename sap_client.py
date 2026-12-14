@@ -1020,15 +1020,24 @@ def verificar_vinculacion(session, numero_orden: str, avisos: list) -> list:
     return confirmados
 
 
-def procesar_iw22(aviso: Aviso) -> tuple[str, str]:
+def procesar_iw22(aviso: Aviso,
+                  periodo_orden: tuple[str, str, str] | None = None) -> tuple[str, str]:
     """
     Ejecuta el flujo completo de IW22 para un aviso.
     Devuelve (numero_orden, titulo_con_ppu).
+
+    `periodo_orden` = (fecha_ini 'DD.MM.AAAA', fecha_fin, 'MM/AAAA'): el mes de la
+    orden. Sin pasarlo es el mes en curso (puntuales, `main.py`). Puntuales
+    aceptados le pasa el mes de liquidación de la fila (col T), igual que sin
+    aviso (Jonathan, 04/12 y 14/12/2026).
     """
     session = _get_session()
     numero_aviso = aviso.numero
-    fecha_ini, fecha_fin = _fechas_mes_actual()
-    periodo = _mes_anio_actual()
+    if periodo_orden:
+        fecha_ini, fecha_fin, periodo = periodo_orden
+    else:
+        fecha_ini, fecha_fin = _fechas_mes_actual()
+        periodo = _mes_anio_actual()
 
     logger.info(f"IW22: abriendo aviso {numero_aviso}")
     # Defensa contra estado residual de avisos anteriores fallidos: arrancar

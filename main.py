@@ -84,9 +84,12 @@ def main() -> None:
         logger.info("MODO DRY-RUN activado — no se modificará nada")
     logger.info("=" * 60)
 
-    # 1. Leer avisos pendientes del Drive
+    # 1. Leer avisos pendientes del Drive. Los que traen mes de liquidación (col T)
+    # en curso o el anterior NO son de este flujo: los crea ya aceptados
+    # `main_puntuales_aceptados.py`, paso 3c de run_main.bat (Guido + Jonathan,
+    # 14/12/2026). El reparto es `drive_client.aviso_se_acepta`.
     try:
-        avisos = leer_avisos_pendientes(dry_run=args.dry_run)
+        avisos = leer_avisos_pendientes(dry_run=args.dry_run, aceptados=False)
     except Exception as e:
         logger.error(f"Error leyendo Drive: {e}")
         sys.exit(1)

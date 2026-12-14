@@ -110,6 +110,19 @@ echo [%date% %time%] PASO 3b/5 - reset SAP + main_puntuales_sin_aviso.py >> sche
 set SINAV_EXIT=%ERRORLEVEL%
 echo [%date% %time%] main_puntuales_sin_aviso.py exit=%SINAV_EXIT% >> scheduler.log
 
+REM --- Paso 3c: puntuales ACEPTADOS (videollamada del 14/12/2026) ---
+REM Misma solapa PUNTUALES, filas CON aviso y con el mes de liquidacion (col T)
+REM en curso o el anterior: la orden se crea y se acepta en el mismo paso
+REM (ARME en ACEP, col E = REOK). main.py ya no toma esas filas: el reparto es
+REM drive_client.aviso_se_acepta. Log propio (puntuales_aceptados.log); aca
+REM queda el exit y _alertar.py avisa si es distinto de 0. No fatal.
+echo. >> scheduler.log
+echo [%date% %time%] PASO 3c/5 - reset SAP + main_puntuales_aceptados.py >> scheduler.log
+"C:\Windows\py.exe" _reset_sap.py >> scheduler.log 2>&1
+"C:\Windows\py.exe" main_puntuales_aceptados.py > nul 2>&1
+set ACEP_EXIT=%ERRORLEVEL%
+echo [%date% %time%] main_puntuales_aceptados.py exit=%ACEP_EXIT% >> scheduler.log
+
 REM --- Paso 4: completar posiciones que le faltan a una orden ya creada ---
 REM Las filas de 2a/3a posicion que quedaron fuera de su orden. Paso APARTE de
 REM main.py a proposito: modifica ordenes que YA existen (lo unico del flujo que
@@ -133,7 +146,7 @@ set CANC_EXIT=%ERRORLEVEL%
 echo [%date% %time%] _cancelar_denegados.py exit=%CANC_EXIT% >> scheduler.log
 
 echo. >> scheduler.log
-echo [%date% %time%] Fin corrida programada (main=%MAIN_EXIT% sin_aviso=%SINAV_EXIT% completar=%COMP_EXIT% cancelados=%CANC_EXIT%) >> scheduler.log
+echo [%date% %time%] Fin corrida programada (main=%MAIN_EXIT% sin_aviso=%SINAV_EXIT% aceptados=%ACEP_EXIT% completar=%COMP_EXIT% cancelados=%CANC_EXIT%) >> scheduler.log
 
 REM --- Reset final: garantiza que SAP queda en Easy Access para que el keepalive lo mantenga vivo ---
 echo. >> scheduler.log
