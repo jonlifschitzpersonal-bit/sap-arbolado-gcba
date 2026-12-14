@@ -1,0 +1,34 @@
+[
+  {
+    "inicio": "2026-12-09T10:00:19.242461",
+    "fin": "2026-12-09T10:08:50.782908",
+    "total_elegibles": 2,
+    "exitosos": [
+      {
+        "row": 141,
+        "aviso": "S01316465/26",
+        "direccion": "Siria 2777",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "alto",
+        "arre": "408404259",
+        "arme": "408404280",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      },
+      {
+        "row": 142,
+        "aviso": "S01316477/26",
+        "direccion": "Justo Juan Bautista Av. 671",
+        "clave_modelo": "AR-EA10",
+        "criticidad": "medio",
+        "arre": "408404282",
+        "arme": "408404283",
+        "error": "",
+        "saltada": false,
+        "vinculados": []
+      }
+    ],
+    "errores": []
+  }
+]

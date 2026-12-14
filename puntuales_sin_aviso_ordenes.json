@@ -1563,5 +1563,38 @@
       765,
       766
     ]
+  },
+  "noviembre :: malabia 2282/84 | malabia 2292 | malabia 2293": {
+    "arre": "408404059",
+    "arme": "408404100",
+    "fecha": "2026-12-04T15:14:07",
+    "filas": [
+      713,
+      714,
+      715
+    ],
+    "estado": "",
+    "titulo": "Malabia 2282/84 PPU"
+  },
+  "noviembre :: gorriti 3807": {
+    "arre": "408404636",
+    "arme": "408404637",
+    "fecha": "2026-12-09T13:02:33",
+    "filas": [
+      380
+    ],
+    "estado": "",
+    "titulo": "gorriti 3807 PPU"
+  },
+  "noviembre :: malabia 1340 exacta | malabia 1343": {
+    "arre": "408404638",
+    "arme": "408404680",
+    "fecha": "2026-12-09T13:04:47",
+    "filas": [
+      708,
+      709
+    ],
+    "estado": "",
+    "titulo": "Malabia 1340 Exacta PPU"
   }
 }
