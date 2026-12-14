@@ -1,0 +1,2 @@
+# Avisos que el flujo "Problemas de intervención" NO toca (uno por línea).
+# Formato: S00000000/26  # motivo y fecha
