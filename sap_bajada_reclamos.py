@@ -60,6 +60,10 @@ COLUMNAS = (COL_AVISO, COL_ORDEN, COL_CLASE, COL_GRUPO, COL_FECHA, COL_CODIGO,
 ID_IW23_AVISO = "wnd[0]/usr/ctxtRIWO00-QMNUM"
 ID_TEXTO = ("wnd[0]/usr/tabsTAB_GROUP_10/tabp10\\TAB01/ssubSUB_GROUP_10:SAPLIQS0:7235"
             "/subCUSTOM_SCREEN:SAPLIQS0:7212/subSUBSCREEN_1:SAPLIQS0:7710/tblSAPLIQS0TEXT")
+# La caja "Circunstancias" que contiene la tabla. Si la caja está y la tabla no,
+# el aviso NO tiene texto (calibrado 14/12/2026 con S01338292/26, extracción
+# creada por inspección): es un comentario vacío, no una falla.
+ID_CAJA_TEXTO = ID_TEXTO.rsplit("/", 1)[0]
 
 # Encabezado que SUACI le pone al texto (calibrado):
 #   13.12.2026 20:02:53 UTC-3  CRMUSER (CRMUSER)
@@ -175,7 +179,10 @@ def leer_comentario(aviso: str) -> str:
         s.findById(ID_IW23_AVISO).Text = aviso
         s.findById("wnd[0]").sendVKey(0)
         time.sleep(1.5)
-        t = s.findById(ID_TEXTO)
+        t = s.findById(ID_TEXTO, False)
+        if t is None:
+            s.findById(ID_CAJA_TEXTO)  # sin la caja sí es falla: que reviente
+            return ""
         total, visibles = t.RowCount, t.VisibleRowCount
         lineas: dict[int, str] = {}
         pos = 0
