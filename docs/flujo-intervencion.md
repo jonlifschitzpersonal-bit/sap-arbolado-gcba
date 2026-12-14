@@ -49,7 +49,7 @@ reclamo no se perdió; el resto lo completa él). Las columnas se ubican por hea
 - **Orden por caso**: SAP → relectura en IW23 → copia al destino → `estado en sap`. Si se corta en
   el medio, la corrida siguiente lo retoma: `derivar`/`cancelar` son idempotentes (ya está en la
   prestación destino / ya está `CANC` ⇒ no graba) y la copia no duplica (busca el aviso en el destino).
-- **Prestación fuera de `PRESTACIONES_ORIGEN`** (6.13, 6.02) y distinta de la destino ⇒ no se toca, va al PDF de Guido.
+- **Prestación fuera de `PRESTACIONES_ORIGEN`** (6.13, 6.02, 6.12) y distinta de la destino ⇒ no se toca, va al PDF de Guido.
 - **`--reprocesar`** (sólo con `--aviso`): toma un aviso aunque `estado en sap` ya tenga valor, si ese
   valor coincide con lo que dejaría el robot. Para cuando el Sheet dice que se hizo y SAP no.
 - **Aviso cerrado en SAP** (`sap_client.aviso_cerrado`) o con más de una prestación ⇒ PDF de Guido.
@@ -67,17 +67,16 @@ reclamo no se perdió; el resto lo completa él). Las columnas se ubican por hea
   como poda lineal (Guido), así que una puntual tiene que pasar a `ARP`. Poda lineal pide `AR1`
   explícito, que ya es el que traen.
 - **No todos los avisos de la solapa están en 6.13**: también hay 6.02 (enfermedades) y 6.12 (ramas y
-  troncos: retiro). Cancelar no depende de la prestación (hay 6.12 cancelados a mano). Derivar: 6.13 y
-  6.02 sí (`sap_intervencion.PRESTACIONES_ORIGEN`); 6.12, pregunta abierta.
+  troncos: retiro). Cancelar no depende de la prestación (hay 6.12 cancelados a mano). Derivar: los tres
+  (`sap_intervencion.PRESTACIONES_ORIGEN`, Guido 14/12/2026).
 - Primera prueba real, 11/12/2026: dos cancelados (CABELLO 3075 S01327608/26, en 6.13; VILLANUEVA 901
   S01326124/26, en 6.12). Quedaron `CANC` en SAP, verificados en IW23, y `CANC` en el Sheet.
 
 ## Preguntas abiertas para Guido
 
-1. **Avisos 6.12 (ramas y troncos) con `Estado` de derivación**: ¿se les cambia la prestación igual
-   que a los 6.13? Hasta que conteste, no se tocan y el caso sale con la pregunta. **6.02 ya está
-   respondido** (Guido, 14/12/2026): se deriva igual. Lo dijo con MALABIA 2062 (S01325921/26, 6.02 →
-   plantaciones), que estaba `DERIVADO` en el Sheet sin haberse cambiado en SAP. REPÚBLICA DE LA
+1. ~~Avisos 6.02 / 6.12 con `Estado` de derivación~~ — **respondido** (Guido, 14/12/2026): se les
+   cambia la prestación igual que a los 6.13. Lo dijo con MALABIA 2062 (S01325921/26, 6.02 →
+   plantaciones), que estaba `DERIVADO` en el Sheet sin haberse cambiado en SAP; REPÚBLICA DE LA
    INDIA 2995 era una prueba suya y va a `CANC`. Los dos se corren con `--aviso … --reprocesar`.
 2. Si `6.11` (extracción) exige Riesgo/Criticidad al grabar. Se ve en el primer caso real; si la
    pide, va al PDF de Guido: no se inventa.

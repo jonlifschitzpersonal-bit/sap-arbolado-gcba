@@ -66,10 +66,9 @@ ID_CAMPO_AVISO = "wnd[0]/usr/ctxtRIWO00-QMNUM"
 MENU_GRABAR = "wnd[0]/mbar/menu[0]/menu[7]"
 PRESTACION_ORIGEN = "6.13"
 # Prestaciones con las que un reclamo de la solapa se puede derivar. Además de la
-# 6.13 llegan 6.02 (enfermedades): Guido, 14/12/2026, con MALABIA 2062 (6.02 →
-# plantaciones). 6.12 (ramas y troncos) NO está confirmada: hasta que Guido lo
-# diga, un 6.12 a derivar sale con la pregunta.
-PRESTACIONES_ORIGEN = (PRESTACION_ORIGEN, "6.02")
+# 6.13 llegan 6.02 (enfermedades) y 6.12 (ramas y troncos): se le preguntó a Guido
+# por las dos y contestó que se cambian igual (14/12/2026, con MALABIA 2062).
+PRESTACIONES_ORIGEN = (PRESTACION_ORIGEN, "6.02", "6.12")
 GRUPO_PRESTACION = "6"
 
 # Grupo planificador que pide cada prestación destino al grabar. SAP rechaza la

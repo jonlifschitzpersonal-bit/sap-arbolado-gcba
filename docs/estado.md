@@ -67,7 +67,6 @@ VPN / SAP, desde `Startup`) y **watchdog de corridas** (avisa si una corrida no 
 | Qué | Desde | Quién |
 |---|---|---|
 | **Poda lineal (flujo nuevo, programado L-V 15:30): primera orden real** — calibrado en IW31 sin grabar con el ejemplo del video (Cnel. Díaz 1800, 40 operaciones, todo coincidió). Se carga sola cuando una fila tenga mes de liquidación; la primera sale avisada por Telegram 🌳 para que Guido la revise. Preguntas abiertas (Destinatario/ARB-DG que las manuales no tienen, código de 2027, filas con aviso) en `flujo-poda-lineal.md` | 13/12 | Guido |
-| **Problemas de intervención (flujo nuevo, en prueba): ¿los avisos 6.12 se derivan igual que los 6.13?** El 6.02 ya lo respondió Guido el 14/12 (sí, se deriva). Hasta la respuesta, un 6.12 a derivar no se toca. Ver `flujo-intervencion.md` | 11/12 | Guido |
 | **Problemas de intervención: validar las primeras pruebas** (CABELLO 3075 y VILLANUEVA 901, cancelados el 11/12) antes de programar la tarea | 11/12 | Guido |
 | **EEVV: decidir la anulación del duplicado** — `4709801`/`4709802` (07/08) duplican `4707448`/`4707449` (30/07, en ACEP). Confirmado con IW33 | 08/08 | Guido |
 | **Puntuales: 3 filas en `INIC` con una condición que el flujo no carga** — fila 90 (`asociar a S00336339/26…`), 146 (`lineal con hidro`), 219 (`cambiar prestacion, es adentro de un colegio`). Desde el 25/08 se avisan al PDF en vez de descartarse en silencio | 25/08 | Guido/Ale |
