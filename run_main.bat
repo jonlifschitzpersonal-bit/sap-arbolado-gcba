@@ -97,18 +97,9 @@ echo [%date% %time%] PASO 3/5 � main.py (puntuales) >> scheduler.log
 set MAIN_EXIT=%ERRORLEVEL%
 echo [%date% %time%] main.py exit=%MAIN_EXIT% >> scheduler.log
 
-REM --- Paso 3b: puntuales SIN aviso (fenomeno del Nino, 24/11/2026) ---
-REM Misma solapa PUNTUALES, filas sin aviso con el mes de liquidacion (col T) en
-REM curso: ARRE por IW31 + ARME aceptado. Corre siempre que corre puntuales
-REM (pedido de Jonathan). Su salida va a puntuales_sin_aviso.log y NO a este log:
-REM sus WARNING de filas huerfanas no son de puntuales. Aca queda el exit, y
-REM _alertar.py avisa si es distinto de 0. No fatal: no corta la corrida.
-echo. >> scheduler.log
-echo [%date% %time%] PASO 3b/5 - reset SAP + main_puntuales_sin_aviso.py >> scheduler.log
-"C:\Windows\py.exe" _reset_sap.py >> scheduler.log 2>&1
-"C:\Windows\py.exe" main_puntuales_sin_aviso.py > nul 2>&1
-set SINAV_EXIT=%ERRORLEVEL%
-echo [%date% %time%] main_puntuales_sin_aviso.py exit=%SINAV_EXIT% >> scheduler.log
+REM --- Puntuales SIN aviso (fenomeno del Nino): hasta el 14/12/2026 era el paso
+REM 3b de esta corrida; desde el cronograma del cliente de ese dia corre aparte,
+REM 14:30 L-V, con run_puntuales_sin_aviso.bat.
 
 REM --- Puntuales ACEPTADOS: desde el 14/12/2026 corren aparte (cronograma del
 REM cliente), 14:45 L-V, con run_puntuales_aceptados.bat. main.py sigue sin tomar
@@ -137,7 +128,7 @@ set CANC_EXIT=%ERRORLEVEL%
 echo [%date% %time%] _cancelar_denegados.py exit=%CANC_EXIT% >> scheduler.log
 
 echo. >> scheduler.log
-echo [%date% %time%] Fin corrida programada (main=%MAIN_EXIT% sin_aviso=%SINAV_EXIT% completar=%COMP_EXIT% cancelados=%CANC_EXIT%) >> scheduler.log
+echo [%date% %time%] Fin corrida programada (main=%MAIN_EXIT% completar=%COMP_EXIT% cancelados=%CANC_EXIT%) >> scheduler.log
 
 REM --- Reset final: garantiza que SAP queda en Easy Access para que el keepalive lo mantenga vivo ---
 echo. >> scheduler.log

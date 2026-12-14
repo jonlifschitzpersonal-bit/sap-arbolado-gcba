@@ -30,6 +30,7 @@ CORRIDAS = [
     ("13:15", "Problemas de intervención de arbolado",                 "arbolado problemas de intervención"),
     ("13:45", "Carga de órdenes · Rubro B: Espacios Verdes (presupuestos)", "espacios verdes"),
     ("14:00", "Carga de órdenes · Arbolado en espacios verdes (presupuestos)", "arbolado solapa eevv"),
+    ("14:30", "Carga y aceptación · Puntuales fenómeno del Niño",       "arbolado puntuales"),
     ("14:45", "Aceptación · Puntuales aceptados",                      "arbolado puntuales"),
     ("15:00", "Problemas de intervención de arbolado",                 "arbolado problemas de intervención"),
     ("15:15", "Carga de órdenes · Puntuales",                          "arbolado puntuales"),

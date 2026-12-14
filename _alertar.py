@@ -63,14 +63,14 @@ def analizar(bloque: str) -> tuple[bool, list[str]]:
     m = re.search(r"main_extracciones\.py exit=(-?\d+)", bloque)
     if m and int(m.group(1)) != 0:
         motivos.append(f"main_extracciones terminó con exit={m.group(1)} (alguna fila falló o quedó incompleta)")
-    # Puntuales sin aviso (paso 3b de run_main.bat): su salida va a su propio
+    # Puntuales sin aviso (run_puntuales_sin_aviso.bat, 14:30): su salida va a su propio
     # log, así que acá la única señal es el exit (2 = estructura, 3 = errores).
     m = re.search(r"main_puntuales_sin_aviso\.py exit=(-?\d+)", bloque)
     if m and int(m.group(1)) != 0:
         # Sin la palabra suelta en minúscula (ver RE_AVISO_INVALIDO en el CLAUDE.md raíz).
         motivos.append(f"main_puntuales_sin_aviso.py (fenómeno del Niño) terminó con "
                        f"exit={m.group(1)} — ver arbolado\\puntuales_sin_aviso.log")
-    # Puntuales aceptados (paso 3c, 14/12/2026): misma idea que sin aviso.
+    # Puntuales aceptados (run_puntuales_aceptados.bat, 14:45): misma idea que sin aviso.
     m = re.search(r"main_puntuales_aceptados\.py exit=(-?\d+)", bloque)
     if m and int(m.group(1)) != 0:
         motivos.append(f"main_puntuales_aceptados.py (puntuales aceptados) terminó con "

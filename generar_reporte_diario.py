@@ -63,7 +63,7 @@ FLUJOS_JSON = [
     ("Aceptación · Reposiciones ejecutadas", "reposiciones_historial"),
     # Poda lineal (13/12/2026): su historial vive en claude/reportes, no en arbolado.
     ("Aceptación · Poda lineal", "poda_lineal_historial", OUT_DIR),
-    # Puntuales aceptados (14/12/2026): paso 3c de run_main.bat.
+    # Puntuales aceptados (14/12/2026): tarea propia, 14:45.
     ("Aceptación · Puntuales aceptados", "puntuales_aceptados_historial", OUT_DIR),
     # Problemas de intervención (14/12/2026): no crea órdenes; deriva o cancela.
     (FLUJO_INTERVENCION, "intervencion_historial", OUT_DIR),
