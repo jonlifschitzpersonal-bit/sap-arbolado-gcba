@@ -1085,3 +1085,28 @@ Guido, identificado por dirección + aviso). Las denegadas/canceladas no frenan.
 
 Las 4 posiciones faltantes de esas tres órdenes quedan para Guido (agregárselas a una orden ya
 aceptada cambia lo que se liquida).
+
+## 14/12/2026 — Cronograma del cliente y bajada de reclamos en producción
+
+**Cronograma**: Jonathan pasó la planilla del cliente con los horarios nuevos (L-V): bajada de
+reclamos 09:00 y 12:00, extracciones 10:15, corte de raíz 10:30, agrandar plantera 12:45, puntuales
+13:00 y 15:15, intervención 13:15 y 15:00, Rubro B 13:45, Arbolado en EEVV 14:00 (la planilla las
+pone juntas en 13:45 como "rubro b eevv"; Jonathan: una a las 13:45 y la otra a las 14:00, para que no
+se pisen), **puntuales aceptados 14:45 con tarea propia** (Jonathan: deja de ser el paso 3c de
+`run_main.bat`; puntuales sin aviso sigue en las cargas de puntuales), poda lineal 16:30,
+reposiciones 16:45, plantaciones 17:00. Cambiaron juntos el Task Scheduler, el watchdog, el semáforo,
+el resumen diario, el mensual y el cronograma `demo`.
+
+**Bajada de reclamos** (`docs/flujo-bajada-reclamos.md`):
+- La consulta única desde 2025 recorría ~7.700 medidas haciendo scroll en la grilla (97 s) para
+  quedarse con ~20. Jonathan: "¿no habría que ver los últimos avisos como dijo Alexis?". Pasó a dos
+  consultas cortas con el filtro de la pantalla de selección ("Modificado el" para corte de raíz):
+  62 medidas en 16 s, **mismos 18 nuevos, mismos 12 de corte de raíz** (comparadas en SAP).
+- Aviso sin texto en IW23 (7 extracciones cargadas por inspección): era un ERROR técnico y mandó un
+  Telegram. Es un comentario vacío; Alexis confirmó que se bajan igual.
+- `--limit` guardaba la "última bajada OK": la corrida siguiente arrancaba desde ayer y perdía los
+  reclamos del 11/12. Una corrida parcial ya no la mueve.
+- La fecha límite en CORTE DE RAIZ (`=E{n}+35`) y EXTRACCIONES (`=F{n}+20`) la copia Alexis fila por
+  fila; las filas nuevas quedaban vacías. Se copia la fórmula de la fila más cercana de arriba (hasta
+  10), ajustada: una fila cargada a mano sin fórmula (CARCANO Y NOBLE) no corta la cadena.
+- Puesta en marcha: 3 de prueba revisados por Alexis ("genial todo") y después los 16 restantes.

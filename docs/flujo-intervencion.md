@@ -12,7 +12,7 @@ videollamada 3).
 | SAP | `sap_intervencion.py` (IW22 para grabar, IW23 para releer) |
 | Skip | `skip_intervencion.txt` (por aviso) |
 | Log | `intervencion.log` · historial `..\reportes\intervencion_historial_AAAA-MM-DD.json` |
-| Horario | **13:15 y 16:00 L-V** (`ArboladoGCBA_Intervencion_Diaria` → `run_intervencion.bat`, log `scheduler_intervencion.log`), desde el 14/12/2026 |
+| Horario | **13:15 y 15:00 L-V** (`ArboladoGCBA_Intervencion_Diaria` → `run_intervencion.bat`, log `scheduler_intervencion.log`), desde el 14/12/2026 |
 | Tests | `test_intervencion.py` |
 | Calibración (read-only) | `_calibrar_intervencion.py` |
 

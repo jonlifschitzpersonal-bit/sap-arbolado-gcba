@@ -15,7 +15,7 @@ va a cambiar es el grupo planificador y esas cosas"*.
 | Orquestador | `main_poda_lineal.py` (`--dry-run`, `--no-guardar-sap`, `--limit`, `--fila`, `--seguir-en-error`) |
 | Drive | `poda_lineal_client.py` |
 | Motor SAP | `sap_poda_lineal.py` |
-| Wrapper | `run_poda_lineal.bat` → `scheduler_poda_lineal.log` · tarea `ArboladoGCBA_PodaLineal_Diaria`, **L-V 15:30** |
+| Wrapper | `run_poda_lineal.bat` → `scheduler_poda_lineal.log` · tarea `ArboladoGCBA_PodaLineal_Diaria`, **L-V 16:30** (cronograma del cliente, 14/12/2026) |
 | Log / skip / memoria | `poda_lineal.log` · `skip_poda_lineal.txt` · `poda_lineal_ordenes.json` |
 | Historial | `..\reportes\poda_lineal_historial_YYYY-MM-DD.json` |
 | Tests | `test_poda_lineal.py` (no abre SAP ni el Sheet) |
@@ -72,8 +72,8 @@ del mes de liquidación.
 - Calibrado en IW31 **sin grabar** con el ejemplo del video (Cnel. Díaz 1876, 20 árboles = 40
   operaciones): todo coincidió al releer.
 - `.bat` probado a mano de punta a punta (0 pendientes).
-- **Programado L-V 15:30** (13/12/2026): hueco entre puntuales 15:00 (≤ 13 min) y la ventana de
-  Plantaciones (abre 16:00). Fuera de temporada corre y da 0. Está en el watchdog, el cronograma del
+- **Programado L-V 15:30** (13/12/2026); desde el 14/12/2026, **16:30** (cronograma del cliente:
+  aceptaciones a la tarde). Fuera de temporada corre y da 0. Está en el watchdog, el cronograma del
   cliente, el diario, el mensual (KPI: 10 flujos automatizados) y el dashboard.
 - **Primera orden**: cuando se cargue, sale un Telegram 🌳 a Jonathan con ARRE + ARME para que Guido
   la revise (`avisar_primera_orden`, una sola vez; marca `poda_lineal_primera_orden_avisada.txt`).

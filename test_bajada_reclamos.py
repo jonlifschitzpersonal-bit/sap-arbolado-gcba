@@ -186,6 +186,34 @@ check("PUNTUALES: 'Fecha limite (4 días)'", col_fecha_limite(hdr_p, _L(2, {"fec
 check("al lado no dice 'Fecha limite' -> None",
       col_fecha_limite([["Aviso", "Fecha", "Estado"]], _L(1, {"fecha": 1})), None)
 
+
+class _HojaFalsa:
+    """Sólo la columna G (fecha límite), filas 1-based: {fila: fórmula}."""
+    def __init__(self, g):
+        self.g, self.escrito = dict(g), {}
+
+    def get(self, rango, value_render_option=None):
+        a, b = rango.split(":") if ":" in rango else (rango, rango)
+        return [[self.g.get(n, "")] for n in range(int(a[1:]), int(b[1:]) + 1)]
+
+    def update(self, range_name, values, value_input_option=None):
+        self.escrito[range_name] = values[0][0]
+        self.g[int(range_name[1:])] = values[0][0]
+
+
+from bajada_reclamos_drive import _completar_fecha_limite  # noqa: E402
+hdr_e = [[""], ["Direccion", "Aviso", "", "", "Estado SAP", "Fecha de aviso", "Fecha limite"]]
+lay_e = _L(2, {"fecha": 5})
+h = _HojaFalsa({101: "=F101+20"})          # 102 = CARCANO Y NOBLE, cargada a mano sin fórmula
+_completar_fecha_limite(h, hdr_e, lay_e, 103)
+check("EXTRACCIONES: saltea la fila sin fórmula y copia la de la 101", h.escrito, {"G103": "=F103+20"})
+h = _HojaFalsa({101: "=F101+20", 103: "15/01/2027"})
+_completar_fecha_limite(h, hdr_e, lay_e, 103)
+check("celda con algo: no se pisa", h.escrito, {})
+h = _HojaFalsa({80: "=F80+20"})
+_completar_fecha_limite(h, hdr_e, lay_e, 103)
+check("fórmula a más de 10 filas: no se inventa nada", h.escrito, {})
+
 print("\n" + "=" * 70)
 print(f"{_ok}/{_ok + _fail} OK")
 sys.exit(1 if _fail else 0)

@@ -1,6 +1,6 @@
 # GCBA Arbolado Público
 
-Carga automática de órdenes en SAP para el área de arbolado de la Comuna 14 (GCBA). Diez flujos,
+Carga automática de órdenes en SAP para el área de arbolado de la Comuna 14 (GCBA). Doce flujos,
 cada uno con su solapa del Drive `seguimiento arbolado 2026` y su propio main.
 
 Las reglas comunes a los tres proyectos SAP (sesión SAP única, columnas por header, alertas,
@@ -14,26 +14,27 @@ spec.** Nunca reusar código de un flujo en otro sin confirmarlo con Guido.
 
 | Flujo (nombre de cara al cliente) | Main | Módulos | Spec | Skip | Horario | Estado final |
 |---|---|---|---|---|---|---|
-| **Puntuales** (poda por reclamo) | `main.py` | `drive_client` · `sap_client` | `Flujo_Completo_Arbolado_Puntuales.md` | `skip_avisos.txt` | 13:00 / 15:45 | col E = `PROG` |
-| **Puntuales aceptados** (con aviso + mes de liquidación) | `main_puntuales_aceptados.py` | `drive_client` · `sap_puntuales_aceptados` | docstrings de los módulos + `docs/transcripcion-videollamada-guido.md` (videollamada 4) | `skip_puntuales_aceptados.txt` | paso 3c de `run_main.bat` (13:00 / 15:45) | C = ARRE, D = ARME aceptado, E = `REOK` |
+| **Puntuales** (poda por reclamo) | `main.py` | `drive_client` · `sap_client` | `Flujo_Completo_Arbolado_Puntuales.md` | `skip_avisos.txt` | 13:00 / 15:15 | col E = `PROG` |
+| **Puntuales aceptados** (con aviso + mes de liquidación) | `main_puntuales_aceptados.py` | `drive_client` · `sap_puntuales_aceptados` | docstrings de los módulos + `docs/transcripcion-videollamada-guido.md` (videollamada 4) | `skip_puntuales_aceptados.txt` | 14:45 (`ArboladoGCBA_PuntualesAceptados_Diaria`, `run_puntuales_aceptados.bat`) | C = ARRE, D = ARME aceptado, E = `REOK` |
 | **Puntuales sin aviso** (fenómeno del Niño) | `main_puntuales_sin_aviso.py` | `puntuales_sin_aviso_client` · `sap_puntuales_sin_aviso` | docstrings de los módulos | `skip_puntuales_sin_aviso.txt` | paso 3b de `run_main.bat` (13:00 / 15:45) | C = ARRE, D = ARME aceptado, E = `REOK` |
-| **Extracciones** | `main_extracciones.py` | `extracciones_drive` · `sap_extracciones` | `docs/flujo-extracciones.md` | `skip_extracciones.txt` | 11:45 | col E = `OPER` |
+| **Extracciones** | `main_extracciones.py` | `extracciones_drive` · `sap_extracciones` | `docs/flujo-extracciones.md` | `skip_extracciones.txt` | 10:15 | col E = `OPER` |
 | **Agrandar plantera** | `main_plantaciones.py` | `plantaciones_client` · `sap_plantaciones` | `docs/flujo-plantaciones.md` | `skip_plantaciones.txt` | 12:45 | col F = `OPER` |
-| **Plantaciones** (aceptación) | `main_aceptar_plantaciones.py` | `aceptar_plantaciones_client` · `sap_aceptar_plantaciones` | `docs/flujo-aceptar-plantaciones.md` | `skip_aceptar_plantaciones.txt` | 14:45 | col F = `REOK` |
-| **Reposiciones ejecutadas** | `main_reposiciones.py` | `reposiciones_client` · `sap_reposiciones` | `docs/flujo-reposiciones.md` | `skip_reposiciones.txt` | 14:30 L-V | col D = nº **ARME**, col F = `REOK` |
-| **Arbolado en espacios verdes** | `main_eevv.py` | `eevv_drive` + motor SAP de `..\espacios verdes\` | `docs/flujo-eevv.md` | `skip_eevv.txt` | 15:30 | nº IW36 en col T |
+| **Plantaciones** (aceptación) | `main_aceptar_plantaciones.py` | `aceptar_plantaciones_client` · `sap_aceptar_plantaciones` | `docs/flujo-aceptar-plantaciones.md` | `skip_aceptar_plantaciones.txt` | 17:00 | col F = `REOK` |
+| **Reposiciones ejecutadas** | `main_reposiciones.py` | `reposiciones_client` · `sap_reposiciones` | `docs/flujo-reposiciones.md` | `skip_reposiciones.txt` | 16:45 L-V | col D = nº **ARME**, col F = `REOK` |
+| **Arbolado en espacios verdes** | `main_eevv.py` | `eevv_drive` + motor SAP de `..\espacios verdes\` | `docs/flujo-eevv.md` | `skip_eevv.txt` | 14:00 | nº IW36 en col T |
 | **Completar posiciones faltantes** | `_completar_ordenes.py` | `drive_client` · `sap_client` | `docs/decisiones.md` | — | paso 4 de `run_main.bat` | posición agregada a la orden |
 | **Cancelar denegados** (puntuales) | `_cancelar_denegados.py` | — | `docs/flujo-cancelaciones.md` | — | paso 5 de `run_main.bat` | col E = `CANC` |
 | **Cancelar denegados** (extracciones) | `_cancelar_denegados_extracciones.py` | — | `docs/flujo-cancelaciones.md` | — | paso 4 de `run_extracciones.bat` | col E = `CANC` |
-| **Poda lineal** (poda por corredor, desde ~abril) | `main_poda_lineal.py` | `poda_lineal_client` · `sap_poda_lineal` | `docs/flujo-poda-lineal.md` | `skip_poda_lineal.txt` | 14:15 (`ArboladoGCBA_PodaLineal_Diaria`) | ARRE + ARME aceptado, `Estado SAP` = `REOK` |
-| **Problemas de intervención** (deriva o cancela reclamos 6.13/6.02/6.12; no crea órdenes) | `main_intervencion.py` | `intervencion_drive` · `sap_intervencion` | `docs/flujo-intervencion.md` | `skip_intervencion.txt` | 13:15 / 16:00 (`ArboladoGCBA_Intervencion_Diaria`) | `estado en sap` = `DERIVADO` / `CANC` |
+| **Poda lineal** (poda por corredor, desde ~abril) | `main_poda_lineal.py` | `poda_lineal_client` · `sap_poda_lineal` | `docs/flujo-poda-lineal.md` | `skip_poda_lineal.txt` | 16:30 (`ArboladoGCBA_PodaLineal_Diaria`) | ARRE + ARME aceptado, `Estado SAP` = `REOK` |
+| **Problemas de intervención** (deriva o cancela reclamos 6.13/6.02/6.12; no crea órdenes) | `main_intervencion.py` | `intervencion_drive` · `sap_intervencion` | `docs/flujo-intervencion.md` | `skip_intervencion.txt` | 13:15 / 15:00 (`ArboladoGCBA_Intervencion_Diaria`) | `estado en sap` = `DERIVADO` / `CANC` |
+| **Bajada de reclamos** (de SAP al Drive; sólo lee SAP, no crea órdenes) | `main_bajada_reclamos.py` | `bajada_reclamos_drive` · `sap_bajada_reclamos` | `docs/flujo-bajada-reclamos.md` | — (`--aviso`) | 09:00 / 12:00 (`ArboladoGCBA_BajadaReclamos_Diaria`) | fila nueva al final de la solapa de su prestación |
 
 Ojo con los nombres: **"Agrandar plantera" = `main_plantaciones.py`** y **"Plantaciones" =
 `main_aceptar_plantaciones.py`**. Junto con **Reposiciones** son **tres** flujos sobre la misma
 solapa `PLANTACIONES` del Drive, con filtros, constantes y estado final distintos.
 
 **Reposiciones nació como corrida única** (177/177 el 10/08/2026), fue semanal (lunes 09:00) desde el
-01/09/2026 y desde el **14/12/2026 corre L-V a las 14:30** (`ArboladoGCBA_Reposiciones_Semanal`: el
+01/09/2026 y desde el **14/12/2026 corre L-V** (16:45 en el cronograma del cliente) (`ArboladoGCBA_Reposiciones_Semanal`: el
 nombre es un ID interno). Ver `docs/flujo-reposiciones.md`.
 
 Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.py`.

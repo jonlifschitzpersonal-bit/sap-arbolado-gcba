@@ -15,23 +15,27 @@ HORA_INICIO = "09:00"
 HORA_FIN    = "19:00"
 SLOT_MIN    = 15
 
-# Cronograma del 14/12/2026 (Jonathan): cargas al mediodía, aceptaciones a la tarde,
+# Cronograma del cliente del 14/12/2026 (planilla que pasó Jonathan): cargas a la
+# mañana y al mediodía, aceptaciones a la tarde,
 # con la nomenclatura de cara al cliente ("Carga de órdenes · X" / "Aceptación · X").
 # Para agregar, editar o sacar, modificar esta lista y re-correr. Hora en HH:MM.
 # La fuente de verdad de qué corre es el Task Scheduler.
 CORRIDAS = [
-    ("11:45", "Carga de órdenes · Extracciones",                       "arbolado extracciones"),
-    ("12:00", "Carga de órdenes · Corte de raíz",                      "arbolado corte de raiz"),
+    ("09:00", "Bajada de reclamos (de SAP al Drive)",                  "arbolado todas las solapas"),
+    ("10:15", "Carga de órdenes · Extracciones",                       "arbolado extracciones"),
+    ("10:30", "Carga de órdenes · Corte de raíz",                      "arbolado corte de raiz"),
+    ("12:00", "Bajada de reclamos (de SAP al Drive)",                  "arbolado todas las solapas"),
     ("12:45", "Carga de órdenes · Agrandar plantera",                  "arbolado plantaciones"),
     ("13:00", "Carga de órdenes · Puntuales",                          "arbolado puntuales"),
     ("13:15", "Problemas de intervención de arbolado",                 "arbolado problemas de intervención"),
-    ("14:15", "Aceptación · Poda lineal",                              "arbolado solapa poda"),
-    ("14:30", "Aceptación · Reposiciones ejecutadas",                  "arbolado plantaciones"),
-    ("14:45", "Aceptación · Plantaciones",                             "arbolado plantaciones"),
-    ("15:15", "Carga de órdenes · Rubro B: Espacios Verdes (presupuestos)", "espacios verdes"),
-    ("15:30", "Carga de órdenes · Arbolado en espacios verdes (presupuestos)", "arbolado solapa eevv"),
-    ("15:45", "Carga de órdenes · Puntuales",                          "arbolado puntuales"),
-    ("16:00", "Problemas de intervención de arbolado",                 "arbolado problemas de intervención"),
+    ("13:45", "Carga de órdenes · Rubro B: Espacios Verdes (presupuestos)", "espacios verdes"),
+    ("14:00", "Carga de órdenes · Arbolado en espacios verdes (presupuestos)", "arbolado solapa eevv"),
+    ("14:45", "Aceptación · Puntuales aceptados",                      "arbolado puntuales"),
+    ("15:00", "Problemas de intervención de arbolado",                 "arbolado problemas de intervención"),
+    ("15:15", "Carga de órdenes · Puntuales",                          "arbolado puntuales"),
+    ("16:30", "Aceptación · Poda lineal",                              "arbolado solapa poda"),
+    ("16:45", "Aceptación · Reposiciones ejecutadas",                  "arbolado plantaciones"),
+    ("17:00", "Aceptación · Plantaciones",                             "arbolado plantaciones"),
 ]
 
 # Buffers post-corrida marcados a mano. Vacío desde el 14/12/2026: los de 11:30 y

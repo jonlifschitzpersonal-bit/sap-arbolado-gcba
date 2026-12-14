@@ -11,16 +11,18 @@ así que un "0 pendientes, estructura OK" en el log es una corrida sana.
 
 | Flujo | Horario | Cómo se sabe que anduvo |
 |---|---|---|
-| Carga · Extracciones + cancelados | 11:45 | `extracciones.log` · `reportes/extracciones_historial_*.json` |
-| Carga · Corte de raíz + cancelados | 12:00 | `..\corte-raiz\scheduler.log` |
+| Bajada de reclamos (SAP → Drive, desde el 15/12/2026) | 09:00 / 12:00 | `bajada_reclamos.log` · `reportes/bajada_reclamos_historial_*.json` |
+| Carga · Extracciones + cancelados | 10:15 | `extracciones.log` · `reportes/extracciones_historial_*.json` |
+| Carga · Corte de raíz + cancelados | 10:30 | `..\corte-raiz\scheduler.log` |
 | Carga · Agrandar plantera | 12:45 | `reportes/plantaciones_historial_*.json` |
-| Carga · Puntuales (+ sin aviso, completar, cancelados) | 13:00 / 15:45 | `arbolado.log` · `reportes/historial_*.json` |
-| Problemas de intervención (deriva / cancela) | 13:15 / 16:00 | `intervencion.log` · `..eportes\intervencion_historial_*.json` |
-| Aceptación · Poda lineal | 14:15 | `poda_lineal.log` |
-| Aceptación · Reposiciones ejecutadas | 14:30 | `reposiciones.log` · `reportes/reposiciones_historial_*.json` |
-| Aceptación · Plantaciones | 14:45 | `reportes/aceptar_plantaciones_historial_*.json` |
-| Carga · Rubro B: espacios verdes | 15:15 | `..\espacios verdes\scheduler.log` |
-| Carga · Arbolado en espacios verdes | 15:30 | `arbolado.log`, header `ARBOLADO EN ESPACIOS VERDES` |
+| Carga · Puntuales (+ sin aviso, completar, cancelados) | 13:00 / 15:15 | `arbolado.log` · `reportes/historial_*.json` |
+| Problemas de intervención (deriva / cancela) | 13:15 / 15:00 | `intervencion.log` · `..eportes\intervencion_historial_*.json` |
+| Aceptación · Puntuales aceptados | 14:45 | `puntuales_aceptados.log` · `reportes/puntuales_aceptados_historial_*.json` |
+| Aceptación · Poda lineal | 16:30 | `poda_lineal.log` |
+| Aceptación · Reposiciones ejecutadas | 16:45 | `reposiciones.log` · `reportes/reposiciones_historial_*.json` |
+| Aceptación · Plantaciones | 17:00 | `reportes/aceptar_plantaciones_historial_*.json` |
+| Carga · Rubro B: espacios verdes | 13:45 | `..\espacios verdes\scheduler.log` |
+| Carga · Arbolado en espacios verdes | 14:00 | `arbolado.log`, header `ARBOLADO EN ESPACIOS VERDES` |
 | Reporte consolidado | 17:30 | `..\reportes\reporte_consolidado_*.pdf` |
 | Dashboard online (desde 01/12/2026) | 17:30, después del reporte | `..\dashboard\scheduler_dashboard.log` · https://cargas-sap-comuna14.vercel.app — ver `..\dashboard\README.md` |
 

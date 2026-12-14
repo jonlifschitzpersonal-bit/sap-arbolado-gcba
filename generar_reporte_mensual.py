@@ -146,35 +146,38 @@ LABELS_CANCEL = (LBL_CANCELADOS, LBL_CANCELADOS_EXT)
 
 # Horario de cada corrida programada (Lun-Vie), segun el cronograma del cliente.
 HORARIOS = {
-    LBL_EXTRACCIONES:                "11:45",
-    LBL_CORTE_RAIZ:                  "12:00",
+    LBL_EXTRACCIONES:                "10:15",
+    LBL_CORTE_RAIZ:                  "10:30",
     LBL_PLANTERA:                    "12:45",
-    LBL_PUNTUALES:                   "13:00 y 15:45",
+    LBL_PUNTUALES:                   "13:00 y 15:15",
     LBL_NINO:                        "junto a puntuales",
-    LBL_ACEPTADOS:                   "junto a puntuales",
+    LBL_ACEPTADOS:                   "14:45",
     LBL_CANCELADOS:                  "junto a puntuales",
-    LBL_CANCELADOS_EXT:              "junto a extracciones (11:45)",
-    LBL_PODA_LINEAL:                 "14:15",
-    LBL_REPOSICIONES:                "14:30",
-    LBL_PLANTACIONES:                "14:45",
-    LBL_RUBRO_B:                     "15:15",
-    LBL_EEVV:                        "15:30",
+    LBL_CANCELADOS_EXT:              "junto a extracciones (10:15)",
+    LBL_PODA_LINEAL:                 "16:30",
+    LBL_REPOSICIONES:                "16:45",
+    LBL_PLANTACIONES:                "17:00",
+    LBL_RUBRO_B:                     "13:45",
+    LBL_EEVV:                        "14:00",
 }
 
-# Cronograma del 14/12/2026: cargas al mediodía, aceptaciones a la tarde.
+# Cronograma del cliente del 14/12/2026 (planilla de Jonathan).
 AGENDA = [
-    ("11:45", "Carga de órdenes · Extracciones + cancelar denegados"),
-    ("12:00", "Carga de órdenes · Corte de raíz + cancelar denegados"),
+    ("09:00", "Bajada de reclamos (de SAP al Drive)"),
+    ("10:15", "Carga de órdenes · Extracciones + cancelar denegados"),
+    ("10:30", "Carga de órdenes · Corte de raíz + cancelar denegados"),
+    ("12:00", "Bajada de reclamos (de SAP al Drive)"),
     ("12:45", "Carga de órdenes · Agrandar plantera"),
     ("13:00", "Carga de órdenes · Puntuales + cancelar denegados"),
     ("13:15", "Problemas de intervención de arbolado"),
-    ("14:15", "Aceptación · Poda lineal"),
-    ("14:30", "Aceptación · Reposiciones ejecutadas"),
-    ("14:45", "Aceptación · Plantaciones"),
-    ("15:15", "Carga de órdenes · Rubro B: Espacios Verdes (presupuestos)"),
-    ("15:30", "Carga de órdenes · Arbolado en espacios verdes (presupuestos)"),
-    ("15:45", "Carga de órdenes · Puntuales (2da)"),
-    ("16:00", "Problemas de intervención de arbolado (2da)"),
+    ("13:45", "Carga de órdenes · Rubro B: Espacios Verdes (presupuestos)"),
+    ("14:00", "Carga de órdenes · Arbolado en espacios verdes (presupuestos)"),
+    ("14:45", "Aceptación · Puntuales aceptados"),
+    ("15:00", "Problemas de intervención de arbolado (2da)"),
+    ("15:15", "Carga de órdenes · Puntuales (2da)"),
+    ("16:30", "Aceptación · Poda lineal"),
+    ("16:45", "Aceptación · Reposiciones ejecutadas"),
+    ("17:00", "Aceptación · Plantaciones"),
     ("17:30", "Reporte diario consolidado"),
 ]
 

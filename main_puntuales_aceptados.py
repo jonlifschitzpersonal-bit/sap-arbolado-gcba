@@ -24,8 +24,9 @@ Uso:
     py main_puntuales_aceptados.py --aviso S01324040/26
     py main_puntuales_aceptados.py --limit 1
 
-Corre como paso 3c de `run_main.bat` (13:00 / 15:45), detrás de puntuales y de
-puntuales sin aviso. Corta al primer error inesperado (salvo --seguir-en-error):
+Corre con su propia tarea, `ArboladoGCBA_PuntualesAceptados_Diaria` (14:45 L-V,
+`run_puntuales_aceptados.bat`), según el cronograma del cliente del 14/12/2026;
+hasta ese día era el paso 3c de `run_main.bat`. Corta al primer error inesperado (salvo --seguir-en-error):
 es un flujo nuevo, y una orden de más se liquida y se paga.
 """
 
@@ -61,7 +62,7 @@ def configurar_logging() -> None:
     ])
     # La lectura es la de puntuales: sus avisos de datos (huérfanas, claves,
     # altura, condición no reconocida, orden ya cargada) ya los dejó `main.py`
-    # en arbolado.log, que corre antes en el mismo .bat. Repetirlos acá los
+    # en arbolado.log, que corre antes (13:00) sobre la misma solapa. Repetirlos acá los
     # duplicaría en el PDF de Guido. Los ERROR sí quedan.
     logging.getLogger("drive_client").setLevel(logging.ERROR)
 

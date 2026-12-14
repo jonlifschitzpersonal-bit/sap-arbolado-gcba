@@ -164,8 +164,8 @@ Prerrequisitos cada vez que se corre:
 ## Scheduler
 
 Programado en **Windows Task Scheduler** como `ArboladoGCBA_EEVV_Diaria`,
-Lun-Vie a las **14:30 ART** (entre la corrida de puntuales 13:00 y la de
-plantaciones 16:00). Ejecuta `run_eevv.bat` que hace:
+Lun-Vie a las **14:00 ART** (cronograma del cliente del 14/12/2026, después de
+Rubro B de las 13:45). Ejecuta `run_eevv.bat` que hace:
 
 1. `_preflight.py` — verifica VPN + SAP GUI logueado + Drive accesible. Si
    falla aborta sin tocar SAP y deja alerta en el Escritorio.

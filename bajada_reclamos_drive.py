@@ -291,25 +291,33 @@ def ajustar_formula(formula: str, de: int, a: int) -> str:
     return RE_REF_CELDA.sub(cambio, formula)
 
 
+FILAS_BUSCAR_FORMULA = 10
+
+
 def _completar_fecha_limite(ws, filas, layout: Layout, fila: int) -> None:
-    """En CORTE DE RAIZ la fórmula de la fecha límite (`=E{fila}+35`) la copia
-    Alexis fila por fila: en las filas vacías no está (14/12/2026, fila 388). Si
-    la celda está vacía y la de arriba tiene fórmula, se copia ajustada. Nunca se
-    pisa ni se inventa un valor: sin fórmula arriba, queda vacía."""
+    """En CORTE DE RAIZ y EXTRACCIONES la fórmula de la fecha límite (`=E{n}+35`,
+    `=F{n}+20`) la copia Alexis fila por fila: en las filas vacías no está
+    (14/12/2026). Si la celda está vacía, se copia la fórmula de la fila más
+    cercana de arriba que la tenga (hasta `FILAS_BUSCAR_FORMULA`: una fila cargada
+    a mano sin fórmula, como CARCANO Y NOBLE en EXTRACCIONES, no corta la cadena),
+    ajustada a la fila nueva. Nunca se pisa ni se inventa un valor."""
     from _estructura import col_letra
     c = col_fecha_limite(filas, layout)
     if c is None or fila - 1 <= layout.fila_header:
         return
     letra = col_letra(c + 1)
-    actual = ws.get(f"{letra}{fila}", value_render_option="FORMULA")
-    if actual and actual[0] and str(actual[0][0]).strip():
+    desde = max(layout.fila_header + 1, fila - FILAS_BUSCAR_FORMULA)
+    celdas = ws.get(f"{letra}{desde}:{letra}{fila}", value_render_option="FORMULA")
+    valores = [str(r[0]).strip() if r else "" for r in celdas]
+    valores += [""] * (fila - desde + 1 - len(valores))
+    if valores[-1]:
         return
-    arriba = ws.get(f"{letra}{fila - 1}", value_render_option="FORMULA")
-    formula = str(arriba[0][0]) if arriba and arriba[0] else ""
-    if not formula.startswith("="):
-        return
-    ws.update(range_name=f"{letra}{fila}", values=[[ajustar_formula(formula, fila - 1, fila)]],
-              value_input_option="USER_ENTERED")
+    for n in range(fila - 1, desde - 1, -1):
+        formula = valores[n - desde]
+        if formula.startswith("="):
+            ws.update(range_name=f"{letra}{fila}", values=[[ajustar_formula(formula, n, fila)]],
+                      value_input_option="USER_ENTERED")
+            return
 
 
 def escribir_reclamo(ss, rec: Reclamo) -> int:
