@@ -67,6 +67,8 @@ def main() -> int:
                    help="no lee el comentario del vecino en IW23 (sólo con --dry-run)")
     p.add_argument("--desde", type=str, default=None, help="inicio de la ventana, DD/MM/AAAA")
     p.add_argument("--limit", type=int, default=None, help="máximo de reclamos a copiar")
+    p.add_argument("--aviso", action="append", default=None,
+                   help="sólo ese aviso (se puede repetir)")
     args = p.parse_args()
     if args.sin_comentarios and not args.dry_run:
         p.error("--sin-comentarios sólo con --dry-run: el comentario es parte de la bajada")
@@ -101,7 +103,7 @@ def main() -> int:
     # 2. SAP: la lista de medidas abiertas (sólo lectura).
     import sap_bajada_reclamos as sap
     try:
-        medidas = sap.leer_lista()
+        medidas = sap.leer_recientes(desde)
     except Exception as e:
         logger.error(f"{FLUJO}: falla al leer la lista de SAP (IW67): {e}", exc_info=True)
         return 1
@@ -112,7 +114,17 @@ def main() -> int:
     logger.info(f"{FLUJO}: {len(medidas)} medidas abiertas -> {len(sel.nuevos)} reclamos nuevos "
                 f"({sel.ya_en_drive} ya en el Drive, {sel.con_orden} con orden, "
                 f"{sel.viejos} anteriores al {desde:%d/%m/%Y})")
-    nuevos = sel.nuevos[:args.limit] if args.limit else sel.nuevos
+    nuevos = sel.nuevos
+    if args.aviso:
+        pedidos = {a.strip().upper() for a in args.aviso}
+        nuevos = [r for r in nuevos if r.aviso in pedidos]
+        for a in sorted(pedidos - {r.aviso for r in nuevos}):
+            logger.info(f"  --aviso {a}: no está entre los nuevos")
+    if args.limit:
+        nuevos = nuevos[:args.limit]
+    # Una corrida parcial no mueve la ventana: lo que quedó afuera tiene que
+    # seguir entrando en la próxima (si no, un --limit perdía los reclamos viejos).
+    parcial = bool(args.aviso or args.limit or args.desde)
     for solapa, n in Counter(r.solapa for r in nuevos).items():
         logger.info(f"  {solapa}: {n}")
 
@@ -122,6 +134,8 @@ def main() -> int:
         for r in nuevos:
             try:
                 r.comentario = sap.leer_comentario(r.aviso)
+                if not r.comentario:
+                    logger.info(f"Aviso {r.aviso} ({r.direccion}): sin comentario en SAP")
             except Exception as e:
                 # El reclamo se copia igual: perderlo es peor que copiarlo sin comentario.
                 logger.error(f"Aviso {r.aviso} ({r.direccion}): no pude leer el comentario "
@@ -150,7 +164,7 @@ def main() -> int:
                          exc_info=True)
             errores.append({"aviso": r.aviso, "direccion": r.direccion, "error": str(e)})
 
-    if not errores:
+    if not errores and not parcial:
         estado["ultima_ok"] = inicio.isoformat(timespec="seconds")
         drive.guardar_json(drive.ESTADO, estado)
     _guardar_historial(inicio, ok, errores)

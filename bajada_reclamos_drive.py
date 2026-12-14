@@ -265,6 +265,53 @@ def proxima_fila_libre(filas: list[list[str]], layout: Layout) -> int:
     return ultima + 1
 
 
+PREFIJO_FECHA_LIMITE = "fecha limite"
+RE_REF_CELDA = re.compile(r"(\$?[A-Z]{1,3})(\$?)(\d+)\b")
+
+
+def col_fecha_limite(filas: list[list[str]], layout: Layout) -> Optional[int]:
+    """La 'Fecha limite' que se calcula de la fecha de aviso: en las cinco
+    solapas es la columna JUSTO a la derecha de la fecha (CORTE DE RAIZ tiene
+    además 'Fecha limite de ejecución', más lejos: buscar por prefijo solo no
+    alcanza). Si a la derecha no dice 'Fecha limite…', None: no se toca nada."""
+    c = layout.cols.get("fecha")
+    if c is None or layout.fila_header > len(filas):
+        return None
+    hs = filas[layout.fila_header - 1]
+    return c + 1 if c + 1 < len(hs) and norm(hs[c + 1]).startswith(PREFIJO_FECHA_LIMITE) else None
+
+
+def ajustar_formula(formula: str, de: int, a: int) -> str:
+    """La fórmula de la fila `de` llevada a la fila `a`, como al copiarla para
+    abajo en el Sheet: cambian las referencias relativas a la fila `de` (`E387`),
+    no las absolutas (`E$2`) ni las de otras filas."""
+    def cambio(m: re.Match) -> str:
+        col, abs_fila, n = m.group(1), m.group(2), int(m.group(3))
+        return f"{col}{abs_fila}{a}" if not abs_fila and n == de else m.group(0)
+    return RE_REF_CELDA.sub(cambio, formula)
+
+
+def _completar_fecha_limite(ws, filas, layout: Layout, fila: int) -> None:
+    """En CORTE DE RAIZ la fórmula de la fecha límite (`=E{fila}+35`) la copia
+    Alexis fila por fila: en las filas vacías no está (14/12/2026, fila 388). Si
+    la celda está vacía y la de arriba tiene fórmula, se copia ajustada. Nunca se
+    pisa ni se inventa un valor: sin fórmula arriba, queda vacía."""
+    from _estructura import col_letra
+    c = col_fecha_limite(filas, layout)
+    if c is None or fila - 1 <= layout.fila_header:
+        return
+    letra = col_letra(c + 1)
+    actual = ws.get(f"{letra}{fila}", value_render_option="FORMULA")
+    if actual and actual[0] and str(actual[0][0]).strip():
+        return
+    arriba = ws.get(f"{letra}{fila - 1}", value_render_option="FORMULA")
+    formula = str(arriba[0][0]) if arriba and arriba[0] else ""
+    if not formula.startswith("="):
+        return
+    ws.update(range_name=f"{letra}{fila}", values=[[ajustar_formula(formula, fila - 1, fila)]],
+              value_input_option="USER_ENTERED")
+
+
 def escribir_reclamo(ss, rec: Reclamo) -> int:
     """Agrega el reclamo al final de su solapa. Devuelve la fila. Relee antes y después."""
     from _estructura import col_letra
@@ -305,6 +352,7 @@ def escribir_reclamo(ss, rec: Reclamo) -> int:
         ws.batch_update([{"range": rango("fecha"),
                           "values": [[rec.fecha.strftime("%d/%m/%Y")]]}],
                         value_input_option="USER_ENTERED")
+    _completar_fecha_limite(ws, filas, layout, fila)
     # Verificar releyendo: el OK de la API no es evidencia.
     r = ws.row_values(fila)
     if _celda(r, col_aviso).upper() != rec.aviso:

@@ -170,6 +170,22 @@ incs = extraer("2026-12-14 09:01:02,000 [ERROR] Aviso S01335741/26 (COSTA RICA 4
 check("no poder copiar al Drive va a Telegram, aunque el texto no lo diga",
       bool(incs) and bool(filtrar_tecnicas(incs, "bajada_reclamos")), True)
 
+print("\n--- fecha límite: la fórmula de arriba, ajustada (CORTE DE RAIZ 14/12) ---")
+from bajada_reclamos_drive import ajustar_formula, col_fecha_limite, Layout as _L  # noqa: E402
+check("=E387+35 -> =E388+35", ajustar_formula("=E387+35", 387, 388), "=E388+35")
+check("absoluta no cambia", ajustar_formula("=E387+$B$1", 387, 388), "=E388+$B$1")
+check("fila absoluta no cambia", ajustar_formula("=E$387+1", 387, 388), "=E$387+1")
+check("otra fila no cambia", ajustar_formula("=E386+E387", 387, 388), "=E386+E388")
+check("WORKDAY", ajustar_formula("=WORKDAY(F211;4)", 211, 212), "=WORKDAY(F212;4)")
+hdr = [["", ""], ["Direccion", "Aviso", "ARRE", "ARME", "Fecha de \naviso", "Fecha limite",
+                  "Estado SAP", "Fecha limite de ejecución"]]
+check("CORTE DE RAIZ: la de al lado de la fecha, no 'de ejecución'",
+      col_fecha_limite(hdr, _L(2, {"fecha": 4})), 5)
+hdr_p = [[""], ["Direccion", "Aviso", "Fecha de aviso", "Fecha limite \n(4 días )"]]
+check("PUNTUALES: 'Fecha limite (4 días)'", col_fecha_limite(hdr_p, _L(2, {"fecha": 2})), 3)
+check("al lado no dice 'Fecha limite' -> None",
+      col_fecha_limite([["Aviso", "Fecha", "Estado"]], _L(1, {"fecha": 1})), None)
+
 print("\n" + "=" * 70)
 print(f"{_ok}/{_ok + _fail} OK")
 sys.exit(1 if _fail else 0)

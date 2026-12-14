@@ -7,9 +7,13 @@ Lee de SAP los reclamos abiertos de arbolado, como la bajada manual de Alexis
 (videollamada del 14/12/2026, `docs/transcripcion-videollamada-guido.md`):
 
   IW67 "Visualizar medidas: Selección avisos" — la misma lista que Alexis saca
-  con IW66 (Modificar), pero en modo visualizar: no puede tocar nada.
-      Fecha de aviso   desde 01.01.2025 (corte de raíz trae reclamos viejos
-                       derivados) hasta hoy
+  con IW66 (Modificar), pero en modo visualizar: no puede tocar nada. DOS
+  consultas cortas (`leer_recientes`), como Alexis mira "los que entraron hoy":
+    1. Fecha de aviso desde el inicio de la ventana: todo menos corte de raíz.
+    2. Fecha de aviso desde 01.01.2025 + "Modificado el" desde el inicio de la
+       ventana: corte de raíz, al que le derivan reclamos viejos y cuenta la
+       fecha de modificación. Hasta el 14/12 13:50 era UNA consulta desde 2025
+       que recorría ~7.700 medidas (1,5 min de scroll) para quedarse con ~20.
       Grupo planif.    AR*      ("AR teléfono" en el audio: es un comodín)
       Área de empresa  C14
       Layout           /MEO_AVI_66
@@ -41,8 +45,10 @@ ID_GRUPO = "wnd[0]/usr/ctxtINGRP-LOW"
 ID_AREA = "wnd[0]/usr/ctxtBEBER-LOW"
 ID_LAYOUT = "wnd[0]/usr/ctxtVARIANT"
 ID_SOLO_SIN_CONCLUIR = "wnd[0]/usr/chkDY_QMSM"
+ID_MODIFICADO_DESDE = "wnd[0]/usr/ctxtAEDAT-LOW"
+ID_MODIFICADO_HASTA = "wnd[0]/usr/ctxtAEDAT-HIGH"
 
-DESDE = date(2025, 1, 1)
+DESDE = date(2025, 1, 1)  # piso de la consulta de corte de raíz (Alexis: "usamos el 2025")
 GRUPO = "AR*"
 AREA = "C14"
 LAYOUT = "/MEO_AVI_66"
@@ -121,14 +127,29 @@ def texto_del_vecino(lineas: list[str]) -> str:
     return " ".join(" ".join(bloque).split())
 
 
-def leer_lista(hasta: date | None = None) -> list[Medida]:
-    """Las medidas abiertas de arbolado de C14 (IW67). Vuelve al menú siempre."""
+def leer_recientes(desde: date, hasta: date | None = None) -> list[Medida]:
+    """Lo que puede ser nuevo desde `desde`: las dos consultas cortas, juntas.
+    Puede repetir medidas; `seleccionar` deduplica por aviso."""
+    return (leer_lista(desde, hasta=hasta)
+            + leer_lista(DESDE, modificado_desde=desde, hasta=hasta))
+
+
+def leer_lista(desde_aviso: date = DESDE, modificado_desde: date | None = None,
+               hasta: date | None = None) -> list[Medida]:
+    """Las medidas abiertas de arbolado de C14 (IW67). Vuelve al menú siempre.
+
+    `desde_aviso`: piso de la fecha de aviso. `modificado_desde`: piso de
+    "Modificado el" (None = sin filtro; el campo se vacía igual, por si SAP
+    recuerda el valor de la consulta anterior)."""
     s = _get_session()
     _reset_a_menu_principal(s)
     try:
         _ir_a_transaccion(s, "IW67")
         time.sleep(1.0)
-        s.findById(ID_DESDE).Text = DESDE.strftime("%d.%m.%Y")
+        s.findById(ID_DESDE).Text = desde_aviso.strftime("%d.%m.%Y")
+        s.findById(ID_MODIFICADO_DESDE).Text = (
+            modificado_desde.strftime("%d.%m.%Y") if modificado_desde else "")
+        s.findById(ID_MODIFICADO_HASTA).Text = ""
         s.findById(ID_HASTA).Text = (hasta or date.today()).strftime("%d.%m.%Y")
         s.findById(ID_GRUPO).Text = GRUPO
         s.findById(ID_AREA).Text = AREA
@@ -163,7 +184,9 @@ def leer_lista(hasta: date | None = None) -> list[Medida]:
                 grupo=v[COL_GRUPO], fecha_aviso=_fecha(v[COL_FECHA]), codigo=v[COL_CODIGO],
                 texto_codigo=v[COL_TEXTO_CODIGO], descripcion=v[COL_DESCRIPCION],
                 modificado=_fecha(v[COL_MODIFICADO])))
-        logger.info(f"IW67: {n} medidas abiertas leídas")
+        filtro = (f"aviso desde {desde_aviso:%d/%m/%Y}" + (
+            f", modificado desde {modificado_desde:%d/%m/%Y}" if modificado_desde else ""))
+        logger.info(f"IW67 ({filtro}): {n} medidas abiertas leídas")
         return medidas
     finally:
         _reset_a_menu_principal(s)
