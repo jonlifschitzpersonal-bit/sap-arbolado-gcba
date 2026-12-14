@@ -972,6 +972,76 @@ def repartir_aceptados(avisos: list[Aviso], aceptados: bool, col_t_ok: bool,
     return quedan
 
 
+# Logger propio para lo que SÓLO avisa puntuales aceptados: su main silencia
+# `drive_client` (para no duplicar lo que ya dejó `main.py`), y un hijo con nivel
+# explícito no hereda ese silencio.
+logger_aceptados = logging.getLogger("drive_client.aceptados")
+logger_aceptados.setLevel(logging.INFO)
+
+
+def hermanas_sin_listo(aviso: Aviso, data_rows: list[list[str]],
+                       filas_blancas: set[int] | None = None) -> list[int]:
+    """Filas del MISMO reclamo, sin orden, que todavía no se pueden cargar.
+
+    Por qué (14/12/2026, primera corrida): COSTA 3055, CASTILLA 2971 y MARCHI 227
+    salieron aceptados con 1 posición, porque a las 13:11 sus filas de 2ª/3ª
+    posición todavía no tenían el ESTADO elegido; a las 13:28 ya estaban. En
+    `main.py` eso lo arregla `_completar_ordenes` (la orden queda en EJEC), pero
+    una orden ACEP ya no admite posiciones: el caso tiene que esperar.
+
+    Cuentan las filas con el mismo aviso principal, col C y D vacías, que no
+    están en el lote y que siguen sin procesar con el mismo criterio de
+    `agrupar_pendientes` (INIC, o col E vacía con fondo blanco). Las
+    denegadas/canceladas no frenan: esas posiciones no se cargan nunca.
+    """
+    en_lote = {p.row_index for p in aviso.posiciones}
+    faltan = []
+    for i, row in enumerate(data_rows):
+        fila_n = i + 2
+        def col(idx: int) -> str:
+            return row[idx].strip() if idx < len(row) else ""
+        if fila_n in en_lote or _primer_aviso(col(COL_B)) != aviso.numero:
+            continue
+        if col(COL_C) or col(COL_D):
+            continue
+        estado = col(COL_E)
+        if estado not in ESTADOS_SIN_PROCESAR:
+            continue
+        if (estado == ESTADO_ACOMPANA and filas_blancas is not None
+                and fila_n not in filas_blancas):
+            continue
+        if es_condicion_no_se_carga(_normalizar(col(COL_O))):
+            continue
+        faltan.append(fila_n)
+    return faltan
+
+
+def msg_hermanas_sin_listo(aviso: Aviso, faltan: list[int]) -> str:
+    """Va al PDF de Guido si el caso no se destraba solo: el ESTADO lo elige Ale."""
+    p = aviso.posiciones[0]
+    filas = f"la fila {faltan[0]}" if len(faltan) == 1 else f"las filas {faltan}"
+    return (
+        f"Fila {p.row_index} ({p.direccion or 'sin direccion'} / {aviso.numero}): el reclamo "
+        f"tiene además {filas} sin cargar y todavía sin un ESTADO que se cargue — como la "
+        f"orden se crea ya aceptada y después no se le pueden sumar posiciones, el caso "
+        f"ESPERA hasta que se elija el ESTADO de esas filas (o se marquen canceladas)."
+    )
+
+
+def filtrar_hermanas_sin_listo(avisos: list[Aviso], data_rows: list[list[str]],
+                               filas_blancas: set[int] | None = None) -> list[Aviso]:
+    """Saca (y avisa) los avisos con alguna fila hermana sin terminar. Sólo
+    puntuales aceptados: ver `hermanas_sin_listo`."""
+    quedan = []
+    for av in avisos:
+        faltan = hermanas_sin_listo(av, data_rows, filas_blancas)
+        if faltan:
+            logger_aceptados.warning(msg_hermanas_sin_listo(av, faltan))
+            continue
+        quedan.append(av)
+    return quedan
+
+
 def leer_avisos_pendientes(dry_run: bool = False,
                            aceptados: Optional[bool] = None) -> list[Aviso]:
     """
@@ -1025,6 +1095,10 @@ def leer_avisos_pendientes(dry_run: bool = False,
                 f"carga nada hasta que se revise la estructura del Sheet")
         result = repartir_aceptados(result, aceptados, col_t_ok,
                                     avisar=(aceptados is False))
+        if aceptados:
+            # Lo que se frena acá no lo toma tampoco `main.py` (el reparto ya se lo
+            # asignó a aceptados): espera completo a la corrida siguiente.
+            result = filtrar_hermanas_sin_listo(result, data_rows, blancas)
         cuales = "a aceptar al crear" if aceptados else "a cargar sin aceptar"
         logger.info(f"De esos, {cuales}: {len(result)}")
 

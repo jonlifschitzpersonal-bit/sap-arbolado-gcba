@@ -154,6 +154,50 @@ err2 = ("Aviso S01305166/26 (GUATEMALA 4477, fila 145): orden 408406299 creada p
         "se creó — crearlo a mano (IW36, aceptado) y anotar C, D y E en el Drive")
 check("ARME no creado: es técnico (Telegram)", es_motivo_tecnico(err2), True)
 
+print("\n--- hermanas sin ESTADO: el caso espera (COSTA 3055, 14/12/2026) ---")
+from drive_client import (                                             # noqa: E402
+    hermanas_sin_listo, filtrar_hermanas_sin_listo, msg_hermanas_sin_listo, COL_C, COL_D,
+)
+principal = fila("COSTA, EDUARDO 3055", "S01324623/26", "INIC", "Aceptado", "diciembre")
+sin_estado = fila("", "S01324623/26", "INIC", "", "diciembre")
+lote = [principal, sin_estado, sin_estado]
+av = un_aviso(*lote)
+check("la 1ª pasada arma el aviso con la fila lista sola", [p.row_index for p in av.posiciones], [2])
+check("las filas 3 y 4 sin ESTADO frenan el caso", hermanas_sin_listo(av, lote), [3, 4])
+check("... y el filtro lo saca del lote", filtrar_hermanas_sin_listo([av], lote), [])
+
+listas = [principal, fila("", "S01324623/26", "INIC", "segunda posicion", "diciembre")]
+av2 = un_aviso(*listas)
+check("con todas las filas listas, no frena", hermanas_sin_listo(av2, listas), [])
+
+cancelada = [principal, fila("", "S01324623/26", "INIC", "cancelado", "diciembre")]
+check("una hermana cancelada no frena", hermanas_sin_listo(un_aviso(*cancelada), cancelada), [])
+
+resuelta = fila("", "S01324623/26", "", "", "diciembre")
+con_resuelta = [principal, resuelta]
+av3 = un_aviso(*con_resuelta)
+check("col E vacía y NO blanca (ya resuelta) no frena",
+      hermanas_sin_listo(av3, con_resuelta, filas_blancas={2}), [])
+check("col E vacía y blanca, sin ESTADO, frena",
+      hermanas_sin_listo(av3, con_resuelta, filas_blancas={2, 3}), [3])
+
+con_orden = fila("", "S01324623/26", "INIC", "", "diciembre")
+con_orden[COL_C], con_orden[COL_D] = "408406709", "408406712"
+check("una fila que ya tiene orden no frena", hermanas_sin_listo(av, [principal, con_orden]), [])
+
+otro = [principal, fila("OTRA 1", "S09999999/26", "INIC", "", "diciembre")]
+check("una fila de OTRO aviso no frena", hermanas_sin_listo(un_aviso(principal), otro), [])
+
+msg_h = msg_hermanas_sin_listo(av, [3, 4])
+check("hermanas sin ESTADO: no es técnico", es_motivo_tecnico(msg_h), False)
+incs_h = extraer("2026-12-14 13:11:40,314 [WARNING] " + msg_h)
+check("hermanas sin ESTADO: una incidencia", len(incs_h), 1)
+if incs_h:
+    check("hermanas sin ESTADO: va al PDF (no a Telegram)",
+          bool(filtrar_tecnicas(incs_h, "puntuales_aceptados")), False)
+    check("hermanas sin ESTADO: identificada por dirección + aviso",
+          "S01324623/26" in incs_h[0].ident and "COSTA" in incs_h[0].ident, True)
+
 print("\n" + "=" * 70)
 print(f"{_ok}/{_ok + _fail} OK")
 sys.exit(1 if _fail else 0)

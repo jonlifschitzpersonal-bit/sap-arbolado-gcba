@@ -150,6 +150,8 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
 - **Puntuales vs. puntuales aceptados: el reparto es UNA función** (`drive_client.aviso_se_acepta`).
   Todas las filas del reclamo con el mismo mes en la col T, en curso o anterior ⇒ aceptados (ARME en
   ACEP/AR3, `REOK`); si no, `main.py` (`PROG`). Col T mixta ⇒ `main.py` + PDF de Guido. `test_puntuales_aceptados.py`.
+  Y aceptados **no crea** el caso si otra fila del reclamo sin orden todavía no está lista
+  (`hermanas_sin_listo`): una orden ACEP no admite posiciones después. Espera y va al PDF.
 - **Puntuales: el grupo planificador se fuerza a `ARP`** (SUACI a veces manda `ARS`). Confirmado con Guido.
 - **Puntuales: de las claves U/V vacías SÓLO se completa la U de la 1ª posición (`AR-PP01`)**; cualquier
   otra vacía ⇒ el caso entero espera y va al PDF de Guido (`drive_client.completar_claves`, también en

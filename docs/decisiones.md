@@ -1065,3 +1065,23 @@ módulos de puntuales, sin aviso, completar y cancelar). Los mensajes al PDF cal
 Verificado contra el Sheet a las 11:43: `verificar_sheet.py` OK, los mismos 5 avisos pendientes que
 antes del cambio, con especie, altura, claves y mes bien leídos, y el reparto con aceptados disjunto y
 completo. Tests: todos los de `arbolado\` y los 42 de `_alertas\`.
+
+## 14/12/2026 — Puntuales aceptados: el caso espera si otra fila del reclamo no está lista
+
+Primera corrida real (13:00, paso 3c): 5/5 órdenes creadas y aceptadas, verificadas en IW33 (ACEP,
+AR3). Pero tres salieron **con una sola posición**: COSTA, EDUARDO 3055 (`S01324623/26`, orden
+408406709, le faltan las filas 175 y 176), CASTILLA, RAMON, MARISCAL 2971 (`S01328265/26`, 408406716,
+falta la 189) y MARCHI, MARIA CATALINA 227 (`S01329851/26`, 408406723, falta la 208). A las 13:11:40
+el flujo leyó esas filas hermanas sin un ESTADO que se cargue (la col O era nueva ese día y la estaban
+completando); a las 13:28 `_completar_ordenes.py` ya las veía listas, pero no las agregó porque la orden
+no está en EJEC. Las guardas anti-duplicado funcionaron: ninguna fila generó una segunda orden.
+
+En `main.py` esto se arregla solo (la orden queda en EJEC y el paso 4 le suma la posición). En
+aceptados no: **una orden ACEP no admite posiciones**. Desde ahí, `drive_client.hermanas_sin_listo`:
+si el reclamo tiene otra fila sin orden que sigue sin procesar (INIC, o col E vacía con fondo blanco)
+y no entró al lote, el caso no se crea en esa corrida y avisa por `logger_aceptados` (WARNING → PDF de
+Guido, identificado por dirección + aviso). Las denegadas/canceladas no frenan. No lo toma tampoco
+`main.py`: el reparto ya se lo asignó a aceptados. `test_puntuales_aceptados.py` (42/42).
+
+Las 4 posiciones faltantes de esas tres órdenes quedan para Guido (agregárselas a una orden ya
+aceptada cambia lo que se liquida).
