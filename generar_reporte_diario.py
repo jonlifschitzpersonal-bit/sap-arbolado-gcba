@@ -50,17 +50,21 @@ EV_DIR = BASE / "espacios verdes"
 EV_ULTIMA = EV_DIR / "ultima_corrida.json"
 OUT_DIR = BASE / "reportes"
 
+FLUJO_INTERVENCION = "Problemas de intervención"
+
 # Flujos que dejan historial JSON estructurado: (nombre visible, prefijo de archivo)
 FLUJOS_JSON = [
-    ("Puntuales (poda)", "historial"),
-    ("Extracciones", "extracciones_historial"),
-    ("Agrandar plantera", "plantaciones_historial"),
-    ("Plantaciones", "aceptar_plantaciones_historial"),
-    # Corrida semanal (lunes 09:00, programada el 01/09/2026): de martes a
-    # viernes simplemente no aparece, igual que cualquier flujo sin historial.
-    ("Reposiciones ejecutadas", "reposiciones_historial"),
+    # Nomenclatura del 14/12/2026: "Carga de órdenes · X" (orden programada) / "Aceptación · X" (aceptada).
+    ("Carga de órdenes · Puntuales", "historial"),
+    ("Carga de órdenes · Extracciones", "extracciones_historial"),
+    ("Carga de órdenes · Agrandar plantera", "plantaciones_historial"),
+    ("Aceptación · Plantaciones", "aceptar_plantaciones_historial"),
+    # L-V 14:30 desde el 14/12/2026 (antes semanal, lunes 09:00).
+    ("Aceptación · Reposiciones ejecutadas", "reposiciones_historial"),
     # Poda lineal (13/12/2026): su historial vive en claude/reportes, no en arbolado.
-    ("Poda lineal", "poda_lineal_historial", OUT_DIR),
+    ("Aceptación · Poda lineal", "poda_lineal_historial", OUT_DIR),
+    # Problemas de intervención (14/12/2026): no crea órdenes; deriva o cancela.
+    (FLUJO_INTERVENCION, "intervencion_historial", OUT_DIR),
 ]
 
 
@@ -122,7 +126,10 @@ def leer_flujo_json(prefijo: str, dia: date, carpeta: Path = ARB_REP) -> dict:
     ok, err = [], []
     for c in corridas:
         for e in c.get("exitosos", []):
-            ok.append({"id": _ident(e), "orden": _orden(e), "arme": _arme(e)})
+            ok.append({"id": _ident(e), "orden": _orden(e), "arme": _arme(e),
+                       # Problemas de intervención no crea órdenes: dice qué hizo.
+                       "direccion": str(e.get("direccion") or ""),
+                       "hecho": ", ".join(str(e[k]) for k in ("sap", "drive") if e.get(k))})
         for x in c.get("errores", []):
             err.append({"id": _ident(x), "motivo": x.get("error", "(sin detalle)")})
 
@@ -265,16 +272,26 @@ def _seccion_flujo(pdf: FPDF, nombre: str, data: dict) -> None:
         pdf.set_text_color(0, 0, 0)
         pdf.set_font("Helvetica", "B", 9)
         pdf.set_fill_color(225, 225, 225)
-        pdf.cell(75, 6, "Aviso / Fila / Direccion", border=1, fill=True)
-        pdf.cell(40, 6, "Orden / IW31", border=1, fill=True)
-        pdf.cell(40, 6, "ARME / IW36", border=1, fill=True)
-        pdf.ln()
-        pdf.set_font("Helvetica", "", 9)
-        for e in data["ok"]:
-            pdf.cell(75, 6, _limpiar(e["id"])[:48], border=1)
-            pdf.cell(40, 6, _limpiar(e["orden"]), border=1)
-            pdf.cell(40, 6, _limpiar(e["arme"]), border=1)
+        if nombre == FLUJO_INTERVENCION:
+            # No crea órdenes: en vez de orden / ARME, qué se hizo con el reclamo.
+            pdf.cell(75, 6, "Aviso / Direccion", border=1, fill=True)
+            pdf.cell(0, 6, "Que se hizo", border=1, fill=True, ln=True)
+            pdf.set_font("Helvetica", "", 9)
+            for e in data["ok"]:
+                ident = " - ".join(x for x in (e["id"], e.get("direccion", "")) if x)
+                pdf.cell(75, 6, _limpiar(ident)[:48], border=1)
+                pdf.cell(0, 6, _limpiar(e.get("hecho", ""))[:70], border=1, ln=True)
+        else:
+            pdf.cell(75, 6, "Aviso / Fila / Direccion", border=1, fill=True)
+            pdf.cell(40, 6, "Orden / IW31", border=1, fill=True)
+            pdf.cell(40, 6, "ARME / IW36", border=1, fill=True)
             pdf.ln()
+            pdf.set_font("Helvetica", "", 9)
+            for e in data["ok"]:
+                pdf.cell(75, 6, _limpiar(e["id"])[:48], border=1)
+                pdf.cell(40, 6, _limpiar(e["orden"]), border=1)
+                pdf.cell(40, 6, _limpiar(e["arme"]), border=1)
+                pdf.ln()
 
     # Errores
     if data["err"]:
@@ -329,7 +346,7 @@ def generar_pdf(dia: date, flujos: list[tuple[str, dict]]) -> Path:
     # Tabla resumen por flujo
     pdf.set_font("Helvetica", "B", 9)
     pdf.set_fill_color(210, 210, 210)
-    pdf.cell(70, 7, "Flujo", border=1, fill=True)
+    pdf.cell(90, 7, "Flujo", border=1, fill=True)
     pdf.cell(25, 7, "Corrio", border=1, fill=True, align="C")
     pdf.cell(25, 7, "OK", border=1, fill=True, align="C")
     pdf.cell(25, 7, "Errores", border=1, fill=True, align="C")
@@ -337,7 +354,7 @@ def generar_pdf(dia: date, flujos: list[tuple[str, dict]]) -> Path:
     pdf.set_font("Helvetica", "", 9)
     for nombre, d in flujos:
         corrio = "Si" if d["corrio"] else "No"
-        pdf.cell(70, 6, _limpiar(nombre), border=1)
+        pdf.cell(90, 6, _limpiar(nombre), border=1)
         pdf.cell(25, 6, corrio, border=1, align="C")
         if d["err"]:
             pdf.set_text_color(180, 0, 0)
@@ -374,8 +391,8 @@ def main() -> None:
         flujos.append((nombre, leer_flujo_json(prefijo, dia, *carpeta)))
     flujos.append(("Cancelar denegados", leer_cancelados(dia)))
     flujos.append(("Cancelados extracciones", leer_cancelados_extracciones(dia)))
-    flujos.append(("Arbolado en espacios verdes", leer_eevv(dia)))
-    flujos.append(("Rubro B: Espacios Verdes", leer_espacios_verdes(dia)))
+    flujos.append(("Carga de órdenes · Arbolado en espacios verdes", leer_eevv(dia)))
+    flujos.append(("Carga de órdenes · Rubro B: Espacios Verdes", leer_espacios_verdes(dia)))
 
     out = generar_pdf(dia, flujos)
 

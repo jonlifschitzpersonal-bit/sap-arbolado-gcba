@@ -80,12 +80,21 @@ MESES_ES = [
     "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
 ]
 
-LBL_NINO = "Puntuales - Fenómeno del Niño"
-LBL_PODA_LINEAL = "Poda lineal"
+# Nomenclatura de cara al cliente (Jonathan, 14/12/2026): "Carga de órdenes · X"
+# si la orden queda programada, "Aceptación · X" si queda aceptada (REOK/ACEP).
+LBL_NINO = "Aceptación · Puntuales sin aviso (fenómeno del Niño)"
+LBL_PODA_LINEAL = "Aceptación · Poda lineal"
+LBL_PUNTUALES = "Carga de órdenes · Puntuales"
+LBL_CORTE_RAIZ = "Carga de órdenes · Corte de raíz"
+LBL_EXTRACCIONES = "Carga de órdenes · Extracciones"
+LBL_PLANTERA = "Carga de órdenes · Agrandar plantera"
+LBL_PLANTACIONES = "Aceptación · Plantaciones"
+LBL_REPOSICIONES = "Aceptación · Reposiciones ejecutadas"
+LBL_RUBRO_B = "Carga de órdenes · Rubro B: Espacios Verdes"
 
 # Flujos con historial JSON: nombre -> (carpeta, glob, color)
 FLUJOS_JSON = [
-    ("Puntuales (poda)",          ARB_REP, "historial_*.json",                     "#4C72B0"),
+    (LBL_PUNTUALES,          ARB_REP, "historial_*.json",                     "#4C72B0"),
     # Puntuales SIN aviso (main_puntuales_sin_aviso.py, desde el 24/11/2026). Corre
     # dentro de la tarea de puntuales, pero en el reporte va como flujo propio
     # (pedido de Jonathan, 01/12/2026). Su historial vive en claude/reportes/,
@@ -93,17 +102,17 @@ FLUJOS_JSON = [
     (LBL_NINO,                    OUT_DIR, "puntuales_sin_aviso_historial_*.json", "#2E8B8B"),
     # Poda lineal (main_poda_lineal.py, desde el 13/12/2026): historial en claude/reportes/.
     (LBL_PODA_LINEAL,             OUT_DIR, "poda_lineal_historial_*.json",         "#7A9E3B"),
-    ("Corte de raiz",             CR_REP,  "historial_*.json",                     "#CCB974"),
-    ("Extracciones",              ARB_REP, "extracciones_historial_*.json",        "#DD8452"),
-    ("Agrandar plantera",         ARB_REP, "plantaciones_historial_*.json",        "#55A868"),
-    ("Plantaciones",              ARB_REP, "aceptar_plantaciones_historial_*.json","#C44E52"),
-    ("Reposiciones ejecutadas",   ARB_REP, "reposiciones_historial_*.json",        "#DA8BC3"),
-    ("Rubro B: Espacios Verdes",  EV_REP,  "historial_*.json",                     "#8172B3"),
+    (LBL_CORTE_RAIZ,             CR_REP,  "historial_*.json",                     "#CCB974"),
+    (LBL_EXTRACCIONES,              ARB_REP, "extracciones_historial_*.json",        "#DD8452"),
+    (LBL_PLANTERA,         ARB_REP, "plantaciones_historial_*.json",        "#55A868"),
+    (LBL_PLANTACIONES,              ARB_REP, "aceptar_plantaciones_historial_*.json","#C44E52"),
+    (LBL_REPOSICIONES,   ARB_REP, "reposiciones_historial_*.json",        "#DA8BC3"),
+    (LBL_RUBRO_B,  EV_REP,  "historial_*.json",                     "#8172B3"),
 ]
 COLOR_CANCELADOS = "#937860"
 COLOR_CANCELADOS_EXT = "#B4876B"
 COLOR_EEVV = "#64B5CD"
-LBL_EEVV = "Arbolado en espacios verdes"
+LBL_EEVV = "Carga de órdenes · Arbolado en espacios verdes"
 LBL_CANCELADOS = "Cancelar denegados (puntuales)"
 LBL_CANCELADOS_EXT = "Cancelar denegados (extracciones)"
 
@@ -114,15 +123,15 @@ LBL_CANCELADOS_EXT = "Cancelar denegados (extracciones)"
 # cuentan: son parte de puntuales y de extracciones. 9 desde el 01/12/2026, con
 # el fenomeno del Nino como flujo propio; 10 desde el 13/12/2026, con poda lineal.
 FLUJOS_DE_CARGA = (
-    "Corte de raiz",
-    "Extracciones",
-    "Rubro B: Espacios Verdes",
-    "Agrandar plantera",
-    "Puntuales (poda)",
+    LBL_CORTE_RAIZ,
+    LBL_EXTRACCIONES,
+    LBL_RUBRO_B,
+    LBL_PLANTERA,
+    LBL_PUNTUALES,
     LBL_NINO,
     LBL_EEVV,
-    "Plantaciones",
-    "Reposiciones ejecutadas",
+    LBL_PLANTACIONES,
+    LBL_REPOSICIONES,
     LBL_PODA_LINEAL,
 )
 FLUJOS_AUTOMATIZADOS = len(FLUJOS_DE_CARGA)
@@ -132,32 +141,34 @@ LABELS_CANCEL = (LBL_CANCELADOS, LBL_CANCELADOS_EXT)
 
 # Horario de cada corrida programada (Lun-Vie), segun el cronograma del cliente.
 HORARIOS = {
-    "Corte de raiz":                 "09:30 y 12:00",
-    "Extracciones":                  "10:00",
-    "Rubro B: Espacios Verdes":      "11:00",
-    "Agrandar plantera":             "11:30",
-    "Puntuales (poda)":              "13:00, 15:00 y 17:00",
+    LBL_EXTRACCIONES:                "11:45",
+    LBL_CORTE_RAIZ:                  "12:00",
+    LBL_PLANTERA:                    "12:45",
+    LBL_PUNTUALES:                   "13:00 y 15:45",
     LBL_NINO:                        "junto a puntuales",
     LBL_CANCELADOS:                  "junto a puntuales",
-    LBL_CANCELADOS_EXT:              "junto a extracciones (10:00)",
-    LBL_EEVV:                        "14:30",
-    "Plantaciones":                  "16:15",
-    "Reposiciones ejecutadas":       "lunes 09:00",
-    LBL_PODA_LINEAL:                 "15:30",
+    LBL_CANCELADOS_EXT:              "junto a extracciones (11:45)",
+    LBL_PODA_LINEAL:                 "14:15",
+    LBL_REPOSICIONES:                "14:30",
+    LBL_PLANTACIONES:                "14:45",
+    LBL_RUBRO_B:                     "15:15",
+    LBL_EEVV:                        "15:30",
 }
 
+# Cronograma del 14/12/2026: cargas al mediodía, aceptaciones a la tarde.
 AGENDA = [
-    ("09:00", "Reposiciones ejecutadas - carga de ordenes (solo lunes)"),
-    ("09:30", "Corte de raiz - carga de ordenes (1ra)"),
-    ("10:00", "Extracciones - carga de ordenes + cancelar denegados"),
-    ("11:00", "Rubro B: Espacios Verdes - carga de presupuestos"),
-    ("11:30", "Agrandar plantera - carga de ordenes"),
-    ("12:00", "Corte de raiz - carga de ordenes (2da)"),
-    ("13:00", "Puntuales - carga de ordenes (1ra) + cancelar denegados"),
-    ("14:30", "Arbolado en espacios verdes (solapa EEVV) - carga de presupuestos"),
-    ("15:00", "Puntuales - carga de ordenes (2da)"),
-    ("16:15", "Plantaciones - aceptacion de ordenes"),
-    ("17:00", "Puntuales - carga de ordenes (3ra)"),
+    ("11:45", "Carga de órdenes · Extracciones + cancelar denegados"),
+    ("12:00", "Carga de órdenes · Corte de raíz + cancelar denegados"),
+    ("12:45", "Carga de órdenes · Agrandar plantera"),
+    ("13:00", "Carga de órdenes · Puntuales + cancelar denegados"),
+    ("13:15", "Problemas de intervención de arbolado"),
+    ("14:15", "Aceptación · Poda lineal"),
+    ("14:30", "Aceptación · Reposiciones ejecutadas"),
+    ("14:45", "Aceptación · Plantaciones"),
+    ("15:15", "Carga de órdenes · Rubro B: Espacios Verdes (presupuestos)"),
+    ("15:30", "Carga de órdenes · Arbolado en espacios verdes (presupuestos)"),
+    ("15:45", "Carga de órdenes · Puntuales (2da)"),
+    ("16:00", "Problemas de intervención de arbolado (2da)"),
     ("17:30", "Reporte diario consolidado"),
 ]
 
