@@ -1,0 +1,223 @@
+"""
+Tests del flujo "Poda lineal" (lado Drive y armado de la orden).
+
+    py test_poda_lineal.py
+
+No toca SAP ni el Sheet: usa filas en memoria y un doble de la hoja de gspread.
+Fija el paso a paso de Guido (videollamada 11/12/2026) y lo que se vio en las
+órdenes manuales (13/12/2026): una orden por calle + cuadra, AE y después AF,
+Destinatario = chapa sólo en las de poda, título con la 1ª fila.
+"""
+from __future__ import annotations
+
+import sys
+from datetime import date
+
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
+import poda_lineal_client as c
+
+fallos: list[str] = []
+
+
+def check(nombre, obtenido, esperado):
+    ok = obtenido == esperado
+    print(f"  {'OK ' if ok else 'MAL'} {nombre}" + ("" if ok else f": {obtenido!r} != {esperado!r}"))
+    if not ok:
+        fallos.append(nombre)
+
+
+# Layout real de la solapa PODA (13/12/2026), con columnas de relleno: el flujo
+# tiene que encontrar cada una por nombre, no por posición.
+HDR = ["aviso", "Calle", "Chapa", "Ubicación", "ARRE", "ARME", "Estado SAP",
+       "Especie", "Observaciones", "Mes de Liquidación", "clave modelo", "Clave modelo RP",
+       "Observaciones"]
+IDX = {h: i for i, h in enumerate(HDR) if h != "Observaciones"}
+
+
+def fila(calle, chapa, ae, af, mes="Noviembre", aviso="", arre="", arme="", estado=""):
+    r = [""] * len(HDR)
+    for h, v in (("aviso", aviso), ("Calle", calle), ("Chapa", chapa), ("ARRE", arre),
+                 ("ARME", arme), ("Estado SAP", estado), ("Mes de Liquidación", mes),
+                 ("clave modelo", ae), ("Clave modelo RP", af)):
+        r[IDX[h]] = v
+    return r
+
+
+def hoja(*filas):
+    return [[""] * len(HDR), list(HDR)] + [list(f) for f in filas]
+
+
+print("\n1. columnas por nombre")
+cols = c.resolver_columnas(HDR)
+check("calle por nombre", cols["calle"], 1)
+check("mes por nombre (no por posición fija Z)", cols["mes"], 9)
+check("AE/AF por nombre", (cols["clave_poda"], cols["clave_retiro"]), (10, 11))
+for roto, que in ((["aviso", "Calle"], "falta header"),
+                  (HDR[:10] + ["clave modelo", "clave modelo", "Clave modelo RP"], "header repetido")):
+    try:
+        c.resolver_columnas(roto)
+        check(f"frena: {que}", "no frenó", "frena")
+    except c.EstructuraCambiada:
+        check(f"frena: {que}", "frena", "frena")
+# Observaciones repetida NO frena: el flujo no la usa.
+check("Observaciones repetida no molesta", "calle" in c.resolver_columnas(HDR), True)
+
+print("\n2. agrupado por calle + cuadra (el ejemplo del video: Cnel Díaz 1800)")
+rows = hoja(
+    fila("CNEL DIAZ", "1800", "-", "AR-RP01", mes=""),          # cabecera de cuadra
+    fila("Cnel Diaz", "1876", "AR-P109", "AR-RP01"),
+    fila("Cnel Diaz", "1876", "AR-P111", "AR-RP03"),
+    fila("Cnel Diaz", "1862", "AR-P112", "AR-RP03"),
+    fila("Cnel  Díaz", "1806", "AR-P112", "AR-RP03"),          # tilde y doble espacio
+    fila("Cnel Diaz", "1910", "AR-P107", "AR-RP01"),           # otra cuadra
+    fila("Av. Figueroa Alcorta", "3499", "AR-P112", "AR-RP03"),
+    fila("Figueroa Alcorta", "3401", "AR-P109", "AR-RP01"),    # 'Av.' no separa
+    fila("Cnel Diaz", "1840", "AR-P108", "AR-RP01", mes="Diciembre"),  # otro mes
+)
+ordenes, avisos = c.agrupar(rows)
+check("sin avisos", avisos, [])
+titulos = [o.titulo_base() for o in ordenes]
+check("4 órdenes", titulos, ["Cnel Diaz 1876", "Cnel Diaz 1910", "Av. Figueroa Alcorta 3499",
+                             "Cnel Diaz 1840"])
+o = ordenes[0]
+check("cuadra 18 noviembre = 4 árboles", [f.chapa for f in o.filas], ["1876", "1876", "1862", "1806"])
+check("operaciones: todas las AE y después todas las AF", o.operaciones(),
+      ["AR-P109", "AR-P111", "AR-P112", "AR-P112", "AR-RP01", "AR-RP03", "AR-RP03", "AR-RP03"])
+check("la cabecera '-' no entra", any(f.chapa == "1800" for f in o.filas), False)
+check("Figueroa con y sin 'Av.' van juntas", len(ordenes[2].filas), 2)
+
+print("\n3. lo que no se carga va al informe con el dato del caso")
+rows = hoja(
+    fila("Juncal", "3131", "AR-P112", "AR-RP03", aviso="S00489800/26"),
+    fila("Juncal", "3140", "", "AR-RP03"),
+    fila("Juncal", "3150", "AR-P112", ""),
+    fila("RUFINO ELIZALDE y castilla", "", "AR-P110", "AR-RP02"),
+    fila("Gorriti", "590060a", "AR-P110", "AR-RP02"),
+    fila("Gorriti", "5900", "AR-P110", "AR-RP02", mes="Novembre"),
+    fila("Thames", "1547", "AR-P312", "AR-RP03", arre="408386185"),   # ya cargada
+    fila("Thames", "1590", "AR-P112", "AR-RP03"),                     # misma cuadra y mes
+    fila("Thames", "1590", "AR-P112", "AR-RP03", mes=""),             # sin mes: no es candidata
+)
+ordenes, avisos = c.agrupar(rows)
+check("ninguna orden", ordenes, [])
+check("7 avisos", len(avisos), 7)
+check("con aviso: lo dice y no inventa", "trae el aviso S00489800/26" in avisos[0], True)
+check("AE vacía", "falta la clave modelo (col de poda)" in avisos[1], True)
+check("AF vacía", "falta la clave modelo RP (retiro)" in avisos[2], True)
+check("chapa vacía", "la chapa \"\" no es un número" in avisos[3], True)
+check("chapa sucia", "la chapa \"590060a\" no es un número" in avisos[4], True)
+check("mes ilegible", "\"Novembre\", que no es un mes" in avisos[5] if len(avisos) > 5 else False, True)
+check("cuadra ya cargada ese mes (anti-duplicado)",
+      any("Thames 1590" in a and "ya tiene la orden 408386185" in a for a in avisos), True)
+rows =hoja(fila("Thames", "1547", "AR-P312", "AR-RP03", arre="408386185"),
+            fila("Thames", "1590", "AR-P112", "AR-RP03"))
+ordenes, avisos = c.agrupar(rows)
+check("cuadra 15 de Thames ya tiene orden ese mes -> no se crea otra", ordenes, [])
+check("y se avisa con el nº de orden", "ya tiene la orden 408386185 de Noviembre" in avisos[0], True)
+check("los avisos identifican por dirección, no sólo por fila", avisos[0].startswith("Fila 4 (Thames 1590)"), True)
+rows = hoja(fila("Thames", "1547", "AR-P312", "AR-RP03", arre="408386185", mes="Octubre"),
+            fila("Thames", "1590", "AR-P112", "AR-RP03"))
+check("otro mes no bloquea", len(c.agrupar(rows)[0]), 1)
+check("ninguna fila ya cargada vuelve a entrar",
+      c.agrupar(hoja(fila("Thames", "1590", "AR-P112", "AR-RP03", arre="1", arme="2")))[0], [])
+
+o_, av_ = c.agrupar(hoja(fila("Nicaragua", "5826", "AR-P111", "AR-RP03", estado="REOK")))
+check("Estado SAP sin ARRE (cargada a mano) no se vuelve a cargar", o_, [])
+check("y se avisa pidiendo el nº de orden", "dice REOK pero la col ARRE está vacía" in av_[0], True)
+
+print("\n4. título, período y memoria")
+o = c.agrupar(hoja(fila("Cnel Diaz", "1876", "AR-P109", "AR-RP01"),
+                   fila("Cnel Diaz", "1870", "AR-P209", "AR-RP01")))[0][0]
+check("título = calle + chapa de la 1ª fila", o.titulo_base(), "Cnel Diaz 1876")
+check("período noviembre", c.periodo_de("Noviembre", date(2026, 12, 13)),
+      ("01.11.2026", "30.11.2026", "11/2026"))
+check("en enero, diciembre es del año anterior", c.periodo_de("diciembre", date(2027, 1, 5)),
+      ("01.12.2026", "31.12.2026", "12/2026"))
+check("clave de memoria estable", o.clave_registro(), "noviembre :: cnel diaz :: 18")
+try:
+    c.periodo_de("Cancelado")
+    check("mes inválido levanta", "no", "sí")
+except ValueError:
+    check("mes inválido levanta", "sí", "sí")
+
+print("\n5. motor: operaciones y Cl.actv.PM")
+try:
+    import sap_poda_lineal as sap
+    check("destinatario = chapa sólo en las de poda", sap.operaciones_de(o),
+          [("AR-P109", "1876"), ("AR-P209", "1870"), ("AR-RP01", ""), ("AR-RP01", "")])
+    check("V26 en 2026", sap.cl_actv_pm("11/2026"), "V26")
+    try:
+        sap.cl_actv_pm("05/2027")
+        check("2027 sin código frena", "no frenó", "frena")
+    except sap.OrdenNoCreada:
+        check("2027 sin código frena", "frena", "frena")
+except ImportError as e:            # sin win32com no se puede importar el motor
+    print(f"  (salteado: {e})")
+
+
+print("\n6. escritura al Drive por contenido")
+
+
+class HojaFalsa:
+    def __init__(self, rows):
+        self.rows = [list(r) for r in rows]
+
+    def get_all_values(self):
+        return [list(r) for r in self.rows]
+
+    def batch_update(self, updates):
+        from gspread.utils import a1_to_rowcol
+        for u in updates:
+            r, col = a1_to_rowcol(u["range"])
+            fila_ = self.rows[r - 1]
+            while len(fila_) < col:
+                fila_.append("")
+            fila_[col - 1] = u["values"][0][0]
+
+
+rows = hoja(fila("Cnel Diaz", "1806", "AR-P112", "AR-RP03"),
+            fila("Cnel Diaz", "1806", "AR-P112", "AR-RP03"))     # dos árboles iguales
+h = HojaFalsa(rows)
+o = c.agrupar(rows)[0][0]
+check("escribe ARRE en los dos árboles iguales", c.escribir(h, o, "408400001", None, None), [])
+check("ARRE en ambas filas", [h.rows[2][IDX["ARRE"]], h.rows[3][IDX["ARRE"]]], ["408400001"] * 2)
+check("ARME + REOK", c.escribir(h, o, "408400001", "408400002", c.ESTADO_FINAL), [])
+check("estado final", [h.rows[2][IDX["Estado SAP"]], h.rows[3][IDX["ARME"]]], ["REOK", "408400002"])
+
+rows = hoja(fila("Cnel Diaz", "1876", "AR-P109", "AR-RP01"))
+o = c.agrupar(rows)[0][0]
+movida = hoja(fila("Otra", "1", "AR-P1", "AR-RP1"), fila("Cnel Diaz", "1876", "AR-P109", "AR-RP01"))
+h = HojaFalsa(movida)
+check("fila movida: se reubica por contenido", c.escribir(h, o, "408400003", None, None), [])
+check("y escribe en la fila nueva, no en la vieja",
+      (h.rows[2][IDX["ARRE"]], h.rows[3][IDX["ARRE"]]), ("", "408400003"))
+h = HojaFalsa(hoja(fila("Cnel Diaz", "1876", "AR-P999", "AR-RP01")))
+check("si no la encuentra, no escribe en otra", c.escribir(h, o, "408400004", None, None),
+      ["Fila 3 (Cnel Diaz 1876)"])
+
+print("\n7. aviso de la primera orden (para que Guido la revise)")
+import tempfile
+from pathlib import Path
+import main_poda_lineal as mp
+
+tmp = Path(tempfile.mkdtemp())
+mp.PRIMERA_ORDEN_AVISADA = tmp / "avisada.txt"
+enviados = []
+reg = {"a": {"arre": "408400010", "arme": "", "fecha": "2027-04-01T15:31:00", "filas": [5]}}
+check("orden a medias (sin ARME): no avisa", mp.avisar_primera_orden(reg, lambda t: enviados.append(t) or True), False)
+reg["b"] = {"arre": "408400001", "arme": "408400002", "fecha": "2027-04-01T15:35:00",
+            "filas": [1027, 1046], "titulo": "Cnel Diaz 1876 - PODA LINEAL"}
+check("Telegram falla: no marca (reintenta)", mp.avisar_primera_orden(reg, lambda t: False), False)
+check("sin marca todavía", mp.PRIMERA_ORDEN_AVISADA.exists(), False)
+check("avisa la primera completa", mp.avisar_primera_orden(reg, lambda t: enviados.append(t) or True), True)
+check("con ARRE y ARME en el texto", "408400001" in enviados[-1] and "408400002" in enviados[-1], True)
+check("no arranca con ícono de problema (no va al diagnosticador)", enviados[-1][0], "🌳")
+check("una sola vez", mp.avisar_primera_orden(reg, lambda t: enviados.append(t) or True), False)
+check("se mandó un solo mensaje", len(enviados), 1)
+
+print("\n" + "=" * 70)
+print("TODO OK" if not fallos else f"{len(fallos)} FALLO(S): {fallos}")
+sys.exit(1 if fallos else 0)

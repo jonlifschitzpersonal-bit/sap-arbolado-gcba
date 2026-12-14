@@ -980,3 +980,27 @@ columna no tenía título: con el Sheet lleno los cancelados eran pocos; recién
 
 Test: `test_puntuales_sin_aviso.py` (`test_cancelados_no_son_columna_movida`,
 `test_columna_movida_sigue_frenando`, `test_mes_faltante_se_avisa`, `test_mes_faltante_va_al_pdf_de_guido`).
+
+## 13/12/2026 — Poda lineal: de dónde sale cada regla
+
+La transcripción guardada el 11/12 no tenía el paso a paso (Jonathan pasó la completa el 13/12, y
+además tiene el video). Lo que Guido **no dijo** se sacó de las órdenes manuales, leídas en IW33:
+
+- **Una orden = calle + cuadra.** 90 de las 96 órdenes manuales de la solapa juntan una calle + centena
+  de chapa; las 6 restantes son celdas sucias. El ejemplo del video (filas 1027–1046, ARRE 408386191)
+  es exactamente Cnel. Díaz 1800–1899.
+- **Una operación por árbol.** Cnel. Díaz (noviembre): 9 AE + 9 AF. Figueroa Alcorta 408384536
+  (octubre, 27 filas) tiene 2 operaciones: es la práctica vieja, no la regla.
+- **La ARRE va VERI → PROG y SAP la pasa sola a TFIN** al aceptar el ARME: 408397018 (puntuales sin
+  aviso) quedó en PROG el 24/11 por el robot y el 13/12 estaba en TFIN. Todas las ARRE manuales de poda
+  están en TFIN por eso, no porque alguien la pase a mano.
+- **Destinatario es una columna de la tabla Oper** (no un campo de Ampliación) y lleva la chapa de la
+  col C sólo en las de poda (video: 0010–0200 con 1876, 1870, 1862…; las de retiro, vacías). Ninguna
+  orden manual lo tiene, ni el `ARB-DG`: se sigue lo que pidió Guido y se le pregunta.
+- **Cl.actv.PM = V26** ("PODA VERDE 2026"); la transcripción dice "B-26".
+- **La tabla Oper muestra 22 filas** y una cuadra llega a 40+ operaciones. El motor de puntuales
+  escribe por índice y sólo deja un warning si falla: acá eso sería una orden con posiciones de menos,
+  liquidada sin que nadie lo vea. Se escribe y se relee con `VerticalScrollbar.Position` y el fallo corta.
+- **Salir sin grabar con el popup leído**: `_descartar_popup_cambios` aprieta 'Sí' en cualquier popup;
+  sobre un "¿grabar?" eso graba. `salir_sin_grabar` lo lee antes. En la calibración del 13/12 el `/n`
+  salió sin popup.

@@ -24,6 +24,7 @@ spec.** Nunca reusar código de un flujo en otro sin confirmarlo con Guido.
 | **Completar posiciones faltantes** | `_completar_ordenes.py` | `drive_client` · `sap_client` | `docs/decisiones.md` | — | paso 4 de `run_main.bat` | posición agregada a la orden |
 | **Cancelar denegados** (puntuales) | `_cancelar_denegados.py` | — | `docs/flujo-cancelaciones.md` | — | paso 5 de `run_main.bat` | col E = `CANC` |
 | **Cancelar denegados** (extracciones) | `_cancelar_denegados_extracciones.py` | — | `docs/flujo-cancelaciones.md` | — | paso 4 de `run_extracciones.bat` | col E = `CANC` |
+| **Poda lineal** (poda por corredor, desde ~abril) | `main_poda_lineal.py` | `poda_lineal_client` · `sap_poda_lineal` | `docs/flujo-poda-lineal.md` | `skip_poda_lineal.txt` | 15:30 (`ArboladoGCBA_PodaLineal_Diaria`) | ARRE + ARME aceptado, `Estado SAP` = `REOK` |
 
 Ojo con los nombres: **"Agrandar plantera" = `main_plantaciones.py`** y **"Plantaciones" =
 `main_aceptar_plantaciones.py`**. Junto con **Reposiciones** son **tres** flujos sobre la misma
@@ -169,6 +170,9 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   PDF de Guido** (`drive_client.altura_valida` / `msg_altura_invalida`, también en
   `_completar_ordenes.py`). Con texto en `USR05` SAP no deja salir de la Ampliación y la orden no
   se graba; se leía como falla técnica. Vacía sí carga. `..\_alertas\test_canal_altura_invalida.py`.
+- **Poda lineal: una orden = calle + cuadra; la tabla Oper se escribe y relee con scroll** (pasa de 22
+  filas) y una operación que no se escribe corta la orden. Destinatario = chapa (col C), sólo en las de
+  poda. Para salir sin grabar, `sap_poda_lineal.salir_sin_grabar`, nunca el 'Sí' ciego del reset.
 - **Reset a menú principal entre avisos** (`_reset_a_menu_principal`): aísla cada aviso del estado
   residual del anterior.
 - **Escritura al Drive por contenido** (`_localizar_fila_para_escribir`): verifica la col B antes de

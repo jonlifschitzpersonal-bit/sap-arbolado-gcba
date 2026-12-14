@@ -16,6 +16,7 @@ quedan en esta carpeta.
 ## Índice
 
 ### Diciembre 2026
+- [Sesión 67 — 13/12](sesion-67_2026-12-13.md) — flujo nuevo **poda lineal** (solapa PODA): una orden por calle + cuadra, AE + AF con scroll, Destinatario = chapa, ARB-DG, ARME aceptado. Calibrado en IW31 sin grabar con el ejemplo del video (40/40). Programado L-V 15:30; la primera orden sale avisada por Telegram para que Guido la revise. Mensual: 10 flujos automatizados
 - [Sesión 66 — 01/12](sesion-66_2026-12-01.md) — dashboard online de cargas (Vercel, datos cifrados con contraseña, sin técnicos): carpeta `..\dashboard\`, último paso del reporte de las 17:30 con log propio. Cargas = mensual 45/45; casos sin cargar fusionados 438 → 200. Online en cargas-sap-comuna14.vercel.app
 
 ### Noviembre 2026

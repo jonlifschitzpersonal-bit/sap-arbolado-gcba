@@ -1,0 +1,415 @@
+"""
+=============================================================================
+FLUJO PODA LINEAL — NO MEZCLAR CON PUNTUALES NI CON PUNTUALES SIN AVISO
+=============================================================================
+
+Lee la solapa PODA del Drive y arma las órdenes de poda lineal (podas
+planificadas por corredor). Paso a paso de Guido en la videollamada del
+11/12/2026 (`docs/transcripcion-videollamada-guido.md`, "Poda lineal"):
+
+  - Una fila = un árbol. Se carga cuando tiene el MES DE LIQUIDACIÓN (col Z):
+    "cuando esté con el mes de liquidación de la columna Z" (Guido). Cualquier
+    mes: Alexis filtra por mes al liquidar.
+  - Una orden = una CALLE + CUADRA (centena de la chapa). Guido no lo dijo: es
+    como están armadas las órdenes manuales de la solapa (90 de 96 al 13/12/2026;
+    las otras 6 son celdas sucias). Se confirma con Guido.
+  - Operaciones: todas las claves de la col AE (poda) y después las de la AF
+    (retiro de poda), en el orden de las filas.
+
+Lo que NO se carga y va al informe de Guido (con el dato del caso):
+  - fila con mes y sin clave de poda (AE vacía) o sin clave de retiro (AF);
+  - chapa que no es un número (no se sabe de qué cuadra es);
+  - mes que no se entiende;
+  - fila con aviso en la col A (~10 %, "el proceso es igual" según Guido, pero la
+    rama con aviso no está calibrada todavía);
+  - cuadra que ya tiene una orden de ese mes en la col E (una orden de más se
+    liquida y se paga).
+La clave de poda '-' es el valor que deja la fórmula de Ale cuando el árbol no
+se poda: esa fila no es candidata y no se avisa.
+
+Las columnas se leen por NOMBRE de header (fila 2), nunca por posición. Si falta
+un header o está repetido, el flujo frena (`resolver_columnas`).
+
+Escritura al Drive: col ARRE, col ARME y col Estado SAP (REOK), por contenido
+(calle + chapa + clave AE), con el nº de fila sólo como atajo.
+"""
+
+from __future__ import annotations
+
+import calendar
+import logging
+import os
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Optional
+
+import gspread
+from dotenv import load_dotenv
+from gspread.utils import rowcol_to_a1
+
+load_dotenv()   # SPREADSHEET_NAME y credenciales, igual que drive_client
+
+logger = logging.getLogger(__name__)
+
+SHEET_NAME = "PODA"
+FILA_HEADER = 2
+FILA_PRIMER_DATO = 3
+
+# Estado final de la col "Estado SAP": el ARME queda aceptado, igual que las
+# órdenes manuales de la solapa (REOK).
+ESTADO_FINAL = "REOK"
+
+# Clave de poda que deja la fórmula del Drive cuando el árbol no lleva poda.
+SIN_CLAVE = "-"
+
+# Columnas que usa el flujo -> header esperado (se compara normalizado).
+HEADERS = {
+    "aviso": "aviso",
+    "calle": "Calle",
+    "chapa": "Chapa",
+    "arre": "ARRE",
+    "arme": "ARME",
+    "estado": "Estado SAP",
+    "mes": "Mes de Liquidación",
+    "clave_poda": "clave modelo",
+    "clave_retiro": "Clave modelo RP",
+}
+
+MESES_ES = ["", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+            "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def _normalizar(texto: str) -> str:
+    if not texto:
+        return ""
+    nfkd = unicodedata.normalize("NFKD", str(texto))
+    sin_tildes = "".join(c for c in nfkd if not unicodedata.combining(c))
+    return " ".join(sin_tildes.lower().replace("\n", " ").split())
+
+
+def calle_normalizada(calle: str) -> str:
+    """Para agrupar: sin tildes, minúsculas, sin 'av.'/'avenida' ni puntuación."""
+    s = _normalizar(calle)
+    s = re.sub(r"\b(av|avda|avenida)\b\.?", " ", s)
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    return " ".join(s.split())
+
+
+def chapa_numero(chapa: str) -> Optional[int]:
+    """La chapa como número, o None si no es un número limpio ('3131', ' 3131 ')."""
+    s = (chapa or "").strip()
+    return int(s) if s.isdigit() else None
+
+
+def periodo_de(mes: str, hoy: Optional[date] = None) -> tuple[str, str, str]:
+    """(fecha_ini 'DD.MM.AAAA', fecha_fin, 'MM/AAAA') del mes de liquidación.
+
+    Un mes posterior al de hoy es del año pasado (en enero, 'diciembre' es el
+    diciembre anterior). Un mes que no se reconoce levanta: no se adivina.
+    """
+    hoy = hoy or date.today()
+    nombre = _normalizar(mes)
+    if nombre not in MESES_ES[1:]:
+        raise ValueError(f"mes de liquidación no reconocido: '{mes}'")
+    m = MESES_ES.index(nombre)
+    anio = hoy.year if m <= hoy.month else hoy.year - 1
+    ultimo = calendar.monthrange(anio, m)[1]
+    return f"01.{m:02d}.{anio}", f"{ultimo:02d}.{m:02d}.{anio}", f"{m:02d}/{anio}"
+
+
+def ident_caso(row_index: int, calle: str = "", chapa: str = "") -> str:
+    """'Fila 1190 (Av. Figueroa Alcorta 3499)' — siempre con el dato del caso.
+
+    El nº de fila solo no identifica nada: para cuando alguien lee el informe,
+    esa fila ya es otra.
+    """
+    direccion = " ".join(f"{calle} {chapa}".split())
+    return f"Fila {row_index} ({direccion})" if direccion else f"Fila {row_index}"
+
+
+# ---------------------------------------------------------------------------
+# Columnas por nombre
+# ---------------------------------------------------------------------------
+
+class EstructuraCambiada(Exception):
+    """Falta un header o está repetido: el flujo no sabe qué columna leer."""
+
+
+def resolver_columnas(header_row: list[str]) -> dict[str, int]:
+    """{campo: índice 0-based} buscando cada header por nombre en la fila 2.
+
+    Frena si falta alguno o si aparece más de una vez (leer la columna
+    equivocada falla en silencio: ya costó dos apagones en otros flujos).
+    """
+    normal = [_normalizar(h) for h in header_row]
+    cols, problemas = {}, []
+    for campo, header in HEADERS.items():
+        idx = [i for i, h in enumerate(normal) if h == _normalizar(header)]
+        if not idx:
+            problemas.append(f"no encuentro la columna '{header}' en la fila {FILA_HEADER}")
+        elif len(idx) > 1:
+            letras = ", ".join(rowcol_to_a1(1, i + 1)[:-1] for i in idx)
+            problemas.append(f"la columna '{header}' aparece más de una vez ({letras})")
+        else:
+            cols[campo] = idx[0]
+    if problemas:
+        raise EstructuraCambiada("; ".join(problemas))
+    return cols
+
+
+# ---------------------------------------------------------------------------
+# Modelo
+# ---------------------------------------------------------------------------
+
+@dataclass
+class FilaPoda:
+    row_index: int
+    aviso: str
+    calle: str
+    chapa: str
+    arre: str
+    arme: str
+    estado: str
+    mes: str
+    clave_poda: str
+    clave_retiro: str
+
+    def ident(self) -> str:
+        return ident_caso(self.row_index, self.calle, self.chapa)
+
+    @property
+    def cuadra(self) -> Optional[int]:
+        n = chapa_numero(self.chapa)
+        return None if n is None else n // 100
+
+
+@dataclass
+class OrdenPoda:
+    """Una orden a crear: los árboles de una calle + cuadra, de un mismo mes."""
+    filas: list[FilaPoda] = field(default_factory=list)
+
+    @property
+    def principal(self) -> FilaPoda:
+        return self.filas[0]
+
+    def ident(self) -> str:
+        return self.principal.ident()
+
+    @property
+    def mes(self) -> str:
+        return self.principal.mes
+
+    def periodo(self) -> tuple[str, str, str]:
+        return periodo_de(self.mes)
+
+    def titulo_base(self) -> str:
+        """'Figueroa Alcorta 3400': calle + chapa de la 1ª fila (Guido, 11/12/2026)."""
+        return " ".join(f"{self.principal.calle} {self.principal.chapa}".split())
+
+    def claves_poda(self) -> list[str]:
+        return [f.clave_poda for f in self.filas]
+
+    def claves_retiro(self) -> list[str]:
+        return [f.clave_retiro for f in self.filas]
+
+    def operaciones(self) -> list[str]:
+        """Todas las AE en orden de fila y después todas las AF (Guido + orden real)."""
+        return self.claves_poda() + self.claves_retiro()
+
+    def clave_registro(self) -> str:
+        """Identidad estable de la orden para la memoria anti-duplicado."""
+        f = self.principal
+        return f"{_normalizar(f.mes)} :: {calle_normalizada(f.calle)} :: {f.cuadra}"
+
+
+# ---------------------------------------------------------------------------
+# Sheet
+# ---------------------------------------------------------------------------
+
+def get_sheet() -> gspread.Worksheet:
+    creds_file = os.getenv("GOOGLE_CREDENTIALS_FILE", "credentials.json")
+    spreadsheet_name = os.getenv("SPREADSHEET_NAME", "seguimiento arbolado 2026")
+    client = gspread.service_account(filename=creds_file)
+    return client.open(spreadsheet_name).worksheet(SHEET_NAME)
+
+
+get_sheet_instance = get_sheet     # nombre que usa ..\_alertas\verificar_sheet.py
+
+
+def verificar_estructura(sheet=None) -> list[str]:
+    """Problemas de headers ([] = OK): cada columna que usa el flujo, por nombre."""
+    sheet = sheet or get_sheet()
+    try:
+        resolver_columnas(sheet.row_values(FILA_HEADER))
+    except EstructuraCambiada as e:
+        return [f"solapa {SHEET_NAME}: {e}"]
+    return []
+
+
+def _fila_de(row: list[str], row_index: int, cols: dict[str, int]) -> FilaPoda:
+    def col(campo: str) -> str:
+        i = cols[campo]
+        return " ".join(row[i].split()) if i < len(row) else ""
+    return FilaPoda(
+        row_index=row_index,
+        aviso=col("aviso"), calle=col("calle"), chapa=col("chapa"),
+        arre=col("arre"), arme=col("arme"), estado=col("estado").upper(),
+        mes=col("mes"), clave_poda=col("clave_poda").upper(),
+        clave_retiro=col("clave_retiro").upper(),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Lectura y agrupado
+# ---------------------------------------------------------------------------
+
+def agrupar(all_rows: list[list[str]]) -> tuple[list[OrdenPoda], list[str]]:
+    """(órdenes a crear, avisos para el informe). Sin Drive: se testea con listas.
+
+    Frena con `EstructuraCambiada` si los headers no están.
+    """
+    if len(all_rows) < FILA_HEADER:
+        raise EstructuraCambiada(f"la solapa {SHEET_NAME} no tiene fila de headers")
+    cols = resolver_columnas(all_rows[FILA_HEADER - 1])
+    filas = [_fila_de(r, i + 1, cols) for i, r in enumerate(all_rows)
+             if i + 1 >= FILA_PRIMER_DATO]
+
+    # Cuadras que ya tienen orden de ese mes (col ARRE con número).
+    con_orden: dict[tuple, str] = {}
+    for f in filas:
+        if f.arre and f.mes and f.cuadra is not None:
+            con_orden.setdefault((_normalizar(f.mes), calle_normalizada(f.calle), f.cuadra), f.arre)
+
+    avisos: list[str] = []
+    ordenes: dict[tuple, OrdenPoda] = {}
+    for f in filas:
+        if not f.calle or not f.mes or f.arre or f.arme:
+            continue                          # sin dirección, sin mes o ya cargada
+        if f.clave_poda == SIN_CLAVE:
+            continue                          # árbol sin poda (fórmula del Drive)
+        if f.estado:
+            # Estado SAP completo sin nº de orden: cargada a mano sin anotar la ARRE
+            # (Nicaragua 5826, Cabrera 4907, Thames 1547 al 13/12/2026). Cargarla de
+            # nuevo sería una orden de más, que se liquida y se paga.
+            avisos.append(f"{f.ident()}: el Estado SAP dice {f.estado} pero la col ARRE está "
+                          f"vacía — parece cargada a mano sin anotar la orden; no se carga. "
+                          f"Anotar el nº de orden en la col ARRE")
+            continue
+        if _normalizar(f.mes) not in MESES_ES[1:]:
+            avisos.append(f"{f.ident()}: el mes de liquidación dice \"{f.mes}\", que no es "
+                          f"un mes — no se sabe en qué mes va la orden, no se carga")
+            continue
+        if f.aviso:
+            avisos.append(f"{f.ident()}: la fila trae el aviso {f.aviso} y el robot todavía "
+                          f"no carga poda lineal con aviso — no se carga; cargarla a mano")
+            continue
+        faltan = [n for n, v in (("clave modelo (col de poda)", f.clave_poda),
+                                 ("clave modelo RP (retiro)", f.clave_retiro)) if not v]
+        if faltan:
+            avisos.append(f"{f.ident()}: falta la {' y la '.join(faltan)} — no se carga "
+                          f"hasta que se complete en el Drive")
+            continue
+        if f.cuadra is None:
+            avisos.append(f"{f.ident()}: la chapa \"{f.chapa}\" no es un número — no se sabe "
+                          f"de qué cuadra es, no se carga hasta que se corrija")
+            continue
+        clave = (_normalizar(f.mes), calle_normalizada(f.calle), f.cuadra)
+        if clave in con_orden:
+            avisos.append(f"{f.ident()}: esa cuadra ya tiene la orden {con_orden[clave]} de "
+                          f"{f.mes} — no se crea otra; si este árbol va en esa orden, "
+                          f"hay que agregarlo a mano")
+            continue
+        ordenes.setdefault(clave, OrdenPoda()).filas.append(f)
+    return list(ordenes.values()), avisos
+
+
+def leer_ordenes() -> tuple[list[OrdenPoda], list[str], list[str]]:
+    """(órdenes, avisos, problemas_de_estructura). Con problemas, órdenes vacía."""
+    all_rows = get_sheet().get_all_values()
+    try:
+        ordenes, avisos = agrupar(all_rows)
+    except EstructuraCambiada as e:
+        return [], [], [f"solapa {SHEET_NAME}: {e}"]
+    return ordenes, avisos, []
+
+
+# ---------------------------------------------------------------------------
+# Escritura (por contenido)
+# ---------------------------------------------------------------------------
+
+def _localizar(all_rows: list[list[str]], cols: dict[str, int], f: FilaPoda,
+               orden: str) -> Optional[int]:
+    """Fila donde escribir: misma calle + chapa + clave de poda, sin aviso, y col
+    ARRE vacía o ya con `orden`. Atajo por el row_index leído; si no, una sola
+    candidata o nada."""
+    def encaja(r: list[str]) -> bool:
+        def col(campo: str) -> str:
+            i = cols[campo]
+            return " ".join(r[i].split()) if i < len(r) else ""
+        return (calle_normalizada(col("calle")) == calle_normalizada(f.calle)
+                and col("chapa") == f.chapa
+                and col("clave_poda").upper() == f.clave_poda
+                and _normalizar(col("mes")) == _normalizar(f.mes)
+                and not col("aviso")
+                and col("arre") in ("", orden))
+
+    idx0 = f.row_index - 1
+    if 0 <= idx0 < len(all_rows) and encaja(all_rows[idx0]):
+        return f.row_index
+    candidatas = [i + 1 for i, r in enumerate(all_rows)
+                  if i + 1 >= FILA_PRIMER_DATO and encaja(r)]
+    if len(candidatas) == 1:
+        logger.warning(f"{f.ident()}: la fila se movió -> reubicada en la {candidatas[0]}")
+        return candidatas[0]
+    logger.error(f"{f.ident()}: no se pudo ubicar la fila con seguridad "
+                 f"({len(candidatas)} candidatas) — NO se escribe")
+    return None
+
+
+def escribir(sheet: gspread.Worksheet, orden: OrdenPoda, arre: str,
+             arme: Optional[str], estado: Optional[str]) -> list[str]:
+    """Escribe ARRE (+ ARME y Estado SAP si vienen) en las filas de la orden.
+
+    Relee para verificar. Devuelve las filas que NO quedaron escritas.
+    Dos árboles iguales (misma calle, chapa y clave) en la misma orden se
+    resuelven por el row_index: el segundo ya no encaja si el primero se escribió.
+    """
+    all_rows = sheet.get_all_values()
+    cols = resolver_columnas(all_rows[FILA_HEADER - 1])
+    fallidas, escritas = [], {}
+    for f in orden.filas:
+        row = _localizar(all_rows, cols, f, arre)
+        if row is None or row in escritas.values():
+            fallidas.append(f.ident())
+            continue
+        valores = {"arre": arre}
+        if arme:
+            valores["arme"] = arme
+        if estado:
+            valores["estado"] = estado
+        sheet.batch_update([{"range": rowcol_to_a1(row, cols[c] + 1), "values": [[v]]}
+                            for c, v in valores.items()])
+        # En la copia local también, para que un duplicado no vuelva a encajar acá.
+        fila_local = all_rows[row - 1]
+        while len(fila_local) <= max(cols.values()):
+            fila_local.append("")
+        for c, v in valores.items():
+            fila_local[cols[c]] = v
+        escritas[f.ident()] = row
+        logger.info(f"Drive (fila {row}, {f.calle} {f.chapa}): ARRE={arre} "
+                    f"ARME={arme or '-'} Estado={estado or '-'}")
+
+    # Verificar releyendo: el OK del batch_update no es evidencia.
+    releido = sheet.get_all_values()
+    for ident, row in escritas.items():
+        r = releido[row - 1] if row - 1 < len(releido) else []
+
+        def col(campo: str) -> str:
+            i = cols[campo]
+            return r[i].strip() if i < len(r) else ""
+        if col("arre") != arre or (arme and col("arme") != arme):
+            fallidas.append(ident)
+            logger.error(f"{ident}: al releer el Drive, la orden {arre} no quedó escrita")
+    return fallidas

@@ -7,6 +7,7 @@ Junta en un solo PDF el resultado del dia de todos los flujos:
   - Agrandar plantera           -> reportes/plantaciones_historial_YYYY-MM-DD.json
   - Plantaciones                -> reportes/aceptar_plantaciones_historial_YYYY-MM-DD.json
   - Reposiciones ejecutadas     -> reportes/reposiciones_historial_YYYY-MM-DD.json
+  - Poda lineal                 -> ../reportes/poda_lineal_historial_YYYY-MM-DD.json
   - Cancelar denegados          -> arbolado.log  (no tiene JSON propio; se parsea)
   - Arbolado en espacios verdes -> arbolado.log  (solapa EEVV; se parsea)
   - Rubro B: Espacios Verdes    -> ../espacios verdes/ultima_corrida.json
@@ -58,6 +59,8 @@ FLUJOS_JSON = [
     # Corrida semanal (lunes 09:00, programada el 01/09/2026): de martes a
     # viernes simplemente no aparece, igual que cualquier flujo sin historial.
     ("Reposiciones ejecutadas", "reposiciones_historial"),
+    # Poda lineal (13/12/2026): su historial vive en claude/reportes, no en arbolado.
+    ("Poda lineal", "poda_lineal_historial", OUT_DIR),
 ]
 
 
@@ -105,9 +108,9 @@ def _arme(d: dict) -> str:
 # Lectura de fuentes
 # ---------------------------------------------------------------------------
 
-def leer_flujo_json(prefijo: str, dia: date) -> dict:
+def leer_flujo_json(prefijo: str, dia: date, carpeta: Path = ARB_REP) -> dict:
     """Devuelve {corrio, ok:[...], err:[...], corridas, nota} de un flujo con JSON."""
-    path = ARB_REP / f"{prefijo}_{dia.isoformat()}.json"
+    path = carpeta / f"{prefijo}_{dia.isoformat()}.json"
     if not path.exists():
         return {"corrio": False, "ok": [], "err": [], "corridas": 0,
                 "nota": "Sin ordenes cargadas hoy (0 pendientes o no se corrio)."}
@@ -367,8 +370,8 @@ def main() -> None:
     dia = date.fromisoformat(args.fecha) if args.fecha else date.today()
 
     flujos: list[tuple[str, dict]] = []
-    for nombre, prefijo in FLUJOS_JSON:
-        flujos.append((nombre, leer_flujo_json(prefijo, dia)))
+    for nombre, prefijo, *carpeta in FLUJOS_JSON:
+        flujos.append((nombre, leer_flujo_json(prefijo, dia, *carpeta)))
     flujos.append(("Cancelar denegados", leer_cancelados(dia)))
     flujos.append(("Cancelados extracciones", leer_cancelados_extracciones(dia)))
     flujos.append(("Arbolado en espacios verdes", leer_eevv(dia)))

@@ -114,3 +114,82 @@ Trampa crítica detectada en sesión 9: SAP abre el editor de texto largo en mod
 por defecto, que la SAP Scripting API NO puede manipular. El script alterna al editor
 clásico de líneas vía el menú **Pasar a > Cambiar editor** (`mbar/menu[2]/menu[2]`)
 cada vez que entra al texto. El cambio no es persistente entre aperturas.
+
+---
+
+## Videollamada 3 — 11/12/2026 — Poda lineal y problemas de intervención de arbolado
+
+Con Guido y Alexis. Fuente: transcripción literal (pegada por Jonathan en la sesión del 11/12) +
+resumen de Granola (`https://notes.granola.ai/t/96b3ae5f-777c-4ed6-92c4-935a025e34aa-009c2hma`).
+La primera parte (poda lineal) no estaba en la transcripción pegada el 11/12; Jonathan pasó la
+completa el 13/12.
+
+### Problemas de intervención de arbolado (prioritario: SLA de 2 días)
+
+Solapa `Problemas de intervención de arbolado`. Alexis la carga con la bajada diaria (todos los
+avisos con prestación `6.13 PROBLEMAS CON INTERVENCION DE ARBOLADO`). El SLA mide **2 días**: hay
+que cambiarles la prestación rápido, porque si no el reclamo vence. El inspector completa la
+**col G `Estado`** (desplegable) al mediodía o al día siguiente. **La col E `estado en sap`** es el
+control de ellos: ahí va `DERIVADO` cuando se cambió la prestación y `CANC` cuando se canceló. El
+aviso siempre está en la **col B**.
+
+Qué se hace según la col G (en IW22, pestaña Prestaciones, grupo de códigos **siempre 6**):
+
+| Col G | Qué se hace | Se copia a |
+|---|---|---|
+| Rubro B | prestación `6.10` (plantaciones: es la que más días tiene de SLA, ~180) | solapa `RUBRO B` |
+| Plantaciones | `6.10` | solapa `PLANTACIONES` |
+| Puntual | `6.06` (poda de ramas integral y despejes) | solapa `PUNTUALES` |
+| Extracción | `6.11` (solicitud de extracción) | solapa `EXTRACCIONES` |
+| Corte de raíz | `6.09` (corte de raíces que producen rotura) | solapa `CORTE DE RAIZ` |
+| Poda lineal | `6.06` + **`AR1` en la primera pestaña del aviso** (grupo planificador): así la subsecretaría ve que es lineal y no puntual | solapa `PODA` |
+| Cancelado | estado del aviso → `PLAN` → `CANC`, grabar | — |
+| Mantenimiento | se cancela igual (no se le puede generar orden) y **además** texto: `El ejemplar no requiere intervención.` (primero se cancela, después Texto, se escribe, atrás y grabar) | — (muere ahí) |
+| Realizado | el inspector ya lo hizo; en SAP no se le puede generar orden ⇒ se cancela. Alexis dijo que va a sacar la opción y poner Cancelado | — |
+
+Copia a la otra solapa (pedido de Alexis, "doble check de que el reclamo no se perdió"): **sólo
+número de aviso y dirección**; el resto lo completa Alexis. En todas las solapas es dirección + aviso
+en A-B, **salvo Plantaciones, que arranca en la col B** (la A tiene un número). `PODA` está al revés
+(A = aviso, B = calle, C = chapa): Jonathan decidió (11/12/2026) partir la dirección en calle y chapa.
+
+Plantaciones vs. Rubro B lo decide Alexis al relevar (si el ejemplar está en mantenimiento, se
+deniega; si no, va por Rubro B para pedir los tutores).
+
+### Poda lineal (transcripción completa, pasada por Jonathan el 13/12/2026)
+
+Estacional: fuerte en invierno, desde ~abril; durante el año hay algo de "poda verde". Alexis: es lo
+**último en prioridad**, pero se programa **diaria** (Jonathan: "si no se hace, no se hace").
+
+Guido, literal: *"se va a hacer de la misma manera que, por ejemplo, el de corte de raíz cuando no
+tiene aviso, y lo único que van a cambiar es el grupo planificador y esas cosas, pero después es igual."*
+
+- **Cuándo**: *"cuando esté con el mes de liquidación, de la columna Z"* se genera la orden. Siempre
+  son varias posiciones ("en esta 20 posiciones, es lo normal"), *"se respeta por la altura"*.
+- **Aviso**: *"en el 90 % de los casos van todos sin aviso"*; puede venir con aviso cuando un reclamo
+  de poda puntual se pasa a lineal — *"ahí el proceso es igual"*.
+- **IW31**: clase ARRE, ubicación técnica `B-VP`. Título: *"la dirección de la columna B y la altura
+  de la columna C de la primera"* + poda lineal. Grupo planificador **AR1**, puesto responsable
+  `C14-0001`, *"acá lo que va es B-26"* (es la Cl.actv.PM: en SAP es **`V26`**, "PODA VERDE 2026").
+  Fecha de inicio y fin.
+- **Oper**: *"todas las claves que le corresponden a la posición, que son las que están en la columna
+  AE"* **y las de retiro de poda** (col AF). Duración 1 en todas.
+- **Ampliación**: se seleccionan **sólo las claves de la col AE** → clave de campo `ARB-DG`. Especie
+  **no** hace falta. *"En destinatario sí va a ir la altura de las direcciones, de la columna C."*
+- **Emplaz.**: emplazamiento `0022`, área de empresa `C14`, campo de clasificación = el mes.
+- **IW36**: igual que siempre; grupo planificador AR1 → **AR3**, puesto responsable "AR-14" (en SAP
+  `AR-MA-14`). Status INIC → EJEC → TFIN → **ACEP**. Liberar con la banderita y grabar.
+- **Drive**: el ARME se pega en la **col F** (el ARRE en la E).
+- **Mes** (Alexis): puede no ser el exacto (cierran el 25); se filtra por mes al liquidar. *"Mientras
+  tenga el mes y la pongas en aceptar, ningún problema."*
+
+Contrastado con la orden manual `408404550` / ARME `408404554` (IW33, 13/12/2026): título
+`RUFINO ELIZALDE y castilla PODA`, ILART `V26`, AR1, VAPLZ `CUADC14`, fechas 01–30/11, Oper = 5 AE
+en orden de fila + 5 AF (dur 1), Emplaz `0022`/`C14`/`11/2026`, ARRE en `TFIN`; ARME AR3, `AR-MA-14`,
+`ACEP`, LIB. En la solapa, cada orden manual agrupa una **calle + cuadra** (90 de 96).
+
+### Otros acuerdos de la llamada
+
+- Puntuales: Alexis va a crear una columna con **validación de datos** (Aceptado / segunda posición /
+  tercera posición / cambiar prestación + aceptado) en lugar de interpretar observaciones libres.
+- Cambio de prestación desde puntuales: misma columna, con macheo a la prestación destino en SAP.
+- Próxima reunión: viernes 18/12/2026. Jonathan manda antes avisos de prueba de los dos flujos.

@@ -8,6 +8,7 @@ A diferencia del reporte historico (acumulado desde la 1ra corrida), este filtra
 TODAS las metricas por el mes objetivo usando fuentes con fecha:
   - arbolado/reportes/historial_*.json                     -> Puntuales (poda)
   - reportes/puntuales_sin_aviso_historial_*.json          -> Puntuales - Fenómeno del Niño
+  - reportes/poda_lineal_historial_*.json                  -> Poda lineal
   - corte-raiz/reportes/historial_*.json                   -> Corte de raiz
   - arbolado/reportes/extracciones_historial_*.json        -> Extracciones
   - arbolado/reportes/plantaciones_historial_*.json        -> Agrandar plantera
@@ -80,6 +81,7 @@ MESES_ES = [
 ]
 
 LBL_NINO = "Puntuales - Fenómeno del Niño"
+LBL_PODA_LINEAL = "Poda lineal"
 
 # Flujos con historial JSON: nombre -> (carpeta, glob, color)
 FLUJOS_JSON = [
@@ -89,6 +91,8 @@ FLUJOS_JSON = [
     # (pedido de Jonathan, 01/12/2026). Su historial vive en claude/reportes/,
     # no en arbolado/reportes/. Sólo deja historial cuando tuvo algo que crear.
     (LBL_NINO,                    OUT_DIR, "puntuales_sin_aviso_historial_*.json", "#2E8B8B"),
+    # Poda lineal (main_poda_lineal.py, desde el 13/12/2026): historial en claude/reportes/.
+    (LBL_PODA_LINEAL,             OUT_DIR, "poda_lineal_historial_*.json",         "#7A9E3B"),
     ("Corte de raiz",             CR_REP,  "historial_*.json",                     "#CCB974"),
     ("Extracciones",              ARB_REP, "extracciones_historial_*.json",        "#DD8452"),
     ("Agrandar plantera",         ARB_REP, "plantaciones_historial_*.json",        "#55A868"),
@@ -108,7 +112,7 @@ LBL_CANCELADOS_EXT = "Cancelar denegados (extracciones)"
 # aca: va en TRES lugares del PDF (portada, Beneficios y el texto de
 # Escalabilidad) y antes estaba hardcodeado en cada uno. Las cancelaciones NO
 # cuentan: son parte de puntuales y de extracciones. 9 desde el 01/12/2026, con
-# el fenomeno del Nino como flujo propio.
+# el fenomeno del Nino como flujo propio; 10 desde el 13/12/2026, con poda lineal.
 FLUJOS_DE_CARGA = (
     "Corte de raiz",
     "Extracciones",
@@ -119,6 +123,7 @@ FLUJOS_DE_CARGA = (
     LBL_EEVV,
     "Plantaciones",
     "Reposiciones ejecutadas",
+    LBL_PODA_LINEAL,
 )
 FLUJOS_AUTOMATIZADOS = len(FLUJOS_DE_CARGA)
 # Ambas categorias son cancelaciones, no cargas de ordenes: se excluyen del total
@@ -138,6 +143,7 @@ HORARIOS = {
     LBL_EEVV:                        "14:30",
     "Plantaciones":                  "16:15",
     "Reposiciones ejecutadas":       "lunes 09:00",
+    LBL_PODA_LINEAL:                 "15:30",
 }
 
 AGENDA = [
