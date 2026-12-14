@@ -12,6 +12,7 @@ videollamada 3).
 | SAP | `sap_intervencion.py` (IW22 para grabar, IW23 para releer) |
 | Skip | `skip_intervencion.txt` (por aviso) |
 | Log | `intervencion.log` · historial `..\reportes\intervencion_historial_AAAA-MM-DD.json` |
+| Horario | **13:15 y 16:00 L-V** (`ArboladoGCBA_Intervencion_Diaria` → `run_intervencion.bat`, log `scheduler_intervencion.log`), desde el 14/12/2026 |
 | Tests | `test_intervencion.py` |
 | Calibración (read-only) | `_calibrar_intervencion.py` |
 
@@ -69,8 +70,10 @@ reclamo no se perdió; el resto lo completa él). Las columnas se ubican por hea
 - **No todos los avisos de la solapa están en 6.13**: también hay 6.02 (enfermedades) y 6.12 (ramas y
   troncos: retiro). Cancelar no depende de la prestación (hay 6.12 cancelados a mano). Derivar: los tres
   (`sap_intervencion.PRESTACIONES_ORIGEN`, Guido 14/12/2026).
-- Primera prueba real, 11/12/2026: dos cancelados (CABELLO 3075 S01327608/26, en 6.13; VILLANUEVA 901
-  S01326124/26, en 6.12). Quedaron `CANC` en SAP, verificados en IW23, y `CANC` en el Sheet.
+- Primeras pruebas reales. 11/12/2026: dos cancelados (CABELLO 3075 S01327608/26, en 6.13; VILLANUEVA 901
+  S01326124/26, en 6.12). Quedaron `CANC` en SAP, verificados en IW23, y `CANC` en el Sheet. 14/12/2026: **primera derivación**,
+  MALABIA 2062 (S01325921/26) de 6.02 a 6.10, grabada sin popup con el grupo `AR1` que traía, y copiada a
+  PLANTACIONES fila 751; y REPÚBLICA DE LA INDIA 2995 (S01328397/26) cancelado. Los dos con `--reprocesar`.
 
 ## Preguntas abiertas para Guido
 

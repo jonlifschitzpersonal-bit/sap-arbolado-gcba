@@ -5,18 +5,22 @@ La historia está en `sesiones/` y en `progreso.md`; acá va sólo lo que sigue 
 
 ## Corriendo hoy
 
-Los 8 flujos están en producción y programados (reposiciones, sólo los lunes 09:00). Todos
-verifican la estructura del Sheet cuando dan 0 pendientes, así que un "0 pendientes, estructura OK"
-en el log es una corrida sana.
+Los flujos están en producción y programados L-V con el **cronograma del 14/12/2026** (cargas al
+mediodía, aceptaciones a la tarde). Todos verifican la estructura del Sheet cuando dan 0 pendientes,
+así que un "0 pendientes, estructura OK" en el log es una corrida sana.
 
 | Flujo | Horario | Cómo se sabe que anduvo |
 |---|---|---|
-| Reposiciones ejecutadas | **lunes** 09:00 | `reposiciones.log` · `reportes/reposiciones_historial_*.json` |
-| Extracciones + cancelados | 10:00 | `extracciones.log` · `reportes/extracciones_historial_*.json` |
-| Puntuales + cancelados | 13:00 / 15:00 / 17:00 | `arbolado.log` · `reportes/historial_*.json` |
-| Arbolado en espacios verdes | 14:30 | `arbolado.log`, header `ARBOLADO EN ESPACIOS VERDES` |
-| Agrandar plantera | 16:00 | `reportes/plantaciones_historial_*.json` |
-| Plantaciones (aceptación) | 16:15 | `reportes/aceptar_plantaciones_historial_*.json` |
+| Carga · Extracciones + cancelados | 11:45 | `extracciones.log` · `reportes/extracciones_historial_*.json` |
+| Carga · Corte de raíz + cancelados | 12:00 | `..\corte-raiz\scheduler.log` |
+| Carga · Agrandar plantera | 12:45 | `reportes/plantaciones_historial_*.json` |
+| Carga · Puntuales (+ sin aviso, completar, cancelados) | 13:00 / 15:45 | `arbolado.log` · `reportes/historial_*.json` |
+| Problemas de intervención (deriva / cancela) | 13:15 / 16:00 | `intervencion.log` · `..eportes\intervencion_historial_*.json` |
+| Aceptación · Poda lineal | 14:15 | `poda_lineal.log` |
+| Aceptación · Reposiciones ejecutadas | 14:30 | `reposiciones.log` · `reportes/reposiciones_historial_*.json` |
+| Aceptación · Plantaciones | 14:45 | `reportes/aceptar_plantaciones_historial_*.json` |
+| Carga · Rubro B: espacios verdes | 15:15 | `..\espacios verdes\scheduler.log` |
+| Carga · Arbolado en espacios verdes | 15:30 | `arbolado.log`, header `ARBOLADO EN ESPACIOS VERDES` |
 | Reporte consolidado | 17:30 | `..\reportes\reporte_consolidado_*.pdf` |
 | Dashboard online (desde 01/12/2026) | 17:30, después del reporte | `..\dashboard\scheduler_dashboard.log` · https://cargas-sap-comuna14.vercel.app — ver `..\dashboard\README.md` |
 
@@ -67,7 +71,6 @@ VPN / SAP, desde `Startup`) y **watchdog de corridas** (avisa si una corrida no 
 | Qué | Desde | Quién |
 |---|---|---|
 | **Poda lineal (flujo nuevo, programado L-V 15:30): primera orden real** — calibrado en IW31 sin grabar con el ejemplo del video (Cnel. Díaz 1800, 40 operaciones, todo coincidió). Se carga sola cuando una fila tenga mes de liquidación; la primera sale avisada por Telegram 🌳 para que Guido la revise. Preguntas abiertas (Destinatario/ARB-DG que las manuales no tienen, código de 2027, filas con aviso) en `flujo-poda-lineal.md` | 13/12 | Guido |
-| **Problemas de intervención: validar las primeras pruebas** (CABELLO 3075 y VILLANUEVA 901, cancelados el 11/12) antes de programar la tarea | 11/12 | Guido |
 | **EEVV: decidir la anulación del duplicado** — `4709801`/`4709802` (07/08) duplican `4707448`/`4707449` (30/07, en ACEP). Confirmado con IW33 | 08/08 | Guido |
 | **Puntuales: 3 filas en `INIC` con una condición que el flujo no carga** — fila 90 (`asociar a S00336339/26…`), 146 (`lineal con hidro`), 219 (`cambiar prestacion, es adentro de un colegio`). Desde el 25/08 se avisan al PDF en vez de descartarse en silencio | 25/08 | Guido/Ale |
 | **Puntuales: 5 órdenes en EJEC con la 2ª/3ª posición cargada con la regla vieja (AR-PP01 + V por condición)** — las otras 26 ya estaban aceptadas y corregidas a mano. Cuatro esperan que se carguen U/V en el Sheet (11 DE SEPTIEMBRE DE 1888 1364, 3 DE FEBRERO 1201, GASCON 1716, ARAOZ 2535); AREVALO 2706 (`408391577`) no cierra y va a mano. Con las claves cargadas: `_reparar_claves_posiciones_2026-11-26.py --casos / --relevar / --corregir`. Ver `decisiones.md` (26/11) | 26/11 | Ale / Guido |

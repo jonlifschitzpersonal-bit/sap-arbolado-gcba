@@ -28,6 +28,13 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Optional
 
+from dotenv import load_dotenv
+
+# Como drive_client: el .env dice qué Sheet abrir. Sin esto, quien importe el
+# módulo sin pasar por main_intervencion (verificar_sheet, estado_sheet) abre el
+# nombre por default y no lo encuentra (14/12/2026).
+load_dotenv()
+
 logger = logging.getLogger(__name__)
 
 FLUJO = "PROBLEMAS DE INTERVENCION"
@@ -383,3 +390,29 @@ def escribir_estado_sap(ws, aviso: str, valor: str) -> int:
     if releido != valor:
         raise RuntimeError(f"escribí '{valor}' en la fila {n} pero al releer dice '{releido}'")
     return n
+
+
+# ---------------------------------------------------------------------------
+# Interfaz que usan `_alertas\verificar_sheet.py` y compañía
+# ---------------------------------------------------------------------------
+
+def get_sheet_instance():
+    return hoja_origen(get_spreadsheet())
+
+
+def verificar_estructura(ws) -> list[str]:
+    """Problemas de estructura de la solapa origen y de las seis solapas destino."""
+    problemas = leer_casos(ws.get_all_values()[:1]).problemas
+    ss = getattr(ws, "spreadsheet", None)
+    if ss is None:
+        return problemas
+    for solapa in HEADERS_DESTINO:
+        try:
+            filas = ss.worksheet(solapa).get_values(f"A1:Z{max(FILAS_HEADER_POSIBLES)}")
+        except Exception as e:
+            problemas.append(f"{solapa}: no se pudo leer ({e})")
+            continue
+        layout, error = resolver_layout(solapa, filas)
+        if layout is None:
+            problemas.append(error)
+    return problemas
