@@ -7,7 +7,7 @@ REM -> alerta. Cada paso loguea a scheduler_bajada_reclamos.log.
 REM
 REM Alexis (videollamada 14/12/2026): copia al Drive los reclamos nuevos que
 REM entraron a SAP (IW67/IW23, solo lectura) en la solapa de su prestacion,
-REM sin repetir. Corre 09:00 y 12:00 L-V (cronograma del cliente, 14/12/2026).
+REM sin repetir. Corre 09:00, 12:00 y 19:00 L-V (cronograma del cliente, 14/12/2026; 19:00 desde el 15/12).
 REM Para correrlo a mano: set GCBA_CORRIDA_MANUAL=1
 REM ============================================================================
 

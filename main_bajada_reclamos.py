@@ -22,7 +22,7 @@ Uso:
     py main_bajada_reclamos.py --desde 11/12/2026 # ventana a mano
     py main_bajada_reclamos.py --limit 3
 
-Programada 09:00 y 12:00 L-V (`ArboladoGCBA_BajadaReclamos_Diaria`).
+Programada 09:00, 12:00 y 19:00 L-V (`ArboladoGCBA_BajadaReclamos_Diaria`).
 """
 
 from __future__ import annotations

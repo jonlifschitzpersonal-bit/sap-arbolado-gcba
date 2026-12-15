@@ -2,7 +2,7 @@
 Reescribe la solapa SAP del Google Sheet 'demo' (1uJpFrkMZOtKkhruo-HidNpOfEoDOYxiN4xQcyt1eXwk)
 con slots cada 15 min, preservando las corridas que ya estaban cargadas.
 
-Rango: 09:00 - 19:00 cada 15 min.
+Rango: 09:00 - 19:30 cada 15 min.
 """
 
 import gspread
@@ -12,7 +12,7 @@ SHEET_ID = "1uJpFrkMZOtKkhruo-HidNpOfEoDOYxiN4xQcyt1eXwk"
 SHEET_TAB = "SAP"
 
 HORA_INICIO = "09:00"
-HORA_FIN    = "19:00"
+HORA_FIN    = "19:30"
 SLOT_MIN    = 15
 
 # Cronograma del cliente del 14/12/2026 (planilla que pasó Jonathan): cargas a la
@@ -37,6 +37,7 @@ CORRIDAS = [
     ("16:30", "Aceptación · Poda lineal",                              "arbolado solapa poda"),
     ("16:45", "Aceptación · Reposiciones ejecutadas",                  "arbolado plantaciones"),
     ("17:00", "Aceptación · Plantaciones",                             "arbolado plantaciones"),
+    ("19:00", "Bajada de reclamos (de SAP al Drive)",                  "arbolado todas las solapas"),
 ]
 
 # Buffers post-corrida marcados a mano. Vacío desde el 14/12/2026: los de 11:30 y

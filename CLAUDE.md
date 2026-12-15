@@ -27,7 +27,7 @@ spec.** Nunca reusar código de un flujo en otro sin confirmarlo con Guido.
 | **Cancelar denegados** (extracciones) | `_cancelar_denegados_extracciones.py` | — | `docs/flujo-cancelaciones.md` | — | paso 4 de `run_extracciones.bat` | col E = `CANC` |
 | **Poda lineal** (poda por corredor, desde ~abril) | `main_poda_lineal.py` | `poda_lineal_client` · `sap_poda_lineal` | `docs/flujo-poda-lineal.md` | `skip_poda_lineal.txt` | 16:30 (`ArboladoGCBA_PodaLineal_Diaria`) | ARRE + ARME aceptado, `Estado SAP` = `REOK` |
 | **Problemas de intervención** (deriva o cancela reclamos 6.13/6.02/6.12; no crea órdenes) | `main_intervencion.py` | `intervencion_drive` · `sap_intervencion` | `docs/flujo-intervencion.md` | `skip_intervencion.txt` | 13:15 / 15:00 (`ArboladoGCBA_Intervencion_Diaria`) | `estado en sap` = `DERIVADO` / `CANC` |
-| **Bajada de reclamos** (de SAP al Drive; sólo lee SAP, no crea órdenes) | `main_bajada_reclamos.py` | `bajada_reclamos_drive` · `sap_bajada_reclamos` | `docs/flujo-bajada-reclamos.md` | — (`--aviso`) | 09:00 / 12:00 (`ArboladoGCBA_BajadaReclamos_Diaria`) | fila nueva al final de la solapa de su prestación |
+| **Bajada de reclamos** (de SAP al Drive; sólo lee SAP, no crea órdenes) | `main_bajada_reclamos.py` | `bajada_reclamos_drive` · `sap_bajada_reclamos` | `docs/flujo-bajada-reclamos.md` | — (`--aviso`) | 09:00 / 12:00 / 19:00 (`ArboladoGCBA_BajadaReclamos_Diaria`) | fila nueva al final de la solapa de su prestación |
 
 Ojo con los nombres: **"Agrandar plantera" = `main_plantaciones.py`** y **"Plantaciones" =
 `main_aceptar_plantaciones.py`**. Junto con **Reposiciones** son **tres** flujos sobre la misma
