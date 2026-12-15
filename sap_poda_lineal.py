@@ -234,6 +234,35 @@ def leer_operaciones(session) -> list[tuple[str, str]]:
 # Ampliación ARB-DG en las operaciones de poda
 # ---------------------------------------------------------------------------
 
+def marcar_operaciones(session, n: int) -> None:
+    """Marca las filas 0..n-1 de la tabla Oper, con scroll, y verifica que quedaron.
+
+    `GetAbsoluteRow(i)` sólo vale para filas que están a la vista: la fila 23 de
+    una cuadra de 28 árboles tiraba "The method got an invalid argument" y la
+    orden no se creaba (15/12/2026, Av. Costanera Rafael Obligado 1055). Por eso
+    se marca de a una ventana, y después se recorre de nuevo para confirmar que
+    el scroll no desmarcó nada: una operación sin marcar no entra en la Ampliación.
+    """
+    for i in range(n):
+        t, _ = _llevar_a_la_vista(session, i)
+        try:
+            t.GetAbsoluteRow(i).Selected = True
+        except Exception as e:
+            raise RuntimeError(f"Ampliación: no se pudo marcar la operación {i + 1}: {e}") from e
+    sin_marca = []
+    for i in range(n):
+        t, _ = _llevar_a_la_vista(session, i)
+        try:
+            if not t.GetAbsoluteRow(i).Selected:
+                sin_marca.append(i + 1)
+        except Exception:
+            sin_marca.append(i + 1)
+    if sin_marca:
+        raise RuntimeError(f"Ampliación: después de marcar, las operaciones {sin_marca[:10]} "
+                           f"no quedaron marcadas (¿el scroll las desmarcó?)")
+    t, _ = _llevar_a_la_vista(session, 0)
+
+
 def ampliacion_operaciones_poda(session, claves_poda: list[str]) -> None:
     """Marca las primeras len(claves_poda) operaciones (las de la col AE), abre la
     Ampliación y les pone clave de campo ARB-DG, una por una con 'Operación
@@ -242,12 +271,7 @@ def ampliacion_operaciones_poda(session, claves_poda: list[str]) -> None:
     """
     n = len(claves_poda)
     _ir_a_pestana_oper(session)
-    t = _tabla(session)
-    for i in range(n):
-        try:
-            t.GetAbsoluteRow(i).Selected = True
-        except Exception as e:
-            raise RuntimeError(f"Ampliación: no se pudo marcar la operación {i + 1}: {e}") from e
+    marcar_operaciones(session, n)
     _pausa(PAUSA)
     _presionar_boton(session, BTN_AMPLIACION)
     _pausa(PAUSA_L)

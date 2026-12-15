@@ -218,6 +218,90 @@ check("no arranca con ícono de problema (no va al diagnosticador)", enviados[-1
 check("una sola vez", mp.avisar_primera_orden(reg, lambda t: enviados.append(t) or True), False)
 check("se mandó un solo mensaje", len(enviados), 1)
 
+print("\n8. marcar operaciones para la Ampliación con scroll (15/12/2026)")
+import sap_poda_lineal as sp
+
+sp._pausa = lambda *_a, **_k: None
+
+
+class _Fila:
+    def __init__(self, tabla, i):
+        self._t, self._i = tabla, i
+
+    @property
+    def Selected(self):
+        return self._i in self._t.marcadas
+
+    @Selected.setter
+    def Selected(self, v):
+        if v:
+            self._t.marcadas.add(self._i)
+
+
+class _Scroll:
+    def __init__(self, maximo):
+        self.Position, self.Maximum = 0, maximo
+
+
+class TablaOperFalsa:
+    """Como la de IW31: 22 filas a la vista; GetAbsoluteRow fuera de la vista
+    tira 'The method got an invalid argument' (lo que pasó con la operación 23)."""
+    VisibleRowCount = 22
+
+    def __init__(self, total):
+        self.marcadas: set[int] = set()
+        self.VerticalScrollbar = _Scroll(total)
+
+    def GetAbsoluteRow(self, i):
+        base = self.VerticalScrollbar.Position
+        if not base <= i < base + self.VisibleRowCount:
+            raise Exception((-2147352567, "Ocurrió una excepción.",
+                             (613, "SAP Frontend Server", "The method got an invalid argument.")))
+        return _Fila(self, i)
+
+
+class SesionFalsa:
+    def __init__(self, tabla):
+        self.tabla = tabla
+
+    def findById(self, _id):
+        return self.tabla
+
+
+t = TablaOperFalsa(56)
+try:
+    sp.marcar_operaciones(SesionFalsa(t), 28)          # caso real: 28 árboles, 56 operaciones
+    check("28 de poda en una tabla de 22 filas: no corta", True, True)
+except Exception as e:
+    check("28 de poda en una tabla de 22 filas: no corta", repr(e), "sin error")
+check("quedan marcadas exactamente las 28 de poda", sorted(t.marcadas), list(range(28)))
+check("y vuelve al principio de la tabla", t.VerticalScrollbar.Position, 0)
+
+
+class TablaQueDesmarca(TablaOperFalsa):
+    """Si el scroll de SAP perdiera las marcas, tiene que cortar, no seguir."""
+    def __init__(self, total):
+        super().__init__(total)
+        self.VerticalScrollbar = self
+
+    @property
+    def Position(self):
+        return getattr(self, "_pos", 0)
+
+    @Position.setter
+    def Position(self, v):
+        self._pos = v
+        self.marcadas.clear()
+
+    Maximum = 56
+
+
+try:
+    sp.marcar_operaciones(SesionFalsa(TablaQueDesmarca(56)), 28)
+    check("si el scroll desmarca, corta", "no cortó", "corta")
+except RuntimeError as e:
+    check("si el scroll desmarca, corta", "no quedaron marcadas" in str(e), True)
+
 print("\n" + "=" * 70)
 print("TODO OK" if not fallos else f"{len(fallos)} FALLO(S): {fallos}")
 sys.exit(1 if fallos else 0)
