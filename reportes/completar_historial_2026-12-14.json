@@ -36,5 +36,30 @@
         "status": "TFIN"
       }
     ]
+  },
+  {
+    "inicio": "2026-12-14T15:31:25.699862",
+    "fin": "2026-12-14T15:31:34.694098",
+    "total_casos": 3,
+    "posiciones_agregadas": 0,
+    "exitosos": [],
+    "errores": [],
+    "omitidos_por_status": [
+      {
+        "aviso": "S01324623/26",
+        "orden": "408406709",
+        "status": "TFIN"
+      },
+      {
+        "aviso": "S01328265/26",
+        "orden": "408406716",
+        "status": "TFIN"
+      },
+      {
+        "aviso": "S01329851/26",
+        "orden": "408406723",
+        "status": "TFIN"
+      }
+    ]
   }
 ]
