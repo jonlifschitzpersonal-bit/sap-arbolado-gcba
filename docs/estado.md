@@ -24,7 +24,7 @@ así que un "0 pendientes, estructura OK" en el log es una corrida sana.
 | Carga · Rubro B: espacios verdes | 13:45 | `..\espacios verdes\scheduler.log` |
 | Carga · Arbolado en espacios verdes | 14:00 | `arbolado.log`, header `ARBOLADO EN ESPACIOS VERDES` |
 | Reporte consolidado | 19:30 | `..\reportes\reporte_consolidado_*.pdf` |
-| Dashboard online (desde 01/12/2026) | 19:30, después del reporte | `..\dashboard\scheduler_dashboard.log` · https://cargas-sap-comuna14.vercel.app — ver `..\dashboard\README.md` |
+| Dashboard online (desde 01/12/2026) | **en pausa desde el 15/12/2026**: no se publica (queda la versión del 14/12) | `..\dashboard\scheduler_dashboard.log` · https://cargas-sap-comuna14.vercel.app — ver `..\dashboard\README.md` |
 
 **Reposiciones** (`main_reposiciones.py`) empezó como **corrida única a mano** (177/177 el
 10/08/2026) y desde el 01/09/2026 está **programada los lunes 09:00**, para que un lote nuevo se
