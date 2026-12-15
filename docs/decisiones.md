@@ -1004,6 +1004,12 @@ además tiene el video). Lo que Guido **no dijo** se sacó de las órdenes manua
 - **Salir sin grabar con el popup leído**: `_descartar_popup_cambios` aprieta 'Sí' en cualquier popup;
   sobre un "¿grabar?" eso graba. `salir_sin_grabar` lo lee antes. En la calibración del 13/12 el `/n`
   salió sin popup.
+- **15/12/2026 — el scroll también al MARCAR para la Ampliación.** La primera orden real (Av. Costanera
+  Rafael Obligado 1055, 28 árboles, filas 1218–1245, 56 operaciones) escribió bien las 56 con scroll,
+  pero para la Ampliación ARB-DG marcaba las 28 de poda con `GetAbsoluteRow(i)` sin scrollear: la 23
+  tiró `The method got an invalid argument` (613) y la IW31 se abortó sin grabar (nada quedó en SAP).
+  `marcar_operaciones()` marca de a una ventana y relee las marcas; si el scroll desmarcara alguna,
+  corta. `test_poda_lineal.py`, sección 8 (tabla falsa de 22 filas: el código viejo da el mismo error).
 
 ## 14/12/2026 — Puntuales aceptados: flujo propio, reparto en una sola función
 
