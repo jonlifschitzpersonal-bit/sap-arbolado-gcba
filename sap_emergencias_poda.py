@@ -97,6 +97,22 @@ def operaciones_de(f: FilaEmergencia) -> list[tuple[str, str]]:
 # Ampliación de la operación de poda (0010)
 # ---------------------------------------------------------------------------
 
+def _como_numero(s: str) -> float | None:
+    try:
+        return float(s.strip().replace(",", "."))
+    except ValueError:
+        return None
+
+
+def mismo_valor_ampliacion(leido: str, escrito: str) -> bool:
+    """SAP devuelve altura y DAP formateados: se escribe '7' y se relee '7,000'
+    (Julian Alvarez 1205, 15/12/2026: frenó la ARRE antes de grabar). Si los dos son número se comparan como número."""
+    a, b = _como_numero(leido), _como_numero(escrito)
+    if a is not None and b is not None:
+        return abs(a - b) < 1e-6
+    return leido.strip().upper() == escrito.strip().upper()
+
+
 def ampliacion_poda(session, f: FilaEmergencia) -> None:
     """Abre la Ampliación de la 1ª operación, verifica que sea la clave de poda,
     pone ARB-DG y los datos del árbol (recortados al MaxLength), y relee.
@@ -152,7 +168,7 @@ def ampliacion_poda(session, f: FilaEmergencia) -> None:
         raise RuntimeError(f"Ampliación: SAP rechazó los datos del árbol: {_texto_sap(session)}")
     for usr, esperado in escritos.items():
         leido = session.findById(f"{AMPLIACION_BASE}/ctxtAFVGD-{usr}").Text.strip()
-        if leido.upper() != esperado.strip().upper():
+        if not mismo_valor_ampliacion(leido, esperado):
             raise RuntimeError(f"Ampliación: {usr} quedó en '{leido}' y se escribió '{esperado}'")
     session.findById(BTN_VOLVER_A_OPERACIONES).press()
     _pausa(PAUSA_L)

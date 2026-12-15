@@ -159,6 +159,14 @@ check("dos candidatas iguales y la fila no encaja: no escribe",
                  "408500003", None, None), False)
 
 
+print("\nrelectura de la Ampliación (SAP formatea altura y DAP)")
+from sap_emergencias_poda import mismo_valor_ampliacion as mv
+check("'7' se relee '7,000' (15/12/2026)", mv("7,000", "7"), True)
+check("'7,5' se relee '7,500'", mv("7,500", "7,5"), True)
+check("número distinto sigue frenando", mv("8,000", "7"), False)
+check("especie: texto exacto", (mv("FRESNO", "Fresno"), mv("Fresno", "Tilo")), (True, False))
+
+
 print()
 if fallos:
     print(f"FALLARON {len(fallos)}: {fallos}")
