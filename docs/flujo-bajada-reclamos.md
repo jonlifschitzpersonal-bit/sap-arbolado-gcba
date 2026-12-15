@@ -19,6 +19,12 @@ En el Drive sólo **agrega** filas al final de cada solapa.
 Alertas: todo lo que falla va al **canal técnico** (Telegram), nunca al PDF de Guido
 (`incidencias.FLUJOS_SIEMPRE_TECNICOS`): no hay dato del Sheet que corregir.
 
+**Aviso de fin (Jonathan, 15/12/2026):** cada corrida que llega al final manda un 📥 por
+Telegram con lo que copió (por solapa y reclamo por reclamo: aviso + dirección → solapa) o
+"Sin reclamos nuevos" — también con 0, para que el silencio no se lea como "no corrió".
+`main_bajada_reclamos.mensaje_fin`; no sale en `--dry-run`. El 📥 no es ícono de problema:
+no pasa por el diagnosticador. Lo que no llega al final lo avisan el watchdog y el watcher.
+
 ## Qué lee de SAP
 
 IW67 (*Visualizar medidas*), con los parámetros de Alexis: grupo `AR*`, área `C14`, layout
