@@ -6,7 +6,7 @@ Drive** y no modifican ningún flujo de producción. Salen a `C:\Users\GCBA\Desk
 
 | Reporte | Script | Cuándo | Salida |
 |---|---|---|---|
-| Diario consolidado | `generar_reporte_diario.py` | 17:30, **todos los días** (`ArboladoGCBA_ReporteDiario`) | `reporte_consolidado_YYYY-MM-DD.pdf` |
+| Diario consolidado | `generar_reporte_diario.py` | 19:30, **todos los días** (`ArboladoGCBA_ReporteDiario`) | `reporte_consolidado_YYYY-MM-DD.pdf` |
 | Mensual | `generar_reporte_mensual.py` | día 1, 08:00 (`ArboladoGCBA_ReporteMensual`) | `reporte_mensual_YYYY-MM.pdf` |
 | Semanal para Guido | `..\_alertas\reporte_semanal.py` | lunes 09:00 (`ArboladoGCBA_ReporteSemanal`) | `reporte_semanal_YYYY-MM-DD.pdf` |
 | Acumulado histórico | `generar_reporte_historico.py` | a pedido, sin programar | `reporte_junio_YYYY-MM-DD.pdf` |

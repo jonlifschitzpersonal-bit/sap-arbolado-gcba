@@ -118,6 +118,8 @@ COLOR_EEVV = "#64B5CD"
 LBL_EEVV = "Carga de órdenes · Arbolado en espacios verdes"
 LBL_CANCELADOS = "Cancelar denegados (puntuales)"
 LBL_CANCELADOS_EXT = "Cancelar denegados (extracciones)"
+LBL_INTERVENCION = "Problemas de intervención de arbolado"
+LBL_BAJADA = "Bajada de reclamos (de SAP al Drive)"
 
 # Los flujos de CARGA, en el orden de la tabla de la pag. 3. La tabla los lista
 # siempre (con 0 si el mes no cargaron) y el KPI "Flujos automatizados" sale de
@@ -125,7 +127,8 @@ LBL_CANCELADOS_EXT = "Cancelar denegados (extracciones)"
 # Escalabilidad) y antes estaba hardcodeado en cada uno. Las cancelaciones NO
 # cuentan: son parte de puntuales y de extracciones. 9 desde el 01/12/2026, con
 # el fenomeno del Nino como flujo propio; 10 desde el 13/12/2026, con poda lineal;
-# 11 desde el 14/12/2026, con puntuales aceptados.
+# 11 desde el 14/12/2026, con puntuales aceptados. 13 en el KPI desde el 15/12/2026,
+# sumando FLUJOS_SIN_ORDENES (abajo).
 FLUJOS_DE_CARGA = (
     LBL_CORTE_RAIZ,
     LBL_EXTRACCIONES,
@@ -139,7 +142,15 @@ FLUJOS_DE_CARGA = (
     LBL_REPOSICIONES,
     LBL_PODA_LINEAL,
 )
-FLUJOS_AUTOMATIZADOS = len(FLUJOS_DE_CARGA)
+# Flujos automatizados que NO cargan ordenes (14/12/2026): cuentan en el KPI y van en
+# la tabla (Jonathan, 15/12/2026: "13 flujos"), pero en un bloque aparte y sin sumar a
+# las ordenes, la tasa de exito ni el control del dashboard contra este mensual.
+# (label, carpeta, glob, como se lee lo que hizo).
+FLUJOS_SIN_ORDENES = (
+    (LBL_INTERVENCION, OUT_DIR, "intervencion_historial_*.json", "reclamos gestionados"),
+    (LBL_BAJADA,       OUT_DIR, "bajada_reclamos_historial_*.json", "reclamos bajados"),
+)
+FLUJOS_AUTOMATIZADOS = len(FLUJOS_DE_CARGA) + len(FLUJOS_SIN_ORDENES)
 # Ambas categorias son cancelaciones, no cargas de ordenes: se excluyen del total
 # de "cargadas" y de la tasa de exito, y se cuentan aparte como total_cancel.
 LABELS_CANCEL = (LBL_CANCELADOS, LBL_CANCELADOS_EXT)
@@ -150,7 +161,7 @@ HORARIOS = {
     LBL_CORTE_RAIZ:                  "10:30",
     LBL_PLANTERA:                    "12:45",
     LBL_PUNTUALES:                   "13:00 y 15:15",
-    LBL_NINO:                        "junto a puntuales",
+    LBL_NINO:                        "14:30",
     LBL_ACEPTADOS:                   "14:45",
     LBL_CANCELADOS:                  "junto a puntuales",
     LBL_CANCELADOS_EXT:              "junto a extracciones (10:15)",
@@ -159,6 +170,8 @@ HORARIOS = {
     LBL_PLANTACIONES:                "17:00",
     LBL_RUBRO_B:                     "13:45",
     LBL_EEVV:                        "14:00",
+    LBL_INTERVENCION:                "13:15 y 15:00",
+    LBL_BAJADA:                      "09:00, 12:00 y 19:00",
 }
 
 # Cronograma del cliente del 14/12/2026 (planilla de Jonathan).
@@ -172,13 +185,15 @@ AGENDA = [
     ("13:15", "Problemas de intervención de arbolado"),
     ("13:45", "Carga de órdenes · Rubro B: Espacios Verdes (presupuestos)"),
     ("14:00", "Carga de órdenes · Arbolado en espacios verdes (presupuestos)"),
+    ("14:30", "Carga y aceptación · Puntuales fenómeno del Niño"),
     ("14:45", "Aceptación · Puntuales aceptados"),
     ("15:00", "Problemas de intervención de arbolado (2da)"),
     ("15:15", "Carga de órdenes · Puntuales (2da)"),
     ("16:30", "Aceptación · Poda lineal"),
     ("16:45", "Aceptación · Reposiciones ejecutadas"),
     ("17:00", "Aceptación · Plantaciones"),
-    ("17:30", "Reporte diario consolidado"),
+    ("19:00", "Bajada de reclamos (de SAP al Drive)"),
+    ("19:30", "Reporte diario consolidado"),
 ]
 
 
@@ -366,7 +381,23 @@ def recolectar(mes_obj: tuple[int, int]) -> dict:
             por_dia_ok[d] += 1
             fechas_corridas.add(d)
 
+    # Lo que hicieron los flujos que no cargan ordenes: aparte, no suma a nada.
+    sin_ordenes = {}
+    for nombre, carpeta, patron, _texto in FLUJOS_SIN_ORDENES:
+        n = 0
+        for archivo in sorted(carpeta.glob(patron)) if carpeta.exists() else []:
+            try:
+                corridas = json.loads(archivo.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            fecha_archivo = _fecha_de(archivo.stem.split("_")[-1])
+            for c in corridas if isinstance(corridas, list) else [corridas]:
+                if isinstance(c, dict) and _en_mes(_fecha_de(c.get("inicio", "")) or fecha_archivo, mes_obj):
+                    n += len(c.get("exitosos", []))
+        sin_ordenes[nombre] = n
+
     return {
+        "sin_ordenes": sin_ordenes,
         "por_flujo_ok": dict(por_flujo_ok),
         "por_flujo_err": dict(por_flujo_err),
         "por_flujo_intentos_err": dict(por_flujo_intentos_err),
@@ -655,6 +686,17 @@ def generar_pdf(m: dict, mes_obj: tuple[int, int], tmp: Path) -> Path:
     pdf.cell(64, 7, "", border=1, fill=True)
     pdf.cell(40, 7, str(total_ok), border=1, align="C", fill=True)
     pdf.ln()
+
+    # Los que no cargan ordenes: en la tabla (mismos flujos que el KPI de la portada),
+    # debajo del TOTAL y sin sumarse a el.
+    pdf.set_font("Helvetica", "B", 9)
+    pdf.cell(190, 7, _limpiar("No cargan órdenes (no suman al total)"), border=1, ln=True)
+    pdf.set_font("Helvetica", "", 10)
+    for nombre, _c, _p, texto in FLUJOS_SIN_ORDENES:
+        pdf.cell(86, 7, _limpiar(nombre), border=1)
+        pdf.cell(64, 7, _limpiar(HORARIOS.get(nombre, "-")), border=1, align="C")
+        pdf.cell(40, 7, _limpiar(f"{m.get('sin_ordenes', {}).get(nombre, 0)} {texto}"), border=1, align="C")
+        pdf.ln()
 
     # La cuenta, en texto normal y al lado de la tabla de la que sale: Guido no
     # podia deducir de donde salia el total de incidencias (10/08/2026).

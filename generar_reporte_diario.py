@@ -8,6 +8,8 @@ Junta en un solo PDF el resultado del dia de todos los flujos:
   - Plantaciones                -> reportes/aceptar_plantaciones_historial_YYYY-MM-DD.json
   - Reposiciones ejecutadas     -> reportes/reposiciones_historial_YYYY-MM-DD.json
   - Poda lineal                 -> ../reportes/poda_lineal_historial_YYYY-MM-DD.json
+  - Puntuales sin aviso (Niño)  -> ../reportes/puntuales_sin_aviso_historial_YYYY-MM-DD.json
+  - Bajada de reclamos          -> ../reportes/bajada_reclamos_historial_YYYY-MM-DD.json
   - Cancelar denegados          -> arbolado.log  (no tiene JSON propio; se parsea)
   - Arbolado en espacios verdes -> arbolado.log  (solapa EEVV; se parsea)
   - Rubro B: Espacios Verdes    -> ../espacios verdes/ultima_corrida.json
@@ -51,6 +53,10 @@ EV_ULTIMA = EV_DIR / "ultima_corrida.json"
 OUT_DIR = BASE / "reportes"
 
 FLUJO_INTERVENCION = "Problemas de intervención"
+FLUJO_BAJADA = "Bajada de reclamos (de SAP al Drive)"
+# No cargan órdenes: van en el resumen y en el detalle, pero no suman al "Total del
+# día" (mismo criterio que el mensual, 15/12/2026).
+FLUJOS_SIN_ORDENES = (FLUJO_INTERVENCION, FLUJO_BAJADA)
 
 # Flujos que dejan historial JSON estructurado: (nombre visible, prefijo de archivo)
 FLUJOS_JSON = [
@@ -67,6 +73,12 @@ FLUJOS_JSON = [
     ("Aceptación · Puntuales aceptados", "puntuales_aceptados_historial", OUT_DIR),
     # Problemas de intervención (14/12/2026): no crea órdenes; deriva o cancela.
     (FLUJO_INTERVENCION, "intervencion_historial", OUT_DIR),
+    # Puntuales sin aviso (fenómeno del Niño): faltaba en este reporte; tarea propia
+    # 14:30 desde el 14/12/2026.
+    ("Aceptación · Puntuales sin aviso (fenómeno del Niño)", "puntuales_sin_aviso_historial", OUT_DIR),
+    # Bajada de reclamos (15/12/2026): 09:00, 12:00 y 19:00. Por eso el reporte
+    # corre a las 19:30: tiene que incluir todas las corridas del día.
+    (FLUJO_BAJADA, "bajada_reclamos_historial", OUT_DIR),
 ]
 
 
@@ -125,13 +137,17 @@ def leer_flujo_json(prefijo: str, dia: date, carpeta: Path = ARB_REP) -> dict:
     except Exception as e:
         return {"corrio": False, "ok": [], "err": [], "corridas": 0,
                 "nota": f"No se pudo leer el historial: {e}"}
-    ok, err = [], []
+    ok, err, por_corrida = [], [], []
     for c in corridas:
+        hora = str(c.get("inicio", ""))[11:16]
+        por_corrida.append((hora, len(c.get("exitosos", [])), len(c.get("errores", []))))
         for e in c.get("exitosos", []):
             ok.append({"id": _ident(e), "orden": _orden(e), "arme": _arme(e),
                        # Problemas de intervención no crea órdenes: dice qué hizo.
                        "direccion": str(e.get("direccion") or ""),
-                       "hecho": ", ".join(str(e[k]) for k in ("sap", "drive") if e.get(k))})
+                       "hecho": ", ".join(str(e[k]) for k in ("sap", "drive") if e.get(k)),
+                       # Bajada de reclamos: a qué solapa fue y en qué corrida.
+                       "solapa": str(e.get("solapa") or ""), "hora": hora})
         for x in c.get("errores", []):
             err.append({"id": _ident(x), "motivo": x.get("error", "(sin detalle)")})
 
@@ -143,7 +159,8 @@ def leer_flujo_json(prefijo: str, dia: date, carpeta: Path = ARB_REP) -> dict:
     ids_ok = {e["id"] for e in ok if e["id"] != "-"}
     err = [x for x in err if x["id"] not in ids_ok]
 
-    return {"corrio": True, "ok": ok, "err": err, "corridas": len(corridas), "nota": ""}
+    return {"corrio": True, "ok": ok, "err": err, "corridas": len(corridas), "nota": "",
+            "por_corrida": por_corrida}
 
 
 def _lineas_log_del_dia(log_path: Path, dia: date) -> list[str]:
@@ -264,17 +281,38 @@ def _seccion_flujo(pdf: FPDF, nombre: str, data: dict) -> None:
         pdf.set_text_color(90, 90, 90)
         pdf.multi_cell(0, 5, _limpiar(data["nota"]))
         pdf.set_text_color(0, 0, 0)
+    if nombre == FLUJO_BAJADA and data.get("por_corrida"):
+        # Corre tres veces por día: cada corrida con lo suyo, también las que no
+        # encontraron nada (si no, "0 reclamos" no se distingue de "no corrió").
+        pdf.set_text_color(90, 90, 90)
+        pdf.multi_cell(0, 5, _limpiar("Corridas: " + " · ".join(
+            f"{h} ({n} copiado{'s' if n != 1 else ''}" + (f", {e} con error" if e else "") + ")"
+            for h, n, e in data["por_corrida"])))
+        pdf.set_text_color(0, 0, 0)
 
     # Cargados OK
     if data["ok"]:
         pdf.ln(1)
         pdf.set_font("Helvetica", "B", 10)
         pdf.set_text_color(0, 120, 0)
-        pdf.cell(0, 6, _limpiar(f"Cargados correctamente ({n_ok})"), ln=True)
+        pdf.cell(0, 6, _limpiar(f"Copiados al Drive ({n_ok})" if nombre == FLUJO_BAJADA
+                                 else f"Cargados correctamente ({n_ok})"), ln=True)
         pdf.set_text_color(0, 0, 0)
         pdf.set_font("Helvetica", "B", 9)
         pdf.set_fill_color(225, 225, 225)
-        if nombre == FLUJO_INTERVENCION:
+        if nombre == FLUJO_BAJADA:
+            # No crea órdenes: el reclamo, a qué solapa del Drive fue y cuándo.
+            pdf.cell(30, 6, "Aviso", border=1, fill=True)
+            pdf.cell(80, 6, "Direccion", border=1, fill=True)
+            pdf.cell(60, 6, "Solapa", border=1, fill=True)
+            pdf.cell(0, 6, "Hora", border=1, fill=True, ln=True)
+            pdf.set_font("Helvetica", "", 9)
+            for e in data["ok"]:
+                pdf.cell(30, 6, _limpiar(e["id"]), border=1)
+                pdf.cell(80, 6, _limpiar(e.get("direccion", ""))[:45], border=1)
+                pdf.cell(60, 6, _limpiar(e.get("solapa", ""))[:32], border=1)
+                pdf.cell(0, 6, _limpiar(e.get("hora", "")), border=1, ln=True)
+        elif nombre == FLUJO_INTERVENCION:
             # No crea órdenes: en vez de orden / ARME, qué se hizo con el reclamo.
             pdf.cell(75, 6, "Aviso / Direccion", border=1, fill=True)
             pdf.cell(0, 6, "Que se hizo", border=1, fill=True, ln=True)
@@ -338,11 +376,14 @@ def generar_pdf(dia: date, flujos: list[tuple[str, dict]]) -> Path:
              ln=True, align="C")
     pdf.ln(4)
 
-    tot_ok = sum(len(d["ok"]) for _, d in flujos)
-    tot_err = sum(len(d["err"]) for _, d in flujos)
+    tot_ok = sum(len(d["ok"]) for n, d in flujos if n not in FLUJOS_SIN_ORDENES)
+    tot_err = sum(len(d["err"]) for n, d in flujos if n not in FLUJOS_SIN_ORDENES)
 
     pdf.set_font("Helvetica", "B", 12)
     pdf.cell(0, 8, _limpiar(f"Total del dia:  OK = {tot_ok}   |   Errores = {tot_err}"), ln=True)
+    pdf.set_font("Helvetica", "", 9)
+    pdf.cell(0, 5, _limpiar("(ordenes cargadas, aceptadas y canceladas; sin contar los flujos "
+                            "que no cargan ordenes: intervencion y bajada de reclamos)"), ln=True)
     pdf.ln(2)
 
     # Tabla resumen por flujo

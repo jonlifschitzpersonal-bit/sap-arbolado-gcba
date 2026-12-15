@@ -214,7 +214,7 @@ solapa), `_inspect_avisos.py`, `_inspect_ordenes.py`, `_inspect_oper_iw32.py`,
 
 | Reporte | Script | Cuándo |
 |---|---|---|
-| Diario consolidado (los 8 flujos + Rubro B) | `generar_reporte_diario.py` | 17:30, todos los días |
+| Diario consolidado (los 8 flujos + Rubro B) | `generar_reporte_diario.py` | 19:30, todos los días |
 | Mensual (mes anterior) | `generar_reporte_mensual.py` | día 1, 08:00 |
 | Semanal para Guido (lo que no se pudo cargar) | `..\_alertas\reporte_semanal.py` | lunes 09:00 |
 | Acumulado histórico | `generar_reporte_historico.py` | a pedido |

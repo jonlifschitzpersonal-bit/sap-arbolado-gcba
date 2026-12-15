@@ -2,7 +2,8 @@
 REM Wrapper para Windows Task Scheduler - reporte diario consolidado.
 REM NO toca SAP: solo lee historiales/logs y genera el PDF consolidado en
 REM C:\Users\GCBA\Desktop\claude\reportes\reporte_consolidado_YYYY-MM-DD.pdf
-REM Programado todos los dias a las 17:30 (tarea ArboladoGCBA_ReporteDiario).
+REM Programado todos los dias a las 19:30 (tarea ArboladoGCBA_ReporteDiario; 17:30 hasta el
+REM 15/12/2026, se movio para incluir la bajada de reclamos de las 19:00).
 
 cd /d "C:\Users\GCBA\Desktop\claude\arbolado"
 
