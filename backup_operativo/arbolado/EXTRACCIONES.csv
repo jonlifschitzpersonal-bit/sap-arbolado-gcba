@@ -115,16 +115,16 @@ Ejemplar infectado con cochinilla, ver si se puede aplicar algún producto",,,,,
 97,VILLANUEVA 1356,S01324956/26,,,CANC,"Denegado. Ejemplar de encuentra dentro de propiedad privada, responsabilidad del frentista",,,,,,AR-EA07
 98,CORDOBA AV. 5711,S01326020/26,,,INIC,,Parkinsonia aculeata (Cina cina),18,5,Bajo,,AR-EA09
 99,HUERGO 366,S01328072/26,,,INIC,,Elaeagnus angustifolia (Olivo de Bohemia),50,16,Medio,,AR-EA11
-100,3 DE FEBRERO 1318,S01336159/26,,,INIC,,,,,,,AR-EA07
-101,ARAOZ 1337,S01328708/26,,,INIC,,,,,,,AR-EA07
+100,3 DE FEBRERO 1318,S01336159/26,,,INIC,,Brachychiton sp. (Braquiquito),65,17,Alto,,AR-EA12
+101,ARAOZ 1337,S01328708/26,,,INIC,,NN,15,4,Medio,,AR-EA09
 102,CARCANO Y NOBLE,,,,INIC,,FICUS,80,8,Medio,,AR-EA12
-103,ARENALES 3853,S01338292/26,,,INIC,,,,,,,AR-EA07
-104,"CABRERA, JOSE A. 4639",S01338283/26,,,INIC,,,,,,,AR-EA07
-105,"CABRERA, JOSE A. 5495",S01338289/26,,,INIC,,,,,,,AR-EA07
-106,CERVIÑO AV. 4747,S01338295/26,,,INIC,,,,,,,AR-EA07
-107,"CHENAUT, INDALESIO, GRAL. AV. 1940",S01338274/26,,,INIC,,,,,,,AR-EA07
-108,"ELIZALDE, RUFINO DE 2820",S01338278/26,,,INIC,,,,,,,AR-EA07
-109,GOROSTIAGA 2186,S01338269/26,,,INIC,,,,,,,AR-EA07
+103,ARENALES 3853,S01338292/26,,,INIC,sosa,Ficus benjamina (Ficus),20,3,Medio,,AR-EA09
+104,"CABRERA, JOSE A. 4639",S01338283/26,,,INIC,sosa,Robinia pseudoacacia casque rouge (Falsa acacia),20,8,Extremo,,AR-EA09
+105,"CABRERA, JOSE A. 5495",S01338289/26,,,INIC,sosa,Fraxinus sp. (Fresno),30,4,Muy bajo,,AR-EA10
+106,"CHENAUT, INDALESIO, GRAL. AV. 1940",S01338274/26,,,INIC,sosa,Fraxinus sp. (Fresno),30,16,Alto,,AR-EA10
+107,GOROSTIAGA 2186,S01338269/26,,,INIC,sosa,Tipuana Tipu (Tipa blanca),85,7,Bajo,,AR-EA13
+108,,,,,INIC,,,,,,,AR-EA07
+109,,,,,INIC,,,,,,,AR-EA07
 110,,,,,INIC,,,,,,,AR-EA07
 111,,,,,INIC,,,,,,,AR-EA07
 112,,,,,INIC,,,,,,,AR-EA07
@@ -545,5 +545,3 @@ Ejemplar infectado con cochinilla, ver si se puede aplicar algún producto",,,,,
 527,,,,,INIC,,,,,,,AR-EA07
 528,,,,,INIC,,,,,,,AR-EA07
 529,,,,,INIC,,,,,,,AR-EA07
-530,,,,,INIC,,,,,,,AR-EA07
-531,,,,,INIC,,,,,,,AR-EA07
