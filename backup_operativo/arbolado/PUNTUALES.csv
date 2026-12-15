@@ -9,7 +9,7 @@ _fila,A,B,C,D,E,O,P,R,S,U,V,W
 8,"NOBLE, JULIO ARGENTINO Y FIGUEROA ALCORT",S00488286/26,408328206,408328207,OPER,tercer posicion,Tercer posicion,eucaliptus,14,,AR-PP02,AR-RP02
 9,SANTA FE AV. 5302,"S00511964/26 S00606958/26
 S00628453/26",408328239,408328240,OPER,Aceptado,aceptado,gomero,6,,AR-PP01,AR-RP01
-10,MAURE 2314,S00536083/26,408328281,408328282,OPER,Aceptado,aceptado,platano,23,,AR-PP01,AR-RP03
+10,MAURE 2314,S00536083/26,408328281,408328282,OPER,Aceptado,aceptado,platano,23,diciembre,AR-PP01,AR-RP03
 11,"SCALABRINI ORTIZ, RAUL AV. 2106",S00873977/26,,,REOK,Aceptado,aceptado,fresno,6,,AR-PP01,AR-RP01
 12,"CARRANZA, ANGEL JUSTINIANO 2045",S00921673/26,408365559,408365560,PROG,Aceptado,Aceptado,nn,4,,AR-PP01,AR-RP01
 13,"CARRANZA, ANGEL JUSTINIANO 2045",S00921673/26,408365559,408365560,PROG,segunda posicion,segunda posicion,nn,4,,AR-PP02,AR-RP01
@@ -162,7 +162,7 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 155,"GARCIA, TEODORO 1910",S01319474/26,,,CANC,Denegado,Denegado. El ejemplar ejemplar en la dirección mencionada Teo. García 1910 ya fue podado. ,,,Cancelado,,AR-RP01
 156,GASCON 1336,S01321295/26,408406081,408406082,REOK,Aceptado,aceptado,Fraxinus pennsylvanica (Fresno americano),12,diciembre,AR-PP01,AR-RP01
 157,,S01321295/26,408406081,408406082,REOK,segunda posicion,SEGunda posicion,Ficus sp. (Ficus),12,diciembre,AR-PP02,AR-RP01
-158,OLLEROS 2121,S01318515/26,408406083,408406084,PROG,Aceptado,aceptado,tipa,25,,,AR-RP03
+158,OLLEROS 2121,S01318515/26,408406083,408406084,PROG,Aceptado,aceptado,tipa,25,diciembre,AR-PP01,AR-RP03
 159,ORTEGA Y GASSET 1615,S01320369/26,408406085,408406086,PROG,Aceptado,aceptado,fresno,12,diciembre,AR-PP01,AR-RP01
 160,SANTA FE AV. 3577 LD1,S01319089/26,408406087,408406088,PROG,Aceptado,aceptado,platano,26,,,AR-RP03
 161,SOLER 3870,S01319876/26,408406089,408406090,REOK,Aceptado,aceptado,Washingtonia,12,diciembre,AR-PP01,AR-RP01
@@ -173,7 +173,7 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 166,GUATEMALA 4785 la2,S01323915/26,408406095,408406096,REOK,Aceptado,aceptado,Fraxinus sp. (Fresno),9,diciembre,AR-PP01,AR-RP01
 167,,S01323915/26,,,REOK,segunda posicion,SEGunda posicion,Fraxinus sp. (Fresno),10,diciembre,AR-PP02,AR-RP01
 168,LAVALLEJA 1241,S01322646/26,,,CANC,Denegado,denegado ya fue podado en dos oportunidades,,,Cancelado,,AR-RP01
-169,OLLEROS 2268,S01322505/26,408406097,408406098,PROG,Aceptado,aceptado,tipa,23,,,AR-RP03
+169,OLLEROS 2268,S01322505/26,408406097,408406098,PROG,Aceptado,aceptado,tipa,23,diciembre,AR-PP01,AR-RP03
 170,ORTEGA Y GASSET 1938,S01323711/26,408406099,408406100,REOK,Aceptado,aceptado,fresno,13,diciembre,AR-PP01,AR-RP02
 171,SOLER 4167,S01323034/26,408406103,408406104,REOK,Aceptado,aceptado,fresno,16,diciembre,AR-PP01,AR-RP02
 172,UGARTECHE 3131,S01323189/26,408406105,408406107,PROG,Aceptado,aceptado,platano,23,diciembre,AR-PP01,AR-RP03
@@ -182,8 +182,8 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 175,,S01324623/26,,,REOK,tercer posicion,,Ficus sp. (Ficus),12,diciembre,AR-PP02,AR-RP01
 176,CHARCAS 4599,S01324040/26,408406196,408406197,REOK,Aceptado,aceptado,Platanus x acerifolia (Platano),22,diciembre,AR-PP01,AR-RP03
 177,GUATEMALA 4689,S01325190/26,,,CANC,Denegado,"Denegado, la dirección no coincide con la observación del vecino",,,,,AR-RP01
-178,LAFINUR 3020,S01324895/26,408406652,408406654,PROG,Aceptado,aceptado,platano,23,,,AR-RP03
-179,MEDRANO 1037,S01324083/26,408406655,408406656,PROG,Aceptado,aceptado,platano,26,,,AR-RP03
+178,LAFINUR 3020,S01324895/26,408406652,408406654,PROG,Aceptado,aceptado,platano,23,diciembre,AR-PP01,AR-RP03
+179,MEDRANO 1037,S01324083/26,408406655,408406656,PROG,Aceptado,aceptado,platano,26,diciembre,AR-PP01,AR-RP03
 180,PARAGUAY 5205,S01325814/26,408406199,408406260,PROG,Aceptado,aceptado,Fraxinus sp. (Fresno),15,diciembre,AR-PP01,AR-RP02
 181,,S01325814/26,408406199,408406260,PROG,segunda posicion,segunda posicion,Fraxinus sp. (Fresno),11,diciembre,AR-PP02,AR-RP01
 182,,S01325814/26,408406199,408406260,PROG,tercer posicion,tercer posicion,Fraxinus sp. (Fresno),12,diciembre,AR-PP02,AR-RP01
@@ -197,36 +197,456 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 190,,S01328596/26,408406261,408406262,PROG,segunda posicion,segunda posicion,Ligustrum lucidum f. aureovariegata (Ligustro variegado),7,diciembre,AR-PP02,AR-RP01
 191,SOLER 4501,S01315345/26,408406263,408406264,PROG,Aceptado,ACEptado,Liquidambar styraciflua (Liquidambar),8,diciembre,AR-PP01,AR-RP01
 192,soler 4514,S01315345/26,408406263,408406264,PROG,segunda posicion,SEGUNda posicion,Fraxinus pennsylvanica (Fresno americano),11,diciembre,AR-PP02,AR-RP01
-193,COSTA RICA 4186,S01335741/26,,,INIC,Aceptado,,platano,26,,,AR-RP03
+193,COSTA RICA 4186,S01335741/26,408407394,408407396,PROG,Aceptado,,platano,26,diciembre,AR-PP01,AR-RP03
 194,CHARCAS 4439,S01334230/26,408406719,408406721,REOK,Aceptado,,Platanus x acerifolia (Platano),22,diciembre,AR-PP01,AR-RP03
 195,CHARCAS 4453,S01334223/26,,,CANC,Denegado,,,,,,AR-RP01
-196,EL SALVADOR 3987,S01335721/26,,,INIC,Aceptado,,fresno,16,,,AR-RP02
-197,AMENABAR 164,S01331646/26,408406911,408406913,REOK,Aceptado,,paraiso,13,diciembre,AR-PP01,AR-RP02
-198,,S01331646/26,408406911,408406913,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP02,AR-RP01
-199,GUATEMALA 6094,S01333458/26,,,CANC,Denegado,,,,Cancelado,,AR-RP01
-200,HONDURAS 5120,S01332658/26,408407012,408407013,PROG,Aceptado,,fresno,13,,,AR-RP02
-201,"CABRERA, JOSE A. 4800",S01329507/26,,,INIC,Aceptado,,paraiso,12,,,AR-RP01
-202,"CABRERA, JOSE A. 6055",S01330031/26,408407017,408407018,PROG,Aceptado,,fresno,13,,,AR-RP02
-203,FITZ ROY 2464,S01328798/26,408407020,408407021,PROG,Aceptado,,platano,28,,,AR-RP03
-204,GORRITI 3689,S01329980/26,,,INIC,,,,,,,AR-RP01
-205,JUNCAL 3280,S01328833/26,408407022,408407023,PROG,Aceptado,,fresno,13,,,AR-RP02
-206,LAFINUR 3315,S01329955/26,,,INIC,,,,,,,AR-RP01
-207,"MARCHI, MARIA CATALINA 227",S01329851/26,408406723,408406725,REOK,Aceptado,,Fraxinus sp. (Fresno),6,diciembre,AR-PP01,AR-RP01
-208,"MARCHI, MARIA CATALINA 227",S01329851/26,,,REOK,segunda posicion,,Ficus sp. (Ficus),7,diciembre,AR-PP02,AR-RP01
-209,FRAY JUSTO SANTAMARIA DE ORO 2722,S01329512/26,408407024,408407025,PROG,Aceptado,,Ficus sp. (Ficus),14,,,AR-RP02
-210,UGARTECHE 3370,S01328834/26,,,CANC,Denegado,,,,Cancelado,,AR-RP01
-211,URIARTE 2496,S01329318/26,408407026,408407027,PROG,Aceptado,,platano,20,,,AR-RP02
-212,EL SALVADOR 5670,S01337177/26,,,INIC,,,,,,,
-213,GODOY CRUZ 3000,S01337476/26,,,INIC,,,,,,,
-214,HONDURAS AV. 3846,S01337721/26,,,INIC,,,,,,,
-215,"JUSTO, JUAN B. AV. 663",S01338517/26,,,INIC,,,,,,,
-216,MALABIA 2090,S01336815/26,,,INIC,,,,,,,
-217,MALABIA 2359,S01338089/26,,,INIC,,,,,,,
-218,NICARAGUA 4356,S01339113/26,,,INIC,,,,,,,
-219,ORTEGA Y GASSET 1929,S01337593/26,,,INIC,,,,,,,
-220,"SALGUERO, JERONIMO 1225",S01338703/26,,,INIC,,,,,,,
-221,"SCALABRINI ORTIZ, RAUL AV. 2234",S01338008/26,,,INIC,,,,,,,
-222,BONPLAND 1481,S01339332/26,,,INIC,,,,,,,
-223,GORRITI 5113,S01339773/26,,,INIC,,,,,,,
-224,GUATEMALA 4689,S01339947/26,,,INIC,,,,,,,
-225,"SCALABRINI ORTIZ, RAUL AV. 1850",S01340371/26,,,INIC,,,,,,,
+196,EL SALVADOR 3987,S01335721/26,408407453,408407454,PROG,Aceptado,,fresno,16,diciembre,AR-PP01,AR-RP02
+197,,,,,INIC,segunda posicion,,Salix humboldtiana (Sauce criollo),18,diciembre,AR-PP02,AR-RP02
+198,AMENABAR 164,S01331646/26,408406911,408406913,REOK,Aceptado,,paraiso,13,diciembre,AR-PP01,AR-RP02
+199,,S01331646/26,408406911,408406913,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP02,AR-RP01
+200,GUATEMALA 6094,S01333458/26,,,CANC,Denegado,,,,Cancelado,,AR-RP01
+201,HONDURAS 5120,S01332658/26,408407012,408407013,PROG,Aceptado,,fresno,13,diciembre,AR-PP01,AR-RP02
+202,"CABRERA, JOSE A. 4800",S01329507/26,408407457,408407459,PROG,Aceptado,,paraiso,12,diciembre,AR-PP01,AR-RP01
+203,"CABRERA, JOSE A. 6055",S01330031/26,408407017,408407018,PROG,Aceptado,,fresno,13,,,AR-RP02
+204,FITZ ROY 2464,S01328798/26,408407020,408407021,PROG,Aceptado,,platano,28,,,AR-RP03
+205,GORRITI 3689,S01329980/26,408407625,408407628,REOK,Aceptado,,Fraxinus sp. (Fresno),13,diciembre,AR-PP01,AR-RP02
+206,JUNCAL 3280,S01328833/26,408407022,408407023,PROG,Aceptado,,fresno,13,diciembre,AR-PP01,AR-RP02
+207,LAFINUR 3315,S01329955/26,,,INIC,,,,,,,AR-RP01
+208,"MARCHI, MARIA CATALINA 227",S01329851/26,408406723,408406725,REOK,Aceptado,,Fraxinus sp. (Fresno),6,diciembre,AR-PP01,AR-RP01
+209,"MARCHI, MARIA CATALINA 227",S01329851/26,,,REOK,segunda posicion,,Ficus sp. (Ficus),7,diciembre,AR-PP02,AR-RP01
+210,FRAY JUSTO SANTAMARIA DE ORO 2722,S01329512/26,408407024,408407025,PROG,Aceptado,,Ficus sp. (Ficus),14,diciembre,AR-PP01,AR-RP02
+211,UGARTECHE 3370,S01328834/26,,,CANC,Denegado,,,,Cancelado,,AR-RP01
+212,URIARTE 2496,S01329318/26,408407026,408407027,PROG,Aceptado,,platano,20,diciembre,AR-PP01,AR-RP02
+213,EL SALVADOR 5670,S01337177/26,,,INIC,,,,,,,AR-RP01
+214,GODOY CRUZ 3000,S01337476/26,,,INIC,,,,,,,AR-RP01
+215,HONDURAS AV. 3846,S01337721/26,,,INIC,,,,,,,AR-RP01
+216,"JUSTO, JUAN B. AV. 663",S01338517/26,,,INIC,,,,,,,AR-RP01
+217,MALABIA 2090,S01336815/26,408407632,408407634,REOK,Aceptado,,Melia azedarach (Paraiso),10,diciembre,AR-PP01,AR-RP01
+218,MALABIA 2359,S01338089/26,,,INIC,,,,,,,AR-RP01
+219,NICARAGUA 4356,S01339113/26,408407639,408407640,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
+220,ORTEGA Y GASSET 1929,S01337593/26,,,INIC,,,,,,,AR-RP01
+221,"SALGUERO, JERONIMO 1225",S01338703/26,,,INIC,,,,,,,AR-RP01
+222,"SCALABRINI ORTIZ, RAUL AV. 2234",S01338008/26,,,INIC,,,Fraxinus pennsylvanica (Fresno americano),9,diciembre,AR-PP01,AR-RP01
+223,BONPLAND 1481,S01339332/26,408407643,408407644,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),6,diciembre,AR-PP01,AR-RP01
+224,,,,,INIC,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),16,diciembre,AR-PP02,AR-RP02
+225,,,,,INIC,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP02,AR-RP02
+226,GORRITI 5113,S01339773/26,,,INIC,,,,,,,AR-RP01
+227,GUATEMALA 4689,S01339947/26,,,INIC,,,,,,,AR-RP01
+228,"SCALABRINI ORTIZ, RAUL AV. 1850",S01340371/26,408407647,408407649,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP01,AR-RP01
+229,,S01340371/26,408407647,408407649,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP02,AR-RP01
+230,,S01340371/26,408407647,408407649,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP02,AR-RP01
+231,,,,,,,,,,,,AR-RP01
+232,,,,,,,,,,,,AR-RP01
+233,,,,,,,,,,,,AR-RP01
+234,,,,,,,,,,,,AR-RP01
+235,,,,,,,,,,,,AR-RP01
+236,,,,,,,,,,,,AR-RP01
+237,,,,,,,,,,,,AR-RP01
+238,,,,,,,,,,,,AR-RP01
+239,,,,,,,,,,,,AR-RP01
+240,,,,,,,,,,,,AR-RP01
+241,,,,,,,,,,,,AR-RP01
+242,,,,,,,,,,,,AR-RP01
+243,,,,,,,,,,,,AR-RP01
+244,,,,,,,,,,,,AR-RP01
+245,,,,,,,,,,,,AR-RP01
+246,,,,,,,,,,,,AR-RP01
+247,,,,,,,,,,,,AR-RP01
+248,,,,,,,,,,,,AR-RP01
+249,,,,,,,,,,,,AR-RP01
+250,,,,,,,,,,,,AR-RP01
+251,,,,,,,,,,,,AR-RP01
+252,,,,,,,,,,,,AR-RP01
+253,,,,,,,,,,,,AR-RP01
+254,,,,,,,,,,,,AR-RP01
+255,,,,,,,,,,,,AR-RP01
+256,,,,,,,,,,,,AR-RP01
+257,,,,,,,,,,,,AR-RP01
+258,,,,,,,,,,,,AR-RP01
+259,,,,,,,,,,,,AR-RP01
+260,,,,,,,,,,,,AR-RP01
+261,,,,,,,,,,,,AR-RP01
+262,,,,,,,,,,,,AR-RP01
+263,,,,,,,,,,,,AR-RP01
+264,,,,,,,,,,,,AR-RP01
+265,,,,,,,,,,,,AR-RP01
+266,,,,,,,,,,,,AR-RP01
+267,,,,,,,,,,,,AR-RP01
+268,,,,,,,,,,,,AR-RP01
+269,,,,,,,,,,,,AR-RP01
+270,,,,,,,,,,,,AR-RP01
+271,,,,,,,,,,,,AR-RP01
+272,,,,,,,,,,,,AR-RP01
+273,,,,,,,,,,,,AR-RP01
+274,,,,,,,,,,,,AR-RP01
+275,,,,,,,,,,,,AR-RP01
+276,,,,,,,,,,,,AR-RP01
+277,,,,,,,,,,,,AR-RP01
+278,,,,,,,,,,,,AR-RP01
+279,,,,,,,,,,,,AR-RP01
+280,,,,,,,,,,,,AR-RP01
+281,,,,,,,,,,,,AR-RP01
+282,,,,,,,,,,,,AR-RP01
+283,,,,,,,,,,,,AR-RP01
+284,,,,,,,,,,,,AR-RP01
+285,,,,,,,,,,,,AR-RP01
+286,,,,,,,,,,,,AR-RP01
+287,,,,,,,,,,,,AR-RP01
+288,,,,,,,,,,,,AR-RP01
+289,,,,,,,,,,,,AR-RP01
+290,,,,,,,,,,,,AR-RP01
+291,,,,,,,,,,,,AR-RP01
+292,,,,,,,,,,,,AR-RP01
+293,,,,,,,,,,,,AR-RP01
+294,,,,,,,,,,,,AR-RP01
+295,,,,,,,,,,,,AR-RP01
+296,,,,,,,,,,,,AR-RP01
+297,,,,,,,,,,,,AR-RP01
+298,,,,,,,,,,,,AR-RP01
+299,,,,,,,,,,,,AR-RP01
+300,,,,,,,,,,,,AR-RP01
+301,,,,,,,,,,,,AR-RP01
+302,,,,,,,,,,,,AR-RP01
+303,,,,,,,,,,,,AR-RP01
+304,,,,,,,,,,,,AR-RP01
+305,,,,,,,,,,,,AR-RP01
+306,,,,,,,,,,,,AR-RP01
+307,,,,,,,,,,,,AR-RP01
+308,,,,,,,,,,,,AR-RP01
+309,,,,,,,,,,,,AR-RP01
+310,,,,,,,,,,,,AR-RP01
+311,,,,,,,,,,,,AR-RP01
+312,,,,,,,,,,,,AR-RP01
+313,,,,,,,,,,,,AR-RP01
+314,,,,,,,,,,,,AR-RP01
+315,,,,,,,,,,,,AR-RP01
+316,,,,,,,,,,,,AR-RP01
+317,,,,,,,,,,,,AR-RP01
+318,,,,,,,,,,,,AR-RP01
+319,,,,,,,,,,,,AR-RP01
+320,,,,,,,,,,,,AR-RP01
+321,,,,,,,,,,,,AR-RP01
+322,,,,,,,,,,,,AR-RP01
+323,,,,,,,,,,,,AR-RP01
+324,,,,,,,,,,,,AR-RP01
+325,,,,,,,,,,,,AR-RP01
+326,,,,,,,,,,,,AR-RP01
+327,,,,,,,,,,,,AR-RP01
+328,,,,,,,,,,,,AR-RP01
+329,,,,,,,,,,,,AR-RP01
+330,,,,,,,,,,,,AR-RP01
+331,,,,,,,,,,,,AR-RP01
+332,,,,,,,,,,,,AR-RP01
+333,,,,,,,,,,,,AR-RP01
+334,,,,,,,,,,,,AR-RP01
+335,,,,,,,,,,,,AR-RP01
+336,,,,,,,,,,,,AR-RP01
+337,,,,,,,,,,,,AR-RP01
+338,,,,,,,,,,,,AR-RP01
+339,,,,,,,,,,,,AR-RP01
+340,,,,,,,,,,,,AR-RP01
+341,,,,,,,,,,,,AR-RP01
+342,,,,,,,,,,,,AR-RP01
+343,,,,,,,,,,,,AR-RP01
+344,,,,,,,,,,,,AR-RP01
+345,,,,,,,,,,,,AR-RP01
+346,,,,,,,,,,,,AR-RP01
+347,,,,,,,,,,,,AR-RP01
+348,,,,,,,,,,,,AR-RP01
+349,,,,,,,,,,,,AR-RP01
+350,,,,,,,,,,,,AR-RP01
+351,,,,,,,,,,,,AR-RP01
+352,,,,,,,,,,,,AR-RP01
+353,,,,,,,,,,,,AR-RP01
+354,,,,,,,,,,,,AR-RP01
+355,,,,,,,,,,,,AR-RP01
+356,,,,,,,,,,,,AR-RP01
+357,,,,,,,,,,,,AR-RP01
+358,,,,,,,,,,,,AR-RP01
+359,,,,,,,,,,,,AR-RP01
+360,,,,,,,,,,,,AR-RP01
+361,,,,,,,,,,,,AR-RP01
+362,,,,,,,,,,,,AR-RP01
+363,,,,,,,,,,,,AR-RP01
+364,,,,,,,,,,,,AR-RP01
+365,,,,,,,,,,,,AR-RP01
+366,,,,,,,,,,,,AR-RP01
+367,,,,,,,,,,,,AR-RP01
+368,,,,,,,,,,,,AR-RP01
+369,,,,,,,,,,,,AR-RP01
+370,,,,,,,,,,,,AR-RP01
+371,,,,,,,,,,,,AR-RP01
+372,,,,,,,,,,,,AR-RP01
+373,,,,,,,,,,,,AR-RP01
+374,,,,,,,,,,,,AR-RP01
+375,,,,,,,,,,,,AR-RP01
+376,,,,,,,,,,,,AR-RP01
+377,,,,,,,,,,,,AR-RP01
+378,,,,,,,,,,,,AR-RP01
+379,,,,,,,,,,,,AR-RP01
+380,,,,,,,,,,,,AR-RP01
+381,,,,,,,,,,,,AR-RP01
+382,,,,,,,,,,,,AR-RP01
+383,,,,,,,,,,,,AR-RP01
+384,,,,,,,,,,,,AR-RP01
+385,,,,,,,,,,,,AR-RP01
+386,,,,,,,,,,,,AR-RP01
+387,,,,,,,,,,,,AR-RP01
+388,,,,,,,,,,,,AR-RP01
+389,,,,,,,,,,,,AR-RP01
+390,,,,,,,,,,,,AR-RP01
+391,,,,,,,,,,,,AR-RP01
+392,,,,,,,,,,,,AR-RP01
+393,,,,,,,,,,,,AR-RP01
+394,,,,,,,,,,,,AR-RP01
+395,,,,,,,,,,,,AR-RP01
+396,,,,,,,,,,,,AR-RP01
+397,,,,,,,,,,,,AR-RP01
+398,,,,,,,,,,,,AR-RP01
+399,,,,,,,,,,,,AR-RP01
+400,,,,,,,,,,,,AR-RP01
+401,,,,,,,,,,,,AR-RP01
+402,,,,,,,,,,,,AR-RP01
+403,,,,,,,,,,,,AR-RP01
+404,,,,,,,,,,,,AR-RP01
+405,,,,,,,,,,,,AR-RP01
+406,,,,,,,,,,,,AR-RP01
+407,,,,,,,,,,,,AR-RP01
+408,,,,,,,,,,,,AR-RP01
+409,,,,,,,,,,,,AR-RP01
+410,,,,,,,,,,,,AR-RP01
+411,,,,,,,,,,,,AR-RP01
+412,,,,,,,,,,,,AR-RP01
+413,,,,,,,,,,,,AR-RP01
+414,,,,,,,,,,,,AR-RP01
+415,,,,,,,,,,,,AR-RP01
+416,,,,,,,,,,,,AR-RP01
+417,,,,,,,,,,,,AR-RP01
+418,,,,,,,,,,,,AR-RP01
+419,,,,,,,,,,,,AR-RP01
+420,,,,,,,,,,,,AR-RP01
+421,,,,,,,,,,,,AR-RP01
+422,,,,,,,,,,,,AR-RP01
+423,,,,,,,,,,,,AR-RP01
+424,,,,,,,,,,,,AR-RP01
+425,,,,,,,,,,,,AR-RP01
+426,,,,,,,,,,,,AR-RP01
+427,,,,,,,,,,,,AR-RP01
+428,,,,,,,,,,,,AR-RP01
+429,,,,,,,,,,,,AR-RP01
+430,,,,,,,,,,,,AR-RP01
+431,,,,,,,,,,,,AR-RP01
+432,,,,,,,,,,,,AR-RP01
+433,,,,,,,,,,,,AR-RP01
+434,,,,,,,,,,,,AR-RP01
+435,,,,,,,,,,,,AR-RP01
+436,,,,,,,,,,,,AR-RP01
+437,,,,,,,,,,,,AR-RP01
+438,,,,,,,,,,,,AR-RP01
+439,,,,,,,,,,,,AR-RP01
+440,,,,,,,,,,,,AR-RP01
+441,,,,,,,,,,,,AR-RP01
+442,,,,,,,,,,,,AR-RP01
+443,,,,,,,,,,,,AR-RP01
+444,,,,,,,,,,,,AR-RP01
+445,,,,,,,,,,,,AR-RP01
+446,,,,,,,,,,,,AR-RP01
+447,,,,,,,,,,,,AR-RP01
+448,,,,,,,,,,,,AR-RP01
+449,,,,,,,,,,,,AR-RP01
+450,,,,,,,,,,,,AR-RP01
+451,,,,,,,,,,,,AR-RP01
+452,,,,,,,,,,,,AR-RP01
+453,,,,,,,,,,,,AR-RP01
+454,,,,,,,,,,,,AR-RP01
+455,,,,,,,,,,,,AR-RP01
+456,,,,,,,,,,,,AR-RP01
+457,,,,,,,,,,,,AR-RP01
+458,,,,,,,,,,,,AR-RP01
+459,,,,,,,,,,,,AR-RP01
+460,,,,,,,,,,,,AR-RP01
+461,,,,,,,,,,,,AR-RP01
+462,,,,,,,,,,,,AR-RP01
+463,,,,,,,,,,,,AR-RP01
+464,,,,,,,,,,,,AR-RP01
+465,,,,,,,,,,,,AR-RP01
+466,,,,,,,,,,,,AR-RP01
+467,,,,,,,,,,,,AR-RP01
+468,,,,,,,,,,,,AR-RP01
+469,,,,,,,,,,,,AR-RP01
+470,,,,,,,,,,,,AR-RP01
+471,,,,,,,,,,,,AR-RP01
+472,,,,,,,,,,,,AR-RP01
+473,,,,,,,,,,,,AR-RP01
+474,,,,,,,,,,,,AR-RP01
+475,,,,,,,,,,,,AR-RP01
+476,,,,,,,,,,,,AR-RP01
+477,,,,,,,,,,,,AR-RP01
+478,,,,,,,,,,,,AR-RP01
+479,,,,,,,,,,,,AR-RP01
+480,,,,,,,,,,,,AR-RP01
+481,,,,,,,,,,,,AR-RP01
+482,,,,,,,,,,,,AR-RP01
+483,,,,,,,,,,,,AR-RP01
+484,,,,,,,,,,,,AR-RP01
+485,,,,,,,,,,,,AR-RP01
+486,,,,,,,,,,,,AR-RP01
+487,,,,,,,,,,,,AR-RP01
+488,,,,,,,,,,,,AR-RP01
+489,,,,,,,,,,,,AR-RP01
+490,,,,,,,,,,,,AR-RP01
+491,,,,,,,,,,,,AR-RP01
+492,,,,,,,,,,,,AR-RP01
+493,,,,,,,,,,,,AR-RP01
+494,,,,,,,,,,,,AR-RP01
+495,,,,,,,,,,,,AR-RP01
+496,,,,,,,,,,,,AR-RP01
+497,,,,,,,,,,,,AR-RP01
+498,,,,,,,,,,,,AR-RP01
+499,,,,,,,,,,,,AR-RP01
+500,,,,,,,,,,,,AR-RP01
+501,,,,,,,,,,,,AR-RP01
+502,,,,,,,,,,,,AR-RP01
+503,,,,,,,,,,,,AR-RP01
+504,,,,,,,,,,,,AR-RP01
+505,,,,,,,,,,,,AR-RP01
+506,,,,,,,,,,,,AR-RP01
+507,,,,,,,,,,,,AR-RP01
+508,,,,,,,,,,,,AR-RP01
+509,,,,,,,,,,,,AR-RP01
+510,,,,,,,,,,,,AR-RP01
+511,,,,,,,,,,,,AR-RP01
+512,,,,,,,,,,,,AR-RP01
+513,,,,,,,,,,,,AR-RP01
+514,,,,,,,,,,,,AR-RP01
+515,,,,,,,,,,,,AR-RP01
+516,,,,,,,,,,,,AR-RP01
+517,,,,,,,,,,,,AR-RP01
+518,,,,,,,,,,,,AR-RP01
+519,,,,,,,,,,,,AR-RP01
+520,,,,,,,,,,,,AR-RP01
+521,,,,,,,,,,,,AR-RP01
+522,,,,,,,,,,,,AR-RP01
+523,,,,,,,,,,,,AR-RP01
+524,,,,,,,,,,,,AR-RP01
+525,,,,,,,,,,,,AR-RP01
+526,,,,,,,,,,,,AR-RP01
+527,,,,,,,,,,,,AR-RP01
+528,,,,,,,,,,,,AR-RP01
+529,,,,,,,,,,,,AR-RP01
+530,,,,,,,,,,,,AR-RP01
+531,,,,,,,,,,,,AR-RP01
+532,,,,,,,,,,,,AR-RP01
+533,,,,,,,,,,,,AR-RP01
+534,,,,,,,,,,,,AR-RP01
+535,,,,,,,,,,,,AR-RP01
+536,,,,,,,,,,,,AR-RP01
+537,,,,,,,,,,,,AR-RP01
+538,,,,,,,,,,,,AR-RP01
+539,,,,,,,,,,,,AR-RP01
+540,,,,,,,,,,,,AR-RP01
+541,,,,,,,,,,,,AR-RP01
+542,,,,,,,,,,,,AR-RP01
+543,,,,,,,,,,,,AR-RP01
+544,,,,,,,,,,,,AR-RP01
+545,,,,,,,,,,,,AR-RP01
+546,,,,,,,,,,,,AR-RP01
+547,,,,,,,,,,,,AR-RP01
+548,,,,,,,,,,,,AR-RP01
+549,,,,,,,,,,,,AR-RP01
+550,,,,,,,,,,,,AR-RP01
+551,,,,,,,,,,,,AR-RP01
+552,,,,,,,,,,,,AR-RP01
+553,,,,,,,,,,,,AR-RP01
+554,,,,,,,,,,,,AR-RP01
+555,,,,,,,,,,,,AR-RP01
+556,,,,,,,,,,,,AR-RP01
+557,,,,,,,,,,,,AR-RP01
+558,,,,,,,,,,,,AR-RP01
+559,,,,,,,,,,,,AR-RP01
+560,,,,,,,,,,,,AR-RP01
+561,,,,,,,,,,,,AR-RP01
+562,,,,,,,,,,,,AR-RP01
+563,,,,,,,,,,,,AR-RP01
+564,,,,,,,,,,,,AR-RP01
+565,,,,,,,,,,,,AR-RP01
+566,,,,,,,,,,,,AR-RP01
+567,,,,,,,,,,,,AR-RP01
+568,,,,,,,,,,,,AR-RP01
+569,,,,,,,,,,,,AR-RP01
+570,,,,,,,,,,,,AR-RP01
+571,,,,,,,,,,,,AR-RP01
+572,,,,,,,,,,,,AR-RP01
+573,,,,,,,,,,,,AR-RP01
+574,,,,,,,,,,,,AR-RP01
+575,,,,,,,,,,,,AR-RP01
+576,,,,,,,,,,,,AR-RP01
+577,,,,,,,,,,,,AR-RP01
+578,,,,,,,,,,,,AR-RP01
+579,,,,,,,,,,,,AR-RP01
+580,,,,,,,,,,,,AR-RP01
+581,,,,,,,,,,,,AR-RP01
+582,,,,,,,,,,,,AR-RP01
+583,,,,,,,,,,,,AR-RP01
+584,,,,,,,,,,,,AR-RP01
+585,,,,,,,,,,,,AR-RP01
+586,,,,,,,,,,,,AR-RP01
+587,,,,,,,,,,,,AR-RP01
+588,,,,,,,,,,,,AR-RP01
+589,,,,,,,,,,,,AR-RP01
+590,,,,,,,,,,,,AR-RP01
+591,,,,,,,,,,,,AR-RP01
+592,,,,,,,,,,,,AR-RP01
+593,,,,,,,,,,,,AR-RP01
+594,,,,,,,,,,,,AR-RP01
+595,,,,,,,,,,,,AR-RP01
+596,,,,,,,,,,,,AR-RP01
+597,,,,,,,,,,,,AR-RP01
+598,,,,,,,,,,,,AR-RP01
+599,,,,,,,,,,,,AR-RP01
+600,,,,,,,,,,,,AR-RP01
+601,,,,,,,,,,,,AR-RP01
+602,,,,,,,,,,,,AR-RP01
+603,,,,,,,,,,,,AR-RP01
+604,,,,,,,,,,,,AR-RP01
+605,,,,,,,,,,,,AR-RP01
+606,,,,,,,,,,,,AR-RP01
+607,,,,,,,,,,,,AR-RP01
+608,,,,,,,,,,,,AR-RP01
+609,,,,,,,,,,,,AR-RP01
+610,,,,,,,,,,,,AR-RP01
+611,,,,,,,,,,,,AR-RP01
+612,,,,,,,,,,,,AR-RP01
+613,,,,,,,,,,,,AR-RP01
+614,,,,,,,,,,,,AR-RP01
+615,,,,,,,,,,,,AR-RP01
+616,,,,,,,,,,,,AR-RP01
+617,,,,,,,,,,,,AR-RP01
+618,,,,,,,,,,,,AR-RP01
+619,,,,,,,,,,,,AR-RP01
+620,,,,,,,,,,,,AR-RP01
+621,,,,,,,,,,,,AR-RP01
+622,,,,,,,,,,,,AR-RP01
+623,,,,,,,,,,,,AR-RP01
+624,,,,,,,,,,,,AR-RP01
+625,,,,,,,,,,,,AR-RP01
+626,,,,,,,,,,,,AR-RP01
+627,,,,,,,,,,,,AR-RP01
+628,,,,,,,,,,,,AR-RP01
+629,,,,,,,,,,,,AR-RP01
+630,,,,,,,,,,,,AR-RP01
+631,,,,,,,,,,,,AR-RP01
+632,,,,,,,,,,,,AR-RP01
+633,,,,,,,,,,,,AR-RP01
+634,,,,,,,,,,,,AR-RP01
+635,,,,,,,,,,,,AR-RP01
+636,,,,,,,,,,,,AR-RP01
+637,,,,,,,,,,,,AR-RP01
+638,,,,,,,,,,,,AR-RP01
+639,,,,,,,,,,,,AR-RP01
+640,,,,,,,,,,,,AR-RP01
+641,,,,,,,,,,,,AR-RP01
+642,,,,,,,,,,,,AR-RP01
+643,,,,,,,,,,,,AR-RP01
+644,,,,,,,,,,,,AR-RP01
+645,,,,,,,,,,,,AR-RP01
