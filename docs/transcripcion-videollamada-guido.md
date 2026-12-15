@@ -312,3 +312,94 @@ falta una ventana de fechas además del control de duplicados.
    Sigue abierto: un 6.06 con grupo AR1 (poda lineal), ¿va igual a PUNTUALES?
 4. **Alexis**: ¿se bajan los avisos de clase `OF` y `RE`, o sólo `SU`? ¿Qué es el ` C` al final de
    la descripción de algunos avisos?
+
+---
+
+## Videollamada 5 — 15/12/2026 — Emergencias de poda y aceptación de extracciones
+
+Con Alexis Galimberti (y Guido al principio). Fuente: transcripción de Granola pegada por Jonathan
+(`not_79vksgd901mski`, `https://notes.granola.ai/t/fbe1d90b-e3d9-49fd-b431-c1068119dd20-009c2hma`)
++ **36 capturas de pantalla**, revisadas una por una. La transcripción de audio es muy mala ("E31" es
+**IW31**, "guión bajo BP" es **`B-VP`**, "M poda" es **`EME PODA`**, "AR-14" es **`AR-MA-14`**,
+"reojo/reop" es **`REOK`**, "ARRB3782" es **AR-RV37 = 8,2**): **los valores de abajo salen de las
+capturas**, no del audio. Specs: `flujo-emergencias-poda.md` y `flujo-aceptar-extracciones.md`.
+
+### 1. Emergencias de poda (solapa `EMERGENCIAS PODA`)
+
+*"Generalmente lo que es para cargar aparece más a fin de mes"* — *"solamente se va a cargar cuando
+tenga el mes de liquidación"* (col V). Mes anterior también: Jonathan — *"si estamos en enero y me
+aparecen algunos de diciembre, los cargo"*; Alexis — *"sí, correcto"*.
+
+*"Generalmente siempre se le hace la orden del 31 [IW31]. Puede ser que te toque que haya alguno con
+aviso. Es raro, pero puede pasar"* — no mostró cómo (pregunta 1). *"El flujo es igual a cualquiera
+de los que creás la orden desde el 31"*.
+
+Orden de la reunión, fila 36 (Vuelta de Obligado 1171 LA2): **ARRE `408407324`, ARME `408407325`**.
+
+| Paso | Captura |
+|---|---|
+| IW31: clase `ARRE`, ubicación técnica `B-VP` (Vía Pública) | 12:04:53 / 12:05:02 |
+| Título `Vuelta de Obligado 1171 LA2 - EME PODA` | 12:05:22 |
+| Grupo plan `AR1` · Rs.pto.tr. `C14-0001` · Cl.actv.PM **`EME`** ("Emergencias Desc…") | 12:05:32 |
+| Fechas `01.12.2026` – `31.12.2026` (el mes de liquidación) | 12:05:42 |
+| Oper: 0010 `AR-P110` (col W "clave modelo"), 0020 `AR-RP02` (col X "Clave modelo RP"), Dur. 1 | 12:06:22 / 12:07:02 |
+| Ampliación de la 0010: `ARB-DG`, Especie `Fresno` (col J), Altura Copa `16` (col K); DAP (col L) por el audio | 12:06:52 |
+| Emplaz.: `0022`, área `C14`, campo clasif. = mes a liquidar | 12:07:12 |
+| IW36 (Crear suborden): clase `ARME`, orden superior y modelo = `408407324` | 12:07:53 |
+| ARME: grupo plan **`AR3`** ("Certificación"), **`AR-MA-14`**, `EME`, status INIC → … → **`ACEP`**, liberar, grabar | 12:08:02–12:08:32 |
+| Drive: ARRE en col E, ARME en col F, `Estado SAP` (G) = `REOK` | fila 36 escrita a mano |
+
+*"¿Siempre van a tener cargada la especie?"* — *"No, la orden siempre carga."*
+
+### 2. Aceptación de extracciones (solapa `EXTRACCIONES`)
+
+*"Lo que vimos es que directamente a ese flujo [la carga] lo que le podés hacer es agregarle ya el
+pasado a REOK"* … *"Lo hago en una parte entonces, más seguro"* — *"Y sí, yo diría que sí, por las
+dudas"* — *"Este sería el flujo de aceptación de extracciones"* — *"Exacto"*. **Flujo aparte.**
+
+Condición: el **mes de liquidación** (col AB) — *"en el flujo de extracciones te basás en la
+planificación cuando dice el mes; acá lo único que va a estar es el mes de liquidación, ahí aparece
+[OPER] y hay que pasarlo a REOK"*.
+
+Relevamiento vs. ejecución: *"estos datos son el relevamiento [cuando se inspecciona]. Después está
+la ejecución: esto es lo que efectivamente se hizo. Puede ser que lo que pusiste en la orden del
+relevamiento sea diferente a la ejecución: acá en RV37 pusieron 4,8 y al final dio 8,2. Eso
+deberíamos modificarlo cuando entrás a la orden."* (ZABALA 1900, captura 12:14:17).
+
+Pasos sobre el ARME `408372036` (ZABALA 1900 EXT), capturas 12:13–12:14:
+- **IW32** sobre el ARME. *"En ARC lo vas a cambiar a AR3; el resto lo dejás igual."*
+- *"Siempre vas a cargar lo que tengas lleno"*: la clave de la col AH (`AR-RV37`) con la cantidad de
+  AG (8,2) y la de AL (`AR-RV35`) con la de AI (7). *"En este caso la clave de la [extracción] es la
+  correcta, así que no se modifica."*
+- Emplaz.: *"chequear que tenga el campo de clasificación, el mes que se va a liquidar. Si tiene otro
+  mes, modificárselo: este es el 9, al 12"* (captura: `09/2026`).
+- Status → TFIN → **ACEP** ("Medición Aceptada", nº 80; el ARME estaba en `EJEC`, `LIB. KKMP PREC`).
+  Grabar.
+- Drive: `Estado SAP` = `REOK`.
+
+**Corte de raíz:** *"exactamente igual, lo que cambia son las posiciones de las columnas"* — Alexis
+lo quiere revisar en detalle en otra reunión. **No está hecho.**
+
+### 3. Lo que quedó por definir — RESPONDIDO por Guido el mismo día (WhatsApp, grupo "Consultas SAP IA", 12:52)
+
+| # | Pregunta | Respuesta de Guido | Qué hace el robot |
+|---|---|---|---|
+| 1 | Emergencias con aviso | *"se hace el aviso desde iw22"* | Frena y va al PDF hasta programar el camino IW22 |
+| 2 | Hormigón / cordón sin `Clave modelo` | *"puede tener AR-CC01 o AR-RV36, como el caso de Zabala que tiene AR-CC01"* | AR-RV36 / AR-CC01, la del header |
+| 3 | Posición que la ejecución no trae | *"se borra la fila en SAP"* | La borra (menos la de extracción: lleva el ARB-DG) |
+| 4 | Ejecución sin vereda | *"si en la ejecución no tiene nada, no tendría que ir nada en la orden"* | Acepta sólo con la extracción y borra la vereda del relevamiento |
+
+Horario (Jonathan, 15/12): emergencias L-V 11:30, aceptación de extracciones L-V 15:45.
+
+Las preguntas tal como se mandaron:
+
+1. **Alexis**: emergencias **con aviso** en la col Chapa (filas 11–12, OCTUBRE; la 11 ya tiene ARRE
+   `408313285` sin ARME). ¿Cómo se cargan?
+2. **Guido**: en la ejecución, **m² hormigón (AJ) y m cordón (AK) no tienen `Clave modelo` al lado**
+   (sólo AG → AH y AI → AL). ¿Llevan `AR-RV36` / `AR-CC01`, como dicen sus headers? (ZABALA 2348
+   tiene 2,4 m de cordón.)
+3. **Guido**: si la orden tiene una posición que la ejecución **no** trae (ej. el relevamiento cargó
+   mosaico y la ejecución no), o la `Clave modelo ext` no es la de la orden: ¿se pone en 0, se borra,
+   se reemplaza?
+4. **Guido**: "Extracción y vereda" con mes de liquidación pero **sin ninguna cantidad** de vereda en
+   la ejecución: ¿se acepta igual?

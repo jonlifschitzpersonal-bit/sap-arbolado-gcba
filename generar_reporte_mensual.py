@@ -9,6 +9,8 @@ TODAS las metricas por el mes objetivo usando fuentes con fecha:
   - arbolado/reportes/historial_*.json                     -> Puntuales (poda)
   - reportes/puntuales_sin_aviso_historial_*.json          -> Puntuales - Fenómeno del Niño
   - reportes/poda_lineal_historial_*.json                  -> Poda lineal
+  - reportes/emergencias_poda_historial_*.json             -> Emergencias de poda
+  - reportes/aceptar_extracciones_historial_*.json         -> Aceptación de extracciones
   - corte-raiz/reportes/historial_*.json                   -> Corte de raiz
   - arbolado/reportes/extracciones_historial_*.json        -> Extracciones
   - arbolado/reportes/plantaciones_historial_*.json        -> Agrandar plantera
@@ -84,6 +86,8 @@ MESES_ES = [
 # si la orden queda programada, "Aceptación · X" si queda aceptada (REOK/ACEP).
 LBL_NINO = "Aceptación · Puntuales sin aviso (fenómeno del Niño)"
 LBL_PODA_LINEAL = "Aceptación · Poda lineal"
+LBL_EMERGENCIAS = "Aceptación · Emergencias de poda"
+LBL_ACEPTAR_EXTRACCIONES = "Aceptación · Extracciones"
 LBL_ACEPTADOS = "Aceptación · Puntuales aceptados"
 LBL_PUNTUALES = "Carga de órdenes · Puntuales"
 LBL_CORTE_RAIZ = "Carga de órdenes · Corte de raíz"
@@ -103,6 +107,11 @@ FLUJOS_JSON = [
     (LBL_NINO,                    OUT_DIR, "puntuales_sin_aviso_historial_*.json", "#2E8B8B"),
     # Poda lineal (main_poda_lineal.py, desde el 13/12/2026): historial en claude/reportes/.
     (LBL_PODA_LINEAL,             OUT_DIR, "poda_lineal_historial_*.json",         "#7A9E3B"),
+    # Emergencias de poda y aceptación de extracciones (15/12/2026): historial en
+    # claude/reportes/. En extracciones, los ARMEs que ya estaban aceptados a mano
+    # van en "ya_aceptadas", no en "exitosos": no cuentan como órdenes del robot.
+    (LBL_EMERGENCIAS,             OUT_DIR, "emergencias_poda_historial_*.json",    "#A0522D"),
+    (LBL_ACEPTAR_EXTRACCIONES,    OUT_DIR, "aceptar_extracciones_historial_*.json", "#E3A857"),
     # Puntuales aceptados (main_puntuales_aceptados.py, desde el 14/12/2026).
     (LBL_ACEPTADOS,               OUT_DIR, "puntuales_aceptados_historial_*.json", "#3B6E9E"),
     (LBL_CORTE_RAIZ,             CR_REP,  "historial_*.json",                     "#CCB974"),
@@ -128,7 +137,8 @@ LBL_BAJADA = "Bajada de reclamos (de SAP al Drive)"
 # cuentan: son parte de puntuales y de extracciones. 9 desde el 01/12/2026, con
 # el fenomeno del Nino como flujo propio; 10 desde el 13/12/2026, con poda lineal;
 # 11 desde el 14/12/2026, con puntuales aceptados. 13 en el KPI desde el 15/12/2026,
-# sumando FLUJOS_SIN_ORDENES (abajo).
+# sumando FLUJOS_SIN_ORDENES (abajo); 15 desde el mismo 15/12, con emergencias de
+# poda y aceptación de extracciones (videollamada con Alexis).
 FLUJOS_DE_CARGA = (
     LBL_CORTE_RAIZ,
     LBL_EXTRACCIONES,
@@ -141,6 +151,8 @@ FLUJOS_DE_CARGA = (
     LBL_PLANTACIONES,
     LBL_REPOSICIONES,
     LBL_PODA_LINEAL,
+    LBL_EMERGENCIAS,
+    LBL_ACEPTAR_EXTRACCIONES,
 )
 # Flujos automatizados que NO cargan ordenes (14/12/2026): cuentan en el KPI y van en
 # la tabla (Jonathan, 15/12/2026: "13 flujos"), pero en un bloque aparte y sin sumar a
@@ -165,6 +177,8 @@ HORARIOS = {
     LBL_ACEPTADOS:                   "14:45",
     LBL_CANCELADOS:                  "junto a puntuales",
     LBL_CANCELADOS_EXT:              "junto a extracciones (10:15)",
+    LBL_EMERGENCIAS:                 "11:30",
+    LBL_ACEPTAR_EXTRACCIONES:        "15:45",
     LBL_PODA_LINEAL:                 "16:30",
     LBL_REPOSICIONES:                "16:45",
     LBL_PLANTACIONES:                "17:00",
@@ -179,6 +193,7 @@ AGENDA = [
     ("09:00", "Bajada de reclamos (de SAP al Drive)"),
     ("10:15", "Carga de órdenes · Extracciones + cancelar denegados"),
     ("10:30", "Carga de órdenes · Corte de raíz + cancelar denegados"),
+    ("11:30", "Aceptación · Emergencias de poda"),
     ("12:00", "Bajada de reclamos (de SAP al Drive)"),
     ("12:45", "Carga de órdenes · Agrandar plantera"),
     ("13:00", "Carga de órdenes · Puntuales + cancelar denegados"),
@@ -189,6 +204,7 @@ AGENDA = [
     ("14:45", "Aceptación · Puntuales aceptados"),
     ("15:00", "Problemas de intervención de arbolado (2da)"),
     ("15:15", "Carga de órdenes · Puntuales (2da)"),
+    ("15:45", "Aceptación · Extracciones"),
     ("16:30", "Aceptación · Poda lineal"),
     ("16:45", "Aceptación · Reposiciones ejecutadas"),
     ("17:00", "Aceptación · Plantaciones"),

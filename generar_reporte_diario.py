@@ -71,6 +71,9 @@ FLUJOS_JSON = [
     ("Aceptación · Poda lineal", "poda_lineal_historial", OUT_DIR),
     # Puntuales aceptados (14/12/2026): tarea propia, 14:45.
     ("Aceptación · Puntuales aceptados", "puntuales_aceptados_historial", OUT_DIR),
+    # Emergencias de poda (11:30) y aceptación de extracciones (15:45), 15/12/2026.
+    ("Aceptación · Emergencias de poda", "emergencias_poda_historial", OUT_DIR),
+    ("Aceptación · Extracciones", "aceptar_extracciones_historial", OUT_DIR),
     # Problemas de intervención (14/12/2026): no crea órdenes; deriva o cancela.
     (FLUJO_INTERVENCION, "intervencion_historial", OUT_DIR),
     # Puntuales sin aviso (fenómeno del Niño): faltaba en este reporte; tarea propia
