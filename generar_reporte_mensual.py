@@ -198,9 +198,8 @@ HORARIOS = {
     LBL_EEVV:                        "14:00",
     LBL_INTERVENCION:                "13:15 y 15:00",
     LBL_BAJADA:                      "09:00, 12:00 y 19:00",
-    # Sin tarea programada todavía (16/12/2026): se corren a mano.
-    LBL_RUBRO_B_ARBOLADO:            "a mano",
-    LBL_ACEPTAR_CORTE_RAIZ:          "a mano",
+    LBL_RUBRO_B_ARBOLADO:            "10:45",
+    LBL_ACEPTAR_CORTE_RAIZ:          "15:30",
 }
 
 # Cronograma del cliente del 14/12/2026 (planilla de Jonathan).
@@ -208,6 +207,7 @@ AGENDA = [
     ("09:00", "Bajada de reclamos (de SAP al Drive)"),
     ("10:15", "Carga de órdenes · Extracciones + cancelar denegados"),
     ("10:30", "Carga de órdenes · Corte de raíz + cancelar denegados"),
+    ("10:45", "Aceptación · Rubro B arbolado"),
     ("11:30", "Aceptación · Emergencias de poda"),
     ("12:00", "Bajada de reclamos (de SAP al Drive)"),
     ("12:45", "Carga de órdenes · Agrandar plantera"),
@@ -219,6 +219,7 @@ AGENDA = [
     ("14:45", "Aceptación · Puntuales aceptados"),
     ("15:00", "Problemas de intervención de arbolado (2da)"),
     ("15:15", "Carga de órdenes · Puntuales (2da)"),
+    ("15:30", "Aceptación · Corte de raíz"),
     ("15:45", "Aceptación · Extracciones"),
     ("16:30", "Aceptación · Poda lineal"),
     ("16:45", "Aceptación · Reposiciones ejecutadas"),

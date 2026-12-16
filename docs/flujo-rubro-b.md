@@ -16,9 +16,10 @@
 | `skip_rubro_b.txt` | `row:N`, el nº de reclamo o la dirección (opcional) |
 | `rubro_b.log` · `rubro_b_ordenes.json` | log y memoria anti-duplicado (no van a git) |
 
-**Sin horario todavía** (Jonathan, 16/12/2026): se corre a mano hasta validarlo con un caso real. Cuando
-se fije, va un `run_rubro_b.bat` (copia de `run_emergencias_poda.bat`) y el cableado completo del
-`CLAUDE.md` raíz.
+**Horario: L-V 10:45** (Jonathan, 16/12/2026), tarea `ArboladoGCBA_RubroB_Diaria` (`run_rubro_b.bat`, copia de
+`run_emergencias_poda.bat`; log `scheduler_rubro_b.log`). Cableado completo: watchdog, semáforo, turno de
+SAP, verificar Sheet, pendientes, resumen, reportes diario/mensual y cronograma del cliente. Cae dentro
+de la ventana de corte de raíz (10:30): si esa sigue corriendo, `turno_sap` lo hace esperar.
 
 ## Qué se carga
 
