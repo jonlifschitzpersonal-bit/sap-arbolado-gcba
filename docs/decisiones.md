@@ -1116,3 +1116,21 @@ el resumen diario, el mensual y el cronograma `demo`.
   fila; las filas nuevas quedaban vacías. Se copia la fórmula de la fila más cercana de arriba (hasta
   10), ajustada: una fila cargada a mano sin fórmula (CARCANO Y NOBLE) no corta la cadena.
 - Puesta en marcha: 3 de prueba revisados por Alexis ("genial todo") y después los 16 restantes.
+
+## 16/12/2026 — Bajada de reclamos: IW67 con un solo resultado abre el aviso
+
+La bajada de las 09:00 del 16/12 cortó con `IW67 no mostró la lista (barra: '', pantalla:
+'Visualizar aviso-MT: Incidente via SUACI')` y no copió nada (exit=1, alerta 4e2bd289). La 1ª
+consulta (aviso desde 15/12) trajo 13 medidas; la 2ª (aviso desde 2025, modificado desde 15/12)
+trajo **una sola**, y con un único resultado SAP salta la lista y abre directo el aviso. El día
+anterior esa misma consulta había traído 3 (desde 14/12) y por eso no se había visto.
+
+- `leer_lista` sólo conocía "grilla" o "barra que dice que no hay datos". Ahora reconoce la pantalla
+  `Visualizar aviso…` (`UnSoloResultado`) y `consultar_ampliando` corre el piso que filtra
+  ("modificado desde" o, en la 1ª consulta, la fecha de aviso) 1, 2, 4… días hacia atrás, hasta 32,
+  hasta que SAP muestre la lista. Traer de más es inocuo: `seleccionar` descarta lo anterior a la
+  ventana y lo que ya está en el Drive. Se eligió ampliar en vez de leer el aviso de la pantalla de
+  detalle porque la grilla trae la medida (código, texto, modificado) y el detalle no sin calibrar.
+- Test: `test_iw67_un_resultado.py` (con un doble de la consulta, el título real de la pantalla).
+- Nada que recuperar: la ventana arranca en la última bajada OK (08:19), así que la de las 12:00
+  copia lo que faltó.

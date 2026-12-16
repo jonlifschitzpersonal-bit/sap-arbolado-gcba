@@ -32,7 +32,7 @@ import logging
 import re
 import time
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from sap_client import _get_session, _ir_a_transaccion, _reset_a_menu_principal, _barra_estado
 
@@ -81,6 +81,44 @@ LINEAS_ENCABEZADO = ("nota de alta de incidente",)
 
 class ListaNoDisponible(Exception):
     """IW67 no mostró la grilla y no dijo que no hubiera datos: no se sigue."""
+
+
+class UnSoloResultado(Exception):
+    """La consulta trajo UNA sola medida y SAP saltó la lista: abrió directo el
+    aviso ("Visualizar aviso-MT: ..."). No hay grilla que leer, pero tampoco es
+    una falla: se amplía el rango y se vuelve a consultar (`leer_lista`).
+    Pasó el 16/12/2026 09:00 con "modificado desde 15/12" (alerta 4e2bd289)."""
+
+
+# El título de la pantalla a la que salta IW67 con un único resultado.
+TITULO_AVISO_UNICO = "visualizar aviso"
+# Hasta cuántos días se corre hacia atrás el piso de la consulta para que SAP
+# muestre la lista. Lo de más lo descarta `seleccionar` (fecha < desde).
+MAX_RETROCESO_DIAS = 32
+
+
+def es_salto_a_aviso(titulo: str) -> bool:
+    return (titulo or "").strip().lower().startswith(TITULO_AVISO_UNICO)
+
+
+def consultar_ampliando(consulta, desde_aviso: date, modificado_desde: date | None):
+    """Corre `consulta(desde_aviso, modificado_desde)`; si SAP saltó al único
+    aviso, corre hacia atrás el piso que filtra (el "modificado desde" si lo
+    hay, si no la fecha de aviso) 1, 2, 4... días hasta que muestre la lista.
+    Traer de más es inocuo: `seleccionar` descarta lo anterior a la ventana."""
+    retroceso = 0
+    while True:
+        d_av = desde_aviso if modificado_desde else desde_aviso - timedelta(days=retroceso)
+        d_mod = modificado_desde - timedelta(days=retroceso) if modificado_desde else None
+        try:
+            return consulta(d_av, d_mod)
+        except UnSoloResultado as e:
+            if retroceso >= MAX_RETROCESO_DIAS:
+                raise ListaNoDisponible(f"IW67 sigue trayendo un solo resultado aun "
+                                        f"{retroceso} días antes: {e}") from e
+            retroceso = retroceso * 2 if retroceso else 1
+            logger.info(f"IW67: un solo resultado ({e}); SAP abrió el aviso en vez de "
+                        f"la lista — amplío el rango {retroceso} día(s) hacia atrás")
 
 
 @dataclass
@@ -140,7 +178,15 @@ def leer_lista(desde_aviso: date = DESDE, modificado_desde: date | None = None,
 
     `desde_aviso`: piso de la fecha de aviso. `modificado_desde`: piso de
     "Modificado el" (None = sin filtro; el campo se vacía igual, por si SAP
-    recuerda el valor de la consulta anterior)."""
+    recuerda el valor de la consulta anterior). Si la consulta trae una sola
+    medida, SAP abre el aviso en vez de la lista: se amplía el rango."""
+    return consultar_ampliando(
+        lambda d_av, d_mod: _leer_lista_una_vez(d_av, d_mod, hasta),
+        desde_aviso, modificado_desde)
+
+
+def _leer_lista_una_vez(desde_aviso: date, modificado_desde: date | None,
+                        hasta: date | None) -> list[Medida]:
     s = _get_session()
     _reset_a_menu_principal(s)
     try:
@@ -165,6 +211,9 @@ def leer_lista(desde_aviso: date = DESDE, modificado_desde: date | None = None,
             if "no se" in barra.lower() and "selecc" in barra.lower():
                 logger.info(f"IW67 sin medidas abiertas: '{barra}'")
                 return []
+            titulo = s.findById("wnd[0]").Text
+            if es_salto_a_aviso(titulo):
+                raise UnSoloResultado(f"pantalla: '{titulo}'")
             raise ListaNoDisponible(f"IW67 no mostró la lista (barra: '{barra}', "
                                     f"pantalla: '{s.findById('wnd[0]').Text}')")
         faltan = [c for c in COLUMNAS
