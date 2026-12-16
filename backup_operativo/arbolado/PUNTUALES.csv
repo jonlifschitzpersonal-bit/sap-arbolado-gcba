@@ -187,10 +187,10 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 180,PARAGUAY 5205,S01325814/26,408406199,408406260,REOK,Aceptado,aceptado,Fraxinus sp. (Fresno),15,diciembre,AR-PP01,AR-RP02
 181,,S01325814/26,408406199,408406260,REOK,segunda posicion,segunda posicion,Fraxinus sp. (Fresno),11,diciembre,AR-PP02,AR-RP01
 182,,S01325814/26,408406199,408406260,REOK,tercer posicion,tercer posicion,Fraxinus sp. (Fresno),12,diciembre,AR-PP02,AR-RP01
-183,REPUBLICA DE LA INDIA 2731,S01324251/26,,,INIC,Denegado,No requiere poda,,,,,AR-RP01
+183,REPUBLICA DE LA INDIA 2731,S01324251/26,,,CANC,Denegado,No requiere poda,,,,,AR-RP01
 184,SANTA FE AV. 3394,S01324823/26,408406658,408406659,PROG,Aceptado,aceptado,platano,26,,AR-PP01,AR-RP03
 185,GURRUCHAGA 1477,S01285619/26,408406109,408406110,REOK,Aceptado,Aceptado,Tilo,8,diciembre,AR-PP01,AR-RP01
-186,CABELLO 3914,S01328501/26,408406701,408406703,PROG,Aceptado,aceptado,nn,10,,AR-PP01,AR-RP01
+186,CABELLO 3914,S01328501/26,408406701,408406703,PROG,Aceptado,aceptado,nn,10,diciembre,AR-PP01,AR-RP01
 187,"CASTILLA, RAMON, MARISCAL 2971",S01328265/26,408406716,408406717,REOK,Aceptado,aceptado,fresno,10,diciembre,AR-PP01,AR-RP01
 188,,S01328265/26,,408406717,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),8,diciembre,AR-PP02,AR-RP01
 189,"DUMONT, SANTOS 2453",S01328596/26,408406261,408406262,REOK,Aceptado,aceptado,Fraxinus sp. (Fresno),9,diciembre,AR-PP01,AR-RP01
@@ -211,29 +211,29 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 204,FITZ ROY 2464,S01328798/26,408407020,408407021,PROG,Aceptado,,platano,28,,AR-PP01,AR-RP03
 205,GORRITI 3689,S01329980/26,408407625,408407628,REOK,Aceptado,,Fraxinus sp. (Fresno),13,diciembre,AR-PP01,AR-RP02
 206,JUNCAL 3280,S01328833/26,408407022,408407023,REOK,Aceptado,,fresno,13,diciembre,AR-PP01,AR-RP02
-207,LAFINUR 3315,S01329955/26,,,INIC,Aceptado,,platano,28,,AR-PP01,AR-RP03
+207,LAFINUR 3315,S01329955/26,408408235,408408236,PROG,Aceptado,,platano,28,,AR-PP01,AR-RP03
 208,"MARCHI, MARIA CATALINA 227",S01329851/26,408406723,408406725,REOK,Aceptado,,Fraxinus sp. (Fresno),6,diciembre,AR-PP01,AR-RP01
 209,"MARCHI, MARIA CATALINA 227",S01329851/26,,408406725,REOK,segunda posicion,,Ficus sp. (Ficus),7,diciembre,AR-PP02,AR-RP01
 210,FRAY JUSTO SANTAMARIA DE ORO 2722,S01329512/26,408407024,408407025,REOK,Aceptado,,Ficus sp. (Ficus),14,diciembre,AR-PP01,AR-RP02
 211,UGARTECHE 3370,S01328834/26,,,CANC,Denegado,,,,Cancelado,,AR-RP01
 212,URIARTE 2496,S01329318/26,408407026,408407027,REOK,Aceptado,,platano,20,diciembre,AR-PP01,AR-RP02
-213,EL SALVADOR 5670,S01337177/26,,,INIC,Aceptado,,fresno,11,diciembre,AR-PP01,AR-RP01
-214,GODOY CRUZ 3000,S01337476/26,,,INIC,Denegado, No se observan riesgos en el arbolado de la direccion mencionada,,,,,AR-RP01
-215,HONDURAS AV. 3846,S01337721/26,,,INIC,Aceptado,,ficus,9,diciembre,AR-PP01,AR-RP01
+213,EL SALVADOR 5670,S01337177/26,408408388,408408391,REOK,Aceptado,,fresno,11,diciembre,AR-PP01,AR-RP01
+214,GODOY CRUZ 3000,S01337476/26,,,CANC,Denegado, No se observan riesgos en el arbolado de la direccion mencionada,,,,,AR-RP01
+215,HONDURAS AV. 3846,S01337721/26,408408394,408408397,REOK,Aceptado,,ficus,9,diciembre,AR-PP01,AR-RP01
 216,,,,,,segunda posicion,,Tipuana Tipu (Tipa blanca),21,diciembre,AR-PP02,AR-RP03
-217,"JUSTO, JUAN B. AV. 663",S01338517/26,,,INIC,Aceptado,,platano,27,,AR-PP01,AR-RP03
+217,"JUSTO, JUAN B. AV. 663",S01338517/26,408408280,408408282,PROG,Aceptado,,platano,27,,AR-PP01,AR-RP03
 218,"JUSTO, JUAN B. AV. 663",,,,,segunda posicion,,platano,28,,AR-PP02,
 219,MALABIA 2090,S01336815/26,408407632,408407634,REOK,Aceptado,,Melia azedarach (Paraiso),10,diciembre,AR-PP01,AR-RP01
-220,MALABIA 2359,S01338089/26,,,INIC,Denegado,Se realizó el 14/12/ 26 al 2391 ex,,,,,AR-RP01
+220,MALABIA 2359,S01338089/26,,,CANC,Denegado,Se realizó el 14/12/ 26 al 2391 ex,,,,,AR-RP01
 221,NICARAGUA 4356,S01339113/26,408407639,408407640,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
-222,ORTEGA Y GASSET 1929,S01337593/26,,,INIC,Aceptado,,fresno,15,,AR-PP01,AR-RP02
-223,"SALGUERO, JERONIMO 1225",S01338703/26,,,INIC,Aceptado,,fresno,15,,AR-PP01,AR-RP02
-224,"SCALABRINI ORTIZ, RAUL AV. 2234",S01338008/26,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),9,diciembre,AR-PP01,AR-RP01
+222,ORTEGA Y GASSET 1929,S01337593/26,408408284,408408286,PROG,Aceptado,,fresno,15,,AR-PP01,AR-RP02
+223,"SALGUERO, JERONIMO 1225",S01338703/26,408408288,408408289,PROG,Aceptado,,fresno,15,,AR-PP01,AR-RP02
+224,"SCALABRINI ORTIZ, RAUL AV. 2234",S01338008/26,408408502,408408504,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),9,diciembre,AR-PP01,AR-RP01
 225,BONPLAND 1481,S01339332/26,408407643,408407644,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),6,diciembre,AR-PP01,AR-RP01
 226,BONPLAND 1481,,,408407644,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),16,diciembre,AR-PP02,AR-RP02
 227,BONPLAND 1481,,,408407644,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP02,AR-RP02
-228,GORRITI 5113,S01339773/26,,,INIC,Denegado,"No explicita qué requiere, dio mal el contacto, no contestaron timbre",,,Cancelado,,AR-RP01
-229,GUATEMALA 4689,S01339947/26,,,INIC,Denegado,"	
+228,GORRITI 5113,S01339773/26,,,CANC,Denegado,"No explicita qué requiere, dio mal el contacto, no contestaron timbre",,,Cancelado,,AR-RP01
+229,GUATEMALA 4689,S01339947/26,,,CANC,Denegado,"	
 Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para mas de detalle",,,Cancelado,,AR-RP01
 230,"SCALABRINI ORTIZ, RAUL AV. 1850",S01340371/26,408407647,408407649,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP01,AR-RP01
 231,"SCALABRINI ORTIZ, RAUL AV. 1850",S01340371/26,408407647,408407649,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP02,AR-RP01
