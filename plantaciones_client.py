@@ -330,6 +330,18 @@ def get_sheet_instance() -> gspread.Worksheet:
 # Lectura
 # ---------------------------------------------------------------------------
 
+def msg_fecha_liberacion_vencida(row_index: int, direccion: str, aviso: str,
+                                 fecha_raw: str, estado: str) -> str:
+    """Renglón del PDF de Guido para una fila con fecha de liberación pasada que
+    nunca se cargó. Identifica con dirección + reclamo (no sólo el nº de fila)."""
+    partes = [p for p in (" ".join(direccion.split()), " ".join(aviso.split())) if p]
+    ident = f"Fila {row_index} ({' / '.join(partes)})" if partes else f"Fila {row_index}"
+    return (f"{ident}: la fecha de liberación de orden es {fecha_raw} y la fila nunca llegó "
+            f"a OPER (Estado SAP '{estado or 'vacío'}') — el robot sólo carga las filas con la "
+            f"fecha del día. Si todavía hay que liberarla, poner la fecha de hoy en la "
+            f"columna 'Fecha de liberacion de orden'; si ya no va, corregir el Estado SAP")
+
+
 def leer_filas_pendientes(
     dry_run: bool = False,
     referencia: Optional[date] = None,
@@ -388,6 +400,17 @@ def leer_filas_pendientes(
         fecha_liberacion = _parse_fecha(fecha_liberacion_raw)
         if fecha_liberacion is None:
             # Sin fecha → no se procesa.
+            continue
+        if fecha_liberacion < referencia and (col(cols.direccion) or col(cols.aviso)):
+            # Fecha PASADA y la orden sigue sin cargar: el filtro pide la fecha
+            # exacta del día, así que si ese día no hubo corrida (PC apagada,
+            # feriado) o la fecha se cargó después de las 12:45, la fila quedaba
+            # afuera PARA SIEMPRE y sin avisar (Acuña de Figueroa 11-08-2026,
+            # BONPLAND 2376 24-09-2026; visto el 16/12/2026). No se carga sola
+            # —la fecha la decide el área—: va al PDF de Guido para que la ponga
+            # al día o la cierre. Jonathan, 16/12/2026.
+            logger.warning(msg_fecha_liberacion_vencida(
+                row_index, col(cols.direccion), col(cols.aviso), fecha_liberacion_raw, estado))
             continue
         if fecha_liberacion != referencia:
             continue

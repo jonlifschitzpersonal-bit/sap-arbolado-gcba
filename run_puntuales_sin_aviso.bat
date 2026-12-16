@@ -56,6 +56,9 @@ if %ERRORLEVEL% EQU 5 (
     exit /b 5
 )
 
+REM --- Foto de lo que esta listo al arrancar (19/11/2026; en este .bat desde el 16/12/2026) ---
+"C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Puntuales sin aviso" --foto >> scheduler_puntuales_sin_aviso.log 2>&1
+
 
 REM --- Paso 1: pre-flight check ---
 echo. >> scheduler_puntuales_sin_aviso.log
@@ -65,6 +68,7 @@ cmd /c exit /b 97
 if %ERRORLEVEL% NEQ 0 (
     echo [%date% %time%] ABORTADO - preflight fallo con codigo %ERRORLEVEL% >> scheduler_puntuales_sin_aviso.log
     echo [%date% %time%] SAP no esta listo. Verificar VPN, SAP GUI y login. >> scheduler_puntuales_sin_aviso.log
+    "C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Puntuales sin aviso" --log scheduler_puntuales_sin_aviso.log >> scheduler_puntuales_sin_aviso.log 2>&1
     echo ============================================================ >> scheduler_puntuales_sin_aviso.log
     exit /b %ERRORLEVEL%
 )
@@ -91,5 +95,6 @@ echo [%date% %time%] Reset final SAP a menu principal >> scheduler_puntuales_sin
 
 REM --- Alerta final: deja archivo en Escritorio + popup si hubo errores ---
 "C:\Windows\py.exe" _alertar.py --log scheduler_puntuales_sin_aviso.log --flujo puntuales_sin_aviso >> scheduler_puntuales_sin_aviso.log 2>&1
+"C:\Windows\py.exe" "..\_alertas\pendientes_sin_cargar.py" "Puntuales sin aviso" --log scheduler_puntuales_sin_aviso.log >> scheduler_puntuales_sin_aviso.log 2>&1
 
 echo ============================================================ >> scheduler_puntuales_sin_aviso.log

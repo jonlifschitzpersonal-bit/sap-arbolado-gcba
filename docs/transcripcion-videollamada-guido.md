@@ -403,3 +403,128 @@ Las preguntas tal como se mandaron:
    se reemplaza?
 4. **Guido**: "Extracción y vereda" con mes de liquidación pero **sin ninguna cantidad** de vereda en
    la ejecución: ¿se acepta igual?
+
+## Videollamada 6 — 16/12/2026 — Aceptación de corte de raíz y Rubro B arbolado
+
+Con Alexis Galimberti y Guido. Fuente: transcripción de Granola pegada por Jonathan
+(`not_ism0tn61b4cpp0`, `https://notes.granola.ai/t/6c94706c-37ab-45fd-889e-daf6f8d523cf`)
++ **35 capturas**, revisadas una por una. Igual que en la 5, el audio está muy mal transcripto: "Rurové",
+"Crudo B" y "ruro" son **Rubro B**; "reojo" es **`REOK`**; "ARC por R3" es **`ARC` → `AR3`**; "GEC a TFI"
+es **`EJEC` → `TFIN`**; "PLACE" es la solapa **Emplaz.**; "C140001" es **`C14-0001`**; "DR-MA-14" es
+**`AR-MA-14`**; "Unique a Plan" es **`INIC` → `PLAN`**; "ARB37/RV35" son **`AR-RV37` / `AR-RV35`**.
+**Los valores de abajo salen de las capturas.** Specs: `..\..\corte-raiz\docs\flujo-aceptar.md` y
+`flujo-rubro-b.md`. Nombre de cara al cliente del segundo flujo: **"Rubro B arbolado"** (Jonathan,
+16/12/2026), para no confundirlo con "Rubro B: Espacios Verdes", que es el proyecto `espacios verdes\`.
+
+### 1. Aceptación de corte de raíz (solapa `CORTE DE RAIZ`)
+
+*"La aceptación de corte de raíz es igual que las extracciones."* Filtro: *"filtrar la columna de mes de
+liquidación, el mes en curso"*. En el video hay un solo caso: fila 319, **AV. DEL LIBERTADOR 5296
+EXACTA**, ARRE `408388026`, ARME `408388027`, `Estado SAP` (G) `OPER`, `Estado` (AB) `Realizado`,
+`Mes de Liquidación` (AC) `diciembre` (capturas 09:38:07 / 09:38:47).
+
+Bloque de ejecución (`EJECUCION COMUNA 14`, captura 09:39:17): `FECHA DE EJECUCIÓN DE CORTE DE RAIZ…` (AE) ·
+`Imagen resuelto` (AF) · `Tipo de corte` (AG) `Superficial` · `Clave modelo` (AH, fórmula sobre AG)
+`AR-CR05` · `Plantera` (AI) `7,2` · `Clave modelo` (AJ) `AR-RV37` · `m² Mosaico (AR-RV35)` (AK) `9` ·
+`m² HA (AR-RV36)` (AL) vacío · `M cordon (AR-CC01)` (AM) vacío · `Clave modelo` (AN) vacío. Después viene
+`MANTELECTRIC` (AO). En el relevamiento (S–W) había `m² Mosaico (AR-RV35)` = 2 y `m cordon (AR-CC01)` = 2.
+*"De la H a la M en el Excel son las claves"*: es el bloque AH–AM.
+
+Pasos sobre el **ARME** `408388027` (no sobre la ARRE), capturas 09:38:27–09:39:57:
+- **IW32**. Cabecera: grupo plan `AR3` ("Certificación"), `AR-MA-14`, `MT1`, `EJEC`, `LIB. KKMP PREC`.
+  *"Vas a modificar el ARC por AR3"*: en este caso ya lo tenía.
+- Oper antes: 0010 `AR-RV35` 2 · 0020 `AR-CC01` 2 · 0030 `AR-CR05` 1 (la del corte) — captura 09:38:57.
+- *"Revisar lo que verdaderamente se hizo en la ejecución"*:
+  - **`AR-RV37` 7,2**: *"la clave de AR-RV37 no está"* → **se agrega** (0040, captura 09:39:27);
+  - **`AR-RV35` 2 → 9** (captura 09:39:47);
+  - **`AR-CC01`: se borra**. *"Lo que hay que sacarle es la clave de cordón, porque cuando lo fueron a
+    hacer no había cordón. Eso hay que borrarlo. **Si queda con el espacio en el medio, no pasa nada.**"*
+    **Cómo la borra: vacía el campo `Clv.mod` de la 0020.** No usa ningún botón de borrar. En la captura
+    09:39:57 la 0020 queda sin clave, sin texto y sin duración. **Es la primera evidencia de cómo se borra
+    una operación**: en aceptar extracciones el borrado sigue sin calibrar (`BTN_BORRAR_OPERACION = None`).
+  - `AR-CR05` (la del corte) no se toca.
+- Emplaz.: *"chequeamos que tenga en el campo de clasificación el mes que se va a liquidar"*.
+- Status `EJEC` → `TFIN` → **`ACEP`**. Grabar.
+- *"Siempre puede tener alguna de estas claves. La RV35 en este caso no la tiene, pero puede llegar a
+  tenerla"* — *"hay que cargarla y agregarle la cantidad que tenga en la columna"*.
+- **No se dijo** qué se escribe en el Drive. Extracciones pone `Estado SAP` = `REOK` (pregunta 4).
+
+### 2. Rubro B arbolado (solapa `RUBRO B`)
+
+*"Rubro B es igual a emergencia de poda. Lo único diferente es que acá sí tenés número de aviso. Podés
+tener número de aviso y órdenes: crearla directamente desde el 31 o salir con un número de aviso, como
+acá en la hoja."* — *"En caso de que no tenga número de aviso, se crea la orden desde el 31. Y los pasos
+son iguales."*
+
+Headers en **fila 1** (capturas 09:41:17, 09:44:47): A **sin título** (dirección) · `Aviso` (B) ·
+`Comentario` (C) · `ARRE` (D) · `ARME` (E) · `Estado SAP` (F) · `Inspector` (G) · `FECHA` (H) · `Especie` (I) ·
+`DAP` (J) · `ALTURA` (K) · `INTERVENCION` (L) · `CANT` (M) · `CLAVE MODELO` (N) · O sin título · `m lineal` (P) ·
+`Observaciones` (Q) · `IMAGEN ANTES` (R) · `liquidacion` (S, filtrada por `Diciembre`) · `IMAGEN DSP` (T) ·
+`Resolucion` (U) · `Informe` (V) · `FOTO REALIZADO MANT` (W) · `FECHA` (X) · `ESTADO` (Y).
+
+Caso del video: fila 96, **CERVIÑO AV. 4747**, aviso `S01338295/26`, `Retiro sin remoción de cepa`,
+`CANT` 1, `CLAVE MODELO` `AR-RS02`, liquidación `Diciembre`. La fila 97 (**ELIZALDE, RUFINO DE 2820**,
+`S01338278/26`, ídem `AR-RS02` × 1) **quedó sin cargar**.
+
+| Paso | Captura |
+|---|---|
+| **IW22** sobre el aviso de la col B (clase `SU`, "Incidente vía SUACI", `MEAB` + `INIC`, grupo `AR1`) | 09:41:47 |
+| Título: *"al título le vas a agregar Rubro B"* → `CERVIÑO AV. 4747 - RUBRO B` | 09:41:57 |
+| Status aviso `INIC` → `PLAN` → `VERI` (esquema `PM-AVI04`) | 09:41:57 |
+| Al grabar: `El campo Riesgo de la solapa Criticidad es obligatorio` | 09:42:17 |
+| Prestación: `6.11` `ARBOL: SOLICITUD DE EXTR…` (`MDAB`) | 09:42:37 |
+| Criticidad → Riesgo = **`Riesgo Bajo`**. Grabar → `Aviso S01338295/26 grabado` | 09:43:27–09:43:57 |
+| Crear orden: popup `Abrir orden`, clase `ARRE`, centro `GCBA`, puesto `C14-0001` | 09:44:07 |
+| ARRE: grupo `AR1` (Inspección), `C14-0001`, Cl.actv.PM **`MT1`**, fechas `01.12.2026`–`31.12.2026` | 09:44:17 / 09:44:27 |
+| Oper: **una sola**, 0010 `AR-RS02` (col N), dur. `1` (col M). Popup "Tomar texto estándar" → la operación queda con el texto estándar `Árbol > 5 cm y hasta 10 cm de DAP` (se reemplazó) | 09:45:07 / 09:45:17 |
+| Status ARRE `INIC` → `VERI` → `PROG` (esquema `PM-ORD05`) | 09:45:27 |
+| Emplaz.: `0022` Palermo, área `C14`, campo clasif. `12/2026` | 09:45:37 |
+| Grabar → ARRE **`408407815`** | — |
+| **IW36**: clase `ARME`, orden superior `408407815` | 09:45:57 |
+| ARME: título copiado, `AR3` (Certificación), `AR-MA-14`, `MT1`, fechas del mes, status `INIC` → `EJEC` → `TFIN` → **`ACEP`**, liberar, grabar → **`408407816`** | 09:46:07–09:46:37 |
+| Drive: ARRE en D, ARME en E, `Estado SAP` (F) = **`REOK`** | 09:47:07 / 09:47:17 |
+
+Criticidad: *"Si en la prestación tiene solicitud de extracción, lo que hay que hacer es ir a la solapa
+de criticidad y en riesgo poner riesgo bajo. **Es la única prestación con la que vas a tener que poner
+la criticidad.** Con el resto, que viene arrastrado del aviso, no te va a pedir nada."* — *"Como es un
+retiro de cepa, siempre por defecto que sea la más baja, porque no es de riesgo."* Primero dudaron de
+cambiar la prestación a plantaciones ("es la que más días tiene"), pero la dejaron en extracción: *"está
+bien que sea extracción porque es un retiro de cepa"*. **La prestación no se cambia** (la captura
+09:42:37 la muestra en 6.11 después de esa charla). El aviso puede entrar *"con cualquiera"* (puntuales,
+problema de intervención…).
+
+*"Siempre va a quedar una clave sola nada más, que es la de la columna N"*: la `m lineal` (P) no se usa.
+**No se cargó Ampliación** (especie, DAP y altura): ver pregunta 1.
+
+### 3. Otros temas de la llamada
+
+- **Puntuales que no pasaban a REOK** (Guido): los cargó a mano *"para que no se pase el SLA"*. Algunos
+  entran con grupo `ARS` (*"creo que eran 15, había 5 que tenían ARS"*). Él preguntó si para pasarlo a
+  REOK alcanza con el mes de liquidación o si tiene que tener orden. Guido va a pasar casos concretos de
+  la carga de hoy. Respuesta (del código, sin cambios): **no hace falta orden**. Si todas las filas del
+  reclamo tienen el mismo mes en la col T (en curso o anterior), `main_puntuales_aceptados.py` crea ARRE
+  + ARME aceptado. Si una fila hermana sin orden no está lista, espera y va al PDF. `ARS` no influye: el
+  grupo se fuerza a `ARP`.
+- **Plantaciones**: Guido no recordaba el criterio para generar la orden (*"si estaba en INIC o
+  planificado"*). En la solapa hay casos en `Planificado` que no cambiaron de estado (captura 09:48:17,
+  VUELTA DE OBLIGADO 1152). Propone diferenciar reposición / plantación / nueva plantación. Criterio
+  actual de agrandar plantera: **`Fecha de liberación de orden` (L) = hoy** y col F ∈ {INIC, PROG, vacío}
+  (`flujo-plantaciones.md`). *"Hay que revisarlo entero"*: va con el flujo de **R1**, que tiene video
+  aparte.
+
+### 4. Preguntas abiertas (para Guido / Alexis)
+
+1. **Rubro B:** ¿lleva Ampliación `ARB-DG` con especie, DAP y altura, como extracciones? En el video no se
+   hizo.
+2. **Rubro B:** ¿se carga cualquier mes de liquidación (como emergencias) o sólo el en curso?
+3. **Rubro B sin aviso** (IW31): ¿qué título lleva? La col A no tiene header: ¿le pueden poner
+   `Dirección`? Sin header el robot no la puede leer.
+4. **Rubro B:** en la solapa hay reclamos con varias filas y **una sola orden** (OLLEROS 2270, filas
+   44–47; DORREGO 3723, filas 26–27). Si llegan dos filas con el mismo reclamo, ¿van como varias
+   posiciones de una orden o como órdenes separadas? Hasta saberlo, ninguna se carga y van al PDF.
+5. **Corte de raíz:** si el tipo de corte ejecutado no es la clave de la orden (ej. `AR-CR05`
+   superficial vs. otra), ¿se cambia o va al PDF? Hoy va al PDF.
+
+Respondido por los datos (lectura del Sheet, 16/12/2026): al aceptar corte de raíz, `Estado SAP` =
+**`REOK`** (así dejó Alexis la fila 319). La `Clave modelo` de AN acompaña al **mosaico**: la única AN
+cargada dice `AR-RV35`, igual que en extracciones.

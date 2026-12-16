@@ -63,6 +63,9 @@ FLUJOS_JSON = [
     # Nomenclatura del 14/12/2026: "Carga de órdenes · X" (orden programada) / "Aceptación · X" (aceptada).
     ("Carga de órdenes · Puntuales", "historial"),
     ("Carga de órdenes · Extracciones", "extracciones_historial"),
+    # Corte de raíz faltaba en este reporte (lo tenía sólo el mensual): auditoría
+    # de flujos del 16/12/2026. Su historial vive en corte-raiz/reportes.
+    ("Carga de órdenes · Corte de raíz", "historial", BASE / "corte-raiz" / "reportes"),
     ("Carga de órdenes · Agrandar plantera", "plantaciones_historial"),
     ("Aceptación · Plantaciones", "aceptar_plantaciones_historial"),
     # L-V 14:30 desde el 14/12/2026 (antes semanal, lunes 09:00).
@@ -74,6 +77,9 @@ FLUJOS_JSON = [
     # Emergencias de poda (11:30) y aceptación de extracciones (15:45), 15/12/2026.
     ("Aceptación · Emergencias de poda", "emergencias_poda_historial", OUT_DIR),
     ("Aceptación · Extracciones", "aceptar_extracciones_historial", OUT_DIR),
+    # Rubro B arbolado y aceptación de corte de raíz (16/12/2026), a mano por ahora.
+    ("Aceptación · Rubro B arbolado", "rubro_b_historial", OUT_DIR),
+    ("Aceptación · Corte de raíz", "aceptar_corte_raiz_historial", OUT_DIR),
     # Problemas de intervención (14/12/2026): no crea órdenes; deriva o cancela.
     (FLUJO_INTERVENCION, "intervencion_historial", OUT_DIR),
     # Puntuales sin aviso (fenómeno del Niño): faltaba en este reporte; tarea propia

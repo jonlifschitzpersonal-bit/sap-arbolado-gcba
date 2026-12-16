@@ -256,6 +256,38 @@ def _es_mes_liquidacion_actual(col_k_valor: str, mes_objetivo: str) -> bool:
     return mes_objetivo in norm
 
 
+# Meses hacia atrás que cuentan como liquidación VENCIDA (los posteriores son a
+# futuro y no se avisan). Mismo criterio que extracciones y corte de raíz.
+MESES_VENCIDOS = 6
+
+
+def mes_liquidacion_vencido(col_k_valor: str, mes_objetivo: str) -> str:
+    """El mes de la col K si es uno de los MESES_VENCIDOS anteriores al objetivo ('' si no)."""
+    norm = _normalizar(col_k_valor)
+    if not norm or mes_objetivo not in MESES_ES:
+        return ""
+    actual = MESES_ES.index(mes_objetivo)
+    for k in range(1, MESES_VENCIDOS + 1):
+        mes = MESES_ES[(actual - k - 1) % 12 + 1]
+        if mes in norm:
+            return mes
+    return ""
+
+
+def msg_mes_liquidacion_vencido(row_index: int, direccion: str, aviso: str, mes: str,
+                                estado: str, mes_objetivo: str) -> str:
+    """Renglón del PDF de Guido: mes de liquidación que ya pasó y la fila sin aceptar.
+    Antes se descartaba callada: el filtro sólo mira el mes en curso, así que una
+    fila que no se aceptó en su mes quedaba afuera para siempre. Jonathan,
+    16/12/2026: lo que no se carga por un dato va siempre al PDF."""
+    partes = [p for p in (" ".join(direccion.split()), " ".join(aviso.split())) if p]
+    ident = f"Fila {row_index} ({' / '.join(partes)})" if partes else f"Fila {row_index}"
+    return (f"{ident}: el mes de liquidación es {mes} y nunca se aceptó (Estado SAP "
+            f"'{estado or 'vacío'}') — el robot sólo acepta las del mes en curso. Si todavía "
+            f"va, poner {mes_objetivo} en 'Mes de Liquidación'; si ya se aceptó a mano, "
+            f"anotar REOK")
+
+
 def _get_sheet() -> gspread.Worksheet:
     creds_file = os.getenv("GOOGLE_CREDENTIALS_FILE", "credentials.json")
     spreadsheet_name = os.getenv("SPREADSHEET_NAME", "seguimiento arbolado 2026")
@@ -309,6 +341,11 @@ def leer_filas_pendientes(
 
         # Filtro #2: mes de liquidación (col K) == mes objetivo
         if not _es_mes_liquidacion_actual(col(COL_K_MES_LIQUIDACION), mes_objetivo):
+            vencido = mes_liquidacion_vencido(col(COL_K_MES_LIQUIDACION), mes_objetivo)
+            if vencido and (col(COL_B_DIRECCION) or col(COL_C_AVISO)):
+                logger.warning(msg_mes_liquidacion_vencido(
+                    row_index, col(COL_B_DIRECCION), col(COL_C_AVISO), vencido, estado,
+                    mes_objetivo))
             continue
 
         direccion = col(COL_B_DIRECCION)

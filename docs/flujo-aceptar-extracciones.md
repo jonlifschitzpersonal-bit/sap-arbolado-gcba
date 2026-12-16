@@ -20,8 +20,10 @@ log `scheduler_aceptar_extracciones.log`), Jonathan 15/12/2026. Mismo cableado q
 AR-RV36 / AR-CC01; lo que la orden tiene y la ejecución no, **se borra**; sin vereda en la
 ejecución, queda sólo la extracción.
 
-**Corte de raíz** es "exactamente igual, cambian las columnas" (Alexis): queda para después de
-revisarlo con él. Vive en otro proyecto (`corte-raiz\`).
+**Corte de raíz** es "exactamente igual, cambian las columnas" (Alexis): lo mostró el 16/12/2026 y
+vive en su proyecto, portado de éste: `..\..\corte-raiz\docs\flujo-aceptar.md`. Ahí Alexis **borró una
+posición vaciando su `Clv.mod`** (sin botón): si se confirma en IW33 que eso alcanza, es el camino para
+el `BTN_BORRAR_OPERACION` sin calibrar de acá.
 
 ## Qué se acepta
 

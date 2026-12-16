@@ -118,5 +118,70 @@
     "solapa": "INTERVENCION",
     "fila": 279,
     "fecha": "2026-12-15T09:29:11"
+  },
+  "S01338545/26": {
+    "solapa": "CORTE DE RAIZ",
+    "fila": 392,
+    "fecha": "2026-12-15T12:01:21"
+  },
+  "S01342573/26": {
+    "solapa": "INTERVENCION",
+    "fila": 280,
+    "fecha": "2026-12-15T12:01:26"
+  },
+  "S01342588/26": {
+    "solapa": "INTERVENCION",
+    "fila": 281,
+    "fecha": "2026-12-15T12:01:31"
+  },
+  "S01344519/26": {
+    "solapa": "PUNTUALES",
+    "fila": 234,
+    "fecha": "2026-12-16T08:20:49"
+  },
+  "S01344868/26": {
+    "solapa": "INTERVENCION",
+    "fila": 282,
+    "fecha": "2026-12-16T08:20:52"
+  },
+  "S01343490/26": {
+    "solapa": "INTERVENCION",
+    "fila": 283,
+    "fecha": "2026-12-16T08:20:55"
+  },
+  "S01345892/26": {
+    "solapa": "INTERVENCION",
+    "fila": 284,
+    "fecha": "2026-12-16T08:20:58"
+  },
+  "S01342641/26": {
+    "solapa": "PUNTUALES",
+    "fila": 235,
+    "fecha": "2026-12-16T08:21:00"
+  },
+  "S01344696/26": {
+    "solapa": "PUNTUALES",
+    "fila": 236,
+    "fecha": "2026-12-16T08:21:02"
+  },
+  "S01344262/26": {
+    "solapa": "PUNTUALES",
+    "fila": 237,
+    "fecha": "2026-12-16T08:21:04"
+  },
+  "S01344177/26": {
+    "solapa": "PUNTUALES",
+    "fila": 238,
+    "fecha": "2026-12-16T08:21:07"
+  },
+  "S01343747/26": {
+    "solapa": "PUNTUALES",
+    "fila": 239,
+    "fecha": "2026-12-16T08:21:10"
+  },
+  "S01344066/26": {
+    "solapa": "PLANTACIONES",
+    "fila": 752,
+    "fecha": "2026-12-16T08:21:13"
   }
 }

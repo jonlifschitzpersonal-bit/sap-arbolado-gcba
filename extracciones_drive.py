@@ -121,6 +121,36 @@ def _es_mes_planificada_actual(col_z_valor: str) -> bool:
     return _mes_actual_nombre() in norm
 
 
+# Cuántos meses hacia atrás cuenta una planificación como VENCIDA (los
+# posteriores al actual son planificación a futuro y no se avisan). Mismo
+# criterio que `..\corte-raiz\drive_client.py`, de donde es gemelo este archivo.
+MESES_VENCIDOS = 6
+
+
+def mes_vencido(col_z_valor: str) -> str:
+    """El mes de la celda si es uno de los MESES_VENCIDOS anteriores al actual
+    ('' si no). El actual sale de `_mes_actual_nombre`, como el filtro."""
+    norm = _normalizar(col_z_valor)
+    if not norm:
+        return ""
+    actual = MESES_ES.index(_mes_actual_nombre())
+    for k in range(1, MESES_VENCIDOS + 1):
+        mes = MESES_ES[(actual - k - 1) % 12 + 1]
+        if mes in norm:
+            return mes
+    return ""
+
+
+def msg_mes_vencido(row_index: int, direccion: str, aviso: str, mes: str, estado: str) -> str:
+    """Renglón del PDF de Guido: planificada para un mes que ya pasó y nunca cargada.
+    Antes se descartaba callada (`fuera_de_mes`) y quedaba afuera para siempre.
+    Jonathan, 16/12/2026: lo que no se carga por un dato va siempre al PDF."""
+    return (f"{_ref_fila(row_index, direccion, aviso)}: estaba planificada para {mes} y "
+            f"nunca se cargó (Estado SAP '{estado}') — el robot sólo carga las del mes en "
+            f"curso. Si todavía va, poner {_mes_actual_nombre()} en 'Mes planificada'; si "
+            f"ya no va, marcarla denegada o cancelada")
+
+
 def _normalizar_criticidad(col_q: str) -> str:
     """
     Quita prefijo `muy ` (case-insensitive, con/sin acento) y devuelve uno de
@@ -250,6 +280,10 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaExtracciones]:
         # 1. mes planificada actual
         if not _es_mes_planificada_actual(col_z_val):
             salteadas["fuera_de_mes"] += 1
+            vencido = mes_vencido(col_z_val)
+            if (vencido and estado in ESTADOS_VALIDOS and (direccion or aviso)
+                    and not any(marca in marca_l for marca in MARCAS_EXCLUIR_L)):
+                logger.warning(msg_mes_vencido(row_index, direccion, aviso, vencido, estado))
             continue
 
         # 2. estado válido

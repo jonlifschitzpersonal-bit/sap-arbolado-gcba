@@ -96,6 +96,10 @@ LBL_PLANTERA = "Carga de órdenes · Agrandar plantera"
 LBL_PLANTACIONES = "Aceptación · Plantaciones"
 LBL_REPOSICIONES = "Aceptación · Reposiciones ejecutadas"
 LBL_RUBRO_B = "Carga de órdenes · Rubro B: Espacios Verdes"
+# 16/12/2026 (videollamada con Alexis). "Rubro B arbolado" NO es el de arriba: es la
+# solapa RUBRO B del Sheet de arbolado.
+LBL_RUBRO_B_ARBOLADO = "Aceptación · Rubro B arbolado"
+LBL_ACEPTAR_CORTE_RAIZ = "Aceptación · Corte de raíz"
 
 # Flujos con historial JSON: nombre -> (carpeta, glob, color)
 FLUJOS_JSON = [
@@ -120,6 +124,11 @@ FLUJOS_JSON = [
     (LBL_PLANTACIONES,              ARB_REP, "aceptar_plantaciones_historial_*.json","#C44E52"),
     (LBL_REPOSICIONES,   ARB_REP, "reposiciones_historial_*.json",        "#DA8BC3"),
     (LBL_RUBRO_B,  EV_REP,  "historial_*.json",                     "#8172B3"),
+    # Rubro B arbolado y aceptación de corte de raíz (16/12/2026): historial en
+    # claude/reportes/. En corte de raíz, los ya aceptados a mano van en
+    # "ya_aceptadas" (no cuentan), igual que en aceptación de extracciones.
+    (LBL_RUBRO_B_ARBOLADO,        OUT_DIR, "rubro_b_historial_*.json",             "#6B8E23"),
+    (LBL_ACEPTAR_CORTE_RAIZ,      OUT_DIR, "aceptar_corte_raiz_historial_*.json",  "#B8860B"),
 ]
 COLOR_CANCELADOS = "#937860"
 COLOR_CANCELADOS_EXT = "#B4876B"
@@ -138,7 +147,8 @@ LBL_BAJADA = "Bajada de reclamos (de SAP al Drive)"
 # el fenomeno del Nino como flujo propio; 10 desde el 13/12/2026, con poda lineal;
 # 11 desde el 14/12/2026, con puntuales aceptados. 13 en el KPI desde el 15/12/2026,
 # sumando FLUJOS_SIN_ORDENES (abajo); 15 desde el mismo 15/12, con emergencias de
-# poda y aceptación de extracciones (videollamada con Alexis).
+# poda y aceptación de extracciones (videollamada con Alexis); 17 desde el 16/12, con
+# Rubro B arbolado y la aceptación de corte de raíz.
 FLUJOS_DE_CARGA = (
     LBL_CORTE_RAIZ,
     LBL_EXTRACCIONES,
@@ -153,6 +163,8 @@ FLUJOS_DE_CARGA = (
     LBL_PODA_LINEAL,
     LBL_EMERGENCIAS,
     LBL_ACEPTAR_EXTRACCIONES,
+    LBL_RUBRO_B_ARBOLADO,
+    LBL_ACEPTAR_CORTE_RAIZ,
 )
 # Flujos automatizados que NO cargan ordenes (14/12/2026): cuentan en el KPI y van en
 # la tabla (Jonathan, 15/12/2026: "13 flujos"), pero en un bloque aparte y sin sumar a
@@ -186,6 +198,9 @@ HORARIOS = {
     LBL_EEVV:                        "14:00",
     LBL_INTERVENCION:                "13:15 y 15:00",
     LBL_BAJADA:                      "09:00, 12:00 y 19:00",
+    # Sin tarea programada todavía (16/12/2026): se corren a mano.
+    LBL_RUBRO_B_ARBOLADO:            "a mano",
+    LBL_ACEPTAR_CORTE_RAIZ:          "a mano",
 }
 
 # Cronograma del cliente del 14/12/2026 (planilla de Jonathan).

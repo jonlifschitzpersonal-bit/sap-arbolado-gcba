@@ -1,6 +1,6 @@
 # GCBA Arbolado Público
 
-Carga automática de órdenes en SAP para el área de arbolado de la Comuna 14 (GCBA). Catorce flujos,
+Carga automática de órdenes en SAP para el área de arbolado de la Comuna 14 (GCBA). Quince flujos,
 cada uno con su solapa del Drive `seguimiento arbolado 2026` y su propio main.
 
 Las reglas comunes a los tres proyectos SAP (sesión SAP única, columnas por header, alertas,
@@ -29,6 +29,7 @@ spec.** Nunca reusar código de un flujo en otro sin confirmarlo con Guido.
 | **Problemas de intervención** (deriva o cancela reclamos 6.13/6.02/6.12; no crea órdenes) | `main_intervencion.py` | `intervencion_drive` · `sap_intervencion` | `docs/flujo-intervencion.md` | `skip_intervencion.txt` | 13:15 / 15:00 (`ArboladoGCBA_Intervencion_Diaria`) | `estado en sap` = `DERIVADO` / `CANC` |
 | **Emergencias de poda** (una orden por fila con mes de liquidación) | `main_emergencias_poda.py` | `emergencias_poda_client` · `sap_emergencias_poda` | `docs/flujo-emergencias-poda.md` | `skip_emergencias_poda.txt` | 11:30 (`ArboladoGCBA_EmergenciasPoda_Diaria`, `run_emergencias_poda.bat`) | E = ARRE, F = ARME aceptado, G = `REOK` |
 | **Aceptación de extracciones** (ARME de la carga + lo ejecutado; no crea órdenes) | `main_aceptar_extracciones.py` | `aceptar_extracciones_client` · `sap_aceptar_extracciones` | `docs/flujo-aceptar-extracciones.md` | `skip_aceptar_extracciones.txt` | 15:45 (`ArboladoGCBA_AceptarExtracciones_Diaria`, `run_aceptar_extracciones.bat`) | col E = `REOK` |
+| **Rubro B arbolado** (solapa `RUBRO B`; orden desde el aviso, una por fila con liquidación; no es "Rubro B: Espacios Verdes") | `main_rubro_b.py` | `rubro_b_client` · `sap_rubro_b` | `docs/flujo-rubro-b.md` | `skip_rubro_b.txt` | sin horario (a mano hasta validarlo) | D = ARRE, E = ARME aceptado, F = `REOK` |
 | **Bajada de reclamos** (de SAP al Drive; sólo lee SAP, no crea órdenes) | `main_bajada_reclamos.py` | `bajada_reclamos_drive` · `sap_bajada_reclamos` | `docs/flujo-bajada-reclamos.md` | — (`--aviso`) | 09:00 / 12:00 / 19:00 (`ArboladoGCBA_BajadaReclamos_Diaria`) | fila nueva al final de la solapa de su prestación |
 
 Ojo con los nombres: **"Agrandar plantera" = `main_plantaciones.py`** y **"Plantaciones" =
