@@ -9,15 +9,15 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 8,URIARTE 1284,S00891328/26,408371788,408376267,OPER,extraccion tocon no corresponde.,NN,20,5,Medio,SEPTIEMBRE,AR-EA09
 9,BULNES 1439,S00691185/26,,,REOK,ESTA EN HISTORIAL DE CR S00673756/26 ,,,,,,AR-EA07
 10,CORDOBA AV. 5327,S00995333/26,408371989,408371990,OPER,,Acer saccharinum (Arce plateado - Arce blanco),35,8,Medio,SEPTIEMBRE,AR-EA10
-11,ZABALA 1900,S00995308/26,408372035,408372036,OPER,,Tipuana Tipu (Tipa blanca),15,2,Bajo,SEPTIEMBRE,AR-EA09
-12,ZABALA 2348,S00995322/26,408372037,408372038,OPER,,Tipuana Tipu (Tipa blanca),65,24,Bajo,SEPTIEMBRE,AR-EA12
+11,ZABALA 1900,S00995308/26,408372035,408372036,REOK,,Tipuana Tipu (Tipa blanca),15,2,Bajo,SEPTIEMBRE,AR-EA09
+12,ZABALA 2348,S00995322/26,408372037,408372038,REOK,,Tipuana Tipu (Tipa blanca),65,24,Bajo,SEPTIEMBRE,AR-EA12
 13,"ALVAREZ, JULIAN 2360",S01022709/26,,,INIC,"ejemplar muerto por la obra, noelia le hizo informe para denuncia en el 2023 nunca hubo respuesta",,,,,,AR-EA07
 14,CERVIÑO AV. 3201 LA2,S01022707/26,408374088,408374089,REOK,,Robinia sp. (Robinia),30,3,Alto,SEPTIEMBRE,AR-EA10
-15,CERVIÑO AV. 3201 LA6,S01022707/26,,,,,NN,40,2,Alto,SEPTIEMBRE,
+15,CERVIÑO AV. 3201 LA6,S01022707/26,,,,,NN,40,2,Alto,SEPTIEMBRE,AR-EA10
 16,"LACROZE, FEDERICO AV. 2252",S01022686/26,,,,,Fraxinus pennsylvanica (Fresno americano),30,9,Alto,SEPTIEMBRE,
 17,DEL LIBERTADOR AV. 4101,S01032892/26,,,INIC,,NN,3,3,Nulo,,AR-EA07
 18,11 DE SEPTIEMBRE DE 1888 1006,S01032879/26,408374801,408374802,OPER,,Tipuana Tipu (Tipa blanca),55,22,Alto,SEPTIEMBRE,AR-EA11
-19,MIGUELETES 775,S01042540/26,408375561,408375562,OPER,Aceptado,Ficus benjamina (Ficus),35,12,Medio,SEPTIEMBRE,AR-EA10
+19,MIGUELETES 775,S01042540/26,408375561,408375562,REOK,Aceptado,Ficus benjamina (Ficus),35,12,Medio,SEPTIEMBRE,AR-EA10
 20,"NEWBERY, JORGE 1897",S01054067/26,,,INIC,REPOSICION para plantaciones,,,,,,AR-EA07
 21,"GARCIA, TEODORO 2377",S01051386/26,408385400,408385401,OPER,Cerrar plantera,Platanus x acerifolia (Platano),50,20,Medio,OCTUBRE,AR-EA11
 22,GUATEMALA 5779 LA1,S01051381/26,408385402,408385403,OPER,,Platanus x acerifolia (Platano),60,21,Alto,OCTUBRE,AR-EA11
@@ -106,7 +106,7 @@ Denegada la extracción, cambiar prestación a poda de rf.
 Ejemplar infectado con cochinilla, ver si se puede aplicar algún producto",,,,,,AR-EA07
 89,Siria 2777,S01316465/26,408404259,408404280,OPER,,Tipuana Tipu (Tipa blanca),40,10,Alto,DICIEMBRE,AR-EA10
 90,Justo Juan Bautista Av. 671,S01316477/26,408404282,408404283,OPER,,Fraxinus sp. (Fresno),30,7,Medio,DICIEMBRE,AR-EA10
-91,Soldado de la Independencia 1057,S00969998/26,,,INIC,,Jacaranda mimosifolia (Jacaranda),30,12,Muy alto,,AR-EA10
+91,Soldado de la Independencia 1057,S00969998/26,,,INIC,,Jacaranda mimosifolia (Jacaranda),30,12,Muy alto,DICIEMBRE,AR-EA10
 92,"GARCIA, TEODORO 2350",S01321533/26,,,INIC,"Ya está contemplada la poda para esa dirección mencionada, hay que hacer bajada de copa",,,,,,AR-EA07
 93,"GARCIA, TEODORO 2350",S01321533/26,,,INIC,"Ya está contemplada la poda para esa dirección mencionada, hay que hacer bajada de copa",,,,,,AR-EA07
 94,URIARTE 1866,S01322415/26,,,INIC,"Ahí hablé con la persona del reclamo y era por la emergencia que hubo ayer en esa cuadra en la vereda 1857. Me dijo árbol caído, pero eran unas ramas creo. Ya está todo ok ahí ",,,,,,AR-EA07
@@ -123,11 +123,11 @@ Ejemplar infectado con cochinilla, ver si se puede aplicar algún producto",,,,,
 105,"CABRERA, JOSE A. 5495",S01338289/26,,,INIC,sosa,Fraxinus sp. (Fresno),30,4,Muy bajo,,AR-EA10
 106,"CHENAUT, INDALESIO, GRAL. AV. 1940",S01338274/26,,,INIC,sosa,Fraxinus sp. (Fresno),30,16,Alto,,AR-EA10
 107,GOROSTIAGA 2186,S01338269/26,,,INIC,sosa,Tipuana Tipu (Tipa blanca),85,7,Bajo,,AR-EA13
-108,,,,,INIC,,,,,,,AR-EA07
-109,,,,,INIC,,,,,,,AR-EA07
-110,,,,,INIC,,,,,,,AR-EA07
-111,,,,,INIC,,,,,,,AR-EA07
-112,,,,,INIC,,,,,,,AR-EA07
+108,TEODORO GARCIA 2303 EXACTA,,,,INIC,Extraccion de emergencia,Platano,80,25,Extremo,,AR-EA12
+109,SAN BENITO DE PALERMO 1623,,,,INIC,Extraccion de emergencia,,,,,,AR-EA07
+110,ARENALES 3583 EXACTA,,,,INIC,Extraccion de emergencia,Ficus benjamina (Ficus),20,3,Extremo,,AR-EA09
+111,LAS HERAS GENERAL AV. 4081,S01346497/26,,,INIC,,,,,,,AR-EA07
+112,URIARTE 1440,S01346939/26,,,INIC,,,,,,,AR-EA07
 113,,,,,INIC,,,,,,,AR-EA07
 114,,,,,INIC,,,,,,,AR-EA07
 115,,,,,INIC,,,,,,,AR-EA07
