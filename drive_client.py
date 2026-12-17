@@ -659,6 +659,104 @@ def detectar_posiciones_huerfanas(
     return mensajes
 
 
+CONDICIONES_SUMA = ESTADOS_VALIDOS - {CONDICION_PRIMERA_POSICION}
+
+
+def msg_posicion_sin_reclamo(
+    fila: int, direccion: str, aviso: str, fila_reclamo: int, condicion: str
+) -> str:
+    """Texto de la fila de 2ª/3ª posición que vino sin nº de reclamo en la col B.
+
+    Con `aviso`, el identificador lleva la dirección y el nº del reclamo de la
+    fila de arriba: es lo que Ale reconoce, y el nº de fila solo se corre si editan
+    el Sheet. Sin `aviso` (la fila es de OTRA dirección que la de arriba), no se
+    sugiere ningún reclamo. El texto evita "aviso " en minúscula seguido de una
+    palabra (`RE_AVISO_INVALIDO`).
+    """
+    if not aviso:
+        return (
+            f"Fila {fila} ({direccion}): es \"{condicion}\" pero la col {letra(COL_B)} "
+            f"(Aviso) está vacía y la fila de arriba es de otra dirección — no se sabe "
+            f"a qué reclamo pertenece, así que no se carga. Hay que completarle el nº "
+            f"de reclamo en la col {letra(COL_B)} (o, si ya no va, marcarla cancelada)."
+        )
+    return (
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): es \"{condicion}\" "
+        f"pero la col {letra(COL_B)} (Aviso) está vacía — la IA junta las posiciones "
+        f"por nº de reclamo, así que esta fila no se carga. Está justo debajo del "
+        f"reclamo {aviso} (fila {fila_reclamo}): si es parte de ese reclamo, hay que "
+        f"completarle el {aviso} en la col {letra(COL_B)}."
+    )
+
+
+def detectar_posiciones_sin_reclamo(
+    data_rows: list[list[str]], filas_blancas: set[int] | None = None
+) -> list[str]:
+    """
+    Filas de 2ª/3ª posición sin nº de reclamo en la col B, debajo de un reclamo.
+
+    Existe por HONDURAS 3846 y JUAN B. JUSTO 663 (16/12/2026): la fila de la 2ª
+    posición vino con la col B vacía y la IA creó las dos órdenes con una sola
+    posición, sin avisar — `_parsear_fila` descarta una fila sin aviso y
+    `puntuales_sin_aviso` (fenómeno del Niño) sólo arma grupos que arrancan en
+    una fila `Aceptado` SIN aviso. Lo avisó el cliente al día siguiente.
+
+    Sólo se AVISA (Jonathan, 17/12/2026): no se adivina a qué reclamo va ni se
+    frena la orden del de arriba. Se informa la fila que:
+      - dice 2ª/3ª posición en la col O, sin nada en B, C ni D;
+      - sigue sin procesar (col E en INIC o vacía) y, si se pudo leer, en blanco;
+      - tiene arriba —salteando otras 2ª/3ª sin reclamo— una fila CON reclamo.
+    Si lo de arriba no tiene reclamo, es un bloque del Niño: lo mira
+    `puntuales_sin_aviso`, que tiene sus propios avisos. Si la fila tiene una
+    dirección distinta de la del reclamo de arriba, se avisa sin sugerirlo.
+    """
+    def col(row: list[str], idx: int) -> str:
+        return row[idx].strip() if idx < len(row) else ""
+
+    def es_suma_sin_reclamo(row: list[str]) -> bool:
+        return (not _parsear_avisos_col_b(col(row, COL_B))
+                and condicion_canonica(_normalizar(col(row, COL_O))) in CONDICIONES_SUMA)
+
+    mensajes: list[str] = []
+    for i, row in enumerate(data_rows):
+        fila_n = i + 2
+        if not es_suma_sin_reclamo(row):
+            continue
+        if col(row, COL_C) or col(row, COL_D):
+            continue
+        if col(row, COL_E) not in ESTADOS_SIN_PROCESAR:
+            continue
+        if filas_blancas is not None and fila_n not in filas_blancas:
+            continue
+        j = i - 1
+        while j >= 0 and es_suma_sin_reclamo(data_rows[j]):
+            j -= 1
+        if j < 0:
+            continue
+        aviso = _primer_aviso(col(data_rows[j], COL_B))
+        if not aviso:
+            continue
+        propia, de_arriba = col(row, COL_A), col(data_rows[j], COL_A)
+        if propia and _direccion_base(propia) != _direccion_base(de_arriba):
+            # Otra dirección: no es de ese reclamo (AGUADO 2871 debajo de
+            # GASCON 1372, fila 32 al 17/12/2026). Se avisa sin sugerirlo.
+            mensajes.append(msg_posicion_sin_reclamo(
+                fila_n, propia, "", j + 2, col(row, COL_O)))
+            continue
+        mensajes.append(msg_posicion_sin_reclamo(
+            fila_n, propia or de_arriba, aviso, j + 2, col(row, COL_O)))
+    return mensajes
+
+
+def _direccion_base(direccion: str) -> str:
+    """Calle y altura, sin lo que va después del último número: `MALABIA 2222 LA1`
+    y `MALABIA 2222 ex` son el mismo frente. Se toma el ÚLTIMO número para no
+    cortar en `11 DE SEPTIEMBRE DE 1888 1061`."""
+    tokens = _normalizar(direccion).split()
+    numeros = [k for k, t in enumerate(tokens) if t.isdigit()]
+    return " ".join(tokens[:numeros[-1] + 1]) if numeros else " ".join(tokens)
+
+
 def filtrar_ya_cargados(avisos: list[Aviso], data_rows: list[list[str]]) -> list[Aviso]:
     """Saca los avisos que ya tienen orden en la col C. Frena, no avisa y sigue."""
     ya_cargados = _avisos_que_ya_tienen_orden(data_rows)
@@ -1083,6 +1181,11 @@ def leer_avisos_pendientes(dry_run: bool = False,
     # Posiciones que le faltan a una orden ya creada: no las carga nadie y son
     # invisibles para el resto del flujo. Se informan para que las completen.
     for mensaje in detectar_posiciones_huerfanas(data_rows, blancas):
+        logger.warning(mensaje)
+
+    # 2ª/3ª posición sin nº de reclamo en la col B: no la ve ningún flujo
+    # (Honduras 3846 y Juan B. Justo 663, 16/12/2026). Al PDF de Guido.
+    for mensaje in detectar_posiciones_sin_reclamo(data_rows, blancas):
         logger.warning(mensaje)
 
     # Reparto con puntuales aceptados (14/12/2026). Lo de arriba (huérfanas,

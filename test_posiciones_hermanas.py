@@ -25,7 +25,8 @@ from __future__ import annotations
 import sys
 
 from drive_client import (
-    agrupar_pendientes, detectar_posiciones_huerfanas, filtrar_ya_cargados,
+    agrupar_pendientes, detectar_posiciones_huerfanas, detectar_posiciones_sin_reclamo,
+    filtrar_ya_cargados,
     localizar_filas_para_escribir, es_blanco,
     COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V,
 )
@@ -202,6 +203,83 @@ check("con desfase, reubica las 2 filas corridas", (filas, ok), ([207, 208], Tru
 recortado = HEADER + [fila("", "", "", "")] * 2 + malabia[:-1]
 filas, ok = localizar_filas_para_escribir(recortado, av[0].posiciones)
 check("si falta una fila, NO escribe", (filas, ok), ([], False))
+
+# --------------------------------------------------------------------------
+print()
+print("=" * 78)
+print("6. 2ª/3ª posición SIN nº de reclamo en la col B (16/12/2026)")
+print("=" * 78)
+# Honduras 3846 y Juan B. Justo 663: la fila de la 2ª posición vino con la col B
+# vacía (la de Honduras, también sin dirección). La IA creó las dos órdenes con
+# una sola posición y no avisó nada: lo avisó el cliente al día siguiente.
+# Filas de hoja: data_rows[0] es la fila 2.
+honduras_jbj = [
+    fila("HONDURAS AV. 3846", "S01337721/26", "INIC", "Aceptado"),          # 2
+    fila("", "", "", "segunda posicion"),                                    # 3
+    fila("JUSTO, JUAN B. AV. 663", "S01338517/26", "PROG", "Aceptado",
+         orden="408408280", arme="408408282"),                              # 4
+    fila("JUSTO, JUAN B. AV. 663", "", "", "segunda posicion"),             # 5
+]
+msgs = detectar_posiciones_sin_reclamo(honduras_jbj)
+check("las dos filas sin reclamo se avisan", len(msgs), 2)
+check("Honduras: sin dirección propia, se identifica con la del reclamo de arriba",
+      msgs[0].startswith("Fila 3 (HONDURAS AV. 3846 / S01337721/26)"), True)
+check("Juan B. Justo: con orden ya creada arriba, igual se avisa",
+      msgs[1].startswith("Fila 5 (JUSTO, JUAN B. AV. 663 / S01338517/26)"), True)
+check("... y la fila de 2ª posición NO entra al lote del reclamo (sólo se avisa)",
+      filas_de(agrupar_pendientes(honduras_jbj), "S01337721/26"), [2])
+
+# Una 3ª posición también sin reclamo: se saltea la 2ª para encontrar el reclamo.
+tres = [fila("SALGUERO 1225", "S01338703/26", "INIC", "Aceptado"),
+        fila("", "", "", "segunda posicion"),
+        fila("", "", "INIC", "tercer posicion")]
+msgs = detectar_posiciones_sin_reclamo(tres)
+check("2ª y 3ª sin reclamo: las dos, con el reclamo de arriba",
+      [m.split(":")[0] for m in msgs],
+      ["Fila 3 (SALGUERO 1225 / S01338703/26)", "Fila 4 (SALGUERO 1225 / S01338703/26)"])
+
+# Misma calle y altura con otro sufijo (LA1 / ex): es del reclamo de arriba.
+sufijo = [fila("MALABIA 2222 ex", "S00922183/26", "INIC", "Aceptado"),
+          fila("MALABIA 2222 LA1", "", "", "segunda posicion")]
+check("misma dirección con otro sufijo: se sugiere el reclamo de arriba",
+      detectar_posiciones_sin_reclamo(sufijo)[0].split(":")[0],
+      "Fila 3 (MALABIA 2222 LA1 / S00922183/26)")
+
+# Otra dirección: AGUADO 2871 debajo de GASCON 1372 (fila 32 del Sheet al
+# 17/12/2026). No es de ese reclamo: se avisa igual, sin sugerirlo.
+aguado = [fila("GASCON 1372", "S01190453/26", "INIC", ""),
+          fila("AGUADO, ALEJANDRO M. DE 2871 LD1", "", "", "tercer posicion")]
+msgs = detectar_posiciones_sin_reclamo(aguado)
+check("otra dirección: se avisa con la suya y sin el reclamo de arriba",
+      (msgs[0].split(":")[0], "S01190453" in msgs[0]),
+      ("Fila 3 (AGUADO, ALEJANDRO M. DE 2871 LD1)", False))
+check("'11 DE SEPTIEMBRE DE 1888 1061' corta en la altura, no en el 11",
+      detectar_posiciones_sin_reclamo([
+          fila("11 DE SEPTIEMBRE DE 1888 1061", "S01177062/26", "INIC", "Aceptado"),
+          fila("11 DE SEPTIEMBRE DE 1888 1061 LA1", "", "", "segunda posicion"),
+      ])[0].split(":")[0],
+      "Fila 3 (11 DE SEPTIEMBRE DE 1888 1061 LA1 / S01177062/26)")
+
+# Fenómeno del Niño: el bloque arranca en una fila Aceptado SIN reclamo. Es de
+# `puntuales_sin_aviso`, que tiene sus propios avisos: acá no se repite.
+nino = [fila("ARAOZ 2800", "", "INIC", "Aceptado"),
+        fila("ARAOZ 2800", "", "INIC", "segunda posicion")]
+check("bloque del Niño: no se avisa", detectar_posiciones_sin_reclamo(nino), [])
+
+# Ya resuelta: en color, o con orden / estado escrito.
+check("fila sin reclamo pero en color (ya resuelta): no se avisa",
+      detectar_posiciones_sin_reclamo(honduras_jbj, filas_blancas={2, 4}), [])
+resuelta = [honduras_jbj[0], fila("", "", "REOK", "segunda posicion")]
+check("fila sin reclamo con col E = REOK: no se avisa",
+      detectar_posiciones_sin_reclamo(resuelta), [])
+con_orden = [honduras_jbj[0], fila("", "", "", "segunda posicion", orden="408408394")]
+check("fila sin reclamo con orden en la col C: no se avisa",
+      detectar_posiciones_sin_reclamo(con_orden), [])
+
+# Denegada o sin condición: no es una posición a cargar.
+otras = [honduras_jbj[0], fila("", "", "", "Denegado"), fila("", "", "", "")]
+check("denegada o col O vacía debajo de un reclamo: no se avisa",
+      detectar_posiciones_sin_reclamo(otras), [])
 
 # --------------------------------------------------------------------------
 print()

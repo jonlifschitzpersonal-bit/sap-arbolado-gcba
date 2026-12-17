@@ -117,6 +117,8 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   aviso por su cuenta. Al tocar ese filtro, tocar **junto** `localizar_filas_para_escribir()`, que
   reubica con el mismo criterio — si pide `INIC` literal, aborta la escritura de una orden ya creada.
   Pidiendo `INIC` a secas se perdieron 11 posiciones. Fijado en `test_posiciones_hermanas.py`.
+- **Puntuales: la fila de 2ª/3ª posición SIN nº de reclamo en la col B no se carga: se avisa al PDF**
+  (`detectar_posiciones_sin_reclamo`). No se adivina el reclamo ni se frena el de arriba (Jonathan, 17/12/2026).
 - **El fondo BLANCO del Sheet es lo que dice si una fila de 2ª/3ª posición falta cargar.**
   Regla de Guido (25/08/2026). Blanco = nadie la tocó; verde/naranja/azul = ya se resolvió, aunque
   en el Sheet no tenga nº de orden. Mirando sólo las columnas C/D daba **6 falsos positivos**.
