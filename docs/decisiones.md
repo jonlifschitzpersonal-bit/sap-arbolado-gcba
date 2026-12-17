@@ -1143,5 +1143,9 @@ anterior esa misma consulta había traído 3 (desde 14/12) y por eso no se habí
   siendo la chapa de su árbol (Alexis no lo objetó).
 - Corregidas en SAP las dos órdenes con `_diagnostico_sap_titulo_poda_2026-12-17.py` (IW32, sólo si
   decían el título viejo; relectura IW33 OK). El ARME estaba en ACEP y SAP dejó editar el título.
-- Chapa < 100 (Costanera 1055, árboles numerados): queda la chapa; preguntado a Alexis.
+- Sin numeración (Costanera Rafael Obligado 1055, árboles 1…28 — con la chapa formateada como fecha en
+  el Sheet): Alexis, "pondría altura costanera rafael obligado 1000". Si la dirección termina en una
+  altura, de ahí salen cuadra, título y la altura (destinatario) de cada poda; la chapa no se usa.
+  "Altura" = destinatario: es la palabra que usa Alexis para esa columna ("cargarle las claves
+  modelos altura").
 - Test: `test_poda_lineal.py`, sección 4.

@@ -10,7 +10,7 @@ Paso a paso en `docs/transcripcion-videollamada-guido.md` ("Poda lineal") y
 contrastado con las órdenes manuales 408404550 / 408386191 en IW33 (13/12/2026).
 
   1. IW31 — ARRE: clase ARRE · ubicación técnica B-VP
-       título = calle + chapa de la 1ª fila + " - PODA LINEAL"
+       título = calle + cuadra de 100 en 100 + " - PODA LINEAL"
        Cl.actv.PM V26 · grupo plan AR1 · responsable C14-0001 · fechas del mes
      Oper: todas las claves de poda (col AE) en orden de fila, después todas las
        de retiro (col AF). Duración 1. En las de poda, Destinatario = chapa de la
@@ -415,8 +415,9 @@ def _completar_cabecera(session, ilart: str, fecha_ini: str, fecha_fin: str) -> 
 
 
 def operaciones_de(orden: OrdenPoda) -> list[tuple[str, str]]:
-    """[(clave, destinatario)]: poda con la chapa de su fila, después retiro sin nada."""
-    return ([(f.clave_poda, f.chapa) for f in orden.filas]
+    """[(clave, destinatario)]: poda con la altura de su fila (la chapa; sin
+    numeración, la de la dirección: `FilaPoda.destinatario`), después retiro sin nada."""
+    return ([(f.clave_poda, f.destinatario) for f in orden.filas]
             + [(f.clave_retiro, "") for f in orden.filas])
 
 

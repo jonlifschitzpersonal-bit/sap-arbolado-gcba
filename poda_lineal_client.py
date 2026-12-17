@@ -180,9 +180,31 @@ class FilaPoda:
         return ident_caso(self.row_index, self.calle, self.chapa)
 
     @property
+    def altura_calle(self) -> Optional[int]:
+        """La altura que ya trae la dirección ('Av. Costanera Rafael Obligado 1055'
+        → 1055): un lugar sin numeración, donde la chapa numera árboles (1, 2, 3…)."""
+        m = re.search(r"\s(\d{3,})$", self.calle or "")
+        return int(m.group(1)) if m else None
+
+    @property
     def cuadra(self) -> Optional[int]:
+        if self.altura_calle is not None:
+            return self.altura_calle // 100
         n = chapa_numero(self.chapa)
         return None if n is None else n // 100
+
+    @property
+    def calle_sin_altura(self) -> str:
+        return re.sub(r"\s\d{3,}$", "", self.calle or "") if self.altura_calle else self.calle
+
+    @property
+    def destinatario(self) -> str:
+        """La "altura" de la operación de poda: la chapa del árbol; sin numeración,
+        la de la dirección redondeada (Alexis, 17/12/2026: "Costanera Rafael
+        Obligado 1000 … una situación particular en donde no hay numeración")."""
+        if self.altura_calle is not None:
+            return str(self.cuadra * 100)
+        return self.chapa
 
 
 @dataclass
@@ -209,12 +231,13 @@ class OrdenPoda:
 
         Alexis, 17/12/2026, sobre la primera orden ('Zabala 2278'): "como es poda de
         corredor tiene que ser de 100 en 100". El destinatario de cada operación sí
-        sigue siendo la chapa de su árbol. Chapa < 100 (Costanera 1055: árboles 1, 2,
-        3…) queda como viene: daría 'calle 0' y la pregunta está abierta con Alexis.
+        sigue siendo la chapa de su árbol. Sin numeración (la dirección ya trae la
+        altura: 'Av. Costanera Rafael Obligado 1055', árboles 1, 2, 3…) va la de la
+        dirección redondeada: 'Av. Costanera Rafael Obligado 1000' (Alexis, 17/12).
         """
         f = self.principal
         altura = f.chapa if not f.cuadra else str(f.cuadra * 100)
-        return " ".join(f"{f.calle} {altura}".split())
+        return " ".join(f"{f.calle_sin_altura} {altura}".split())
 
     def claves_poda(self) -> list[str]:
         return [f.clave_poda for f in self.filas]

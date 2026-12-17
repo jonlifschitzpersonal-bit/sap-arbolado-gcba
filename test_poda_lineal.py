@@ -136,10 +136,19 @@ check("título = calle + cuadra de 100 en 100, no la chapa (Alexis, 17/12/2026)"
 check("el caso real: Zabala 2278 -> Zabala 2200",
       c.agrupar(hoja(fila("Zabala", "2278", "AR-P212", "AR-RP03")))[0][0].titulo_base(),
       "Zabala 2200")
-check("chapa < 100 queda como viene (pregunta abierta con Alexis)",
-      c.agrupar(hoja(fila("Av. Costanera Rafael Obligado 1055", "7", "AR-P212",
-                          "AR-RP03")))[0][0].titulo_base(),
-      "Av. Costanera Rafael Obligado 1055 7")
+costanera, av_c = c.agrupar(hoja(
+    fila("Av. Costanera Rafael Obligado 1055", "7", "AR-P212", "AR-RP03"),
+    fila("Av. Costanera Rafael Obligado 1055", "31/12/1899", "AR-P312", "AR-RP03"),
+    fila("Av. Costanera Rafael Obligado 1055", "", "AR-P112", "AR-RP03")))
+check("sin numeración: una sola orden con todos los árboles, aunque la chapa sea una fecha",
+      ([len(o.filas) for o in costanera], av_c), ([3], []))
+check("y el título va con la altura de la dirección redondeada (Alexis, 17/12/2026)",
+      costanera[0].titulo_base(), "Av. Costanera Rafael Obligado 1000")
+check("y la altura (destinatario) de cada poda también",
+      [f.destinatario for f in costanera[0].filas], ["1000", "1000", "1000"])
+check("chapa < 100 en una calle sin altura propia queda como viene",
+      c.agrupar(hoja(fila("Zabala", "7", "AR-P212", "AR-RP03")))[0][0].titulo_base(),
+      "Zabala 7")
 check("el destinatario sigue siendo la chapa de cada árbol",
       [f.chapa for f in o.filas], ["1876", "1870"])
 check("período noviembre", c.periodo_de("Noviembre", date(2026, 12, 13)),
