@@ -44,7 +44,7 @@ S01060949/26",408384598,408384599,PROG,Cambiar prestacion y aceptado,"aceptado. 
 40,CHARCAS 4670 LD1,S01224232/26,408394764,408394765,PROG,Aceptado,aceptado,platano,16,,AR-PP01,AR-RP02
 41,THAMES 1507,S01224014/26,,,CANC,Denegado,denegado  ,,,Cancelado,,AR-RP01
 42,THAMES 1506,S01223998/26,,,CANC,Denegado,denegado  ,,,Cancelado,,AR-RP01
-43,BAEZ 455,S01234293/26,408394960,408394961,PROG,Aceptado,aceptado,gomero,17,,AR-PP01,AR-RP02
+43,BAEZ 455,S01234293/26,408394960,408394961,PROG,Aceptado,aceptado,gomero,17,diciembre,AR-PP01,AR-RP02
 44,DORREGO AV. 3510 LA3,S01236061/26,408394964,408394965,PROG,,REALIZADO EN EMERGENCIAS PODA COMO 3501,fresno,13,,AR-PP01,AR-RP02
 45,GORRITI 5245,S01232182/26,,,CANC,Denegado,"No hay árboles en el frente. 5233 grevillea 22/*55 no tiene enredadera. 5253 liquidambar 10/*35 no tiene enredadera.
 Denegado",,,,,AR-RP01
@@ -220,40 +220,40 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 213,EL SALVADOR 5670,S01337177/26,408408388,408408391,REOK,Aceptado,,fresno,11,diciembre,AR-PP01,AR-RP01
 214,GODOY CRUZ 3000,S01337476/26,,,CANC,Denegado, No se observan riesgos en el arbolado de la direccion mencionada,,,,,AR-RP01
 215,HONDURAS AV. 3846,S01337721/26,408408394,408408397,REOK,Aceptado,,ficus,9,diciembre,AR-PP01,AR-RP01
-216,,,,,,segunda posicion,,Tipuana Tipu (Tipa blanca),21,diciembre,AR-PP02,AR-RP03
-217,"JUSTO, JUAN B. AV. 663",S01338517/26,408408280,408408282,PROG,Aceptado,,platano,27,,AR-PP01,AR-RP03
-218,"JUSTO, JUAN B. AV. 663",,,,,segunda posicion,,platano,28,,AR-PP02,
+216,,S01337721/26,,,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),21,diciembre,AR-PP02,AR-RP03
+217,"JUSTO, JUAN B. AV. 663",S01338517/26,408408280,408408282,PROG,Aceptado,,platano,27,diciembre,AR-PP01,AR-RP03
+218,"JUSTO, JUAN B. AV. 663",S01338517/26,,,,segunda posicion,,platano,28,diciembre,AR-PP02,
 219,MALABIA 2090,S01336815/26,408407632,408407634,REOK,Aceptado,,Melia azedarach (Paraiso),10,diciembre,AR-PP01,AR-RP01
 220,MALABIA 2359,S01338089/26,,,CANC,Denegado,Se realizó el 14/12/ 26 al 2391 ex,,,,,AR-RP01
 221,NICARAGUA 4356,S01339113/26,408407639,408407640,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
-222,ORTEGA Y GASSET 1929,S01337593/26,408408284,408408286,PROG,Aceptado,,fresno,15,,AR-PP01,AR-RP02
-223,"SALGUERO, JERONIMO 1225",S01338703/26,408408288,408408289,PROG,Aceptado,,fresno,15,,AR-PP01,AR-RP02
-224,"SCALABRINI ORTIZ, RAUL AV. 2234",S01338008/26,408408502,408408504,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),9,diciembre,AR-PP01,AR-RP01
-225,BONPLAND 1481,S01339332/26,408407643,408407644,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),6,diciembre,AR-PP01,AR-RP01
-226,BONPLAND 1481,,,408407644,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),16,diciembre,AR-PP02,AR-RP02
-227,BONPLAND 1481,,,408407644,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP02,AR-RP02
-228,GORRITI 5113,S01339773/26,,,CANC,Denegado,"No explicita qué requiere, dio mal el contacto, no contestaron timbre",,,Cancelado,,AR-RP01
-229,GUATEMALA 4689,S01339947/26,,,CANC,Denegado,"	
+222,ORTEGA Y GASSET 1929,S01337593/26,408408284,408408286,PROG,Aceptado,,fresno,15,diciembre,AR-PP01,AR-RP02
+223,"SALGUERO, JERONIMO 1225",S01338703/26,408408288,408408289,PROG,Aceptado,,fresno,15,diciembre,AR-PP01,AR-RP02
+224,,S01338703/26,,,INIC,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),15,diciembre,AR-PP02,AR-RP02
+225,,S01338703/26,,,INIC,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),15,diciembre,AR-PP02,AR-RP02
+226,"SCALABRINI ORTIZ, RAUL AV. 2234",S01338008/26,408408502,408408504,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),9,diciembre,AR-PP01,AR-RP01
+227,BONPLAND 1481,S01339332/26,408407643,408407644,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),6,diciembre,AR-PP01,AR-RP01
+228,BONPLAND 1481,,,408407644,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),16,diciembre,AR-PP02,AR-RP02
+229,BONPLAND 1481,,,408407644,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP02,AR-RP02
+230,GORRITI 5113,S01339773/26,,,CANC,Denegado,"No explicita qué requiere, dio mal el contacto, no contestaron timbre",,,Cancelado,,AR-RP01
+231,GUATEMALA 4689,S01339947/26,,,CANC,Denegado,"	
 Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para mas de detalle",,,Cancelado,,AR-RP01
-230,"SCALABRINI ORTIZ, RAUL AV. 1850",S01340371/26,408407647,408407649,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP01,AR-RP01
-231,"SCALABRINI ORTIZ, RAUL AV. 1850",S01340371/26,408407647,408407649,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP02,AR-RP01
-232,"SCALABRINI ORTIZ, RAUL AV. 1850",S01340371/26,408407647,408407649,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP02,AR-RP01
-233,MAURE 2258,S01342573/26,,,,Aceptado,,platano,27,,AR-PP01,AR-RP03
-234,MAURE 2258,S01342573/26,,,,segunda posicion,,platano,26,,AR-PP02,AR-RP03
-235,ARAOZ 2700,S01344519/26,,,INIC,,,,,,,AR-RP01
-236,OLLEROS 2239,S01342641/26,,,INIC,,,,,,,AR-RP01
-237,OLLEROS 2270,S01344696/26,,,INIC,,,,,,,AR-RP01
-238,"SALGUERO, JERONIMO 1630",S01344262/26,,,INIC,,,,,,,AR-RP01
-239,"SALGUERO, JERONIMO 1674",S01344177/26,,,INIC,,,,,,,AR-RP01
-240,THAMES 1787,S01343747/26,,,INIC,,,,,,,AR-RP01
-241,MEDRANO 1037,S01346980/26,,,INIC,,,,,,,AR-RP01
-242,SOLER 4525,S01346710/26,,,INIC,,,,,,,AR-RP01
-243,REPUBLICA DE ESLOVENIA 1985,S01344868/26,,,,Cambiar prestacion y aceptado,,Fraxinus sp. (Fresno),12,diciembre,AR-PP01,AR-RP01
-244,,,,,,,,,,,,AR-RP01
-245,,,,,,,,,,,,AR-RP01
-246,,,,,,,,,,,,AR-RP01
-247,,,,,,,,,,,,AR-RP01
-248,,,,,,,,,,,,AR-RP01
+232,"SCALABRINI ORTIZ, RAUL AV. 1850",S01340371/26,408407647,408407649,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP01,AR-RP01
+233,"SCALABRINI ORTIZ, RAUL AV. 1850",S01340371/26,408407647,408407649,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP02,AR-RP01
+234,"SCALABRINI ORTIZ, RAUL AV. 1850",S01340371/26,408407647,408407649,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),4,diciembre,AR-PP02,AR-RP01
+235,MAURE 2258,S01342573/26,,,,Aceptado,,platano,27,,AR-PP01,AR-RP03
+236,MAURE 2258,S01342573/26,,,,segunda posicion,,platano,26,,AR-PP02,AR-RP03
+237,ARAOZ 2700,S01344519/26,,,INIC,Denegado,No corresponde a arbolado,,,,,AR-RP01
+238,OLLEROS 2239,S01342641/26,,,INIC,Denegado,"Segun inspector no se cayo ninguna rama arriba de autos, solamente aserrin obvio de cuando se cortan ramas",,,,,AR-RP01
+239,OLLEROS 2270,S01344696/26,,,INIC,Denegado,Se realizó la poda el 15/12/26 con hidro grande. Se ejecutó hasta lo máximo que llegaba la hidro,,,,,AR-RP01
+240,"SALGUERO, JERONIMO 1630",S01344262/26,,,INIC,Denegado,No se observo interferencia con luminaria,,,,,AR-RP01
+241,"SALGUERO, JERONIMO 1674",S01344177/26,,,INIC,Aceptado,,platano,25,,,AR-RP03
+242,THAMES 1787,S01343747/26,,,INIC,Denegado,No corresponde q arbolado,,,,,AR-RP01
+243,MEDRANO 1037,S01346980/26,,,INIC,,,,,,,AR-RP01
+244,SOLER 4525,S01346710/26,,,INIC,,,,,,,AR-RP01
+245,REPUBLICA DE ESLOVENIA 1985,S01344868/26,,,,Cambiar prestacion y aceptado,,Fraxinus sp. (Fresno),12,diciembre,AR-PP01,AR-RP01
+246,"MATIENZO, BENJAMIN, TENIENTE 1900",S01345892/26,,,,Cambiar prestacion y aceptado,,fresno,10,,,AR-RP01
+247,URIARTE 1816,S01348274/26,,,INIC,,,,,,,AR-RP01
+248,CONVENCION 1993,S01349558/26,,,INIC,,,,,,,AR-RP01
 249,,,,,,,,,,,,AR-RP01
 250,,,,,,,,,,,,AR-RP01
 251,,,,,,,,,,,,AR-RP01
@@ -653,3 +653,5 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 645,,,,,,,,,,,,AR-RP01
 646,,,,,,,,,,,,AR-RP01
 647,,,,,,,,,,,,AR-RP01
+648,,,,,,,,,,,,AR-RP01
+649,,,,,,,,,,,,AR-RP01
