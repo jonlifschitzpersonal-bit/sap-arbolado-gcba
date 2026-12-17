@@ -80,8 +80,8 @@ rows = hoja(
 ordenes, avisos = c.agrupar(rows)
 check("sin avisos", avisos, [])
 titulos = [o.titulo_base() for o in ordenes]
-check("4 órdenes", titulos, ["Cnel Diaz 1876", "Cnel Diaz 1910", "Av. Figueroa Alcorta 3499",
-                             "Cnel Diaz 1840"])
+check("4 órdenes", titulos, ["Cnel Diaz 1800", "Cnel Diaz 1900", "Av. Figueroa Alcorta 3400",
+                             "Cnel Diaz 1800"])
 o = ordenes[0]
 check("cuadra 18 noviembre = 4 árboles", [f.chapa for f in o.filas], ["1876", "1876", "1862", "1806"])
 check("operaciones: todas las AE y después todas las AF", o.operaciones(),
@@ -131,7 +131,17 @@ check("y se avisa pidiendo el nº de orden", "dice REOK pero la col ARRE está v
 print("\n4. título, período y memoria")
 o = c.agrupar(hoja(fila("Cnel Diaz", "1876", "AR-P109", "AR-RP01"),
                    fila("Cnel Diaz", "1870", "AR-P209", "AR-RP01")))[0][0]
-check("título = calle + chapa de la 1ª fila", o.titulo_base(), "Cnel Diaz 1876")
+check("título = calle + cuadra de 100 en 100, no la chapa (Alexis, 17/12/2026)",
+      o.titulo_base(), "Cnel Diaz 1800")
+check("el caso real: Zabala 2278 -> Zabala 2200",
+      c.agrupar(hoja(fila("Zabala", "2278", "AR-P212", "AR-RP03")))[0][0].titulo_base(),
+      "Zabala 2200")
+check("chapa < 100 queda como viene (pregunta abierta con Alexis)",
+      c.agrupar(hoja(fila("Av. Costanera Rafael Obligado 1055", "7", "AR-P212",
+                          "AR-RP03")))[0][0].titulo_base(),
+      "Av. Costanera Rafael Obligado 1055 7")
+check("el destinatario sigue siendo la chapa de cada árbol",
+      [f.chapa for f in o.filas], ["1876", "1870"])
 check("período noviembre", c.periodo_de("Noviembre", date(2026, 12, 13)),
       ("01.11.2026", "30.11.2026", "11/2026"))
 check("en enero, diciembre es del año anterior", c.periodo_de("diciembre", date(2027, 1, 5)),

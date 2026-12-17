@@ -38,7 +38,7 @@ Va al **PDF de Guido**, sin cargar: chapa que no es número, AE o AF vacía, mes
 
 ## SAP
 
-**IW31 (ARRE)**: clase ARRE, `B-VP`. Título = calle + chapa de la 1ª fila + ` - PODA LINEAL`. Cl.actv.PM
+**IW31 (ARRE)**: clase ARRE, `B-VP`. Título = calle + **cuadra de 100 en 100** + ` - PODA LINEAL` (`Zabala 2200`, no la chapa `2278`: Alexis, 17/12/2026). Chapa < 100 queda como viene (pregunta abierta). Cl.actv.PM
 `V26` ("PODA VERDE 2026"; en la transcripción "B-26"), grupo plan `AR1`, responsable `C14-0001`, fechas
 del mes de liquidación.
 - **Oper**: todas las AE en orden de fila y después todas las AF, duración 1. **Destinatario** (columna
@@ -79,6 +79,8 @@ del mes de liquidación.
   la revise (`avisar_primera_orden`, una sola vez; marca `poda_lineal_primera_orden_avisada.txt`).
 
 ## Preguntas abiertas para Guido
+
+- Título con chapas < 100 (Costanera Rafael Obligado 1055: árboles 1, 2, 3…): con la regla de la centena quedaría `… 1055 0`. Preguntado a Alexis el 17/12/2026; mientras, va la chapa como viene.
 
 - Ninguna orden manual tiene Destinatario ni `ARB-DG`, aunque los pidió en el video: ¿se exigen?
 - Cl.actv.PM de 2027.

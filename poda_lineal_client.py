@@ -205,8 +205,16 @@ class OrdenPoda:
         return periodo_de(self.mes)
 
     def titulo_base(self) -> str:
-        """'Figueroa Alcorta 3400': calle + chapa de la 1ª fila (Guido, 11/12/2026)."""
-        return " ".join(f"{self.principal.calle} {self.principal.chapa}".split())
+        """'Zabala 2200': calle + la CUADRA redondeada a la centena, no la chapa del árbol.
+
+        Alexis, 17/12/2026, sobre la primera orden ('Zabala 2278'): "como es poda de
+        corredor tiene que ser de 100 en 100". El destinatario de cada operación sí
+        sigue siendo la chapa de su árbol. Chapa < 100 (Costanera 1055: árboles 1, 2,
+        3…) queda como viene: daría 'calle 0' y la pregunta está abierta con Alexis.
+        """
+        f = self.principal
+        altura = f.chapa if not f.cuadra else str(f.cuadra * 100)
+        return " ".join(f"{f.calle} {altura}".split())
 
     def claves_poda(self) -> list[str]:
         return [f.clave_poda for f in self.filas]

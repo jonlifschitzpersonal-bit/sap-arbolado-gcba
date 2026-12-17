@@ -1134,3 +1134,14 @@ anterior esa misma consulta había traído 3 (desde 14/12) y por eso no se habí
 - Test: `test_iw67_un_resultado.py` (con un doble de la consulta, el título real de la pantalla).
 - Nada que recuperar: la ventana arranca en la última bajada OK (08:19), así que la de las 12:00
   copia lo que faltó.
+
+## 17/12/2026 — Poda lineal: el título lleva la cuadra, no la chapa
+
+- La primera orden (ARRE 408408614 / ARME 408408615, filas 972–973) salió `Zabala 2278 - PODA LINEAL`.
+  Alexis: "como es poda de corredor tiene que ser de 100 en 100" ⇒ `Zabala 2200`. La agrupación ya era
+  por centena; sólo el título usaba la chapa del 1er árbol. El destinatario de cada operación sigue
+  siendo la chapa de su árbol (Alexis no lo objetó).
+- Corregidas en SAP las dos órdenes con `_diagnostico_sap_titulo_poda_2026-12-17.py` (IW32, sólo si
+  decían el título viejo; relectura IW33 OK). El ARME estaba en ACEP y SAP dejó editar el título.
+- Chapa < 100 (Costanera 1055, árboles numerados): queda la chapa; preguntado a Alexis.
+- Test: `test_poda_lineal.py`, sección 4.
