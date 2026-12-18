@@ -1065,7 +1065,8 @@ módulos de puntuales, sin aviso, completar y cancelar). Los mensajes al PDF cal
   la condición y, si no se entendía, se avisaba: sin esto, 7 casos (filas 28, 31, 34, 35, 61, 68,
   180) habrían quedado en silencio. Con las dos vacías no se avisa (reclamo recién bajado, sin relevar).
 - `Denegado` lo sigue cancelando `_cancelar_denegados.py` (mismo `es_condicion_no_se_carga`).
-- `Cambiar prestacion y aceptado` no se carga: va al PDF hasta que Guido diga quién cambia la prestación.
+- ~~`Cambiar prestacion y aceptado` no se carga: va al PDF hasta que Guido diga quién cambia la
+  prestación.~~ Guido lo había dicho en esa misma llamada; corregido el 18/12/2026 (ver esa entrada).
 - El backup a git conserva ESTADO, Observaciones y el mes (whitelist actualizada).
 
 Verificado contra el Sheet a las 11:43: `verificar_sheet.py` OK, los mismos 5 avisos pendientes que
@@ -1178,3 +1179,34 @@ agregaron las 4 con `completar_orden` sobre el ARME y se aceptó).
 **Primeras aceptaciones reales (18/12, con OK de Jonathan):** ORTEGA Y GASSET 1929 (ARME `408408286`) y BAEZ 455
 (`408394961`, clasif. 11/2026 -> 12/2026), releídas en ACEP / AR3 y en REOK en el Sheet. CABELLO 3914
 (`408406703`) la aceptó Alexis a mano: ACEP en SAP.
+
+## 18/12/2026 — PUNTUALES: cambiar prestación + orden, y la Clave Modelo vacía ya no se completa
+
+Alexis, por WhatsApp, sobre el documento de requisitos por flujo. Jonathan dio el OK a las dos cosas.
+
+**`Cambiar prestacion y aceptado`.** Guido, 14/12/2026 10:34: *"cuando dice cambiar prestación, que vaya y
+cambie la prestación a poda. Y después le genere la orden … como hace siempre"* (ej.: un reclamo de
+extracción que viene puntual). Lo habíamos anotado como pendiente de definir: error nuestro. Ahora es
+una 1ª posición más (`CONDICION_CAMBIAR_PRESTACION`), y antes de IW22 `sap_prestacion_puntual.cambiar_a_poda`:
+- lee el reclamo en IW23: con orden, cerrado, con más de una prestación o con una que no es de arbolado
+  ⇒ no se toca y va al PDF; si SAP falla ⇒ Telegram (`no se pudo cambiar la prestacion`). Nunca hay orden;
+- si no, usa `sap_intervencion.derivar` (6.06 / ARP, releído). Si ya estaba en 6.06 / ARP no graba.
+- Sólo el texto exacto del desplegable: "cambiar prestacion" suelto sigue yendo al PDF.
+Probado con SAP simulado; **falta ver el primer cambio real** desde puntuales.
+
+**Clave Modelo.** Alexis: *"si está vacía que no complete la orden, prefiero que en caso de faltar la clave
+modelo sea un error de carga a que se genere una orden con una clave modelo que no corresponde"*. Reemplaza
+lo que eligió Guido el 26/11 (U de la 1ª ⇒ `AR-PP01`). Medido: del 27/11 al 18/12, 41 de 83 reclamos
+cargados llevaban la clave puesta por la IA. Puntuales sin aviso (Niño) no se tocó: no hablaron de él.
+
+**Visto y no corregido (no lo pidieron):** un reclamo con ESTADO elegido y la col E vacía en la fila principal
+no se carga ni lo avisa nadie. MAURE 2258 (`S01342573/26`) estaba así desde el 16/12, y REPUBLICA DE
+ESLOVENIA 1985, MATIENZO 1900 y COSTA RICA 5863 desde el 18/12. `intervencion_drive` tampoco pone INIC
+cuando copia un reclamo derivado a PUNTUALES.
+
+**Corregido el mismo día (Jonathan): la posición agregada va también al ARME.** `_completar_ordenes.py` lee los dos
+en IW33 antes de tocar nada (`plan_arme`): ARME igual a la orden ⇒ se le agrega lo mismo; ya las tiene ⇒ nada;
+no está en EJEC ⇒ no se toca ni él ni la orden (PDF de Guido); distinto ⇒ no se adivina (Telegram). La fila se anota
+apenas la orden queda verificada, para que una falla del ARME no la haga agregar dos veces. Test:
+`test_completar_arme.py`. La escritura sobre el ARME se comprobó con SALGUERO 1225; el paso completo todavía no
+corrió en SAP con un caso.

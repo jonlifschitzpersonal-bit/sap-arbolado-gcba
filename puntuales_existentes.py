@@ -12,9 +12,9 @@ Toma los reclamos con orden y ARME, en PROG, con el mismo mes de liquidación en
 todas sus filas (en curso o anterior, como el resto del flujo). NO crea órdenes:
 
   1. IW33 sobre el ARME: tiene que ser ARME, estar en EJEC/TFIN y tener EXACTAMENTE
-     las claves de la planilla. `_completar_ordenes.py` agrega la 2ª/3ª posición
-     sólo a la ARRE: aceptar el ARME sin ellas liquida trabajo de menos, y después
-     no se puede agregar.
+     las claves de la planilla. Hasta el 18/12/2026 la 2ª/3ª posición
+     agregada después iba sólo a la ARRE: aceptar el ARME sin ellas liquida trabajo
+     de menos, y después no se puede agregar.
   2. IW32: ARC -> AR3, campo clasif. = mes de la fila, EJEC -> TFIN -> ACEP, grabar.
      Es la misma mecánica de la aceptación de extracciones y se usa la de ahí.
   3. Releer en IW33 y recién entonces REOK en la col E, por contenido (reclamo +

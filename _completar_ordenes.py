@@ -1,8 +1,9 @@
 """
 Completa órdenes ARRE que quedaron con menos posiciones de las que el aviso tenía
-(por el bug del filtro sin tildes en drive_client). NO crea órdenes nuevas, NO toca
-los ARMEs ya existentes — solo abre cada orden en IW32, agrega las operaciones U/V
-faltantes y la Ampliación de cada una, y guarda.
+(por el bug del filtro sin tildes en drive_client). NO crea órdenes nuevas: abre cada
+orden en IW32, agrega las operaciones U/V faltantes y la Ampliación de cada una, y guarda.
+Desde el 18/12/2026 hace lo mismo en el ARME, que es lo que se acepta y se liquida: antes
+quedaba con menos posiciones que la orden (SALGUERO 1225).
 
 Después escribe al Drive las filas INIC que correspondían a las posiciones agregadas
 (las marca PROG con el MISMO número de orden + ARME que ya tenían sus hermanas).
@@ -16,7 +17,7 @@ import json
 import logging
 import re
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
@@ -105,8 +106,7 @@ def _leer_casos_incompletos():
     **vacía** o ya en `REOK`.
 
     Las claves U/V vacías siguen la misma regla que la carga normal
-    (`drive_client.completar_claves`, Guido 26/11/2026): sólo la U de la 1ª
-    posición se completa. Una posición que sigue sin U o sin V NO se agrega —
+    (`drive_client.completar_claves`, Alexis 18/12/2026): no se completa ninguna. Una posición que sigue sin U o sin V NO se agrega —
     `completar_orden` saltearía la fila de Oper y la posición quedaría a medio
     agregar—: el caso espera y va al PDF de Guido.
     """
@@ -342,6 +342,54 @@ def completar_orden(session, orden: str, faltantes: list[dict], aviso: str = "")
     logger.info(f"  orden {orden}: guardada con posiciones agregadas")
 
 
+def claves_nuevas(faltantes: list[dict]) -> Counter:
+    return Counter(f[c].strip().upper() for f in faltantes for c in ("U", "V"))
+
+
+def plan_arme(arre: dict, arme: dict, numero_arme: str, faltantes: list[dict]) -> tuple[str, str]:
+    """Qué hacer con el ARME, leídos los dos en IW33 ANTES de agregar nada.
+
+    ("agregar", "")   le faltan las mismas posiciones que a la orden;
+    ("nada", "")      ya las tiene (se las cargaron a mano);
+    ("cerrado", st)   no está en EJEC: no se le agrega trabajo, ni a él ni a la orden;
+    ("distinto", m)   no tiene lo mismo que la orden: no se adivina, lo mira una persona.
+    """
+    if arme.get("aufnr") != numero_arme.lstrip("0") or not arme.get("operaciones"):
+        raise RuntimeError(f"no se pudo leer el ARME {numero_arme} en IW33 — no se agrega nada")
+    if not arre.get("operaciones"):
+        raise RuntimeError("no se pudieron leer las operaciones de la orden en IW33 — "
+                           "no se agrega nada")
+    status = arme.get("status", "").strip()
+    if arme.get("clase") != "ARME":
+        return "distinto", f"la orden {numero_arme} de la col D es clase '{arme.get('clase')}'"
+    if status not in ESTADOS_ORDEN_REPARABLES:
+        return "cerrado", status
+    en_arre = Counter(c.upper() for _, c, _ in arre["operaciones"])
+    en_arme = Counter(c.upper() for _, c, _ in arme["operaciones"])
+    if en_arme == en_arre:
+        return "agregar", ""
+    if en_arme == en_arre + claves_nuevas(faltantes):
+        return "nada", ""
+    return "distinto", (f"el ARME {numero_arme} tiene {sorted(en_arme.elements())} y la orden "
+                        f"tenía {sorted(en_arre.elements())}")
+
+
+def completar_arme(session, arme: str, antes: dict, faltantes: list[dict], aviso: str) -> None:
+    """Agrega al ARME las mismas posiciones que a la orden y lo verifica en IW33."""
+    import sap_aceptar_extracciones as s
+    try:
+        completar_orden(session, arme, faltantes, aviso)
+    except Exception:
+        s.salir_sin_grabar(session)
+        raise
+    esperadas = Counter(c.upper() for _, c, _ in antes["operaciones"]) + claves_nuevas(faltantes)
+    quedo = Counter(c.upper() for _, c, _ in s.leer_arme(arme)["operaciones"])
+    if quedo != esperadas:
+        raise RuntimeError(f"al releer el ARME {arme} tiene {sorted(quedo.elements())} en vez de "
+                           f"{sorted(esperadas.elements())}")
+    logger.info(f"  ARME {arme}: relectura OK — {sum(quedo.values())} operacion/es")
+
+
 def _seleccionar_fila_oper_local(session, idx: int):
     tabla = session.findById(TABLA_OPER)
     try:
@@ -477,6 +525,28 @@ def main():
                 continue
             logger.info(f"  orden {c['orden']}: status de usuario '{status}' — se puede completar")
 
+            # El ARME se mira ANTES de tocar la orden (18/12/2026).
+            accion, detalle, arme_antes = "nada", "", {}
+            if c["arme"]:
+                import sap_aceptar_extracciones as s
+                arme_antes = s.leer_arme(c["arme"])
+                accion, detalle = plan_arme(s.leer_arme(c["orden"]), arme_antes,
+                                            c["arme"], c["faltantes"])
+                if accion == "cerrado":
+                    logger.warning(
+                        f"Fila {c['faltantes'][0]['row']} ({c['faltantes'][0]['direccion'] or 'sin direccion'} "
+                        f"/ {c['aviso']}): el ARME {c['arme']} está en status de usuario "
+                        f"'{detalle}' y no en {'/'.join(ESTADOS_ORDEN_REPARABLES)} — NO se le "
+                        f"agrega la posición faltante. Agregarle trabajo a una orden ya dada "
+                        f"por terminada cambia lo que se liquida: lo decide Guido.")
+                    omitidos.append({"aviso": c["aviso"], "orden": c["orden"], "status": detalle})
+                    continue
+                _ir_a_transaccion(session, "IW32")
+                session.findById("wnd[0]/usr/ctxtCAUFVD-AUFNR").Text = c["orden"]
+                session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+                time.sleep(PAUSA_L)
+                _confirmar_advertencias(session)
+
             antes = _contar_filas_oper_de_orden(session, c["orden"])
             completar_orden(session, c["orden"], c["faltantes"], c["aviso"])
 
@@ -486,7 +556,19 @@ def main():
             logger.info(f"  orden {c['orden']}: relectura OK — {len(claves)} operacion/es "
                         f"({', '.join(claves)})")
 
+            # Se anota ya: si fallara el ARME, la corrida siguiente no tiene que volver a
+            # agregarle la posición a la orden.
             _marcar_filas_prog(sheet, c["faltantes"], c["orden"], c["arme"])
+            try:
+                if accion == "agregar":
+                    completar_arme(session, c["arme"], arme_antes, c["faltantes"], c["aviso"])
+                elif accion == "distinto":
+                    raise RuntimeError(detalle)
+            except Exception as e:
+                raise RuntimeError(
+                    f"la orden {c['orden']} quedó completa pero falla al cargar en SAP las "
+                    f"posiciones del ARME {c['arme']}: {e} — agregarlas a mano antes de aceptarlo"
+                ) from e
             exitosos.append({
                 "aviso": c["aviso"],
                 "orden": c["orden"],
