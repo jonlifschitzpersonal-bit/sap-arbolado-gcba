@@ -1149,3 +1149,31 @@ anterior esa misma consulta había traído 3 (desde 14/12) y por eso no se habí
   "Altura" = destinatario: es la palabra que usa Alexis para esa columna ("cargarle las claves
   modelos altura").
 - Test: `test_poda_lineal.py`, sección 4.
+
+## 18/12/2026 — Puntuales aceptados: también la orden que YA existía
+
+**Qué pasó.** CABELLO 3914 (`S01328501/26`): orden creada el 14/12 sin mes; `diciembre` se cargó el 16/12 y
+nadie la aceptó. Lo vio Alexis con el plazo vencido (17/12). El flujo sólo miraba filas en INIC. En los
+backups del Sheet del 14 al 17/12 hay **14 órdenes** con el mes puesto después de creadas; la IA no aceptó
+ninguna.
+
+**Regla (Alexis, WhatsApp 18/12 11:43):** "una vez que se genera la orden, se manda a hacer, una vez que se
+hace se coloca el mes de liquidación … y ahí hay que pasarlo a REOK". Reemplaza el "sólo órdenes nuevas" que
+habíamos decidido el 14/12.
+
+**Cómo quedó:** `puntuales_existentes.py`, 2ª mitad de `main_puntuales_aceptados.py`. **Apagado**
+(`ACEPTAR_EXISTENTES = False`) hasta el OK de Jonathan a la primera aceptación real; a mano,
+`--existentes --aviso …`. Test: `test_puntuales_existentes.py`.
+
+**El ARME puede tener menos posiciones que la orden.** `_completar_ordenes.py` agrega la 2ª/3ª posición
+sólo a la ARRE ("NO toca los ARMEs ya existentes"), y lo que se acepta es el ARME. Por eso se comparan las
+claves del ARME con la planilla y, si no coinciden, no se acepta y avisa por Telegram. **Abierto:** agregar
+la posición también al ARME (SALGUERO 1225, leída en IW33
+el 18/12 12:05: la ARRE `408408288` tiene 6 operaciones y el ARME `408408289` sólo 2. No se aceptó).
+
+**Supuesto, por analogía con extracciones y corte de raíz:** si el campo clasif. del ARME es de otro mes
+(BAEZ 455, creada en noviembre), se pone el mes de liquidación. Para puntuales no lo dijeron.
+
+**Primeras aceptaciones reales (18/12, con OK de Jonathan):** ORTEGA Y GASSET 1929 (ARME `408408286`) y BAEZ 455
+(`408394961`, clasif. 11/2026 -> 12/2026), releídas en ACEP / AR3 y en REOK en el Sheet. CABELLO 3914
+(`408406703`) la aceptó Alexis a mano: ACEP en SAP.

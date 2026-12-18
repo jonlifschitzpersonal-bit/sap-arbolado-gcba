@@ -19,10 +19,15 @@ Por aviso:
     3. IW33 -> relee el ARME              (`verificar_arme`)
     4. Drive: C = ARRE, D = ARME, E = REOK (o PROG si el ARME no quedó aceptado)
 
+Después acepta las órdenes que YA existían (en PROG) y a las que les pusieron el mes
+más tarde, que es lo normal (Alexis, 18/12/2026): `puntuales_existentes.py`. Se
+prende con `ACEPTAR_EXISTENTES`.
+
 Uso:
     py main_puntuales_aceptados.py --dry-run     # lista los casos, no toca nada
     py main_puntuales_aceptados.py --aviso S01324040/26
     py main_puntuales_aceptados.py --limit 1
+    py main_puntuales_aceptados.py --existentes --aviso S01337593/26   # sólo esa orden ya creada
 
 Corre con su propia tarea, `ArboladoGCBA_PuntualesAceptados_Diaria` (14:45 L-V,
 `run_puntuales_aceptados.bat`), según el cronograma del cliente del 14/12/2026;
@@ -50,6 +55,9 @@ SKIP_FILE = Path("skip_puntuales_aceptados.txt")
 FLUJO = "PUNTUALES ACEPTADOS"
 ESTADO_FINAL = "REOK"
 ESTADO_SIN_ACEPTAR = "PROG"
+# Aceptar en la corrida programada las órdenes que ya estaban en PROG. Apagado hasta
+# que Jonathan dé el OK a la primera aceptación real (18/12/2026); a mano, `--existentes`.
+ACEPTAR_EXISTENTES = False
 
 logger = logging.getLogger(__name__)
 
@@ -150,12 +158,84 @@ def procesar_aviso(aviso, sheet) -> dict:
             "posiciones": len(aviso.posiciones), "mes": _mes(aviso)}
 
 
+def existentes_pendientes(sheet=None) -> tuple[list, list[str]]:
+    """(órdenes en PROG a aceptar, avisos para Guido), sin las del skip."""
+    import drive_client as dc
+    import puntuales_existentes as pe
+    sheet = sheet or get_sheet_instance()
+    rows = sheet.get_all_values()
+    # Sin poder leer el color, `None`: cualquier fila hermana sin cargar frena la orden.
+    ordenes, avisos = pe.leer(rows, dc.leer_filas_blancas(sheet, len(rows)))
+    skip = _cargar_skip()
+    return [o for o in ordenes if o.aviso.numero.upper() not in skip], avisos
+
+
+def aceptar_existentes(args, inicio: datetime) -> int:
+    """Acepta las órdenes ya creadas a las que les pusieron el mes después."""
+    import puntuales_existentes as pe
+    try:
+        sheet = get_sheet_instance()
+        ordenes, avisos = existentes_pendientes(sheet)
+    except Exception as e:
+        logger.error(f"{FLUJO}: error leyendo el Drive: {e}", exc_info=True)
+        return 1
+    activo = ACEPTAR_EXISTENTES or args.existentes
+    for a in avisos:
+        logger.log(logging.WARNING if activo else logging.INFO, a)
+    if args.aviso:
+        ordenes = [o for o in ordenes if o.aviso.numero.upper() == args.aviso.strip().upper()]
+    if args.limit:
+        ordenes = ordenes[:args.limit]
+    logger.info(f"{FLUJO}: {len(ordenes)} orden(es) ya creadas para aceptar")
+    for o in ordenes:
+        logger.info(f"  {o.ident()} [{o.mes}]: orden {o.orden} / ARME {o.arme}, "
+                    f"{len(o.aviso.posiciones)} posición/es")
+    if args.dry_run or not ordenes:
+        return 0
+    if not activo:
+        logger.info(f"{FLUJO}: aceptar las ya creadas está apagado (ACEPTAR_EXISTENTES)")
+        return 0
+
+    ok, errores = [], []
+    for o in ordenes:
+        res = {"aviso": o.aviso.numero, "direccion": o.direccion, "orden": o.orden,
+               "arme": o.arme, "posiciones": len(o.aviso.posiciones), "mes": o.mes,
+               "ya_creada": True}
+        try:
+            resultado = pe.aceptar(o)
+            pe.marcar_reok(sheet, o)
+            logger.info(f"{o.ident()}: OK — ARME {o.arme} "
+                        f"{'ya estaba aceptado' if resultado == 'ya_aceptado' else 'aceptado'}, "
+                        f"{ESTADO_FINAL}")
+            if resultado == "aceptado":
+                ok.append(res)
+        except Exception as e:
+            msg = f"{o.ident()}: falla al aceptar en SAP — {e}"
+            logger.error(msg, exc_info=True)
+            errores.append({**res, "error": msg})
+            # "sigue sin marcar REOK" = se miró y no da: es de ese caso, siguen los otros.
+            if "sin marcar REOK" not in str(e) and not args.seguir_en_error:
+                logger.error(f"{FLUJO}: se corta la corrida en el primer error")
+                break
+    try:
+        from sap_client import _get_session, _reset_a_menu_principal
+        _reset_a_menu_principal(_get_session())
+    except Exception:
+        pass
+    _guardar_historial(inicio, ok, errores)
+    logger.info(f"Resumen {FLUJO} (ya creadas): {len(ok)}/{len(ordenes)} aceptadas, "
+                f"{len(errores)} con error")
+    return 0 if not errores else 3
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description="Puntuales aceptados")
     p.add_argument("--dry-run", action="store_true", help="lista los casos; no toca SAP ni Drive")
     p.add_argument("--aviso", type=str, default=None, help="sólo ese aviso")
     p.add_argument("--limit", type=int, default=None, help="máximo de órdenes a crear")
     p.add_argument("--seguir-en-error", action="store_true", help="no cortar al primer error")
+    p.add_argument("--existentes", action="store_true",
+                   help="sólo aceptar órdenes ya creadas (en PROG), aunque esté apagado")
     args = p.parse_args()
 
     configurar_logging()
@@ -163,6 +243,15 @@ def main() -> int:
     logger.info("=" * 60)
     logger.info(f"{FLUJO} — inicio {inicio:%Y-%m-%d %H:%M:%S}{' (DRY-RUN)' if args.dry_run else ''}")
 
+    if args.existentes:
+        return aceptar_existentes(args, inicio)
+    codigo = crear_aceptadas(args, inicio)
+    # Si la creación se cortó (Drive, estructura, SAP), no se sigue con las ya creadas.
+    return codigo or aceptar_existentes(args, inicio)
+
+
+def crear_aceptadas(args, inicio: datetime) -> int:
+    """Crea ya aceptadas las órdenes de los reclamos nuevos que traen el mes."""
     try:
         avisos = leer_avisos_pendientes(dry_run=False, aceptados=True)
     except Exception as e:
