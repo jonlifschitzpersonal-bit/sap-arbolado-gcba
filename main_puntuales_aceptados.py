@@ -55,9 +55,9 @@ SKIP_FILE = Path("skip_puntuales_aceptados.txt")
 FLUJO = "PUNTUALES ACEPTADOS"
 ESTADO_FINAL = "REOK"
 ESTADO_SIN_ACEPTAR = "PROG"
-# Aceptar en la corrida programada las órdenes que ya estaban en PROG. Apagado hasta
-# que Jonathan dé el OK a la primera aceptación real (18/12/2026); a mano, `--existentes`.
-ACEPTAR_EXISTENTES = False
+# Aceptar en la corrida programada las órdenes que ya estaban en PROG. Activo
+# desde el 18/12/2026 con el OK de Jonathan. `--existentes` corre sólo esa mitad.
+ACEPTAR_EXISTENTES = True
 
 logger = logging.getLogger(__name__)
 

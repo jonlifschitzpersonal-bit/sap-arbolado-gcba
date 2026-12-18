@@ -1161,15 +1161,16 @@ ninguna.
 hace se coloca el mes de liquidación … y ahí hay que pasarlo a REOK". Reemplaza el "sólo órdenes nuevas" que
 habíamos decidido el 14/12.
 
-**Cómo quedó:** `puntuales_existentes.py`, 2ª mitad de `main_puntuales_aceptados.py`. **Apagado**
-(`ACEPTAR_EXISTENTES = False`) hasta el OK de Jonathan a la primera aceptación real; a mano,
+**Cómo quedó:** `puntuales_existentes.py`, 2ª mitad de `main_puntuales_aceptados.py`. Activo en la
+corrida de las 14:45 desde el mismo 18/12 (OK de Jonathan; `ACEPTAR_EXISTENTES`). A mano,
 `--existentes --aviso …`. Test: `test_puntuales_existentes.py`.
 
 **El ARME puede tener menos posiciones que la orden.** `_completar_ordenes.py` agrega la 2ª/3ª posición
 sólo a la ARRE ("NO toca los ARMEs ya existentes"), y lo que se acepta es el ARME. Por eso se comparan las
 claves del ARME con la planilla y, si no coinciden, no se acepta y avisa por Telegram. **Abierto:** agregar
 la posición también al ARME (SALGUERO 1225, leída en IW33
-el 18/12 12:05: la ARRE `408408288` tiene 6 operaciones y el ARME `408408289` sólo 2. No se aceptó).
+el 18/12 12:05: la ARRE `408408288` tiene 6 operaciones y el ARME `408408289` sólo 2. Con OK de Jonathan se le
+agregaron las 4 con `completar_orden` sobre el ARME y se aceptó).
 
 **Supuesto, por analogía con extracciones y corte de raíz:** si el campo clasif. del ARME es de otro mes
 (BAEZ 455, creada en noviembre), se pone el mes de liquidación. Para puntuales no lo dijeron.
