@@ -321,6 +321,92 @@ try:
 except RuntimeError as e:
     check("si el scroll desmarca, corta", "no quedaron marcadas" in str(e), True)
 
+print("\n9. relectura de la tabla Oper cuando no scrollea (ARME 408409467, 18/12/2026)")
+
+
+class _Texto:
+    def __init__(self, t):
+        self.Text = t
+
+
+class TablaLectura:
+    """56 operaciones, 22 a la vista. Ignora los primeros `trabada` pedidos de scroll."""
+    VisibleRowCount, Maximum = 22, 34
+
+    def __init__(self, ops, trabada=0):
+        self.ops, self.trabada, self._pos = ops, trabada, 0
+        self.VerticalScrollbar = self
+
+    @property
+    def Position(self):
+        return self._pos
+
+    @Position.setter
+    def Position(self, v):
+        if v and self.trabada > 0:
+            self.trabada -= 1
+        else:
+            self._pos = v
+
+    def GetCell(self, r, c):
+        return _Texto(self.ops[self._pos + r][c])
+
+
+OPS56 = [("AR-P112", "1000")] * 28 + [("AR-RP03", "")] * 28
+_orig = (sp._ir_a_pestana_oper, sp.columnas_oper, sp._texto_sap, sp._leer_orden_una_vez)
+sp._ir_a_pestana_oper = lambda s: None
+sp.columnas_oper = lambda t: {"clave": 0, "destinatario": 1}
+sp._texto_sap = lambda s: "[] ''"
+check("scrollea bien: lee las 56", sp.leer_operaciones(SesionFalsa(TablaLectura(OPS56))), OPS56)
+check("un scroll perdido se reintenta", sp.leer_operaciones(SesionFalsa(TablaLectura(OPS56, 1))), OPS56)
+try:
+    check("si no scrollea nunca, levanta", len(sp.leer_operaciones(SesionFalsa(TablaLectura(OPS56, 10**6)))), "LecturaIncompleta")
+except sp.LecturaIncompleta as e:
+    check("si no scrollea nunca, levanta", "22 operaciones" in str(e), True)
+
+COST = [fila("Av. Costanera Rafael Obligado 1055", str(i + 1), "AR-P112", "AR-RP03", mes="Diciembre")
+        for i in range(28)]
+o28 = c.agrupar(hoja(*COST))[0][0]
+PERIODO = o28.periodo()[2]
+
+
+def arme_leido(ops, **extra):
+    return {"aufnr": "408409467", "clase": "ARME", "titulo": "Av. Costanera Rafael Oblig - PODA LINEAL",
+            "status": "ACEP", "ingpr": "AR3", "ilart": sp.cl_actv_pm(PERIODO), "operaciones": ops,
+            "stort": "0022", "beber": "C14", "eqfnr": PERIODO, **extra}
+
+
+lecturas = [arme_leido([], lectura_incompleta="no scrollea"), arme_leido(OPS56)]
+sp._leer_orden_una_vez = lambda n: lecturas.pop(0)
+check("reabre la orden y la 2ª lectura sirve", sp.verificar_arme("408409467", o28), [])
+sp._leer_orden_una_vez = lambda n: arme_leido([], lectura_incompleta="no scrollea")
+p = sp.verificar_arme("408409467", o28)
+check("si nunca se lee entera, no dice que faltan operaciones",
+      len(p) == 1 and "no se pudieron releer" in p[0], True)
+sp._leer_orden_una_vez = lambda n: arme_leido(OPS56[:22])
+check("si de verdad faltan, lo dice", "en vez de" in sp.verificar_arme("408409467", o28)[0], True)
+
+print("\n10. la corrida siguiente vuelve a verificar la orden que quedó sin Estado SAP")
+ANOTADAS = hoja(*COST)
+for r in ANOTADAS[2:]:
+    r[IDX["ARRE"]], r[IDX["ARME"]] = "408409466", "408409467"
+reg = {"x": {"arre": "408409466", "arme": "408409467"}}
+h = HojaFalsa(ANOTADAS)
+check("ARME incompleto: no la marca", mp.reverificar_sin_estado(reg, h, h.rows), [])
+check("Estado sigue vacío", {r[IDX["Estado SAP"]] for r in h.rows[2:]}, {""})
+sp._leer_orden_una_vez = lambda n: arme_leido(OPS56)
+check("ARME completo: la resuelve", [r["arme"] for r in mp.reverificar_sin_estado(reg, h, h.rows)], ["408409467"])
+check("REOK en las 28 filas", [r[IDX["Estado SAP"]] for r in h.rows[2:]], ["REOK"] * 28)
+
+
+def _no_leer(n):
+    raise AssertionError("no tenía que tocar SAP")
+
+
+sp._leer_orden_una_vez = _no_leer
+check("ya marcada: no vuelve a SAP", mp.reverificar_sin_estado(reg, h, h.rows), [])
+sp._ir_a_pestana_oper, sp.columnas_oper, sp._texto_sap, sp._leer_orden_una_vez = _orig
+
 print("\n" + "=" * 70)
 print("TODO OK" if not fallos else f"{len(fallos)} FALLO(S): {fallos}")
 sys.exit(1 if fallos else 0)

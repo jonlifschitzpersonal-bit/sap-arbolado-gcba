@@ -311,6 +311,44 @@ def completar_ordenes_sin_arme(registro: dict, sheet, all_rows: list[list[str]])
     return resueltas
 
 
+def reverificar_sin_estado(registro: dict, sheet, all_rows: list[list[str]]) -> list[dict]:
+    """Órdenes del flujo con ARRE y ARME anotados pero sin Estado SAP: la relectura
+    del ARME había fallado. Se vuelve a leer en IW33 (no se crea ni se modifica nada
+    en SAP) y, si está completo, se marca ESTADO_FINAL. Si no, se avisa."""
+    import sap_poda_lineal as sap
+    resueltas = []
+    for dato in registro.values():
+        arre, arme = dato.get("arre", ""), dato.get("arme", "")
+        if not arre or not arme:
+            continue
+        filas = _filas_de_arre(all_rows, arre)
+        sin_estado = [f for f in filas if f.arme == arme and not f.estado]
+        if not sin_estado:
+            continue
+        orden = OrdenPoda(filas=filas)         # se compara la orden ENTERA
+        try:
+            problemas = sap.verificar_arme(arme, orden)
+            if problemas:
+                logger.error(f"{orden.ident()}: ARME {arme} de la orden {arre}: "
+                             f"{'; '.join(problemas)} — sigue sin marcar {ESTADO_FINAL}; "
+                             f"revisar a mano")
+                continue
+            fallidas = escribir(sheet, OrdenPoda(filas=sin_estado), arre, arme, ESTADO_FINAL)
+            if fallidas:
+                logger.error(f"{orden.ident()}: orden {arre} / ARME {arme} OK en SAP pero no se "
+                             f"pudo anotar en el Drive ({', '.join(fallidas)})")
+                continue
+            logger.info(f"{orden.ident()}: ARME {arme} releído completo — marcada {ESTADO_FINAL}")
+            resueltas.append({"filas": [f.row_index for f in filas],
+                              "direccion": orden.titulo_base(), "arboles": len(filas),
+                              "posiciones": len(filas), "arre": arre, "arme": arme,
+                              "reanotada": True})
+        except Exception as e:
+            logger.error(f"{orden.ident()}: falla al cargar en SAP — no pude volver a verificar "
+                         f"el ARME {arme}: {e}", exc_info=True)
+    return resueltas
+
+
 PRIMERA_ORDEN_AVISADA = Path("poda_lineal_primera_orden_avisada.txt")
 _DIR_ALERTAS = Path(r"C:\Users\GCBA\Desktop\claude\_alertas")
 
@@ -409,6 +447,16 @@ def main() -> int:
                 _guardar_registro(registro)
         except Exception as e:
             logger.error(f"{FLUJO}: no pude leer el Drive para revisar las órdenes sin ARME: {e}")
+
+    if not args.no_guardar_sap and not args.dry_run and registro:
+        try:
+            hoja = get_sheet()
+            reverificadas = reverificar_sin_estado(registro, hoja, hoja.get_all_values())
+            if reverificadas:
+                _guardar_historial(inicio, reverificadas, [])
+        except Exception as e:
+            logger.error(f"{FLUJO}: no pude leer el Drive para volver a verificar las órdenes "
+                         f"sin Estado SAP: {e}")
 
     skip = _cargar_skip()
     for o in [o for o in ordenes if _salteada(o, skip)]:

@@ -203,8 +203,29 @@ def escribir_operaciones(session, ops: list[tuple[str, str]]) -> None:
     logger.info(f"Oper: {len(ops)} operaciones escritas")
 
 
+class LecturaIncompleta(RuntimeError):
+    """La tabla Oper no se pudo recorrer entera: lo leído NO sirve para comparar."""
+
+
+def _avanzar_scroll(session, destino: int, intentos: int = 3) -> bool:
+    """Scrollea a `destino` y confirma que la tabla se movió. False si no se movió."""
+    antes = _tabla(session).VerticalScrollbar.Position
+    for _ in range(intentos):
+        _tabla(session).VerticalScrollbar.Position = destino
+        for _ in range(4):
+            _pausa(PAUSA)
+            if _tabla(session).VerticalScrollbar.Position > antes:
+                return True
+    return False
+
+
 def leer_operaciones(session) -> list[tuple[str, str]]:
-    """[(clave, destinatario)] de TODA la tabla Oper, con scroll. Para verificar."""
+    """[(clave, destinatario)] de TODA la tabla Oper, con scroll. Para verificar.
+
+    Si la tabla no scrollea levanta `LecturaIncompleta`: devolver sólo la primera
+    ventana hace creer que a la orden le faltan operaciones (18/12/2026, ARME
+    408409467: 22 leídas de 56).
+    """
     _ir_a_pestana_oper(session)
     t = _tabla(session)
     cols = columnas_oper(t)
@@ -225,8 +246,13 @@ def leer_operaciones(session) -> list[tuple[str, str]]:
         maximo = t.VerticalScrollbar.Maximum
         if base >= maximo:
             break
-        t.VerticalScrollbar.Position = min(base + vis, maximo)
-        _pausa(PAUSA)
+        if not _avanzar_scroll(session, min(base + vis, maximo)):
+            raise LecturaIncompleta(
+                f"la tabla Oper no scrollea: quedó en la fila {base} de {maximo}, "
+                f"{len(filas)} operaciones leídas. SAP dice: {_texto_sap(session)}")
+    else:
+        raise LecturaIncompleta(f"la tabla Oper no se terminó de recorrer "
+                                f"({len(filas)} operaciones leídas)")
     return [filas[k] for k in sorted(filas)]
 
 
@@ -591,7 +617,19 @@ def crear_arme_aceptado(numero_orden: str, titulo: str, periodo: str) -> str:
 # 3. Verificación releyendo (IW33, sólo visualizar)
 # ---------------------------------------------------------------------------
 
-def leer_orden(numero: str) -> dict:
+def leer_orden(numero: str, intentos: int = 3) -> dict:
+    """Lee la orden en IW33. Si la tabla Oper no se pudo recorrer entera, la
+    reabre y prueba de nuevo; si tampoco, `lectura_incompleta` trae el motivo."""
+    for intento in range(1, intentos + 1):
+        datos = _leer_orden_una_vez(numero)
+        if not datos.get("lectura_incompleta"):
+            break
+        logger.warning(f"IW33 {numero}: lectura {intento} de {intentos} incompleta — "
+                       f"{datos['lectura_incompleta']}")
+    return datos
+
+
+def _leer_orden_una_vez(numero: str) -> dict:
     """Lee en IW33 cabecera, emplazamiento y TODAS las operaciones (con scroll)."""
     session = _get_session()
     _reset_a_menu_principal(session)
@@ -629,6 +667,8 @@ def leer_orden(numero: str) -> dict:
     if datos["aufnr"]:
         try:
             datos["operaciones"] = leer_operaciones(session)
+        except LecturaIncompleta as e:
+            datos["lectura_incompleta"] = str(e)
         except Exception as e:
             logger.warning(f"IW33 {numero}: no se pudo leer la tabla Oper: {e}")
     _reset_a_menu_principal(session)
@@ -655,6 +695,11 @@ def _problemas_comunes(d: dict, orden: OrdenPoda, clase: str, grupo: str) -> lis
     return problemas
 
 
+def _problema_lectura(d: dict) -> str:
+    return (f"no se pudieron releer todas las operaciones ({d['lectura_incompleta']}): "
+            f"no quiere decir que falten")
+
+
 def verificar_arre(numero: str, orden: OrdenPoda) -> list[str]:
     """Problemas de la ARRE releída ([] = quedó como se cargó)."""
     d = leer_orden(numero)
@@ -663,7 +708,9 @@ def verificar_arre(numero: str, orden: OrdenPoda) -> list[str]:
         return [f"IW33 no abrió la orden {numero}"]
     problemas = _problemas_comunes(d, orden, CLASE_ORDEN_ARRE, GRUPO_PLAN_ARRE)
     esperadas = [(c.upper(), dest) for c, dest in operaciones_de(orden)]
-    if d["operaciones"] != esperadas:
+    if d.get("lectura_incompleta"):
+        problemas.append(_problema_lectura(d))
+    elif d["operaciones"] != esperadas:
         problemas.append(f"operaciones {d['operaciones']} en vez de {esperadas}")
     return problemas
 
@@ -677,6 +724,8 @@ def verificar_arme(numero_arme: str, orden: OrdenPoda) -> list[str]:
     if "ACEP" not in d["status"].upper():
         problemas.append(f"status '{d['status']}', no ACEP")
     claves_arme = [c for c, _ in d["operaciones"]]
-    if claves_arme != [c.upper() for c in orden.operaciones()]:
+    if d.get("lectura_incompleta"):
+        problemas.append(_problema_lectura(d))
+    elif claves_arme != [c.upper() for c in orden.operaciones()]:
         problemas.append(f"operaciones {claves_arme} en vez de {orden.operaciones()}")
     return problemas

@@ -60,6 +60,9 @@ del mes de liquidación.
 - **La tabla Oper muestra 22 filas**: se escribe y se relee con scroll (`VerticalScrollbar.Position`).
   Una operación que no se escribe **corta la orden** (el motor de puntuales sólo deja un warning). La
   verificación relee **todas** las operaciones y sus destinatarios.
+- **Una lectura a medias no es una orden incompleta** (18/12/2026): si la tabla no scrollea, se reintenta y
+  se reabre la orden; si tampoco, el error dice "no se pudieron releer". Una orden con ARRE y ARME pero sin
+  Estado SAP se vuelve a verificar en cada corrida (`reverificar_sin_estado`) y se marca REOK si está bien.
 - **Nunca el 'Sí' ciego al salir sin grabar** (`salir_sin_grabar`): lee el popup y sólo aprieta
   'No/No grabar', o 'Sí' si la pregunta es salir perdiendo datos; si no lo entiende, F12 y corta.
 - **Memoria anti-duplicado** (`poda_lineal_ordenes.json`), igual que puntuales sin aviso: la marca va
