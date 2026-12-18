@@ -48,6 +48,7 @@ from sap_client import (
     aviso_cerrado,
     ID_AVISO_ESTADO,
     ID_AVISO_STATUS_SISTEMA,
+    ID_AVISO_ORDEN,
     PAUSA,
     PAUSA_L,
     _ID_INGRP_PRIMARY,
@@ -99,6 +100,7 @@ class EstadoAviso:
     grupo_planif: str = ""
     prestaciones: list[tuple[str, str, str]] = field(default_factory=list)  # (grupo, código, texto)
     barra: str = ""
+    orden: str = ""
 
     @property
     def codigo(self) -> str:
@@ -171,6 +173,7 @@ def leer_aviso(aviso: str, session=None) -> EstadoAviso:
         status_sis=_leer_campo(session, ID_AVISO_STATUS_SISTEMA).strip(),
         grupo_planif=_leer_ingrp(session),
         barra=barra,
+        orden=_leer_campo(session, ID_AVISO_ORDEN).strip(),
     )
     est.prestaciones = _leer_prestaciones(session)
     _reset_a_menu_principal(session)
@@ -236,11 +239,14 @@ def _guarda_abierto(est: EstadoAviso, ident: str) -> None:
 # ---------------------------------------------------------------------------
 
 def derivar(aviso: str, prestacion: str, grupo_planif: str = "", ident: str = "",
-            session=None) -> str:
+            session=None, origenes: tuple[str, ...] = PRESTACIONES_ORIGEN) -> str:
     """Cambia la prestación 6.13 → `prestacion` y graba. Devuelve qué hizo.
 
     Idempotente: si el aviso ya está en la prestación destino (lo derivó Alexis a
     mano, o una corrida se cortó después de grabar), no graba y devuelve OK.
+
+    `origenes`: de qué prestaciones se acepta partir. Puntuales pasa todas las de
+    arbolado (`sap_prestacion_puntual`, 18/12/2026); intervención, las suyas.
     """
     ident = ident or aviso
     session = session or _get_session()
@@ -256,11 +262,11 @@ def derivar(aviso: str, prestacion: str, grupo_planif: str = "", ident: str = ""
         logger.info(f"{ident}: ya estaba en {prestacion}" + (f" / {grupo}" if grupo else ""))
         return "ya estaba derivado en SAP"
     _guarda_abierto(antes, ident)
-    if antes.codigo not in PRESTACIONES_ORIGEN + (prestacion,):
+    if antes.codigo not in tuple(origenes) + (prestacion,):
         raise CasoParaGuido(
             f"{ident} — en SAP el reclamo tiene la prestación {antes.codigo} "
             f"({antes.prestaciones[0][2]}), que no es ninguna de las que el robot deriva "
-            f"({', '.join(PRESTACIONES_ORIGEN)}), y el Estado pide pasarlo a {prestacion}. "
+            f"({', '.join(origenes)}), y el Estado pide pasarlo a {prestacion}. "
             f"No se tocó: ¿se le cambia la prestación igual?")
 
     _abrir(session, "IW22", aviso)

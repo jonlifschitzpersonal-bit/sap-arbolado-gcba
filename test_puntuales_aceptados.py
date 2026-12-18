@@ -128,14 +128,23 @@ hdr3 = [""] * ANCHO
 hdr3[COL_T] = "Mes de liquidación"
 check("header con acento y minúsculas también vale", col_t_es_mes_de_liquidacion([[], hdr3]), True)
 
-print("\n--- 'cambiar de prestación y aceptado' no lo carga nadie (pregunta a Guido) ---")
-for texto in ("cambiar de prestación y aceptado", "Cambiar prestacion y aceptado",
-              "cambiar de prestacion"):
+print("\n--- cambiar prestación: sólo el texto del desplegable se carga (Guido, 14/12) ---")
+for texto in ("cambiar de prestación y aceptado", "cambiar prestacion", "cambiar de prestacion"):
     canon = condicion_canonica(_normalizar(texto))
     check(f"'{texto}' no es una condición que se cargue", canon in ESTADOS_VALIDOS, False)
 cp = agrupar_pendientes([fila("X 1", "S7/26", "INIC", "cambiar de prestación y aceptado", "diciembre")],
                         filas_blancas=None)
 check("... y no arma ningún aviso, ni para main.py ni para aceptados", cp, [])
+cp = agrupar_pendientes([
+    fila("X 1", "S7/26", "INIC", "Cambiar prestacion y aceptado", "diciembre"),
+    fila("X 1", "S7/26", "", "segunda posicion", "diciembre"),
+    fila("X 2", "S8/26", "INIC", "Aceptado", "diciembre"),
+    fila("X 3", "S9/26", "", "Cambiar prestacion y aceptado", "diciembre")], filas_blancas=None)
+check("el del desplegable entra con su 2ª posición; con la col E vacía no abre orden",
+      [(a.numero, len(a.posiciones), a.cambiar_prestacion) for a in cp],
+      [("S7/26", 2, True), ("S8/26", 1, False)])
+check("y se reparte por mes como cualquier aceptado",
+      [a.numero for a in repartir_aceptados(cp, True, True, HOY)], ["S7/26", "S8/26"])
 
 print("\n--- canales ---")
 msg = msg_mes_liquidacion_inconsistente(mixto, detalle)

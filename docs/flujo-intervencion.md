@@ -37,7 +37,7 @@ vacía es lo normal (el inspector todavía no relevó) y no se avisa.
 | `Poda lineal` | → `6.06` + grupo planif. `AR1` | `DERIVADO` | `PODA` |
 
 A la solapa destino van **sólo aviso y dirección** (pedido de Alexis: doble control de que el
-reclamo no se perdió; el resto lo completa él). Las columnas se ubican por header en cada destino:
+reclamo no se perdió; el resto lo completa él), más `INIC` en la `Estado SAP` de `PUNTUALES` (18/12/2026: sin él la fila no se carga). Las columnas se ubican por header en cada destino:
 
 - `PUNTUALES`, `CORTE DE RAIZ`, `EXTRACCIONES`: `Direccion` / `Aviso`, headers en fila 2.
 - `PLANTACIONES`: `Direccion` / `Aviso` en **B/C** (la A trae un nº precargado, que no cuenta como fila usada).

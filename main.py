@@ -31,6 +31,7 @@ from drive_client import leer_avisos_pendientes, escribir_resultados, get_sheet_
 import _estructura
 from sap_client import (procesar_iw22, procesar_iw36, OrdenYaExiste,
                         AvisoCerradoEnSap, SapRechazaOrden, SapNoAbrioPantalla)
+from sap_prestacion_puntual import cambiar_a_poda, PrestacionNoSeCambia
 from report_pdf import registrar_corrida
 
 # ---------------------------------------------------------------------------
@@ -146,6 +147,10 @@ def main() -> None:
     for aviso in avisos:
         logger.info(f"--- Procesando aviso {aviso.numero} ({len(aviso.posiciones)} posición/es) ---")
         try:
+            # ESTADO 'Cambiar prestacion y aceptado': primero a poda (Guido, 14/12/2026)
+            if aviso.cambiar_prestacion:
+                cambiar_a_poda(aviso)
+
             # IW22: crear orden ARRE
             numero_orden, titulo_con_ppu = procesar_iw22(aviso)
 
@@ -198,7 +203,7 @@ def main() -> None:
             })
             logger.info(f"Aviso {aviso.numero}: OK — orden={numero_orden} ARME={numero_arme}")
 
-        except (OrdenYaExiste, AvisoCerradoEnSap) as e:
+        except (OrdenYaExiste, AvisoCerradoEnSap, PrestacionNoSeCambia) as e:
             # Caso a destrabar del lado del dato, no falla del robot: se loguea como
             # WARNING y en castellano para que salga por el PDF de Guido y no por la
             # alerta técnica de Telegram (ver ..\_alertas\README.md).

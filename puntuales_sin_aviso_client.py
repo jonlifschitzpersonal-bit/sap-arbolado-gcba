@@ -198,10 +198,11 @@ class GrupoSinAviso:
         """El grupo en la forma que entiende el motor de puntuales (`sap_client`)."""
         posiciones = []
         for f in self.filas:
-            # Misma regla que puntuales (Guido, 26/11/2026). `agrupar` ya descartó
+            # La U de la 1ª se completa (Guido, 26/11/2026). Puntuales dejó de hacerlo el
+            # 18/12/2026; acá sigue hasta que lo definan para el Niño. `agrupar` ya descartó
             # los grupos con claves que siguen vacías.
             clave_poda, clave_retiro, _ = completar_claves(
-                f.condicion, f.clave_poda, f.clave_retiro)
+                f.condicion, f.clave_poda, f.clave_retiro, completar_primera=True)
             if clave_poda and not f.clave_poda:
                 logger.info(f"{f.ident()}: col U vacía -> {clave_poda} (1ª posición)")
             posiciones.append(Posicion(
@@ -396,7 +397,8 @@ def _sin_claves_faltantes(grupos: list[GrupoSinAviso], avisos: list[str]) -> lis
     """
     quedan = []
     for g in grupos:
-        malas = [(f, completar_claves(f.condicion, f.clave_poda, f.clave_retiro)[2])
+        malas = [(f, completar_claves(f.condicion, f.clave_poda, f.clave_retiro,
+                                      completar_primera=True)[2])
                  for f in g.filas]
         malas = [(f, faltan) for f, faltan in malas if faltan]
         if not malas:

@@ -153,16 +153,19 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   `Observaciones` pasó a la P y es texto libre.** Todo lo de la O en adelante se corrió: los `COL_*` de
   `drive_client` tienen nombres HISTÓRICOS y TODAS las columnas leídas están en `HEADERS_ESPERADOS`,
   así `verificar_sheet.py` frena la corrida si se mueve una. ESTADO vacío + Observaciones con texto ⇒ PDF.
+- **Puntuales: ESTADO `Cambiar prestacion y aceptado` ⇒ primero el reclamo a poda (6.06 / ARP), después la
+  orden** (Guido, 14/12/2026). `sap_prestacion_puntual.cambiar_a_poda`, en `main.py` y en aceptados; si no
+  se puede pasar, no hay orden. `test_prestacion_puntual.py`.
 - **Puntuales vs. puntuales aceptados: el reparto es UNA función** (`drive_client.aviso_se_acepta`).
   Todas las filas del reclamo con el mismo mes en la col T, en curso o anterior ⇒ aceptados (ARME en
   ACEP/AR3, `REOK`); si no, `main.py` (`PROG`). Col T mixta ⇒ `main.py` + PDF de Guido. `test_puntuales_aceptados.py`.
   Y aceptados **no crea** el caso si otra fila del reclamo sin orden todavía no está lista
   (`hermanas_sin_listo`): una orden ACEP no admite posiciones después. Espera y va al PDF.
 - **Puntuales: el grupo planificador se fuerza a `ARP`** (SUACI a veces manda `ARS`). Confirmado con Guido.
-- **Puntuales: de las claves U/V vacías SÓLO se completa la U de la 1ª posición (`AR-PP01`)**; cualquier
-  otra vacía ⇒ el caso entero espera y va al PDF de Guido (`drive_client.completar_claves`, también en
-  `_completar_ordenes.py`). Guido, 26/11/2026: la tabla vieja le ponía "primer árbol" a la 2ª/3ª y la
-  V por condición, cuando va por altura — 38 posiciones mal. `..\_alertas\test_canal_claves_faltantes.py`.
+- **Puntuales: las claves U/V vacías NO se completan nunca, tampoco la U de la 1ª posición** (Alexis,
+  18/12/2026; hasta ese día era `AR-PP01`): el caso entero espera y va al PDF de Guido
+  (`drive_client.completar_claves`, también en `_completar_ordenes.py`). Sólo sin aviso (Niño) sigue
+  completando la U de la 1ª, con `completar_primera=True`, hasta que lo definan. `..\_alertas\test_canal_claves_faltantes.py`.
 - **Títulos: los campos topan en 40 y el sufijo (` PPU`, ` PLAN`) NO se recorta — cede la base.**
   Pasarse hace fallar el `.Text` con `invalid argument` (613) y aborta el aviso. Usar
   `sap_client._escribir_titulo_con_sufijo` (puntuales, IW22 + IW36); truncar el texto entero deja el

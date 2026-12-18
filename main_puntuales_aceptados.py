@@ -120,6 +120,11 @@ def procesar_aviso(aviso, sheet) -> dict:
     import sap_puntuales_aceptados as sap
     from puntuales_sin_aviso_client import periodo_de
 
+    # ESTADO 'Cambiar prestacion y aceptado': primero a poda (Guido, 14/12/2026)
+    if aviso.cambiar_prestacion:
+        from sap_prestacion_puntual import cambiar_a_poda
+        cambiar_a_poda(aviso)
+
     periodo = periodo_de(_mes(aviso))          # el mes de la fila, no el de hoy
     numero_orden, titulo = sap.crear_arre(aviso, periodo)
     if numero_orden == "MANUAL" or not numero_orden.strip():
@@ -289,6 +294,7 @@ def crear_aceptadas(args, inicio: datetime) -> int:
         return 0
 
     import sap_puntuales_aceptados as sap
+    from sap_prestacion_puntual import PrestacionNoSeCambia
     sheet = get_sheet_instance()
     ok, errores = [], []
     for a in avisos:
@@ -297,7 +303,7 @@ def crear_aceptadas(args, inicio: datetime) -> int:
             r = procesar_aviso(a, sheet)
             ok.append(r)
             logger.info(f"{_ident(a)}: OK — orden {r['orden']} / ARME {r['arme']} aceptado")
-        except (sap.OrdenYaExiste, sap.AvisoCerradoEnSap) as e:
+        except (sap.OrdenYaExiste, sap.AvisoCerradoEnSap, PrestacionNoSeCambia) as e:
             # Dato a destrabar, no falla del robot: al PDF de Guido (como puntuales).
             logger.warning(str(e))
             errores.append({"aviso": a.numero, "direccion": a.posiciones[0].direccion,

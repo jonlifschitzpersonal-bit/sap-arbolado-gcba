@@ -221,13 +221,17 @@ def partir_direccion(direccion: str) -> tuple[str, str]:
 SIN_TITULO = ""
 HEADERS_DESTINO: dict[str, dict[str, str]] = {
     # solapa: {campo: header}
-    "PUNTUALES":     {"aviso": "aviso", "direccion": "direccion"},
+    # `estado`: se deja en INIC. En EXTRACCIONES, CORTE DE RAIZ y PLANTACIONES las filas
+    # vacías ya vienen con INIC; en PUNTUALES no, y sin él la fila no se carga nunca
+    # (MAURE 2258, 16/12/2026).
+    "PUNTUALES":     {"aviso": "aviso", "direccion": "direccion", "estado": "estado sap"},
     "CORTE DE RAIZ": {"aviso": "aviso", "direccion": "direccion"},
     "EXTRACCIONES":  {"aviso": "aviso", "direccion": "direccion"},
     "PLANTACIONES":  {"aviso": "aviso", "direccion": "direccion"},
     "RUBRO B":       {"aviso": "aviso", "direccion": SIN_TITULO},
     "PODA":          {"aviso": "aviso", "calle": "calle", "chapa": "chapa"},
 }
+ESTADO_INICIAL = "INIC"
 FILAS_HEADER_POSIBLES = (1, 2, 3)
 
 
@@ -280,11 +284,12 @@ def proxima_fila_libre(filas: list[list[str]], layout: LayoutDestino) -> int:
     """La fila siguiente a la última que tiene algo en las columnas que copiamos.
 
     Sólo esas columnas: PLANTACIONES trae el nº de la col A precargado en filas
-    vacías, y eso no cuenta como fila usada.
+    vacías, y eso no cuenta como fila usada. Un INIC precargado tampoco.
     """
+    usadas = [i for campo, i in layout.cols.items() if campo != "estado"]
     ultima = layout.fila_header
     for n, r in enumerate(filas[layout.fila_header:], start=layout.fila_header + 1):
-        if any(i < len(r) and r[i].strip() for i in layout.cols.values()):
+        if any(i < len(r) and r[i].strip() for i in usadas):
             ultima = n
     return ultima + 1
 
@@ -332,7 +337,7 @@ def leer_opciones_estado(ss, ws, col_idx0: int) -> list[str]:
 
 
 def copiar_a_destino(ss, solapa: str, aviso: str, direccion: str) -> str:
-    """Copia aviso + dirección a la solapa destino. Devuelve qué hizo.
+    """Copia aviso + dirección a la solapa destino (y INIC en PUNTUALES). Devuelve qué hizo.
 
     Anti-duplicado: si el aviso ya está en la solapa (Alexis lo copió a mano, o una
     corrida anterior se cortó después de copiar), no se vuelve a copiar.
@@ -350,6 +355,11 @@ def copiar_a_destino(ss, solapa: str, aviso: str, direccion: str) -> str:
         ws.add_rows(fila - ws.row_count)
     from _estructura import col_letra
     valores = valores_a_copiar(solapa, aviso, direccion)
+    if "estado" in layout.cols:
+        actual = filas[fila - 1] if fila - 1 < len(filas) else []
+        i = layout.cols["estado"]
+        if not (actual[i].strip() if i < len(actual) else ""):
+            valores["estado"] = ESTADO_INICIAL
     ws.batch_update([{"range": f"{col_letra(layout.cols[campo] + 1)}{fila}", "values": [[v]]}
                      for campo, v in valores.items() if v],
                     value_input_option="USER_ENTERED")

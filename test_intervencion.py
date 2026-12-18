@@ -158,7 +158,31 @@ def main() -> int:
     puntuales = [[""] * 5, ["Direccion", "Aviso", "ARRE", "ARME", "Estado SAP"],
                  ["SOLER 4501", "S00000010/26", "", "", "INIC"]]
     lay, err = d.resolver_layout("PUNTUALES", puntuales)
-    check("PUNTUALES: header en fila 2, A/B", (lay.fila_header, lay.cols), (2, {"aviso": 1, "direccion": 0}))
+    check("PUNTUALES: header en fila 2, A/B y Estado SAP", (lay.fila_header, lay.cols),
+          (2, {"aviso": 1, "direccion": 0, "estado": 4}))
+
+    class HojaDestino(HojaFalsa):
+        row_count = 1000
+
+        def batch_update(self, cambios, value_input_option=""):
+            for x in cambios:
+                f, co = self._rc(x["range"])
+                while len(self.filas) <= f:
+                    self.filas.append([""] * 5)
+                self.filas[f][co] = x["values"][0][0]
+
+        def row_values(self, n):
+            return self.filas[n - 1]
+
+    def copiar(filas):
+        h = HojaDestino(filas)
+        ss = type("SS", (), {"worksheet": lambda self, t: h})()
+        return d.copiar_a_destino(ss, "PUNTUALES", "S00000012/26", "MAURE 2258"), h.filas[3]
+
+    esperado = ("copiado a PUNTUALES fila 4", ["MAURE 2258", "S00000012/26", "", "", "INIC"])
+    check("PUNTUALES: la copia deja INIC en Estado SAP", copiar(puntuales), esperado)
+    check("... y un INIC precargado no cuenta como fila usada",
+          copiar(puntuales + [["", "", "", "", "INIC"]]), esperado)
     plant = [[""] * 4, ["n", "Direccion", "Aviso", "ARRE"],
              ["621", "ALVAREZ 1938", "S00000011/26", ""],
              ["622", "", "", ""], ["623", "", "", ""]]
@@ -190,7 +214,7 @@ def main() -> int:
     check("aviso dentro de una celda con dos", d.aviso_ya_copiado(doble, lay, "S00000021/26"), 4)
     check("no confunde el número de fila del header",
           d.aviso_ya_copiado([["Aviso"], ["Direccion", "Aviso"]], d.resolver_layout(
-              "PUNTUALES", [[""], ["Direccion", "Aviso"]])[0], "S00000010/26"), None)
+              "PUNTUALES", [[""], ["Direccion", "Aviso", "Estado SAP"]])[0], "S00000010/26"), None)
 
     print("\n7. escribir 'estado en sap' por contenido")
     base = [HDR, fila("A 1", "S00000030/26", "", "Puntual"), fila("A 2", "S00000031/26", "", "CANCELADO")]

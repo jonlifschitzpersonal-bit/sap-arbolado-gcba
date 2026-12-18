@@ -95,17 +95,26 @@ def verificar_estructura(sheet) -> list[str]:
 # cargaban NI se reportaban, porque `detectar_posiciones_huerfanas` también
 # filtra por este set: eran invisibles. Mismo modo de falla que las 11 posiciones
 # perdidas del 25/08. Ver `docs/decisiones.md`.
-ESTADOS_VALIDOS = {"aceptado", "segunda posicion", "tercera posicion",
-                   "tercer posicion", "2da posicion", "3ra posicion"}
-
-# Claves vacías (Guido, 26/11/2026): SÓLO se completa la U de la 1ª posición
-# (`aceptado`), con AR-PP01 = "poda primer árbol". Todo lo demás —la V de
-# cualquier posición, la U de la 2ª/3ª— NO se inventa: el caso espera y va al PDF
-# de Guido (`completar_claves` + `filtrar_claves_faltantes`). La tabla vieja del
-# 03/06 le ponía "primer árbol" a la 2ª posición y la V por condición, cuando ellos
-# la cargan por altura: 38 posiciones mal cargadas desde el 31/08.
-DEFAULT_U = "AR-PP01"
+#
+# `Cambiar prestacion y aceptado` (opción del desplegable) es una 1ª posición a la
+# que antes de crearle la orden se le cambia la prestación a poda (Guido,
+# 14/12/2026; `sap_prestacion_puntual`). Sólo el texto exacto del listado: las
+# redacciones libres viejas ("cambiar prestacion") siguen yendo al PDF.
 CONDICION_PRIMERA_POSICION = "aceptado"
+CONDICION_CAMBIAR_PRESTACION = "cambiar prestacion y aceptado"
+CONDICIONES_PRIMERA = {CONDICION_PRIMERA_POSICION, CONDICION_CAMBIAR_PRESTACION}
+ESTADOS_VALIDOS = CONDICIONES_PRIMERA | {
+    "segunda posicion", "tercera posicion", "tercer posicion",
+    "2da posicion", "3ra posicion"}
+
+# Claves vacías: en puntuales NO se completa ninguna, tampoco la U de la 1ª
+# posición (Alexis, 18/12/2026: "prefiero que en caso de faltar la clave modelo sea
+# un error de carga a que se genere una orden con una clave modelo que no
+# corresponde"). El caso espera y va al PDF de Guido (`completar_claves` +
+# `filtrar_claves_faltantes`). Del 26/11 al 18/12 la U de la 1ª se completaba con
+# AR-PP01 ("poda primer árbol"); hoy eso lo hace SÓLO puntuales sin aviso, que lo
+# pide con `completar_primera=True`.
+DEFAULT_U = "AR-PP01"
 # OJO: puntuales ya NO usa esta tabla. Queda sólo porque la importa
 # `puntuales_sin_aviso_client` (otro flujo) — no volver a usarla en puntuales.
 DEFAULT_V_POR_CONDICION = {
@@ -447,6 +456,12 @@ class Aviso:
     # VINCULAN a la orden en la pestaña Objetos (Guido 21/08/2026).
     avisos_secundarios: list[str] = field(default_factory=list)
 
+    @property
+    def cambiar_prestacion(self) -> bool:
+        """¿Hay que pasar el reclamo a poda en SAP antes de crearle la orden?"""
+        return any(condicion_canonica(_normalizar(p.condicion)) == CONDICION_CAMBIAR_PRESTACION
+                   for p in self.posiciones)
+
 
 def _get_sheet() -> gspread.Worksheet:
     creds_file = os.getenv("GOOGLE_CREDENTIALS_FILE", "credentials.json")
@@ -534,7 +549,8 @@ def msg_condicion_no_reconocida(
     return (
         f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): la col ESTADO dice "
         f"\"{condicion}\", que no es ninguna de las condiciones que el flujo carga "
-        f"(aceptado, segunda posición, tercera posición) — la fila se OMITE. "
+        f"(aceptado, cambiar prestacion y aceptado, segunda posición, tercera posición) "
+        f"— la fila se OMITE. "
         f"Revisar con Guido/Ale cómo corresponde tratarla."
     )
 
@@ -659,7 +675,7 @@ def detectar_posiciones_huerfanas(
     return mensajes
 
 
-CONDICIONES_SUMA = ESTADOS_VALIDOS - {CONDICION_PRIMERA_POSICION}
+CONDICIONES_SUMA = ESTADOS_VALIDOS - CONDICIONES_PRIMERA
 
 
 def msg_posicion_sin_reclamo(
@@ -748,6 +764,44 @@ def detectar_posiciones_sin_reclamo(
     return mensajes
 
 
+def msg_sin_estado_sap(fila: int, direccion: str, aviso: str, condicion: str) -> str:
+    """Va al PDF de Guido: el INIC lo pone Ale."""
+    return (
+        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): el ESTADO dice "
+        f"\"{condicion}\" pero la col {letra(COL_E)} (Estado SAP) está vacía — así no se "
+        f"carga. Si hay que generarle la orden, poner INIC en la col {letra(COL_E)} de esa fila."
+    )
+
+
+def detectar_sin_estado_sap(
+    data_rows: list[list[str]], filas_blancas: set[int] | None = None
+) -> list[str]:
+    """
+    Reclamos con la 1ª posición aceptada, sin orden y con la col E vacía.
+
+    Una fila con la E vacía nunca abre una orden (`agrupar_pendientes`) y hasta el
+    18/12/2026 tampoco se avisaba: MAURE 2258 estuvo así desde el 16/12, y ese
+    día aparecieron otros tres, todos derivados desde intervención. Sólo si ninguna
+    fila del reclamo tiene orden ni está en INIC, y la fila sigue en blanco.
+    """
+    def col(row: list[str], idx: int) -> str:
+        return row[idx].strip() if idx < len(row) else ""
+
+    en_curso = {_primer_aviso(col(r, COL_B)) for r in data_rows
+                if col(r, COL_C) or col(r, COL_D) or col(r, COL_E) == ESTADO_INIC}
+    mensajes = []
+    for i, row in enumerate(data_rows):
+        aviso = _primer_aviso(col(row, COL_B))
+        if not aviso or aviso in en_curso or col(row, COL_E):
+            continue
+        if condicion_canonica(_normalizar(col(row, COL_O))) not in CONDICIONES_PRIMERA:
+            continue
+        if filas_blancas is not None and (i + 2) not in filas_blancas:
+            continue
+        mensajes.append(msg_sin_estado_sap(i + 2, col(row, COL_A), aviso, col(row, COL_O)))
+    return mensajes
+
+
 def _direccion_base(direccion: str) -> str:
     """Calle y altura, sin lo que va después del último número: `MALABIA 2222 LA1`
     y `MALABIA 2222 ex` son el mismo frente. Se toma el ÚLTIMO número para no
@@ -813,16 +867,18 @@ def _parsear_fila(row: list[str], row_index: int) -> dict | None:
     }
 
 
-def completar_claves(condicion: str, u: str, v: str) -> tuple[str, str, list[str]]:
-    """(U, V, columnas que siguen vacías) según la regla de Guido del 26/11/2026.
+def completar_claves(condicion: str, u: str, v: str,
+                     completar_primera: bool = False) -> tuple[str, str, list[str]]:
+    """(U, V, columnas que siguen vacías). Lo vacío frena el caso.
 
-    `condicion` es la canónica (`condicion_canonica`). Sólo la U de la 1ª posición
-    se completa (AR-PP01); lo que quede vacío lo devuelve en la lista para que el
-    caso no se cargue. Lo usan `main.py` (vía `agrupar_pendientes`) y
+    `condicion` es la canónica (`condicion_canonica`). Puntuales no completa nada
+    (Alexis, 18/12/2026). `completar_primera=True` es la regla anterior (Guido,
+    26/11/2026: la U de la 1ª posición se completa con AR-PP01) y la pide sólo
+    `puntuales_sin_aviso_client`. Lo usan `main.py` (vía `agrupar_pendientes`) y
     `_completar_ordenes.py`, para que no puedan volver a divergir.
     """
     u, v = (u or "").strip(), (v or "").strip()
-    if not u and condicion == CONDICION_PRIMERA_POSICION:
+    if completar_primera and not u and condicion == CONDICION_PRIMERA_POSICION:
         u = DEFAULT_U
     return u, v, [col for col, val in (("U", u), ("V", v)) if not val]
 
@@ -832,7 +888,7 @@ def msg_claves_faltantes(
     filas_caso: list[int],
 ) -> str:
     r"""Texto del salteo por clave U/V vacía. Va al PDF de Guido: las claves las
-    carga Ale, y desde el 26/11/2026 el robot ya no las completa por su cuenta.
+    carga Ale y la IA no las completa por su cuenta.
 
     Mismo formato y mismas precauciones que `msg_altura_invalida`; lo fija
     `..\_alertas\test_canal_claves_faltantes.py`.
@@ -872,22 +928,16 @@ def filtrar_claves_faltantes(avisos: list[Aviso]) -> list[Aviso]:
 
 
 def _construir_posicion(f: dict) -> Posicion:
-    """Posicion lista para cargar. Las claves vacías se completan según
-    `completar_claves`; las que siguen vacías las frena `filtrar_claves_faltantes`."""
-    clave_poda, clave_retiro, _ = completar_claves(
-        f["condicion"], f["clave_poda"], f["clave_retiro"])
-    if clave_poda and not f["clave_poda"]:
-        logger.info(
-            f"Fila {f['row_index']} ({f['aviso']}): U vacia -> auto-rellenada con "
-            f"{clave_poda} (1ª posición)")
+    """Posicion con las claves tal cual están en el Sheet: si falta alguna, el caso
+    lo frena `filtrar_claves_faltantes`."""
     return Posicion(
         row_index=f["row_index"],
         aviso=f["aviso"],
         direccion=f["direccion"],
         especie=f["especie"],
         altura=f["altura"],
-        clave_poda=clave_poda,
-        clave_retiro=clave_retiro,
+        clave_poda=f["clave_poda"],
+        clave_retiro=f["clave_retiro"],
         condicion=f["condicion_raw"],
         estado=f["estado"],
         mes_liquidacion=f.get("mes_liquidacion", ""),
@@ -1175,7 +1225,7 @@ def leer_avisos_pendientes(dry_run: bool = False,
     # de Guido en vez de un intento fallido por corrida.
     result = filtrar_altura_invalida(result)
 
-    # Clave U/V vacía que la regla no completa: el caso espera (Guido, 26/11/2026).
+    # Clave U/V vacía: no se inventa, el caso espera (Alexis, 18/12/2026).
     result = filtrar_claves_faltantes(result)
 
     # Posiciones que le faltan a una orden ya creada: no las carga nadie y son
@@ -1186,6 +1236,10 @@ def leer_avisos_pendientes(dry_run: bool = False,
     # 2ª/3ª posición sin nº de reclamo en la col B: no la ve ningún flujo
     # (Honduras 3846 y Juan B. Justo 663, 16/12/2026). Al PDF de Guido.
     for mensaje in detectar_posiciones_sin_reclamo(data_rows, blancas):
+        logger.warning(mensaje)
+
+    # Aceptado pero con la col E vacía: no se carga nunca (18/12/2026). Al PDF de Guido.
+    for mensaje in detectar_sin_estado_sap(data_rows, blancas):
         logger.warning(mensaje)
 
     # Reparto con puntuales aceptados (14/12/2026). Lo de arriba (huérfanas,

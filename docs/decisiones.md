@@ -1199,14 +1199,10 @@ modelo sea un error de carga a que se genere una orden con una clave modelo que 
 lo que eligió Guido el 26/11 (U de la 1ª ⇒ `AR-PP01`). Medido: del 27/11 al 18/12, 41 de 83 reclamos
 cargados llevaban la clave puesta por la IA. Puntuales sin aviso (Niño) no se tocó: no hablaron de él.
 
-**Visto y no corregido (no lo pidieron):** un reclamo con ESTADO elegido y la col E vacía en la fila principal
-no se carga ni lo avisa nadie. MAURE 2258 (`S01342573/26`) estaba así desde el 16/12, y REPUBLICA DE
-ESLOVENIA 1985, MATIENZO 1900 y COSTA RICA 5863 desde el 18/12. `intervencion_drive` tampoco pone INIC
-cuando copia un reclamo derivado a PUNTUALES.
-
-**Corregido el mismo día (Jonathan): la posición agregada va también al ARME.** `_completar_ordenes.py` lee los dos
-en IW33 antes de tocar nada (`plan_arme`): ARME igual a la orden ⇒ se le agrega lo mismo; ya las tiene ⇒ nada;
-no está en EJEC ⇒ no se toca ni él ni la orden (PDF de Guido); distinto ⇒ no se adivina (Telegram). La fila se anota
-apenas la orden queda verificada, para que una falla del ARME no la haga agregar dos veces. Test:
-`test_completar_arme.py`. La escritura sobre el ARME se comprobó con SALGUERO 1225; el paso completo todavía no
-corrió en SAP con un caso.
+**Estado SAP (col E) vacía.** Un reclamo aceptado con la E vacía no se cargaba ni lo avisaba nadie: MAURE 2258
+(`S01342573/26`) desde el 16/12, y REPUBLICA DE ESLOVENIA 1985, MATIENZO 1900 y COSTA RICA 5863 desde el
+18/12, los cuatro derivados desde intervención. Con el OK de Jonathan:
+- `drive_client.detectar_sin_estado_sap` lo avisa (PDF de Guido y 🟡): 1ª posición aceptada, E vacía, fila en
+  blanco y ninguna fila del reclamo con orden ni en INIC. La IA no pone el INIC sola en esas filas.
+- `intervencion_drive.copiar_a_destino` deja `INIC` al copiar a PUNTUALES (Alexis había pedido sólo aviso y
+  dirección; las otras solapas ya traen INIC precargado). Sin ESTADO elegido la fila igual no se carga.
