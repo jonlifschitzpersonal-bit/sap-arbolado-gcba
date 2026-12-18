@@ -1206,3 +1206,25 @@ cargados llevaban la clave puesta por la IA. Puntuales sin aviso (Niño) no se t
   blanco y ninguna fila del reclamo con orden ni en INIC. La IA no pone el INIC sola en esas filas.
 - `intervencion_drive.copiar_a_destino` deja `INIC` al copiar a PUNTUALES (Alexis había pedido sólo aviso y
   dirección; las otras solapas ya traen INIC precargado). Sin ESTADO elegido la fila igual no se carga.
+
+## 18/12/2026 — Con varias posiciones, los datos del árbol caían todos en la primera
+
+Alexis, por Uriarte 1816 (`S01348274/26`, orden `408410053`): la segunda posición no tenía los datos del
+árbol; *"deberían figurar en la segunda y en la tercer posición siempre que se cargue la clave modelo AR-PP02"*.
+Error nuestro: la IA ya tenía que hacerlo en todas (Guido mostró el paso con un solo árbol).
+
+**Causa.** `_seleccionar_fila_oper` marcaba la fila de la posición sin desmarcar la anterior, y la marca no se
+va al volver de la Ampliación (visto en IW33). Con dos filas marcadas el botón abre la primera: la 1ª quedó con
+tilo 9 (era laurel 8) y la 2ª vacía. El log decía dos veces "Ampliación abierta" y la relectura inmediata daba
+bien, porque releía lo que acababa de escribir en la operación equivocada. El ARME copia la orden.
+
+**Medido en IW33 el 18/12** (las 28 órdenes de PUNTUALES con más de una posición): 23 con alguna posición
+vacía (29 posiciones) y, de ésas, 16 con los datos de otro árbol en una posición. Completas, 5: `408407768`,
+`408404246`, `408406013`, `408406091`, `408404229`. Los ARME no se leyeron, salvo el `408410055`.
+
+**Arreglo.** `sap_client.cargar_ampliaciones`, compartida por los cuatro caminos: desmarca las demás filas, no
+escribe si el nº de operación abierta no es el buscado (el número y no la clave: la 2ª y la 3ª son las dos
+AR-PP02) y al final relee todas. Si algo no coincide sale el 🔴 de "no se pudo completar la ampliacion".
+Selección y relectura probadas en IW33; **falta ver la primera orden real** con varias posiciones.
+
+**Pendiente:** corregir las 23 ya hechas. Casi todas están aceptadas: falta que Alexis diga cómo. Las de meses que ya no están en la solapa no se revisaron.

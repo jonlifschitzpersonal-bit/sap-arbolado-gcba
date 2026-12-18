@@ -33,7 +33,7 @@ from drive_client import (
 from sap_client import (
     _ir_a_transaccion, _confirmar_advertencias, _seleccionar_tab,
     _ir_a_pestana_oper, _tabla_oper_disponible, _manejar_popup_texto_estandar,
-    _abrir_ampliacion, _completar_ampliacion, _volver, _guardar,
+    cargar_ampliaciones, _guardar,
     TABLA_OPER, COL_CLAVE, COL_DURACION,
     PAUSA, PAUSA_L, VKEY_ENTER,
 )
@@ -327,14 +327,10 @@ def completar_orden(session, orden: str, faltantes: list[dict], aviso: str = "")
     _confirmar_advertencias(session)
 
     # Ampliación: solo de las filas U que efectivamente se escribieron
-    for idx, f in indices_u_creadas:
-        _seleccionar_fila_oper_local(session, idx)
-        _abrir_ampliacion(session)
-        _completar_ampliacion(session, f["especie"], f["altura"],
-                              SimpleNamespace(row_index=f["row"], aviso=aviso,
-                                              direccion=f.get("direccion", "")))
-        _volver(session)
-        _confirmar_advertencias(session)
+    cargar_ampliaciones(session, [
+        (idx, SimpleNamespace(row_index=f["row"], aviso=aviso, direccion=f.get("direccion", ""),
+                              especie=f["especie"], altura=f["altura"]))
+        for idx, f in indices_u_creadas])
 
     # Volver a Datos cab. y guardar
     _seleccionar_tab(session, "tabpIHKZ")
@@ -388,19 +384,6 @@ def completar_arme(session, arme: str, antes: dict, faltantes: list[dict], aviso
         raise RuntimeError(f"al releer el ARME {arme} tiene {sorted(quedo.elements())} en vez de "
                            f"{sorted(esperadas.elements())}")
     logger.info(f"  ARME {arme}: relectura OK — {sum(quedo.values())} operacion/es")
-
-
-def _seleccionar_fila_oper_local(session, idx: int):
-    tabla = session.findById(TABLA_OPER)
-    try:
-        tabla.getAbsoluteRow(idx).Selected = True
-    except Exception:
-        pass
-    try:
-        session.findById(f"{TABLA_OPER}/{COL_CLAVE.format(fila=idx)}").setFocus()
-    except Exception:
-        pass
-    time.sleep(0.2)
 
 
 # ---------------------------------------------------------------------------

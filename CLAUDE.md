@@ -182,6 +182,10 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   **Guido confirmó el 27/08/2026: se recorta lo que entre y no se avisa nada** — es lo acordado, no
   un problema a resolver, así que no hay que "arreglarlo" ni mapear a nombre común. 9 órdenes ese
   día; evidencia en `docs/decisiones.md`.
+- **Ampliación con varias posiciones: UNA sola fila marcada, y releer todas.** La marca no se va al
+  volver; con dos marcadas SAP abre la primera y cada árbol pisa al anterior. Usar
+  `sap_client.cargar_ampliaciones` (puntuales, aceptados, sin aviso, completar): desmarca, compara el nº de
+  operación abierta y relee. Fijado en `test_ampliacion_posiciones.py`; evidencia en `docs/decisiones.md` (18/12/2026).
 - **Puntuales: altura de copa (col R) no numérica ⇒ se saltea el aviso entero antes de SAP y va al
   PDF de Guido** (`drive_client.altura_valida` / `msg_altura_invalida`, también en
   `_completar_ordenes.py`). Con texto en `USR05` SAP no deja salir de la Ampliación y la orden no

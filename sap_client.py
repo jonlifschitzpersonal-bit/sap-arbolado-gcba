@@ -1336,6 +1336,7 @@ TABLA_OPER = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1107"
 COL_CLAVE = "ctxtAFVGD-KTSCH[5,{fila}]"
 # Duración (Guido 29/05): va en columna "Duración" = DAUNO[13], NO en "Trabajo" = ARBEI[10]
 COL_DURACION = "txtAFVGD-DAUNO[13,{fila}]"
+COL_NRO_OPERACION = "txtAFVGD-VORNR[0,{fila}]"
 
 # El nodo ssubSUB_LEVEL cambia de número según la pestaña activa (1100 Datos cab., 1107 Oper.).
 # Para seleccionar pestañas hay que probar ambos niveles.
@@ -1489,12 +1490,7 @@ def _procesar_ampliacion_emplazamiento(session, aviso: Aviso, periodo: str) -> N
     Ampliación: por cada posición U, pone foco en la fila, abre Ampliación, completa y vuelve.
     Emplazamiento: una sola vez a nivel de orden (pestaña tabpILOA), no por operación.
     """
-    for idx, pos in enumerate(aviso.posiciones):
-        _ir_a_pestana_oper(session)          # asegurar que estamos en Oper. antes de seleccionar
-        _seleccionar_fila_oper(session, idx)
-        _abrir_ampliacion(session)
-        _completar_ampliacion(session, pos.especie, pos.altura, pos)
-        _volver(session)   # F3 desde Ampliación vuelve a la pestaña Oper.
+    cargar_ampliaciones(session, list(enumerate(aviso.posiciones)))
 
     # Emplazamiento: navegar a la pestaña Emplaz. de la orden (una sola vez)
     _abrir_emplazamiento(session)
@@ -1503,13 +1499,117 @@ def _procesar_ampliacion_emplazamiento(session, aviso: Aviso, periodo: str) -> N
     _seleccionar_tab(session, "tabpIHKZ")
 
 
+def cargar_ampliaciones(session, posiciones: list) -> None:
+    """Datos del árbol (especie y altura) de cada posición, en SU operación.
+
+    `posiciones` = [(fila de la tabla Oper, Posicion)]. La usan los cuatro caminos
+    que cargan más de un árbol por orden: puntuales, puntuales aceptados, sin aviso
+    y `_completar_ordenes`.
+
+    Con más de una posición se releen todas al final: cada una quedaba bien al
+    escribirla y la pisaba la siguiente (18/12/2026, Uriarte 1816).
+    """
+    for idx, pos in posiciones:
+        _ir_a_pestana_oper(session)          # asegurar que estamos en Oper. antes de seleccionar
+        _seleccionar_fila_oper(session, idx)
+        operacion = _nro_operacion(session, idx)
+        _abrir_ampliacion(session)
+        _completar_ampliacion(session, pos.especie, pos.altura, pos, operacion)
+        _volver(session)   # F3 desde Ampliación vuelve a la pestaña Oper.
+        _confirmar_advertencias(session)
+    if len(posiciones) > 1:
+        _verificar_ampliaciones(session, posiciones)
+
+
+def _verificar_ampliaciones(session, posiciones: list) -> None:
+    """Reabre la Ampliación de cada posición y la compara con el Sheet. Sólo avisa."""
+    for idx, pos in posiciones:
+        try:
+            _ir_a_pestana_oper(session)
+            _seleccionar_fila_oper(session, idx)
+            operacion = _nro_operacion(session, idx)
+            _abrir_ampliacion(session)
+            abierta = _nro_operacion_abierta(session)
+            if operacion and abierta and abierta != operacion:
+                motivo = f"al releer se abrió la operación {abierta} y no la {operacion}"
+            else:
+                motivo = _diferencia_ampliacion(
+                    pos,
+                    session.findById(f"{AMPLIACION_BASE}/ctxtAFVGD-USR00").Text,
+                    session.findById(f"{AMPLIACION_BASE}/ctxtAFVGD-USR05").Text)
+            _volver(session)
+        except Exception as e:
+            motivo = f"no se pudo releer la posición: {e}"
+        if motivo:
+            logger.warning(_msg_ampliacion_incompleta(pos, motivo))
+        else:
+            logger.info(f"Ampliación releída OK: operación {operacion or idx} = "
+                        f"{pos.especie} / {pos.altura}")
+
+
+def _diferencia_ampliacion(pos, especie_sap: str, altura_sap: str) -> str:
+    """Qué no coincide entre la posición y lo releído ('' = igual). Sin SAP: se testea.
+
+    SAP recorta la especie (20 caracteres) y devuelve la altura con decimales: '9' -> '9,000'.
+    """
+    quiere, hay = (pos.especie or "").strip().upper(), especie_sap.strip().upper()
+    if hay != quiere[:20].strip():
+        return f"al releer, la especie es '{especie_sap}' y tenía que ser '{pos.especie}'"
+
+    def numero(texto: str):
+        texto = (texto or "").strip().replace(",", ".")
+        try:
+            return float(texto or 0)
+        except ValueError:
+            return texto
+    if numero(altura_sap) != numero(pos.altura):
+        return f"al releer, la altura es '{altura_sap}' y tenía que ser '{pos.altura}'"
+    return ""
+
+
+def _nro_operacion(session, idx: int) -> str:
+    """Nº de operación ('0020') de la fila idx de la tabla Oper. '' si no se puede leer."""
+    return _leer_campo(session, f"{TABLA_OPER}/{COL_NRO_OPERACION.format(fila=idx)}").strip()
+
+
+def _nro_operacion_abierta(session) -> str:
+    """Nº de la operación abierta en la Ampliación. '' si no se puede leer.
+
+    Se compara el número y no la clave: la 2ª y la 3ª posición son las dos AR-PP02.
+    """
+    return _leer_campo(session, ID_NRO_OPERACION_ABIERTA).strip()
+
+
+def _desmarcar_filas_oper(tabla, salvo: int) -> None:
+    """Saca la marca de las filas a la vista que no sean `salvo`.
+
+    La marca NO se va sola al volver de la Ampliación. Con dos filas marcadas SAP
+    abre la primera: los datos del 2º árbol pisaban los del 1º y la 2ª posición
+    quedaba vacía, sin ningún error (18/12/2026: 23 de 28 órdenes).
+    """
+    try:
+        base, visibles = tabla.VerticalScrollbar.Position, tabla.VisibleRowCount
+    except Exception:
+        base, visibles = 0, salvo + 1
+    for i in range(base, base + visibles):
+        if i == salvo:
+            continue
+        try:
+            fila = tabla.getAbsoluteRow(i)
+            if fila.Selected:
+                fila.Selected = False
+        except Exception:
+            break          # se terminaron las filas
+
+
 def _seleccionar_fila_oper(session, idx: int) -> None:
     """
     Selecciona la fila idx de la tabla de operaciones para que btnBTN_VGD5 (Ampliación)
-    actúe sobre esa operación. Marca la fila (.Selected) y además posiciona el cursor.
+    actúe sobre esa operación: la marca (.Selected), desmarca las demás y posiciona el cursor.
     """
     try:
         tabla = session.findById(TABLA_OPER)
+        _desmarcar_filas_oper(tabla, salvo=idx)
         try:
             tabla.getAbsoluteRow(idx).Selected = True
         except Exception as e:
@@ -1524,6 +1624,9 @@ def _seleccionar_fila_oper(session, idx: int) -> None:
 AMPLIACION_BASE = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1200"
                    "/subSUB_AVO_TABSTRIP:SAPLCOIH:1205/tabsTS_1205/tabpVGD5"
                    "/ssubSUB_AVO_DETAIL:SAPLCOIH:1250")
+# Nº de la operación abierta, en el encabezado del detalle (leído en vivo 18/12/2026)
+ID_NRO_OPERACION_ABIERTA = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1200"
+                            "/subSUB_AVO_KOPF:SAPLCOIH:1201/txtAFVGD-VORNR")
 
 
 def _abrir_ampliacion(session) -> None:
@@ -1564,7 +1667,7 @@ def _msg_ampliacion_incompleta(pos, motivo: str) -> str:
         ident = (f"Fila {pos.row_index} "
                  f"({pos.direccion or 'sin direccion'} / {pos.aviso})")
     return (f"{ident}: no se pudo completar la ampliacion de la orden — {motivo}. "
-            f"La orden se creó igual pero le faltan especie y/o altura de copa: "
+            f"La orden se creó igual pero le faltan o quedaron mal la especie y/o la altura de copa: "
             f"hay que completarla a mano.")
 
 
@@ -1604,13 +1707,22 @@ def _escribir_campo_ampliacion(session, path: str, valor: str, etiqueta: str) ->
     return valor_final
 
 
-def _completar_ampliacion(session, especie: str, altura: str, pos=None) -> None:
+def _completar_ampliacion(session, especie: str, altura: str, pos=None,
+                          operacion: str = "") -> None:
     """Completa la pantalla 'Datos de usuario' de la ampliación de una operación.
 
     `pos` (la `Posicion` del Drive) es opcional y sólo se usa para identificar el
     caso si algo falla: sin ella el aviso saldría con el nº de fila pelado, que
     para cuando alguien lee el informe ya apunta a otra fila.
+
+    `operacion` es el nº de la operación que se quiso abrir: si la abierta es otra,
+    no se escribe, porque pisaría los datos de otro árbol.
     """
+    abierta = _nro_operacion_abierta(session) if operacion else ""
+    if abierta and abierta != operacion:
+        logger.warning(_msg_ampliacion_incompleta(
+            pos, f"se abrió la operación {abierta} en vez de la {operacion}, no se escribe"))
+        return
     base = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1200"
             "/subSUB_AVO_TABSTRIP:SAPLCOIH:1205/tabsTS_1205/tabpVGD5/ssubSUB_AVO_DETAIL:SAPLCOIH:1250")
     esperados = {}
