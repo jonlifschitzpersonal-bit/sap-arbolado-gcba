@@ -113,8 +113,9 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   `logger.debug`.
 - **Puntuales: la fila de 2ª/3ª posición viene con la col E VACÍA — no es un error.** Ale marca
   `INIC` sólo en la fila principal del reclamo. `agrupar_pendientes()` las suma en una 2ª pasada,
-  pero **sólo si otra fila del mismo aviso está en INIC**: una fila con col E vacía nunca abre un
-  aviso por su cuenta. Al tocar ese filtro, tocar **junto** `localizar_filas_para_escribir()`, que
+  pero **sólo si otra fila del mismo aviso está en INIC**: una 2ª/3ª posición con col E vacía nunca abre
+  un aviso por su cuenta. **La 1ª posición (`aceptado`) con la E vacía sí lo abre** si está en blanco y el
+  reclamo no tiene ARRE ni ARME (Alexis, 21/12/2026: el reclamo siempre está en INIC en SAP). Al tocar ese filtro, tocar **junto** `localizar_filas_para_escribir()`, que
   reubica con el mismo criterio — si pide `INIC` literal, aborta la escritura de una orden ya creada.
   Pidiendo `INIC` a secas se perdieron 11 posiciones. Fijado en `test_posiciones_hermanas.py`.
 - **Puntuales: la fila de 2ª/3ª posición SIN nº de reclamo en la col B no se carga: se avisa al PDF**

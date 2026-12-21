@@ -28,7 +28,7 @@ from __future__ import annotations
 import sys
 
 from drive_client import (
-    agrupar_pendientes, detectar_posiciones_huerfanas, detectar_sin_estado_sap,
+    agrupar_pendientes, detectar_posiciones_huerfanas,
     es_condicion_no_se_carga, _condicion_alertable, _normalizar, condicion_canonica,
     ESTADOS_VALIDOS, DEFAULT_V_POR_CONDICION,
     COL_A, COL_B, COL_C, COL_D, COL_E, COL_O, COL_Q, COL_R, COL_U, COL_V,
@@ -225,22 +225,26 @@ for texto in ("Reclamo por semaforo. denegado.",
     c = _normalizar(texto)
     check(f"{texto!r} es denegado", es_condicion_no_se_carga(c), True)
     check(f"{texto!r} no se alerta", _condicion_alertable(c), False)
-# Aceptado con la col E vacía: se avisa, salvo que el reclamo ya esté en curso (18/12/2026)
+# Aceptado con la col E vacía: se CARGA como si dijera INIC (Alexis, 21/12/2026),
+# salvo que el reclamo ya tenga orden o la fila no esté en blanco.
 sin_e = [
     fila("MAURE 2258", "S01342573/26", "", "Aceptado"),                          # fila 2: sí
-    fila("MAURE 2258", "S01342573/26", "", "segunda posicion"),                  # la 2ª no repite
+    fila("MAURE 2258", "S01342573/26", "", "segunda posicion"),                  # se suma
     fila("ESLOVENIA 1985", "S01344868/26", "", "Cambiar prestacion y aceptado"),  # fila 4: sí
     fila("CON INIC", "S00000001/26", "INIC", "segunda posicion"),
-    fila("CON INIC", "S00000001/26", "", "Aceptado"),
+    fila("CON INIC", "S00000001/26", "", "Aceptado"),                            # una sola vez
     fila("CON ORDEN", "S00000002/26", "PROG", "Aceptado", orden="408400000"),
-    fila("CON ORDEN", "S00000002/26", "", "Aceptado"),
+    fila("CON ORDEN", "S00000002/26", "", "Aceptado"),                           # no: tiene orden
     fila("DENEGADA", "S00000003/26", "", "Denegado"),
     fila("YA RESUELTA", "S00000004/26", "", "Aceptado"),                          # fila 10: con color
+    fila("SOLO 2DA", "S00000005/26", "", "segunda posicion"),                    # no abre sola
 ]
-check("col E vacía: avisa sólo los dos que nadie toma",
-      [m.split(":")[0] for m in detectar_sin_estado_sap(sin_e, {2, 3, 4, 5, 6, 7, 8, 9})],
-      ["Fila 2 (MAURE 2258 / S01342573/26)", "Fila 4 (ESLOVENIA 1985 / S01344868/26)"])
-check("sin poder leer el color no avisa nada", detectar_sin_estado_sap(sin_e, set()), [])
+lote = {a.numero: [p.row_index for p in a.posiciones]
+        for a in agrupar_pendientes(sin_e, {2, 3, 4, 5, 6, 7, 8, 9, 11})}
+check("col E vacía: se cargan los que nadie toma, con sus posiciones", lote,
+      {"S01342573/26": [2, 3], "S01344868/26": [4], "S00000001/26": [5, 6]})
+check("sin poder leer el color, una E vacía no abre nada",
+      [a.numero for a in agrupar_pendientes(sin_e, set())], ["S00000001/26"])
 # Pegado a lo que sigue, con carácter raro o mal escrito (13/11/2026)
 for texto in ("ACEPTADO.MISMO RECLAMO QUE S00938196/26", "aceptado-ei", "*aceptado*",
               "acpetado", "aceptdo. EI", "ACEPTADO,ver foto", "aseptado"):

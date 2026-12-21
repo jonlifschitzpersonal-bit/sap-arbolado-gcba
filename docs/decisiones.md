@@ -1202,7 +1202,7 @@ cargados llevaban la clave puesta por la IA. Puntuales sin aviso (Niño) no se t
 **Estado SAP (col E) vacía.** Un reclamo aceptado con la E vacía no se cargaba ni lo avisaba nadie: MAURE 2258
 (`S01342573/26`) desde el 16/12, y REPUBLICA DE ESLOVENIA 1985, MATIENZO 1900 y COSTA RICA 5863 desde el
 18/12, los cuatro derivados desde intervención. Con el OK de Jonathan:
-- `drive_client.detectar_sin_estado_sap` lo avisa (PDF de Guido y 🟡): 1ª posición aceptada, E vacía, fila en
+- *(reemplazado el 21/12/2026: ahora esas filas se cargan, ver abajo)* `drive_client.detectar_sin_estado_sap` lo avisa (PDF de Guido y 🟡): 1ª posición aceptada, E vacía, fila en
   blanco y ninguna fila del reclamo con orden ni en INIC. La IA no pone el INIC sola en esas filas.
 - `intervencion_drive.copiar_a_destino` deja `INIC` al copiar a PUNTUALES (Alexis había pedido sólo aviso y
   dirección; las otras solapas ya traen INIC precargado). Sin ESTADO elegido la fila igual no se carga.
@@ -1228,3 +1228,27 @@ AR-PP02) y al final relee todas. Si algo no coincide sale el 🔴 de "no se pudo
 Selección y relectura probadas en IW33; **falta ver la primera orden real** con varias posiciones.
 
 **Pendiente:** corregir las 23 ya hechas. Casi todas están aceptadas: falta que Alexis diga cómo. Las de meses que ya no están en la solapa no se revisaron.
+
+## 21/12/2026 — Puntuales: la col E (Estado SAP) vacía ya no frena la 1ª posición
+
+Alexis, por MAURE 2258, REPUBLICA DE ESLOVENIA 1985 y COSTA RICA 5863: *"el estado sap al figurar un reclamo que
+se descarga desde el sap SIEMPRE VA A ESTAR EN INIC, por ende no deberia ser condicion necesaria que figure en
+INIC. Lo que si tiene que verificar la IA es lo que figura en la columna O o si tiene el mes de liquidacion"*.
+
+**Era regla explicada, no error nuestro.** Guido, primera videollamada: *"filtrar la columna e, cuando diga Inic"*;
+y el 11/12 se lo repetimos a Alexis. Los cuatro los copió una persona a PUNTUALES con la E vacía; el 18/12 a las
+13:00 se saltearon con el aviso al PDF. Esa tarde les pusieron INIC y mes, pero después de la corrida de
+aceptados de las 14:45: esperaron hasta el 21/12 14:45.
+
+**Cambio** (Jonathan, 21/12/2026), en `agrupar_pendientes`: la fila con la E vacía abre el reclamo en la 1ª
+pasada si su col O es 1ª posición (`aceptado` / `cambiar prestacion y aceptado`), está en fondo blanco y
+**ninguna** fila del reclamo tiene ARRE ni ARME (si no, duplicaría la orden; lo que le falta a una orden lo
+informa `detectar_posiciones_huerfanas`). Una 2ª/3ª posición sola sigue sin abrir nada. Sin poder leer el
+color, una E vacía no abre. Las E con PROG/REOK/OPER/CANC no cambian: son la marca de "ya procesada".
+`detectar_sin_estado_sap` se sacó: lo que avisaba ahora se carga. Vale para `main.py` y puntuales aceptados
+(comparten la función); sin aviso (Niño) no se tocó.
+
+**Medido contra el Sheet del 21/12:** las filas con ESTADO cargable, sin ARRE/ARME y en blanco son 6 y las 6 ya
+estaban en INIC; el lote de las dos corridas da lo mismo antes y después (aceptados: 235-236, 247, 253).
+Las 3 en REOK sin orden (11, 26, 216) tienen color y quedan afuera.
+Fijado en `test_posiciones_hermanas.py`, `test_condiciones_mal_escritas.py` y `test_puntuales_aceptados.py`.

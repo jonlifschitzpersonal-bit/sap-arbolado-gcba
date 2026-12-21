@@ -143,9 +143,11 @@ PREFIJOS_NO_SE_CARGAN = ("denegado", "cancelado")
 # `INIC` literal, la orden nacía con una sola posición y la hermana no volvía
 # nunca más al lote — 11 posiciones perdidas al 25/08/2026. Ver `docs/decisiones.md`.
 #
-# La col E vacía NO alcanza por sí sola para procesar una fila: hace falta que
-# otra fila del MISMO aviso esté en INIC (ver `leer_avisos_pendientes`). Así una
-# fila suelta nunca puede hacer nacer una orden por su cuenta.
+# La col E vacía sola NO alcanza para abrir un reclamo: hace falta que otra fila
+# del MISMO aviso esté en INIC, o que la fila vacía sea la 1ª posición (aceptado),
+# en blanco y sin ARRE/ARME en ninguna fila del reclamo (Alexis, 21/12/2026: el
+# reclamo que baja de SAP siempre está en INIC, así que pedirlo no aporta). Una
+# 2ª/3ª posición suelta nunca hace nacer una orden por su cuenta.
 ESTADO_INIC = "INIC"
 ESTADO_ACOMPANA = ""
 ESTADOS_SIN_PROCESAR = (ESTADO_INIC, ESTADO_ACOMPANA)
@@ -764,44 +766,6 @@ def detectar_posiciones_sin_reclamo(
     return mensajes
 
 
-def msg_sin_estado_sap(fila: int, direccion: str, aviso: str, condicion: str) -> str:
-    """Va al PDF de Guido: el INIC lo pone Ale."""
-    return (
-        f"Fila {fila} ({direccion or 'sin direccion'} / {aviso}): el ESTADO dice "
-        f"\"{condicion}\" pero la col {letra(COL_E)} (Estado SAP) está vacía — así no se "
-        f"carga. Si hay que generarle la orden, poner INIC en la col {letra(COL_E)} de esa fila."
-    )
-
-
-def detectar_sin_estado_sap(
-    data_rows: list[list[str]], filas_blancas: set[int] | None = None
-) -> list[str]:
-    """
-    Reclamos con la 1ª posición aceptada, sin orden y con la col E vacía.
-
-    Una fila con la E vacía nunca abre una orden (`agrupar_pendientes`) y hasta el
-    18/12/2026 tampoco se avisaba: MAURE 2258 estuvo así desde el 16/12, y ese
-    día aparecieron otros tres, todos derivados desde intervención. Sólo si ninguna
-    fila del reclamo tiene orden ni está en INIC, y la fila sigue en blanco.
-    """
-    def col(row: list[str], idx: int) -> str:
-        return row[idx].strip() if idx < len(row) else ""
-
-    en_curso = {_primer_aviso(col(r, COL_B)) for r in data_rows
-                if col(r, COL_C) or col(r, COL_D) or col(r, COL_E) == ESTADO_INIC}
-    mensajes = []
-    for i, row in enumerate(data_rows):
-        aviso = _primer_aviso(col(row, COL_B))
-        if not aviso or aviso in en_curso or col(row, COL_E):
-            continue
-        if condicion_canonica(_normalizar(col(row, COL_O))) not in CONDICIONES_PRIMERA:
-            continue
-        if filas_blancas is not None and (i + 2) not in filas_blancas:
-            continue
-        mensajes.append(msg_sin_estado_sap(i + 2, col(row, COL_A), aviso, col(row, COL_O)))
-    return mensajes
-
-
 def _direccion_base(direccion: str) -> str:
     """Calle y altura, sin lo que va después del último número: `MALABIA 2222 LA1`
     y `MALABIA 2222 ex` son el mismo frente. Se toma el ÚLTIMO número para no
@@ -864,6 +828,8 @@ def _parsear_fila(row: list[str], row_index: int) -> dict | None:
         "clave_poda": get_col(COL_U),
         "clave_retiro": get_col(COL_V),
         "mes_liquidacion": get_col(COL_T),
+        "orden": get_col(COL_C),
+        "arme": get_col(COL_D),
     }
 
 
@@ -951,7 +917,12 @@ def agrupar_pendientes(
     Agrupa las filas sin procesar en avisos, en DOS pasadas.
 
     1ª pasada — las filas en `INIC` con condición válida. Son las que hacen que un
-       aviso entre al lote, igual que siempre.
+       aviso entre al lote, igual que siempre. Y desde el 21/12/2026 (Alexis: *"el
+       estado sap al figurar un reclamo que se descarga desde el sap SIEMPRE VA A
+       ESTAR EN INIC, por ende no deberia ser condicion necesaria"*) también la fila
+       con la **col E vacía** que es 1ª posición (`aceptado` / `cambiar prestacion y
+       aceptado`), en **fondo blanco**, sin ARRE ni ARME en NINGUNA fila del reclamo.
+       MAURE 2258 y otros tres esperaron del 16 al 21/12 por la E vacía.
     2ª pasada — las filas con la **col E vacía**, condición válida y **fondo blanco**,
        pero SÓLO si su aviso ya entró en la 1ª pasada. Son las posiciones 2ª/3ª del
        mismo reclamo: Ale marca INIC nomás en la fila principal. Pidiendo `INIC`
@@ -963,8 +934,8 @@ def agrupar_pendientes(
     color no se pudo leer, quien llama pasa `set()` y la 2ª pasada no suma nada —
     ante la duda, mejor una orden incompleta con alerta que una posición de más.
 
-    El orden importa dos veces: una fila con col E vacía nunca puede abrir un aviso
-    por su cuenta (si no, una fila a medio llenar dispararía una orden), y las
+    El orden importa dos veces: una 2ª/3ª posición con col E vacía nunca puede abrir
+    un aviso por su cuenta (si no, una fila a medio llenar dispararía una orden), y las
     posiciones quedan ordenadas por nº de fila, que es el orden en que Guido las
     espera en la pestaña Oper.
 
@@ -987,8 +958,28 @@ def agrupar_pendientes(
                     f"vincular en la pestaña Objetos de la orden"
                 )
 
-    # 1ª pasada: las filas en INIC.
+    # Reclamos con ARRE o ARME en alguna fila: una E vacía no los abre (lo que les
+    # falta lo informa `detectar_posiciones_huerfanas`; abrirlos duplicaría la orden).
+    con_orden = {f["aviso"] for f in filas if f["orden"] or f["arme"]}
+
+    def abre_con_e_vacia(f: dict) -> bool:
+        if f["estado"] != ESTADO_ACOMPANA or f["aviso"] in con_orden:
+            return False
+        if f["condicion"] not in CONDICIONES_PRIMERA:
+            return False
+        return filas_blancas is None or f["row_index"] in filas_blancas
+
+    # 1ª pasada: las filas en INIC, y la 1ª posición con la E vacía (21/12/2026).
+    sumadas: set[int] = set()
     for f in filas:
+        if abre_con_e_vacia(f):
+            logger.info(
+                f"Fila {f['row_index']} ({f['direccion'] or 'sin direccion'} / {f['aviso']}): "
+                f"col E vacía y col O = '{f['condicion_raw']}', en blanco y sin orden — "
+                f"se carga igual que si dijera INIC")
+            sumar(f)
+            sumadas.add(f["row_index"])
+            continue
         if f["estado"] != ESTADO_INIC:
             continue
         if f["condicion"] not in ESTADOS_VALIDOS:
@@ -1009,6 +1000,8 @@ def agrupar_pendientes(
     # 2ª pasada: las posiciones que acompañan (col E vacía) a un aviso ya abierto.
     for f in filas:
         if f["estado"] != ESTADO_ACOMPANA or f["aviso"] not in avisos:
+            continue
+        if f["row_index"] in sumadas:
             continue
         if f["condicion"] not in ESTADOS_VALIDOS:
             continue
@@ -1236,10 +1229,6 @@ def leer_avisos_pendientes(dry_run: bool = False,
     # 2ª/3ª posición sin nº de reclamo en la col B: no la ve ningún flujo
     # (Honduras 3846 y Juan B. Justo 663, 16/12/2026). Al PDF de Guido.
     for mensaje in detectar_posiciones_sin_reclamo(data_rows, blancas):
-        logger.warning(mensaje)
-
-    # Aceptado pero con la col E vacía: no se carga nunca (18/12/2026). Al PDF de Guido.
-    for mensaje in detectar_sin_estado_sap(data_rows, blancas):
         logger.warning(mensaje)
 
     # Reparto con puntuales aceptados (14/12/2026). Lo de arriba (huérfanas,

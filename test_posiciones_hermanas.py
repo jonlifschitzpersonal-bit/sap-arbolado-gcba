@@ -89,6 +89,19 @@ suelta = [fila("SINCLAIR 2955 LA1", "S00899905/26", "", "segunda posicion")]
 check("sin ninguna fila en INIC, el aviso no entra al lote",
       agrupar_pendientes(suelta), [])
 
+# La 1ª posición con la E vacía SÍ abre (Alexis, 21/12/2026), salvo que el
+# reclamo ya tenga ARRE o ARME en alguna fila: eso duplicaría la orden.
+maure = [fila("MAURE 2258", "S01342573/26", "", "Aceptado"),
+         fila("MAURE 2258", "S01342573/26", "", "segunda posicion")]
+check("aceptado con la E vacía y en blanco abre, con su 2ª posición",
+      filas_de(agrupar_pendientes(maure, filas_blancas={2, 3}), "S01342573/26"), [2, 3])
+check("pero no si la fila no está en blanco",
+      agrupar_pendientes(maure, filas_blancas={3}), [])
+con_arme = [fila("SOLER 4525", "S01346710/26", "", "Aceptado", arme="408409445"),
+            fila("SOLER 4525", "S01346710/26", "", "Aceptado")]
+check("ni si el reclamo ya tiene ARME en otra fila",
+      agrupar_pendientes(con_arme, filas_blancas={2, 3}), [])
+
 # El aviso ya tiene orden: la hermana NO se carga (duplicaría), se informa.
 sinclair = [
     fila("SINCLAIR 2955 ex", "S00899905/26", "PROG", "aceptado",

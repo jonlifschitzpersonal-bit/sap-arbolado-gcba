@@ -39,7 +39,9 @@
 
 ## Reglas antes de empezar
 
-1. **Filtrar** filas donde col E = `INIC` **y** col O = `aceptado`, `segunda posición` o `tercera posición`
+1. **Filtrar** filas donde col E = `INIC` **y** col O = `aceptado`, `segunda posición` o `tercera posición`.
+   Desde el 21/12/2026 (Alexis) la col E **vacía** cuenta igual que `INIC` en la 1ª posición (`aceptado`),
+   si la fila está en fondo blanco y el reclamo no tiene ARRE ni ARME en ninguna fila
 2. **No cargar** si col O dice `denegado` o `cancelado`
 3. Si el **mismo número de aviso** aparece en varias filas → es **una sola orden** y **un solo ARME**. Se escriben los mismos números en todas esas filas
 4. **Fechas de la orden:** primer día del mes en curso hasta último día del mes en curso

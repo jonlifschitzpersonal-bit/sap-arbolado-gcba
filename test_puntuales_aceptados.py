@@ -140,11 +140,12 @@ cp = agrupar_pendientes([
     fila("X 1", "S7/26", "", "segunda posicion", "diciembre"),
     fila("X 2", "S8/26", "INIC", "Aceptado", "diciembre"),
     fila("X 3", "S9/26", "", "Cambiar prestacion y aceptado", "diciembre")], filas_blancas=None)
-check("el del desplegable entra con su 2ª posición; con la col E vacía no abre orden",
+# Con la col E vacía también abre (Alexis, 21/12/2026: el reclamo siempre está en INIC).
+check("el del desplegable entra con su 2ª posición; con la col E vacía también",
       [(a.numero, len(a.posiciones), a.cambiar_prestacion) for a in cp],
-      [("S7/26", 2, True), ("S8/26", 1, False)])
+      [("S7/26", 2, True), ("S8/26", 1, False), ("S9/26", 1, True)])
 check("y se reparte por mes como cualquier aceptado",
-      [a.numero for a in repartir_aceptados(cp, True, True, HOY)], ["S7/26", "S8/26"])
+      [a.numero for a in repartir_aceptados(cp, True, True, HOY)], ["S7/26", "S8/26", "S9/26"])
 
 print("\n--- canales ---")
 msg = msg_mes_liquidacion_inconsistente(mixto, detalle)
