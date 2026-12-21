@@ -80,6 +80,9 @@ FLUJOS_JSON = [
     # Rubro B arbolado y aceptación de corte de raíz (16/12/2026), a mano por ahora.
     ("Aceptación · Rubro B arbolado", "rubro_b_historial", OUT_DIR),
     ("Aceptación · Corte de raíz", "aceptar_corte_raiz_historial", OUT_DIR),
+    # Resoluciones Urbanas (21/12/2026), a mano por ahora: aviso + RURE + RUME.
+    ("Carga de órdenes · Resueltas fachadas", "ru_fachadas_historial", OUT_DIR),
+    ("Carga de órdenes · Resueltas veredas", "ru_veredas_historial", OUT_DIR),
     # Problemas de intervención (14/12/2026): no crea órdenes; deriva o cancela.
     (FLUJO_INTERVENCION, "intervencion_historial", OUT_DIR),
     # Puntuales sin aviso (fenómeno del Niño): faltaba en este reporte; tarea propia

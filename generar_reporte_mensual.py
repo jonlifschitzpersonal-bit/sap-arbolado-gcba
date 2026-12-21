@@ -100,6 +100,9 @@ LBL_RUBRO_B = "Carga de órdenes · Rubro B: Espacios Verdes"
 # solapa RUBRO B del Sheet de arbolado.
 LBL_RUBRO_B_ARBOLADO = "Aceptación · Rubro B arbolado"
 LBL_ACEPTAR_CORTE_RAIZ = "Aceptación · Corte de raíz"
+# 21/12/2026 (videollamada con Guido): Resoluciones Urbanas, proyecto propio.
+LBL_RU_FACHADAS = "Carga de órdenes · Resueltas fachadas"
+LBL_RU_VEREDAS = "Carga de órdenes · Resueltas veredas"
 
 # Flujos con historial JSON: nombre -> (carpeta, glob, color)
 FLUJOS_JSON = [
@@ -129,6 +132,9 @@ FLUJOS_JSON = [
     # "ya_aceptadas" (no cuentan), igual que en aceptación de extracciones.
     (LBL_RUBRO_B_ARBOLADO,        OUT_DIR, "rubro_b_historial_*.json",             "#6B8E23"),
     (LBL_ACEPTAR_CORTE_RAIZ,      OUT_DIR, "aceptar_corte_raiz_historial_*.json",  "#B8860B"),
+    # Resoluciones Urbanas (21/12/2026): historial en claude/reportes/.
+    (LBL_RU_FACHADAS,             OUT_DIR, "ru_fachadas_historial_*.json",         "#5F9EA0"),
+    (LBL_RU_VEREDAS,              OUT_DIR, "ru_veredas_historial_*.json",          "#8B7D6B"),
 ]
 COLOR_CANCELADOS = "#937860"
 COLOR_CANCELADOS_EXT = "#B4876B"
@@ -148,7 +154,8 @@ LBL_BAJADA = "Bajada de reclamos (de SAP al Drive)"
 # 11 desde el 14/12/2026, con puntuales aceptados. 13 en el KPI desde el 15/12/2026,
 # sumando FLUJOS_SIN_ORDENES (abajo); 15 desde el mismo 15/12, con emergencias de
 # poda y aceptación de extracciones (videollamada con Alexis); 17 desde el 16/12, con
-# Rubro B arbolado y la aceptación de corte de raíz.
+# Rubro B arbolado y la aceptación de corte de raíz; 19 desde el 21/12, con Resueltas
+# fachadas y Resueltas veredas (Resoluciones Urbanas).
 FLUJOS_DE_CARGA = (
     LBL_CORTE_RAIZ,
     LBL_EXTRACCIONES,
@@ -165,6 +172,8 @@ FLUJOS_DE_CARGA = (
     LBL_ACEPTAR_EXTRACCIONES,
     LBL_RUBRO_B_ARBOLADO,
     LBL_ACEPTAR_CORTE_RAIZ,
+    LBL_RU_FACHADAS,
+    LBL_RU_VEREDAS,
 )
 # Flujos automatizados que NO cargan ordenes (14/12/2026): cuentan en el KPI y van en
 # la tabla (Jonathan, 15/12/2026: "13 flujos"), pero en un bloque aparte y sin sumar a
@@ -200,6 +209,8 @@ HORARIOS = {
     LBL_BAJADA:                      "09:00, 12:00 y 19:00",
     LBL_RUBRO_B_ARBOLADO:            "10:45",
     LBL_ACEPTAR_CORTE_RAIZ:          "15:30",
+    LBL_RU_FACHADAS:                 "a mano (sin horario todavía)",
+    LBL_RU_VEREDAS:                  "a mano (sin horario todavía)",
 }
 
 # Cronograma del cliente del 14/12/2026 (planilla de Jonathan).
