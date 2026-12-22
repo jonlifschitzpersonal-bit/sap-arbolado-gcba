@@ -8,6 +8,7 @@ Junta en un solo PDF el resultado del dia de todos los flujos:
   - Plantaciones                -> reportes/aceptar_plantaciones_historial_YYYY-MM-DD.json
   - Reposiciones ejecutadas     -> reportes/reposiciones_historial_YYYY-MM-DD.json
   - Poda lineal                 -> ../reportes/poda_lineal_historial_YYYY-MM-DD.json
+  - Carga de poda lineal        -> ../reportes/carga_poda_lineal_historial_YYYY-MM-DD.json
   - Puntuales sin aviso (Niño)  -> ../reportes/puntuales_sin_aviso_historial_YYYY-MM-DD.json
   - Bajada de reclamos          -> ../reportes/bajada_reclamos_historial_YYYY-MM-DD.json
   - Cancelar denegados          -> arbolado.log  (no tiene JSON propio; se parsea)
@@ -72,6 +73,8 @@ FLUJOS_JSON = [
     ("Aceptación · Reposiciones ejecutadas", "reposiciones_historial"),
     # Poda lineal (13/12/2026): su historial vive en claude/reportes, no en arbolado.
     ("Aceptación · Poda lineal", "poda_lineal_historial", OUT_DIR),
+    # Carga de órdenes de poda lineal (22/12/2026): el relevamiento, queda en OPER.
+    ("Carga de órdenes · Poda lineal", "carga_poda_lineal_historial", OUT_DIR),
     # Puntuales aceptados (14/12/2026): tarea propia, 14:45.
     ("Aceptación · Puntuales aceptados", "puntuales_aceptados_historial", OUT_DIR),
     # Emergencias de poda (11:30) y aceptación de extracciones (15:45), 15/12/2026.

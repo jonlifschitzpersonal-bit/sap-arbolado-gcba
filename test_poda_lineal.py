@@ -104,7 +104,7 @@ rows = hoja(
 ordenes, avisos = c.agrupar(rows)
 check("ninguna orden", ordenes, [])
 check("7 avisos", len(avisos), 7)
-check("con aviso: lo dice y no inventa", "trae el aviso S00489800/26" in avisos[0], True)
+check("con aviso: lo dice y no inventa", "trae el reclamo S00489800/26" in avisos[0], True)
 check("AE vacía", "falta la clave modelo (col de poda)" in avisos[1], True)
 check("AF vacía", "falta la clave modelo RP (retiro)" in avisos[2], True)
 check("chapa vacía", "la chapa \"\" no es un número" in avisos[3], True)
@@ -168,11 +168,15 @@ try:
     check("destinatario = chapa sólo en las de poda", sap.operaciones_de(o),
           [("AR-P109", "1876"), ("AR-P209", "1870"), ("AR-RP01", ""), ("AR-RP01", "")])
     check("V26 en 2026", sap.cl_actv_pm("11/2026"), "V26")
+    # Alexis, 22/12/2026: enero a abril 2027 = V27; el invierno es P27 pero no
+    # se dijo desde qué mes -> mayo 2027 todavía frena.
+    check("V27 de enero a abril 2027", [sap.cl_actv_pm(f"{m:02d}/2027") for m in (1, 4)],
+          ["V27", "V27"])
     try:
         sap.cl_actv_pm("05/2027")
-        check("2027 sin código frena", "no frenó", "frena")
+        check("mayo 2027 sin código frena", "no frenó", "frena")
     except sap.OrdenNoCreada:
-        check("2027 sin código frena", "frena", "frena")
+        check("mayo 2027 sin código frena", "frena", "frena")
 except ImportError as e:            # sin win32com no se puede importar el motor
     print(f"  (salteado: {e})")
 
@@ -406,6 +410,106 @@ def _no_leer(n):
 sp._leer_orden_una_vez = _no_leer
 check("ya marcada: no vuelve a SAP", mp.reverificar_sin_estado(reg, h, h.rows), [])
 sp._ir_a_pestana_oper, sp.columnas_oper, sp._texto_sap, sp._leer_orden_una_vez = _orig
+
+print("\n11. órdenes que ya existen (de la carga): se agrupan por ARME, sólo árboles")
+# Layout real del 22/12/2026: la cabecera de la cuadra (chapa '2.300,00', clave
+# '-' o vacía, sin mes) y los árboles de la ejecución, con el ARME y el mes.
+EX = hoja(
+    fila("Zabala", "2360", "AR-P312", "AR-RP03", mes="Diciembre", arre="408388046", arme="408388048", estado="REOK"),
+    fila("Zabala", "2348", "AR-P112", "AR-RP03", mes="Diciembre", arme="408388048", estado="REOK"),
+    fila("Zabala", "2318", "AR-P212", "AR-RP03", mes="Diciembre", arme="408388048", estado="OPER"),
+    fila("Zabala", "2.300,00", "", "", mes="", arre="408388046", arme="408388048", estado="OPER"),
+    fila("CNEL DIAZ", "2.600,00", "-", "AR-RP01", mes="", arre="408386248", arme="408386249", estado="OPER"),
+    fila("Cnel Diaz", "2690", "AR-P208", "AR-RP01", mes="Diciembre", arre="408386248", arme="408386249"),
+    fila("Cnel Diaz", "2680", "AR-P309", "AR-RP01", mes="Diciembre"),          # árbol sin el ARME
+    fila("Thames", "1.300,00", "-", "AR-RP01", mes="", arre="408186184", arme="408186185", estado="OPER"),
+    fila("Gorriti", "5910", "AR-P112", "AR-RP03", mes="Diciembre", arme="408350555", estado="OPER"),
+    fila("Gorriti", "5920", "AR-P112", "AR-RP03", mes="", arme="408350555", estado="OPER"),
+    fila("Arcos", "1320", "AR-P112", "AR-RP03", mes="Diciembre", arme="408350999", estado="CANC"),
+)
+ex, avisos_ex = c.agrupar_existentes(EX)
+check("Zabala: la cabecera no cuenta, 3 árboles", [(o.arme, [f.row_index for f in o.filas]) for o in ex],
+      [("408388048", [3, 4, 5])])
+check("REOK del Drive no la saca: decide SAP", ex[0].mes, "Diciembre")
+check("ARRE tomada de la fila que la tiene", ex[0].arre, "408388046")
+check("Thames (sólo cabecera, sin árboles): ni orden ni aviso",
+      any("408186185" in a for a in avisos_ex), False)
+check("3 avisos", len(avisos_ex), 3)
+check("árbol de la cuadra sin el ARME: espera", "sin el nº de ARME (filas 9)" in avisos_ex[0], True)
+check("árboles con y sin mes: espera", "Gorriti 5910" in avisos_ex[1] and "filas 12" in avisos_ex[1], True)
+check("estado raro: espera", "CANC" in avisos_ex[2], True)
+check("ya vista aceptada: no se vuelve a abrir",
+      c.agrupar_existentes(EX, frozenset({"408388048"}))[0], [])
+check("operaciones de la ejecución: AE y después AF, destinatario = chapa",
+      sp.operaciones_de(ex[0]),
+      [("AR-P312", "2360"), ("AR-P112", "2348"), ("AR-P212", "2318"),
+       ("AR-RP03", ""), ("AR-RP03", ""), ("AR-RP03", "")])
+sys.path.insert(0, r"C:\Users\GCBA\Desktop\claude\_alertas")
+import incidencias as inc
+for a in avisos_ex:
+    check(f"operativo: {a[:45]}…", inc.es_motivo_tecnico(a), False)
+    check(f"sin 'aviso ' + palabra: {a[:35]}…", bool(inc.RE_AVISO_INVALIDO.search(a)), False)
+
+print("\n12. plan de la Oper: reescribir lo que cambia y borrar lo que sobra (Zabala 2300)")
+import sap_poda_lineal_aceptar as sa
+quiero = sa.esperadas(ex[0])
+# El relevamiento cargó 7 árboles: 7 podas + 7 retiros (captura 10:52:22).
+actual = [("AR-P312", "2360"), ("AR-P112", ""), ("AR-P112", ""), ("AR-P312", ""), ("AR-P212", ""),
+          ("AR-P312", ""), ("AR-P109", "")] + [("AR-RP01", "")] * 7
+escribir, sobran = sa.plan_oper(actual, quiero)
+check("escribe desde la 2ª (destinatario) y las de retiro", escribir, [1, 2, 3, 4, 5])
+check("borra las 8 que sobran", sobran, 8)
+check("orden igual: nada que hacer", sa.plan_oper(quiero, quiero), ([], 0))
+check("la ejecución trae más: agrega al final", sa.plan_oper(quiero[:4], quiero), ([4, 5], 0))
+
+print("\n13. relectura del ARME aceptado")
+PER = ex[0].periodo()[2]
+d_ok = {"aufnr": "408388048", "clase": "ARME", "status": "ACEP", "ingpr": "AR3",
+        "eqfnr": PER, "operaciones": quiero}
+check("ACEP + AR3 + mes + Oper igual: OK", sa.problemas_aceptado(d_ok, ex[0]), [])
+p = sa.problemas_aceptado({**d_ok, "status": "TFIN", "ingpr": "ARC", "eqfnr": "10/2026"}, ex[0])
+check("lo que no quedó, lo dice", len(p), 3)
+p = sa.problemas_aceptado({**d_ok, "operaciones": quiero[:-1]}, ex[0])
+check("falta una operación, lo dice", "en vez de" in p[0], True)
+p = sa.problemas_aceptado({**d_ok, "operaciones": [], "lectura_incompleta": "no scrollea"}, ex[0])
+check("lectura a medias no es orden incompleta", "no quiere decir que falten" in p[0], True)
+
+print("\n14. 2ª pasada: canal de cada resultado y Drive")
+h = HojaFalsa(EX)
+check("marca REOK en los árboles (no en la cabecera)", c.marcar_aceptada(h, ex[0]), [])
+check("REOK en las 3 filas de árboles", [h.rows[i][IDX["Estado SAP"]] for i in (2, 3, 4)], ["REOK"] * 3)
+check("la cabecera queda como estaba", h.rows[5][IDX["Estado SAP"]], "OPER")
+import main_poda_lineal as mp2
+import tempfile, pathlib
+mp2.ACEPTADAS = pathlib.Path(tempfile.mkdtemp()) / "aceptadas.json"
+marcadas = []
+reg_ac = {}
+ok_, ya_, err_ = mp2.aceptar_existentes(ex, None, reg_ac, False,
+                                         aceptar=lambda o: "ya_aceptado",
+                                         marcar=lambda sh, o: marcadas.append(o.arme) or [])
+check("ya aceptado en SAP: no cuenta como orden nueva", (len(ok_), len(ya_), err_), (0, 1, []))
+check("y queda anotado para no reabrirlo", list(reg_ac), ["408388048"])
+
+
+def _no_acepta(o):
+    raise sa.NoSeAcepta("el ARME 408388048 está en status 'INIC'")
+
+
+ok_, ya_, err_ = mp2.aceptar_existentes(ex, None, {}, False, aceptar=_no_acepta,
+                                         marcar=lambda sh, o: [])
+check("dato para Guido: no es error de la corrida", (ok_, ya_, err_), ([], [], []))
+ok_, ya_, err_ = mp2.aceptar_existentes(ex, None, {}, False, aceptar=lambda o: "pendiente",
+                                         marcar=lambda sh, o: [])
+check("deshabilitada: espera sin anotar nada", (ok_, ya_, err_), ([], [], []))
+check("deshabilitada por defecto hasta el OK", mp2.ACEPTAR_EXISTENTES_HABILITADO, False)
+
+
+def _rompe(o):
+    raise RuntimeError("IW32 no abrió")
+
+
+ok_, ya_, err_ = mp2.aceptar_existentes(ex, None, {}, False, aceptar=_rompe, marcar=lambda sh, o: [])
+check("falla nuestra: error con la dirección", err_[0]["error"].startswith("Fila 3 (Zabala 2360 — ARME 408388048): falla"), True)
 
 print("\n" + "=" * 70)
 print("TODO OK" if not fallos else f"{len(fallos)} FALLO(S): {fallos}")

@@ -16,9 +16,10 @@ así que un "0 pendientes, estructura OK" en el log es una corrida sana.
 | Carga · Corte de raíz + cancelados | 10:30 | `..\corte-raiz\scheduler.log` |
 | Carga · Agrandar plantera | 12:45 | `reportes/plantaciones_historial_*.json` |
 | Carga · Puntuales (+ sin aviso, completar, cancelados) | 13:00 / 15:15 | `arbolado.log` · `reportes/historial_*.json` |
-| Problemas de intervención (deriva / cancela) | 13:15 / 15:00 | `intervencion.log` · `..eportes\intervencion_historial_*.json` |
+| Problemas de intervención (deriva / cancela) | 13:15 / 15:00 | `intervencion.log` · `..\reportes\intervencion_historial_*.json` |
 | Aceptación · Puntuales aceptados | 14:45 | `puntuales_aceptados.log` · `reportes/puntuales_aceptados_historial_*.json` |
 | Aceptación · Poda lineal | 16:30 | `poda_lineal.log` |
+| Carga · Poda lineal (flujo nuevo, 22/12/2026) | **a mano**: sin disparador no carga nada; 11:00 cuando Alexis lo defina | `carga_poda_lineal.log` |
 | Aceptación · Reposiciones ejecutadas | 16:45 | `reposiciones.log` · `reportes/reposiciones_historial_*.json` |
 | Aceptación · Plantaciones | 17:00 | `reportes/aceptar_plantaciones_historial_*.json` |
 | Carga · Rubro B: espacios verdes | 13:45 | `..\espacios verdes\scheduler.log` |
@@ -72,6 +73,8 @@ VPN / SAP, desde `Startup`) y **watchdog de corridas** (avisa si una corrida no 
 
 | Qué | Desde | Quién |
 |---|---|---|
+| **Poda lineal (22/12, videollamada 7)**: (1) qué marca pone en la col G para que la IA cree la orden de una cuadra; (2) desde qué mes de 2027 va `P27`; (3) si al aceptar una orden existente se carga la ampliación `ARB-DG`; (4) fila de la cuadra sin chapa (Bullrich). Además: Zabala 2300 dice `REOK` en el Drive con el ARME `408388048` en `EJEC`, y a Cnel. Díaz 2690 (filas 992–1003) le falta el ARME en 12 árboles. La aceptación de órdenes existentes **sólo lee** hasta el OK de Jonathan (`ACEPTAR_EXISTENTES_HABILITADO`) y le falta calibrar el botón de borrar operación de IW32 | 22/12 | Alexis / Jonathan |
+| **Plantaciones unificadas** (agrandar plantera + plantaciones + reposiciones en un flujo, por estado: nueva plantación / reposición / reparación plantera / cancelado): Alexis reorganiza el Drive y después lo recorremos. Hasta entonces los tres flujos siguen como están. Ver `transcripcion-videollamada-guido.md`, videollamada 7 | 22/12 | Alexis |
 | **Poda lineal (flujo nuevo, programado L-V 15:30): primera orden real** — calibrado en IW31 sin grabar con el ejemplo del video (Cnel. Díaz 1800, 40 operaciones, todo coincidió). Se carga sola cuando una fila tenga mes de liquidación; la primera sale avisada por Telegram 🌳 para que Guido la revise. Preguntas abiertas (Destinatario/ARB-DG que las manuales no tienen, código de 2027, filas con aviso) en `flujo-poda-lineal.md` | 13/12 | Guido |
 | **EEVV: decidir la anulación del duplicado** — `4709801`/`4709802` (07/08) duplican `4707448`/`4707449` (30/07, en ACEP). Confirmado con IW33 | 08/08 | Guido |
 | **Puntuales: 3 filas en `INIC` con una condición que el flujo no carga** — fila 90 (`asociar a S00336339/26…`), 146 (`lineal con hidro`), 219 (`cambiar prestacion, es adentro de un colegio`). Desde el 25/08 se avisan al PDF en vez de descartarse en silencio | 25/08 | Guido/Ale |

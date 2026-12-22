@@ -32,6 +32,13 @@ un header o está repetido, el flujo frena (`resolver_columnas`).
 
 Escritura al Drive: col ARRE, col ARME y col Estado SAP (REOK), por contenido
 (calle + chapa + clave AE), con el nº de fila sólo como atajo.
+
+ÓRDENES QUE YA EXISTEN (`agrupar_existentes`, Alexis 22/12/2026): la carga de
+órdenes (`main_carga_poda_lineal.py`) deja la cuadra con ARRE + ARME en OPER y
+sin mes. Cuando Alexis le pone el mes de liquidación, se acepta ese ARME en IW32
+con lo ejecutado ("todos estos hay que aceptarlos, nada más que en este caso ya
+la orden la tiene generada"). Se agrupa por ARME: la ARRE muchas veces está sólo
+en la primera fila de la cuadra.
 """
 
 from __future__ import annotations
@@ -63,6 +70,9 @@ ESTADO_FINAL = "REOK"
 
 # Clave de poda que deja la fórmula del Drive cuando el árbol no lleva poda.
 SIN_CLAVE = "-"
+
+# Estado SAP de una orden creada y sin aceptar (la deja la carga de órdenes).
+ESTADO_ABIERTA = "OPER"
 
 # Columnas que usa el flujo -> header esperado (se compara normalizado).
 HEADERS = {
@@ -296,6 +306,14 @@ def _fila_de(row: list[str], row_index: int, cols: dict[str, int]) -> FilaPoda:
 # Lectura y agrupado
 # ---------------------------------------------------------------------------
 
+def _disparador_carga() -> str:
+    """La marca de la carga de órdenes (`carga_poda_lineal_client.DISPARADOR`): si
+    la cuadra ya tiene mes, no espera la carga — se crea y se acepta directo
+    (Alexis, 22/12/2026: "como tiene el mes de liquidación, la vamos a aceptar")."""
+    from carga_poda_lineal_client import DISPARADOR
+    return (DISPARADOR or "").upper() or "\0"
+
+
 def agrupar(all_rows: list[list[str]]) -> tuple[list[OrdenPoda], list[str]]:
     """(órdenes a crear, avisos para el informe). Sin Drive: se testea con listas.
 
@@ -320,7 +338,7 @@ def agrupar(all_rows: list[list[str]]) -> tuple[list[OrdenPoda], list[str]]:
             continue                          # sin dirección, sin mes o ya cargada
         if f.clave_poda == SIN_CLAVE:
             continue                          # árbol sin poda (fórmula del Drive)
-        if f.estado:
+        if f.estado and f.estado != _disparador_carga():
             # Estado SAP completo sin nº de orden: cargada a mano sin anotar la ARRE
             # (Nicaragua 5826, Cabrera 4907, Thames 1547 al 13/12/2026). Cargarla de
             # nuevo sería una orden de más, que se liquida y se paga.
@@ -333,8 +351,8 @@ def agrupar(all_rows: list[list[str]]) -> tuple[list[OrdenPoda], list[str]]:
                           f"un mes — no se sabe en qué mes va la orden, no se carga")
             continue
         if f.aviso:
-            avisos.append(f"{f.ident()}: la fila trae el aviso {f.aviso} y el robot todavía "
-                          f"no carga poda lineal con aviso — no se carga; cargarla a mano")
+            avisos.append(f"{f.ident()}: la fila trae el reclamo {f.aviso} y la IA todavía "
+                          f"no carga poda lineal desde un reclamo — no se carga; cargarla a mano")
             continue
         faltan = [n for n, v in (("clave modelo (col de poda)", f.clave_poda),
                                  ("clave modelo RP (retiro)", f.clave_retiro)) if not v]
@@ -354,6 +372,170 @@ def agrupar(all_rows: list[list[str]]) -> tuple[list[OrdenPoda], list[str]]:
             continue
         ordenes.setdefault(clave, OrdenPoda()).filas.append(f)
     return list(ordenes.values()), avisos
+
+
+@dataclass
+class OrdenExistente(OrdenPoda):
+    """Un ARME que ya existe (de la carga) y hay que aceptar con lo ejecutado.
+
+    `filas` = las filas de ÁRBOLES con ese ARME (dan las operaciones y se marcan
+    REOK). La fila cabecera de la cuadra (clave '-', la que dejó la carga) no es
+    un árbol: no da operaciones ni se toca.
+    """
+    arme: str = ""
+    arre: str = ""
+
+    def ident(self) -> str:
+        return ident_arme(self.principal, self.arme)
+
+
+def ident_arme(f: FilaPoda, arme: str) -> str:
+    """'Fila 965 (Zabala 2360 — ARME 408388048)': el ARME va DENTRO del paréntesis,
+    que es lo que `incidencias` reconoce como identificación del caso."""
+    direccion = " ".join(f"{f.calle} {f.chapa}".split())
+    return f"Fila {f.row_index} ({direccion} — ARME {arme})"
+
+
+ESTADOS_ACEPTABLES_DRIVE = ("", ESTADO_ABIERTA, ESTADO_FINAL)
+
+
+def es_cabecera(f: FilaPoda) -> bool:
+    """La fila de la cuadra que dejó la carga ('Zabala | 2.300,00 | 2400', del 2300
+    al 2400): sin clave de poda ('-' o vacía) y sin mes. No es un árbol."""
+    return f.clave_poda in (SIN_CLAVE, "") and not f.mes
+
+
+def agrupar_existentes(all_rows: list[list[str]], verificadas: frozenset = frozenset()
+                       ) -> tuple[list[OrdenExistente], list[str]]:
+    """(ARME a aceptar, avisos para el informe). Sin Drive: se testea con listas.
+
+    Entra el ARME cuyas filas de árboles tienen TODAS el mismo mes de
+    liquidación. El Estado SAP del Drive no decide (Zabala 2300: REOK en el Drive
+    y el ARME en EJEC en SAP, 22/12/2026): lo decide SAP al abrir el ARME, y
+    `verificadas` son los ARME que ya se vieron aceptados (no se vuelven a abrir).
+
+    Espera y se avisa (aceptar con árboles de menos se paga de menos, y una orden
+    aceptada ya no admite cambios): árboles con y sin mes, meses distintos,
+    claves o chapa faltantes, y árboles de la misma cuadra y mes SIN el ARME.
+    """
+    if len(all_rows) < FILA_HEADER:
+        raise EstructuraCambiada(f"la solapa {SHEET_NAME} no tiene fila de headers")
+    cols = resolver_columnas(all_rows[FILA_HEADER - 1])
+    filas = [_fila_de(r, i + 1, cols) for i, r in enumerate(all_rows) if i + 1 >= FILA_PRIMER_DATO]
+    grupos: dict[str, list[FilaPoda]] = {}
+    for f in filas:
+        if f.arme and not es_cabecera(f):
+            grupos.setdefault(f.arme, []).append(f)
+    # Árboles con mes y sin orden, por cuadra: si son de una cuadra que tiene un
+    # ARME a aceptar, le faltan a esa orden.
+    sueltos: dict[tuple, list[int]] = {}
+    for f in filas:
+        if (f.mes and not f.arre and not f.arme and f.clave_poda != SIN_CLAVE
+                and f.cuadra is not None):
+            sueltos.setdefault((_normalizar(f.mes), calle_normalizada(f.calle), f.cuadra),
+                               []).append(f.row_index)
+
+    ordenes, avisos = [], []
+    for arme, arboles in grupos.items():
+        if arme in verificadas or not any(f.mes for f in arboles):
+            continue                            # ya aceptada en SAP, o sin liquidar todavía
+        cab = next(f for f in arboles if f.mes)
+        quien = ident_arme(cab, arme)
+        sin_mes = [f.row_index for f in arboles if not f.mes]
+        meses = {_normalizar(f.mes) for f in arboles}
+        raros = {f.estado for f in arboles} - set(ESTADOS_ACEPTABLES_DRIVE)
+        if not arme.isdigit():
+            avisos.append(f"{quien}: la col ARME no es un número de orden — no se acepta")
+            continue
+        if sin_mes:
+            avisos.append(f"{quien}: la orden tiene árboles con mes de liquidación y otros sin "
+                          f"(filas {', '.join(map(str, sin_mes[:10]))}) — no se acepta hasta que "
+                          f"todos tengan el mes")
+            continue
+        if len(meses) > 1:
+            avisos.append(f"{quien}: los árboles de la orden tienen meses de liquidación "
+                          f"distintos ({', '.join(sorted(meses))}) — no se acepta")
+            continue
+        if next(iter(meses)) not in MESES_ES[1:]:
+            avisos.append(f"{quien}: el mes de liquidación dice \"{cab.mes}\", que no es un "
+                          f"mes — no se acepta")
+            continue
+        if raros:
+            avisos.append(f"{quien}: el Estado SAP dice {', '.join(sorted(raros))} — no se acepta")
+            continue
+        faltan = [f"{f.ident()}: falta la "
+                  + " y la ".join(n for n, v in (("clave modelo de poda (AE)", f.clave_poda),
+                                                 ("clave modelo RP (AF)", f.clave_retiro)) if not v)
+                  for f in arboles if not f.clave_poda or not f.clave_retiro]
+        faltan += [f"{f.ident()}: la chapa \"{f.chapa}\" no es un número (va de destinatario)"
+                   for f in arboles if f.cuadra is None]
+        if faltan:
+            avisos.append(f"{quien}: no se acepta hasta que se corrija — " + "; ".join(faltan))
+            continue
+        mes = next(iter(meses))
+        afuera = sorted({n for f in arboles
+                         for n in sueltos.get((mes, calle_normalizada(f.calle), f.cuadra), [])})
+        if afuera:
+            avisos.append(f"{quien}: hay árboles de la misma cuadra con mes de liquidación y sin "
+                          f"el nº de ARME (filas {', '.join(map(str, afuera[:10]))}) — si son de "
+                          f"esta orden, anotarles el ARME; no se acepta con árboles de menos")
+            continue
+        ordenes.append(OrdenExistente(filas=arboles, arme=arme,
+                                      arre=next((f.arre for f in arboles if f.arre), "")))
+    return ordenes, avisos
+
+
+def leer_ordenes_existentes(verificadas: frozenset = frozenset()
+                            ) -> tuple[list[OrdenExistente], list[str], list[str]]:
+    """(ARME a aceptar, avisos, problemas_de_estructura)."""
+    all_rows = get_sheet().get_all_values()
+    try:
+        ordenes, avisos = agrupar_existentes(all_rows, verificadas)
+    except EstructuraCambiada as e:
+        return [], [], [f"solapa {SHEET_NAME}: {e}"]
+    return ordenes, avisos, []
+
+
+def marcar_aceptada(sheet: gspread.Worksheet, orden: OrdenExistente) -> list[str]:
+    """Estado SAP = REOK en las filas de árboles del ARME, ubicadas por contenido
+    (col ARME + calle + chapa + clave AE). Relee para verificar. Devuelve las fallidas."""
+    all_rows = sheet.get_all_values()
+    cols = resolver_columnas(all_rows[FILA_HEADER - 1])
+
+    def encaja(r: list[str], f: FilaPoda) -> bool:
+        def col(campo: str) -> str:
+            i = cols[campo]
+            return " ".join(r[i].split()) if i < len(r) else ""
+        return (col("arme") == orden.arme and col("chapa") == f.chapa
+                and calle_normalizada(col("calle")) == calle_normalizada(f.calle)
+                and col("clave_poda").upper() == f.clave_poda)
+
+    fallidas, escritas = [], {}
+    for f in orden.filas:
+        idx0 = f.row_index - 1
+        if 0 <= idx0 < len(all_rows) and encaja(all_rows[idx0], f) and f.row_index not in escritas.values():
+            row = f.row_index
+        else:
+            cand = [i + 1 for i, r in enumerate(all_rows) if i + 1 >= FILA_PRIMER_DATO
+                    and encaja(r, f) and i + 1 not in escritas.values()]
+            row = cand[0] if len(cand) == 1 else None
+            if row:
+                logger.warning(f"{f.ident()}: la fila se movió -> reubicada en la {row}")
+        if row is None:
+            fallidas.append(f.ident())
+            continue
+        if f.estado != ESTADO_FINAL:
+            sheet.batch_update([{"range": rowcol_to_a1(row, cols["estado"] + 1),
+                                 "values": [[ESTADO_FINAL]]}])
+        escritas[f.ident() + f"#{f.row_index}"] = row
+    releido = sheet.get_all_values()
+    for ident, row in escritas.items():
+        r = releido[row - 1] if row - 1 < len(releido) else []
+        i = cols["estado"]
+        if (r[i].strip().upper() if i < len(r) else "") != ESTADO_FINAL:
+            fallidas.append(ident.split("#")[0])
+            logger.error(f"{ident.split('#')[0]}: al releer el Drive, el {ESTADO_FINAL} no quedó escrito")
+    return fallidas
 
 
 def leer_ordenes() -> tuple[list[OrdenPoda], list[str], list[str]]:

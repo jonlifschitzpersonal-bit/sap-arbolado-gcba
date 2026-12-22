@@ -1252,3 +1252,27 @@ color, una E vacía no abre. Las E con PROG/REOK/OPER/CANC no cambian: son la ma
 estaban en INIC; el lote de las dos corridas da lo mismo antes y después (aceptados: 235-236, 247, 253).
 Las 3 en REOK sin orden (11, 26, 216) tienen color y quedan afuera.
 Fijado en `test_posiciones_hermanas.py`, `test_condiciones_mal_escritas.py` y `test_puntuales_aceptados.py`.
+
+## 22/12/2026 — Poda lineal: la orden que ya existe se agrupa por ARME con los árboles, y decide SAP
+
+Videollamada 7 con Alexis: la poda lineal pasa a ser dos flujos, **Carga de órdenes · Poda lineal** (el
+relevamiento: ARRE + ARME en `EJEC` liberado, Drive en `OPER`) y **Aceptación · Poda lineal** (el de
+siempre, que ahora también acepta en IW32 el ARME que dejó la carga).
+
+Leyendo la solapa `PODA` el mismo día:
+
+- La carga deja **una fila cabecera por cuadra** (`Zabala | 2.300,00 | 2400`, del 2300 al 2400) con clave
+  `-` o vacía, sin mes, y ARRE + ARME + `OPER`: 88 órdenes así, sin ningún árbol todavía. Las filas de
+  árboles se agregan después con el ARME y el mes (Zabala 965–970 → ARME `408388048`). Agrupando por
+  ARME **todas** las filas, la cabecera sin mes hacía esperar a cada orden ("árboles con y sin mes").
+  Por eso se agrupan **sólo los árboles** (`es_cabecera`: sin clave de poda y sin mes).
+- **El Estado SAP del Drive no dice si el ARME está aceptado**: Zabala 2300 tenía sus 6 árboles en
+  `REOK` y el ARME `408388048` estaba en `EJEC` en la pantalla de las 10:51 (Alexis: *"todos estos hay
+  que aceptarlos"*). Lo decide SAP al abrirlo; los que están `ACEP` se anotan en
+  `poda_lineal_aceptadas.json` para no reabrirlos cada día.
+- **Cnel. Díaz 2690**: un solo árbol con el ARME `408386249` y 12 árboles de la misma cuadra y mes sin
+  él (filas 992–1003). Aceptar ese ARME lo dejaría liquidando 1 árbol de 13, y una orden aceptada ya no
+  admite posiciones. Guarda: árboles de la misma cuadra y mes sin el ARME ⇒ espera y PDF.
+- El Estado SAP de la carga (`OPER`) no alcanza como disparador: hay 41 filas en `OPER` sin nº de orden
+  (cargadas a mano sin anotar) y 368 sin nada. El disparador quedó ilegible en el audio y se le pregunta
+  a Alexis; mientras tanto la carga no carga nada (`DISPARADOR = None`).

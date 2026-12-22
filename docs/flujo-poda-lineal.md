@@ -1,7 +1,16 @@
-# Flujo Poda lineal
+# Flujo Poda lineal — Aceptación de órdenes de poda lineal
 
 Podas planificadas por corredor (no por reclamo). Solapa `PODA` del Drive `seguimiento arbolado 2026`.
 Estacional: fuerte en invierno, desde ~abril. Fuera de temporada da 0 pendientes y no toca SAP.
+
+Nombre de cara al cliente: **Aceptación · Poda lineal** ("aceptación de órdenes de poda lineal",
+Jonathan, 22/12/2026). La orden del **relevamiento**, antes de ejecutar, la crea otro flujo:
+**Carga de órdenes · Poda lineal** (`flujo-carga-poda-lineal.md`). Este hace dos pasadas:
+
+1. **Cuadra con mes de liquidación y sin orden** → crea ARRE + ARME aceptado (lo de abajo, desde el
+   11/12/2026).
+2. **Cuadra que ya tiene orden** (la carga la dejó en `OPER`) y cuyos árboles ya tienen el mes →
+   acepta ese ARME en **IW32** con lo ejecutado (sección "La orden ya existe", 22/12/2026).
 
 Fuente: videollamada con Guido y Alexis del 11/12/2026 (`transcripcion-videollamada-guido.md`, "Poda
 lineal") + el video que grabó Jonathan + las órdenes manuales leídas en IW33 el 13/12/2026
@@ -68,7 +77,42 @@ del mes de liquidación.
 - **Memoria anti-duplicado** (`poda_lineal_ordenes.json`), igual que puntuales sin aviso: la marca va
   antes de IW31; ARRE incierta ⇒ la orden se traba hasta que alguien mire; ARRE sin ARME ⇒ se completa
   sola en la corrida siguiente.
-- **Cl.actv.PM por año**: un año que no está en `CL_ACTV_PM_POR_ANIO` frena. En 2027 preguntarle a Guido.
+- **Cl.actv.PM por mes** (`CL_ACTV_PM_POR_MES`): `V26` en 2026, `V27` de enero a abril de 2027 (Alexis,
+  22/12/2026). El invierno es `P27` pero no se dijo desde qué mes: un mes que no está **frena**.
+
+## La orden ya existe (2ª pasada, 22/12/2026)
+
+Alexis: *"todos estos hay que aceptarlos, nada más que en este caso ya la orden la tiene generada"*.
+Paso a paso en la videollamada 7 (ARME `408386253` y `408388048` en pantalla).
+
+**Cómo está en el Drive** (leído el 22/12/2026): la carga deja una **fila cabecera** por cuadra (`Zabala
+| 2.300,00 | 2400` = del 2300 al 2400, clave `-` o vacía, sin mes) con ARRE + ARME + `OPER` — hay 88
+así. Las **filas de árboles** de la ejecución se agregan después, con el ARME y el mes.
+
+- **Se agrupa por ARME, sólo con las filas de árboles** (`poda_lineal_client.agrupar_existentes`). La
+  cabecera (`es_cabecera`: sin clave de poda y sin mes) no da operaciones ni se toca. La ARRE muchas
+  veces está sólo en la primera fila.
+- **Entra** cuando todos los árboles del ARME tienen el mismo mes. **El Estado SAP del Drive no decide**:
+  Zabala 2300 decía `REOK` en el Drive con el ARME en `EJEC` en SAP. Lo decide SAP al abrirlo: `ACEP` →
+  se anota en `poda_lineal_aceptadas.json` y no se vuelve a abrir (`ya_aceptadas` en el historial, no
+  cuenta como orden).
+- **Espera y va al PDF**: árboles con y sin mes, meses distintos, Estado SAP que no es
+  `OPER`/`REOK`/vacío, AE / AF / chapa faltantes, y **árboles de la misma cuadra y mes sin el ARME**
+  (Cnel. Díaz 2690: 1 árbol con el ARME `408386249` y 12 sin él; aceptar con árboles de menos se paga de
+  menos y una orden aceptada ya no admite cambios).
+
+**IW32 sobre el ARME** (`sap_poda_lineal_aceptar.py`, portado de aceptación de extracciones): status
+`ACEP` → no se toca; fuera de `EJEC`/`TFIN` → PDF. Grupo plan → `AR3`; Oper **igual a la ejecución**
+(AE en orden de fila, después AF, Dur. 1, destinatario = chapa en las de poda y vacío en las de retiro;
+lo que sobra **se borra**, de abajo hacia arriba) y se relee **antes** de grabar; campo clasif. = mes de
+liquidación; TFIN → ACEP; liberar si no está; grabar; releer en IW33. Drive: `REOK` en las filas de
+árboles. La ampliación `ARB-DG` no se toca (pregunta abierta).
+
+**Hasta el OK de Jonathan la pasada sólo lee** (`main_poda_lineal.ACEPTAR_EXISTENTES_HABILITADO =
+False`): verifica en IW33 cuáles ya están aceptados y deja esperando el resto sin tocar SAP.
+**Borrar operaciones en IW32** usa `sap_aceptar_extracciones.BTN_BORRAR_OPERACION`, el mismo botón que
+aceptación de extracciones: mientras no esté calibrado, un ARME con operaciones de más no se toca
+(falla nuestra, Telegram).
 
 ## Estado (13/12/2026)
 
@@ -83,8 +127,9 @@ del mes de liquidación.
 
 ## Preguntas abiertas para Guido
 
+- (22/12) Aceptando una orden que ya existe, ¿la ampliación `ARB-DG` de las podas se vuelve a cargar?
+- (22/12) ¿Desde qué mes de 2027 va `P27`?
 
 - Ninguna orden manual tiene Destinatario ni `ARB-DG`, aunque los pidió en el video: ¿se exigen?
-- Cl.actv.PM de 2027.
 - Filas con aviso (~10 %): ¿IW31 igual, o desde el aviso (IW22) como corte de raíz?
 - ¿El robot escribe también el ARRE en la fila "cabecera de cuadra" (clave `-`)? En las manuales está.

@@ -21,6 +21,8 @@ contrastado con las órdenes manuales 408404550 / 408386191 en IW33 (13/12/2026)
      408397018, que el robot dejó en PROG el 24/11 y hoy está en TFIN).
   2. IW36 — ARME: grupo plan AR3 · responsable AR-MA-14 · V26 ·
      INIC -> EJEC -> TFIN -> ACEP · liberar · grabar.
+     En la CARGA de órdenes (`main_carga_poda_lineal.py`, Alexis 22/12/2026) el
+     ARME queda sin aceptar: grupo plan ARC · INIC -> EJEC · liberar · grabar.
   3. Verificar releyendo en IW33 las dos órdenes, con TODAS las operaciones.
 
 Una cuadra puede tener 20+ árboles (40+ operaciones) y la tabla Oper muestra 22
@@ -63,14 +65,19 @@ SUFIJO_TITULO = " - PODA LINEAL"
 GRUPO_PLAN_ARRE = "AR1"
 PUESTO_RESPONSABLE = "C14-0001"
 GRUPO_PLAN_ARME = "AR3"
+GRUPO_PLAN_ARME_CARGA = "ARC"          # "Contratistas DGARB" (carga, 22/12/2026)
 RESPONSABLE_ARME = "AR-MA-14"
 STATUS_ARRE = ["VERI", "PROG"]
 STATUS_ARME = ["EJEC", "TFIN", "ACEP"]
+STATUS_ARME_CARGA = ["EJEC"]
 CLAVE_AMPLIACION = "ARB-DG"
 
-# Cl.actv.PM por año ("PODA VERDE 2026"). En la transcripción quedó "B-26". Un
-# año que no está acá FRENA: no se adivina el código del año siguiente.
-CL_ACTV_PM_POR_ANIO = {2026: "V26"}
+# Cl.actv.PM por año y mes ("PODA VERDE 2026"; en las transcripciones "B-26",
+# "Bering 16"). Alexis, 22/12/2026: "en enero, febrero, marzo, abril va a ser V27
+# … y si hacemos en invierno, P27" — desde qué mes va P27 no se dijo. Un mes que
+# no está acá FRENA: no se adivina el código.
+CL_ACTV_PM_POR_MES = {(2026, m): "V26" for m in range(1, 13)}
+CL_ACTV_PM_POR_MES.update({(2027, m): "V27" for m in (1, 2, 3, 4)})
 
 EMPLAZAMIENTO = "0022"        # ILOA-STORT
 AREA_EMPRESA = "C14"          # ILOA-BEBER
@@ -101,13 +108,14 @@ class OrdenIncierta(Exception):
 
 
 def cl_actv_pm(periodo: str) -> str:
-    """Cl.actv.PM del año del período 'MM/AAAA'. Levanta si el año no está."""
-    anio = int(periodo.split("/")[1])
-    if anio not in CL_ACTV_PM_POR_ANIO:
+    """Cl.actv.PM del período 'MM/AAAA'. Levanta si ese mes no está."""
+    mes, anio = (int(x) for x in periodo.split("/"))
+    if (anio, mes) not in CL_ACTV_PM_POR_MES:
         raise OrdenNoCreada(
-            f"no hay Cl.actv.PM de poda lineal para {anio} (en 2026 es V26, 'PODA VERDE "
-            f"2026') — preguntarle a Guido el código y agregarlo en CL_ACTV_PM_POR_ANIO")
-    return CL_ACTV_PM_POR_ANIO[anio]
+            f"no hay Cl.actv.PM de poda lineal para {periodo} (2026 = V26; enero a abril "
+            f"2027 = V27; el invierno es P27 pero no sabemos desde qué mes) — preguntarle "
+            f"a Guido y agregarlo en CL_ACTV_PM_POR_MES")
+    return CL_ACTV_PM_POR_MES[(anio, mes)]
 
 
 def _texto_sap(session) -> str:
@@ -543,6 +551,18 @@ def _crear_arre(orden: OrdenPoda, guardar: bool, paso: dict) -> tuple[str, str]:
 
 def crear_arme_aceptado(numero_orden: str, titulo: str, periodo: str) -> str:
     """Crea el ARME de `numero_orden` y lo pasa a ACEP. Devuelve el nº o ''."""
+    return crear_arme(numero_orden, titulo, periodo, aceptar=True)
+
+
+def crear_arme(numero_orden: str, titulo: str, periodo: str, aceptar: bool) -> str:
+    """Crea el ARME de `numero_orden`. Devuelve el nº o ''.
+
+    aceptar=True: AR3 y EJEC -> TFIN -> ACEP (aceptación de órdenes de poda lineal).
+    aceptar=False: ARC y sólo EJEC, liberado (carga de órdenes: la empresa lo ve
+    antes de podar y se acepta después, con lo ejecutado).
+    """
+    grupo = GRUPO_PLAN_ARME if aceptar else GRUPO_PLAN_ARME_CARGA
+    status = STATUS_ARME if aceptar else STATUS_ARME_CARGA
     session = _get_session()
     ilart = cl_actv_pm(periodo)
     _reset_a_menu_principal(session)
@@ -566,7 +586,7 @@ def crear_arme_aceptado(numero_orden: str, titulo: str, periodo: str) -> str:
     except Exception as e:
         logger.warning(f"IW36: no se pudo escribir el título del ARME: {e}")
     for nombre, valor in (("ctxtCAUFVD-ILART", ilart),
-                          ("ctxtCAUFVD-INGPR", GRUPO_PLAN_ARME),
+                          ("ctxtCAUFVD-INGPR", grupo),
                           ("ctxtCAUFVD-VAPLZ", RESPONSABLE_ARME)):
         try:
             session.findById(f"{header}/{nombre}").Text = valor
@@ -584,7 +604,7 @@ def crear_arme_aceptado(numero_orden: str, titulo: str, periodo: str) -> str:
         logger.warning(f"ARME de {numero_orden}: {e}")
 
     _fijar_status_orden_scroll(session, "INIC")
-    for codigo in STATUS_ARME:
+    for codigo in status:
         if not _fijar_status_orden_scroll(session, codigo):
             logger.warning(f"ARME de {numero_orden}: no se pudo fijar el status {codigo}")
 
@@ -655,6 +675,7 @@ def _leer_orden_una_vez(numero: str) -> dict:
         "clase": txt("ctxtCAUFVD-AUART"),
         "titulo": txt("txtCAUFVD-KTEXT"),
         "status": _leer_status_usuario(session),
+        "status_sistema": txt("txtCAUFVD-STTXT"),
         "ingpr": txt("ctxtCAUFVD-INGPR"),
         "ilart": txt("ctxtCAUFVD-ILART"),
         "operaciones": [],
@@ -676,6 +697,8 @@ def _leer_orden_una_vez(numero: str) -> dict:
 
 
 def _problemas_comunes(d: dict, orden: OrdenPoda, clase: str, grupo: str) -> list[str]:
+    """`orden.periodo()` manda: el mes de liquidación en la aceptación, el mes de la
+    carga en la carga (`OrdenCarga`)."""
     periodo = orden.periodo()[2]
     problemas = []
     if d["clase"] != clase:
@@ -715,14 +738,19 @@ def verificar_arre(numero: str, orden: OrdenPoda) -> list[str]:
     return problemas
 
 
-def verificar_arme(numero_arme: str, orden: OrdenPoda) -> list[str]:
+def verificar_arme(numero_arme: str, orden: OrdenPoda, aceptado: bool = True) -> list[str]:
+    """aceptado=False (carga): ARC, status EJEC y liberado (LIB.)."""
     d = leer_orden(numero_arme)
     logger.info(f"Verificación ARME {numero_arme}: {d}")
     if d["aufnr"] != numero_arme.lstrip("0"):
         return [f"IW33 no abrió el ARME {numero_arme}"]
-    problemas = _problemas_comunes(d, orden, CLASE_ORDEN_ARME, GRUPO_PLAN_ARME)
-    if "ACEP" not in d["status"].upper():
-        problemas.append(f"status '{d['status']}', no ACEP")
+    grupo = GRUPO_PLAN_ARME if aceptado else GRUPO_PLAN_ARME_CARGA
+    problemas = _problemas_comunes(d, orden, CLASE_ORDEN_ARME, grupo)
+    esperado = "ACEP" if aceptado else "EJEC"
+    if esperado not in d["status"].upper().split():
+        problemas.append(f"status '{d['status']}', no {esperado}")
+    if not aceptado and "LIB" not in d.get("status_sistema", "").upper():
+        problemas.append(f"status de sistema '{d.get('status_sistema', '')}': no quedó liberado")
     claves_arme = [c for c, _ in d["operaciones"]]
     if d.get("lectura_incompleta"):
         problemas.append(_problema_lectura(d))

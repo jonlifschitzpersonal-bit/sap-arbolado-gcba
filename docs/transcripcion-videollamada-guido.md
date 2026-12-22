@@ -528,3 +528,83 @@ problema de intervención…).
 Respondido por los datos (lectura del Sheet, 16/12/2026): al aceptar corte de raíz, `Estado SAP` =
 **`REOK`** (así dejó Alexis la fila 319). La `Clave modelo` de AN acompaña al **mosaico**: la única AN
 cargada dice `AR-RV35`, igual que en extracciones.
+
+## Videollamada 7 — 22/12/2026 — Plantaciones unificadas y carga de órdenes de poda lineal
+
+Con Alexis Galimberti. Fuente: Granola `not_7xuq46wya25lva`
+(`https://notes.granola.ai/t/f28f4c19-aa23-4823-abba-a475fed8929f-009c2hma`) + **68 capturas**. Nota
+de Jonathan en Granola: *"este flujo se llama carga de órdenes de poda lineal, y el flujo que ya
+estaba hecho antes se llama aceptación de órdenes de poda lineal"*. Specs:
+`flujo-carga-poda-lineal.md` y `flujo-poda-lineal.md`.
+
+Glosario de lo mal transcripto: "Bering 16" / "B16" / "B26" = **`V26`**; "B27" = **`V27`**; "P27" =
+`P27`; "Rehob" / "ROK" = **`REOK`**; "open" / "pro" / "operar" (col G) = **`OPER`**; "ARN" = ARRE;
+"TRM" / "arma" = ARME; "GEC" = `EJEC`; "Tefin" = `TFIN`; "CEPT" = `ACEP`; "RC por R3" = `ARC` →
+`AR3`; "ER guión medio más y un medio catorce" = `AR-MA-14`; "Emplaz" / "en plus" = pestaña Emplaz.;
+"12 al 26" / "12 del 2016" = `12/2026`; "B guión bajo guión medio, pero PP" = `B-VP`; "E36" = IW36.
+
+### 1. Plantaciones: un solo flujo (NO se programa todavía)
+
+Alexis: hay 80 y pico de reclamos de plantación desde ~10/10 sin tocar, y la col O (denegado /
+planificado / realizado) quedó desprolija — *"si yo tengo reposición lo pongo en otra columna,
+escrito"*. Propone **una sola columna** con: **nueva plantación**, **nueva reposición** (sólo la
+orden con la especie, como hoy), **reparación plantera** (*"tanto cerrar como agrandar plantera o
+acondicionar plantera son metros cuadrados de vereda"*) y **cancelado**. Jonathan: *"hoy son dos
+flujos diferentes; si queremos unificarlo todo en uno, no hay problema"*. Acordado: **Alexis
+organiza el Drive** y después recorremos el "flujo maestro" paso a paso; reemplaza a Agrandar
+plantera, Plantaciones y Reposiciones ejecutadas.
+
+### 2. Carga de órdenes de poda lineal (flujo NUEVO)
+
+*"Tenemos primero el relevamiento, que es previo a que la empresa vaya a hacer las podas; ellos
+tienen que ir con un número de orden … Lo que nos falta es que genere la orden sin que lo pase a
+REOK"*. *"Que le genere la orden y me lo deje en OPER, cosa de que la empresa ya tenga las órdenes"*.
+Agrupado: *"yo les dejo un espacio entre cuadra y cuadra … al 2100 ya pasa a otro renglón, queda un
+renglón blanco"* — *"la agrupación eso se lo organizás vos"* — *"sí, correcto"*.
+
+Orden de la reunión (grabada de verdad): **Bullrich 20, ARRE `408411226`, ARME `408411228`**, filas
+882–888.
+
+| Paso | Captura |
+|---|---|
+| IW31: `ARRE`, `B-VP` | 10:43:35 / 11:01:01 |
+| Título = primera dirección + ` - PODA LINEAL` (`bullrich 20 - PODA LINEAL`) | 11:01:31 |
+| Grupo plan `AR1`; responsable el de cada uno (Alexis usa `CUADC14`; *"es el mismo"*) | 10:44:25 / 11:01:31 |
+| Cl.actv.PM **`V26`** (desplegable: MT1, PPU, V26, EME, P26) | 10:44:25 / 10:44:35 |
+| Fechas: primer y último día del mes (`01.12.2026`–`31.12.2026`) | 10:45:45 |
+| Oper: todas las AE y después las AF, duración 1; destinatario = altura (col C) | 11:02:16 / 11:02:37 |
+| Emplaz.: `0022` / `C14` / `12/2026` | 11:02:57 |
+| Status VERI → **PROG**, grabar → `408411226` | 10:47:25 / 11:03:07 |
+| IW36: `ARME`, orden superior = la ARRE | 11:03:27 |
+| ARME: **`ARC`** ("Contratistas DGARB"), **`AR-MA-14`**, `V26`, INIC → **`EJEC`** sólo, liberar, grabar → `408411228` | 11:03:37–11:04:27 |
+| Drive: E = ARRE (en la 1ª fila), F = ARME en **todas**, G = **`OPER`** | 11:04:37–11:05:07 |
+
+Disparador: *"¿cuál es la condición que le podemos poner? … pongamos por el estado S…"* — **quedó
+ilegible**. Pregunta 1.
+
+Cl.actv.PM: *"V26 porque es verde. En enero, febrero, marzo, abril va a ser V27, va a cambiar. Y si
+hacemos en invierno … P27"* — Jonathan: *"después habría que ver en qué momento cambia"*. Pregunta 2.
+
+### 3. Aceptación de órdenes de poda lineal sobre una orden que ya existe
+
+*"Este flujo que te expliqué es cuando tiene mes de liquidación y cuando hay que aceptar la poda"*.
+Sin orden: la del 11/12 (crear y aceptar directo). **Con orden** (de la carga, en `OPER`) — *"todos
+estos hay que aceptarlos, nada más que en este caso ya la orden la tiene generada"*:
+
+| Paso | Captura |
+|---|---|
+| **IW32** sobre el ARME; grupo plan `ARC` → **`AR3`** | 10:48:05 / 10:48:25 / 10:49:55 |
+| Oper: *"tiene las claves cargadas, pero no están bien … cargarlas de nuevo. Una cosa es el relevamiento y otra la ejecución"*: claves de la AE + las de la AF; **lo que sobra se borra** | 10:52:22–10:52:52 (ZABALA 2300, ARME `408388048`) |
+| Destinatario = alturas de la col C, *"eso siempre"* | 10:53:13 |
+| Emplaz.: campo clasif. = **el mes que se liquida** | 10:47:15 |
+| Status EJEC → TFIN → **ACEP**; *"liberás si no está liberada"*; grabar | 10:49:45 / 10:53:43 |
+| Drive: G = **`REOK`** | 10:50:35 / 10:52:02 |
+
+### 4. Preguntas abiertas
+
+1. **Disparador de la carga**: ¿qué marca pone Alexis para que se cree la orden de una cuadra? (¿`INIC`
+   en la col G?) Hasta la respuesta la carga no tiene horario.
+2. ¿Desde qué mes de 2027 pasa de `V27` a `P27`, y cuándo vuelve a `V`?
+3. Aceptando una orden que ya existe: ¿la ampliación `ARB-DG` de las podas se vuelve a cargar?
+4. Fila de la cuadra sin chapa (el ejemplo Bullrich: sólo la 882 tiene `20`): ¿destinatario = la de
+   la primera fila, o se completa?

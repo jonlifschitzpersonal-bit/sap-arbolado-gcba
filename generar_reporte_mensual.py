@@ -9,6 +9,7 @@ TODAS las metricas por el mes objetivo usando fuentes con fecha:
   - arbolado/reportes/historial_*.json                     -> Puntuales (poda)
   - reportes/puntuales_sin_aviso_historial_*.json          -> Puntuales - Fenómeno del Niño
   - reportes/poda_lineal_historial_*.json                  -> Poda lineal
+  - reportes/carga_poda_lineal_historial_*.json            -> Carga de poda lineal
   - reportes/emergencias_poda_historial_*.json             -> Emergencias de poda
   - reportes/aceptar_extracciones_historial_*.json         -> Aceptación de extracciones
   - corte-raiz/reportes/historial_*.json                   -> Corte de raiz
@@ -86,6 +87,8 @@ MESES_ES = [
 # si la orden queda programada, "Aceptación · X" si queda aceptada (REOK/ACEP).
 LBL_NINO = "Aceptación · Puntuales sin aviso (fenómeno del Niño)"
 LBL_PODA_LINEAL = "Aceptación · Poda lineal"
+# 22/12/2026 (videollamada con Alexis): el relevamiento, la orden queda en OPER.
+LBL_CARGA_PODA_LINEAL = "Carga de órdenes · Poda lineal"
 LBL_EMERGENCIAS = "Aceptación · Emergencias de poda"
 LBL_ACEPTAR_EXTRACCIONES = "Aceptación · Extracciones"
 LBL_ACEPTADOS = "Aceptación · Puntuales aceptados"
@@ -114,6 +117,7 @@ FLUJOS_JSON = [
     (LBL_NINO,                    OUT_DIR, "puntuales_sin_aviso_historial_*.json", "#2E8B8B"),
     # Poda lineal (main_poda_lineal.py, desde el 13/12/2026): historial en claude/reportes/.
     (LBL_PODA_LINEAL,             OUT_DIR, "poda_lineal_historial_*.json",         "#7A9E3B"),
+    (LBL_CARGA_PODA_LINEAL,       OUT_DIR, "carga_poda_lineal_historial_*.json",   "#5E8A2E"),
     # Emergencias de poda y aceptación de extracciones (15/12/2026): historial en
     # claude/reportes/. En extracciones, los ARMEs que ya estaban aceptados a mano
     # van en "ya_aceptadas", no en "exitosos": no cuentan como órdenes del robot.
@@ -155,7 +159,8 @@ LBL_BAJADA = "Bajada de reclamos (de SAP al Drive)"
 # sumando FLUJOS_SIN_ORDENES (abajo); 15 desde el mismo 15/12, con emergencias de
 # poda y aceptación de extracciones (videollamada con Alexis); 17 desde el 16/12, con
 # Rubro B arbolado y la aceptación de corte de raíz; 19 desde el 21/12, con Fachada
-# y Vereda (Resoluciones Urbanas).
+# y Vereda (Resoluciones Urbanas); 20 desde el 22/12, con la carga de órdenes de
+# poda lineal.
 FLUJOS_DE_CARGA = (
     LBL_CORTE_RAIZ,
     LBL_EXTRACCIONES,
@@ -168,6 +173,7 @@ FLUJOS_DE_CARGA = (
     LBL_PLANTACIONES,
     LBL_REPOSICIONES,
     LBL_PODA_LINEAL,
+    LBL_CARGA_PODA_LINEAL,
     LBL_EMERGENCIAS,
     LBL_ACEPTAR_EXTRACCIONES,
     LBL_RUBRO_B_ARBOLADO,
@@ -201,6 +207,7 @@ HORARIOS = {
     LBL_EMERGENCIAS:                 "11:30",
     LBL_ACEPTAR_EXTRACCIONES:        "15:45",
     LBL_PODA_LINEAL:                 "16:30",
+    LBL_CARGA_PODA_LINEAL:           "a mano (falta definir el disparador)",
     LBL_REPOSICIONES:                "16:45",
     LBL_PLANTACIONES:                "17:00",
     LBL_RUBRO_B:                     "13:45",

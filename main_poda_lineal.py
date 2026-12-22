@@ -3,9 +3,17 @@
 FLUJO PODA LINEAL — NO MEZCLAR CON PUNTUALES NI CON PUNTUALES SIN AVISO
 =============================================================================
 
-Crea en SAP las órdenes de la solapa PODA: una por calle + cuadra, con los
-árboles que ya tienen el mes de liquidación. ARRE por IW31 + ARME aceptado por
-IW36. Reglas y valores: `poda_lineal_client.py` y `sap_poda_lineal.py`.
+"Aceptación de órdenes de poda lineal" (nombre de cara al cliente desde el
+22/12/2026). Dos pasadas sobre la solapa PODA:
+
+  1. Cuadra con mes de liquidación y SIN orden: la crea, una por calle + cuadra,
+     ARRE por IW31 + ARME aceptado por IW36 (`poda_lineal_client.agrupar`,
+     `sap_poda_lineal.py`).
+  2. Cuadra que YA tiene orden (la dejó la carga de órdenes, en OPER) y sus
+     árboles ya tienen el mes: acepta ese ARME en IW32 con lo ejecutado
+     (`poda_lineal_client.agrupar_existentes`, `sap_poda_lineal_aceptar.py`).
+     Los ARME que se ven aceptados se anotan en `poda_lineal_aceptadas.json`
+     para no volver a abrirlos.
 
 Uso:
     py main_poda_lineal.py --dry-run          # lista las órdenes, no toca nada
@@ -35,13 +43,20 @@ from pathlib import Path
 
 import _estructura
 from poda_lineal_client import (
-    OrdenPoda, FilaPoda, leer_ordenes, get_sheet, escribir, resolver_columnas,
-    _fila_de, ESTADO_FINAL, FILA_HEADER, FILA_PRIMER_DATO,
+    OrdenPoda, FilaPoda, OrdenExistente, leer_ordenes, leer_ordenes_existentes, get_sheet,
+    escribir, marcar_aceptada, resolver_columnas, _fila_de, ESTADO_FINAL, FILA_HEADER,
+    FILA_PRIMER_DATO,
 )
 
 LOG_FILE = "poda_lineal.log"
 SKIP_FILE = Path("skip_poda_lineal.txt")
 REGISTRO = Path("poda_lineal_ordenes.json")
+ACEPTADAS = Path("poda_lineal_aceptadas.json")    # ARME vistos ACEP en SAP (2ª pasada)
+
+# 2ª pasada: aceptar en IW32 un ARME que ya existe. Hasta el OK de Jonathan con
+# la primera aceptación real (22/12/2026) sólo LEE: anota los que SAP ya tiene
+# aceptados y deja esperando el resto, sin tocar SAP.
+ACEPTAR_EXISTENTES_HABILITADO = False
 FLUJO = "PODA LINEAL"
 
 logger = logging.getLogger(__name__)
@@ -394,22 +409,95 @@ def avisar_primera_orden(registro: dict, enviar=None) -> bool:
     return False
 
 
-def _guardar_historial(inicio: datetime, ok: list, errores: list) -> None:
+def _leer_aceptadas() -> dict:
+    if not ACEPTADAS.exists():
+        return {}
+    return json.loads(ACEPTADAS.read_text(encoding="utf-8"))
+
+
+def _guardar_aceptadas(d: dict) -> None:
+    tmp = ACEPTADAS.with_suffix(".tmp")
+    tmp.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(ACEPTADAS)
+
+
+def _describir_existente(o: OrdenExistente) -> str:
+    filas = [f.row_index for f in o.filas]
+    return (f"[{o.mes}] ARME {o.arme} ({o.principal.calle}) — {len(o.filas)} árboles "
+            f"(filas {filas[0]}–{filas[-1]}): {len(o.operaciones())} operaciones")
+
+
+def aceptar_existentes(existentes: list[OrdenExistente], sheet, aceptadas: dict,
+                       seguir_en_error: bool, aceptar=None, marcar=None
+                       ) -> tuple[list, list, list]:
+    """2ª pasada: acepta en IW32 cada ARME que ya existe. (ok, ya_aceptadas, errores).
+
+    Dato (`NoSeAcepta`) -> WARNING con la dirección (PDF de Guido), sigue.
+    Falla nuestra -> ERROR (Telegram) y corta, salvo `seguir_en_error`.
+    """
+    if aceptar is None:
+        import sap_poda_lineal_aceptar as sapa
+        aceptar, no_se_acepta = sapa.aceptar, sapa.NoSeAcepta
+        if not ACEPTAR_EXISTENTES_HABILITADO:
+            def aceptar(o):                 # sólo lectura (IW33)
+                return "ya_aceptado" if sapa.esta_aceptado(o.arme) else "pendiente"
+    else:
+        from sap_poda_lineal_aceptar import NoSeAcepta as no_se_acepta
+    marcar = marcar or marcar_aceptada
+    ok, ya, errores = [], [], []
+    for o in existentes:
+        logger.info(f"--- {_describir_existente(o)}")
+        dato = {"filas": [f.row_index for f in o.filas], "direccion": o.principal.ident(),
+                "arboles": len(o.filas), "posiciones": len(o.filas), "arre": o.arre,
+                "arme": o.arme, "existente": True}
+        try:
+            r = aceptar(o)
+            if r == "pendiente":
+                logger.info(f"{o.ident()}: espera — la aceptación de órdenes que ya existen "
+                            f"todavía no está habilitada (ACEPTAR_EXISTENTES_HABILITADO)")
+                continue
+            aceptadas[o.arme] = {"fecha": datetime.now().isoformat(timespec="seconds"), "como": r}
+            _guardar_aceptadas(aceptadas)
+            fallidas = marcar(sheet, o)
+            if fallidas:
+                raise RuntimeError(f"{o.ident()}: aceptado en SAP pero no se pudo marcar "
+                                   f"{ESTADO_FINAL} en el Drive ({', '.join(fallidas)})")
+            if r == "ya_aceptado":
+                ya.append(dato)
+                logger.info(f"{o.ident()}: ya estaba aceptado en SAP — anotado, no se tocó")
+            else:
+                ok.append(dato)
+                logger.info(f"{o.ident()}: OK — ARME {o.arme} aceptado con lo ejecutado")
+        except no_se_acepta as e:
+            logger.warning(f"{o.ident()}: {e}")
+        except Exception as e:
+            msg = str(e) if str(e).startswith(o.ident()) else \
+                f"{o.ident()}: falla al cargar en SAP (aceptación) — {e}"
+            logger.error(msg, exc_info=True)
+            errores.append({**dato, "error": msg})
+            if not seguir_en_error:
+                logger.error(f"{FLUJO}: se corta la corrida en el primer error")
+                break
+    return ok, ya, errores
+
+
+def _guardar_historial(inicio: datetime, ok: list, errores: list, ya: list = ()) -> None:
     ruta = Path("..") / "reportes" / f"poda_lineal_historial_{inicio:%Y-%m-%d}.json"
     datos = []
     if ruta.exists():
         datos = json.loads(ruta.read_text(encoding="utf-8"))
     datos.append({"inicio": inicio.isoformat(timespec="seconds"),
                   "fin": datetime.now().isoformat(timespec="seconds"),
-                  "exitosos": ok, "errores": errores})
+                  "exitosos": ok, "errores": errores, "ya_aceptadas": list(ya)})
     ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="Poda lineal")
+    p = argparse.ArgumentParser(description="Aceptación de órdenes de poda lineal")
     p.add_argument("--dry-run", action="store_true", help="lista las órdenes; no toca SAP ni Drive")
     p.add_argument("--no-guardar-sap", action="store_true",
-                   help="arma la primera orden en IW31 y sale SIN grabar (calibración)")
+                   help="arma la primera orden en IW31 (o, si no hay, acepta el primer ARME "
+                        "existente en IW32) y sale SIN grabar (calibración)")
     p.add_argument("--limit", type=int, default=None, help="máximo de órdenes a crear")
     p.add_argument("--fila", type=int, default=None, help="sólo la orden que contiene esa fila")
     p.add_argument("--seguir-en-error", action="store_true", help="no cortar al primer error")
@@ -429,6 +517,17 @@ def main() -> int:
     if problemas:
         _estructura.reportar_estructura(problemas, FLUJO, logger)
         return 2
+
+    aceptadas = _leer_aceptadas()
+    try:
+        existentes, avisos_ex, problemas_ex = leer_ordenes_existentes(frozenset(aceptadas))
+    except Exception as e:
+        logger.error(f"{FLUJO}: error leyendo el Drive (órdenes que ya existen): {e}", exc_info=True)
+        return 1
+    if problemas_ex:
+        _estructura.reportar_estructura(problemas_ex, FLUJO, logger)
+        return 2
+    avisos = avisos + avisos_ex
 
     for a in avisos:
         logger.warning(a)
@@ -462,36 +561,51 @@ def main() -> int:
     for o in [o for o in ordenes if _salteada(o, skip)]:
         logger.info(f"{o.ident()}: salteada por {SKIP_FILE}")
     ordenes = [o for o in ordenes if not _salteada(o, skip)]
+    for o in [o for o in existentes if _salteada(o, skip) or f"arme:{o.arme}" in skip]:
+        logger.info(f"{o.ident()}: salteada por {SKIP_FILE}")
+    existentes = [o for o in existentes if not (_salteada(o, skip) or f"arme:{o.arme}" in skip)]
     if args.fila is not None:
         ordenes = [o for o in ordenes if any(f.row_index == args.fila for f in o.filas)]
+        existentes = [o for o in existentes if any(f.row_index == args.fila for f in o.filas)]
     if args.limit:
         ordenes = ordenes[:args.limit]
+        existentes = existentes[:args.limit]
 
     logger.info(f"{FLUJO}: {len(ordenes)} orden(es) a crear "
                 f"({sum(len(o.filas) for o in ordenes)} árboles)")
     for o in ordenes:
         logger.info(f"  {_describir(o)}")
+    logger.info(f"{FLUJO}: {len(existentes)} orden(es) que ya existen a aceptar")
+    for o in existentes:
+        logger.info(f"  {_describir_existente(o)}")
 
     if not args.dry_run and not args.no_guardar_sap:
         avisar_primera_orden(registro)       # reintento, si el envío anterior falló
 
-    if args.dry_run or not ordenes:
-        if not ordenes and not avisos:
+    if args.dry_run or not (ordenes or existentes):
+        if not ordenes and not existentes and not avisos:
             # 0 pendientes: la estructura ya se validó por nombre al leer.
             logger.info(f"{FLUJO}: 0 pendientes confirmado (headers verificados por nombre)")
         logger.info(f"{FLUJO}: fin{' (dry-run, no se tocó nada)' if args.dry_run else ''}")
         return 0
 
     if args.no_guardar_sap:
-        import sap_poda_lineal as sap
-        o = ordenes[0]
-        logger.info(f"--- SIN GRABAR: {_describir(o)}")
-        _, titulo = sap.crear_arre(o, guardar=False)
-        logger.info(f"{FLUJO}: armada sin grabar ('{titulo}') — no se creó nada")
+        if ordenes:
+            import sap_poda_lineal as sap
+            o = ordenes[0]
+            logger.info(f"--- SIN GRABAR: {_describir(o)}")
+            _, titulo = sap.crear_arre(o, guardar=False)
+            logger.info(f"{FLUJO}: armada sin grabar ('{titulo}') — no se creó nada")
+        else:
+            import sap_poda_lineal_aceptar as sapa
+            o = existentes[0]
+            logger.info(f"--- SIN GRABAR: {_describir_existente(o)}")
+            r = sapa.aceptar(o, guardar=False)
+            logger.info(f"{FLUJO}: ARME {o.arme} -> {r} — no se grabó nada")
         return 0
 
     sheet = get_sheet()
-    ok, errores = [], []
+    ok, errores, ya = [], [], []
     for o in ordenes:
         logger.info(f"--- {_describir(o)}")
         try:
@@ -512,14 +626,21 @@ def main() -> int:
                 logger.error(f"{FLUJO}: se corta la corrida en el primer error")
                 break
 
+    if existentes and (not errores or args.seguir_en_error):
+        ok2, ya, err2 = aceptar_existentes(existentes, sheet, aceptadas, args.seguir_en_error)
+        ok += ok2
+        errores += err2
+
     try:
         from sap_client import _get_session, _reset_a_menu_principal
         _reset_a_menu_principal(_get_session())
     except Exception:
         pass
-    _guardar_historial(inicio, ok, errores)
+    _guardar_historial(inicio, ok, errores, ya)
     avisar_primera_orden(registro)
-    logger.info(f"Resumen {FLUJO}: {len(ok)}/{len(ordenes)} órdenes OK, {len(errores)} con error")
+    logger.info(f"Resumen {FLUJO}: {len(ok)} órdenes OK ({len(ordenes)} a crear, "
+                f"{len(existentes)} existentes a aceptar; {len(ya)} ya estaban aceptadas), "
+                f"{len(errores)} con error")
     return 0 if not errores else 3
 
 
