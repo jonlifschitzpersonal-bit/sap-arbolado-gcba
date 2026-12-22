@@ -261,31 +261,31 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 253,COSTA RICA 5863,S01348735/26,408410898,408410940,REOK,Cambiar prestacion y aceptado,,fresno,9,diciembre,AR-PP01,AR-RP01
 254,ARAOZ 2611,S01354620/26,,,CANC,Denegado,No se observan inconvenientes con el arbolado de la direccion mencionada,,,,,AR-RP01
 255,GASCON 1240,S01351955/26,,,INIC,Aceptado,,gomero,16,,,AR-RP02
-256,MIGUELETES 863,S01352482/26,,,INIC,,,,,,,AR-RP01
-257,REPUBLICA DE LA INDIA 2988,S01353848/26,,,INIC,,"Mismo reclamo que Rep de la India 2994..Falta hacer info, faltaba el ID",,,,,AR-RP01
-258,URIARTE 1975,S01351605/26,,,INIC,,,,,,,AR-RP01
-259,GODOY CRUZ 2499,S01355839/26,,,INIC,,,,,,,AR-RP01
-260,"CHENAUT, INDALESIO, GRAL. AV. 1814",S01360143/26,,,INIC,,,,,,,AR-RP01
-261,LAFINUR 2964,S01364170/26,,,INIC,,,,,,,AR-RP01
-262,LAS HERAS GENERAL AV. 3744,S01360438/26,,,INIC,,,,,,,AR-RP01
-263,REPUBLICA DE LA INDIA 2945,S01356907/26,,,INIC,,,,,,,AR-RP01
-264,AREVALO 2955,S01364573/26,,,INIC,,,,,,,AR-RP01
-265,,,,,,,,,,,,AR-RP01
-266,,,,,,,,,,,,AR-RP01
-267,,,,,,,,,,,,AR-RP01
-268,,,,,,,,,,,,AR-RP01
-269,,,,,,,,,,,,AR-RP01
-270,,,,,,,,,,,,AR-RP01
-271,,,,,,,,,,,,AR-RP01
-272,,,,,,,,,,,,AR-RP01
-273,,,,,,,,,,,,AR-RP01
-274,,,,,,,,,,,,AR-RP01
-275,,,,,,,,,,,,AR-RP01
-276,,,,,,,,,,,,AR-RP01
-277,,,,,,,,,,,,AR-RP01
-278,,,,,,,,,,,,AR-RP01
-279,,,,,,,,,,,,AR-RP01
-280,,,,,,,,,,,,AR-RP01
+256,MIGUELETES 863,S01352482/26,,,INIC,Denegado,,,,,,AR-RP01
+257,REPUBLICA DE LA INDIA 2988,S01353848/26,,,INIC,Cambiar prestacion y aceptado,"Mismo reclamo que Rep de la India 2994..Falta hacer info, faltaba el ID",,,,,AR-RP01
+258,URIARTE 1975 EX,S01351605/26,,,INIC,Aceptado,,fresno,10,,,AR-RP01
+259,URIARTE 1995 LD1,,,,,segunda posicion,,fresno,9,,,
+260,URIARTE 1976 EX,,,,,tercer posicion,,fresno,10,,,
+261,GODOY CRUZ 2499,S01355839/26,,,INIC,Aceptado,,fresno,8,,,AR-RP01
+262,"CHENAUT, INDALESIO, GRAL. AV. 1814",S01360143/26,,,INIC,Aceptado,,fresno,15,,,AR-RP02
+263,LAFINUR 2964,S01364170/26,,,INIC,Aceptado,,Platano,24,,,AR-RP03
+264,LAS HERAS GENERAL AV. 3744,S01360438/26,,,INIC,Denegado,No se observa invasion,,,,,AR-RP01
+265,REPUBLICA DE LA INDIA 2945,S01356907/26,,,INIC,Aceptado,,platano,25,,,AR-RP03
+266,AREVALO 2955,S01364573/26,,,INIC,,,,,,,AR-RP01
+267,TAGLE 2772 LA1,S01358278/26,,,INIC,Cambiar prestacion y aceptado,,fresno,15,,,AR-RP02
+268,TAGLE 2772 LD1,S01358278/26,,,INIC,segunda posicion,,fresno,12,,,AR-RP01
+269,TAGLE 2772 LD2,S01358278/26,,,INIC,tercer posicion,,fresno,12,,,AR-RP01
+270,TAGLE 2762 LA1,,,,INIC,Aceptado,,fresno,11,,,AR-RP01
+271,TAGLE 2762 LD1,,,,INIC,segunda posicion,,fresno,8,,,AR-RP01
+272,TAGLE 2762 LD2,,,,INIC,tercer posicion,,fresno,11,,,AR-RP01
+273,"ZAZPE, VICENTE FAUSTINO MONSEÑOR 3134",S01090735/26,,,INIC,Cambiar prestacion y aceptado,,tipa,25,,,AR-RP03
+274,GUATEMALA 4948,,,,INIC,Aceptado,,tipa,22,,,AR-RP03
+275,GUATEMALA 4967 LD1,,,,INIC,segunda posicion,,tipa,23,,,AR-RP03
+276,GODOY CRUZ 2073,S01366039/26,,,INIC,,,,,,,AR-RP01
+277,11 DE SEPTIEMBRE DE 1888 830,S01365996/26,,,INIC,,,,,,,AR-RP01
+278,COSTA RICA 5851,S01369320/26,,,INIC,,,,,,,AR-RP01
+279,FITZ ROY 1513,S01368835/26,,,INIC,,,,,,,AR-RP01
+280,NICARAGUA 5127,S01368834/26,,,INIC,,,,,,,AR-RP01
 281,,,,,,,,,,,,AR-RP01
 282,,,,,,,,,,,,AR-RP01
 283,,,,,,,,,,,,AR-RP01
@@ -659,3 +659,5 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 651,,,,,,,,,,,,AR-RP01
 652,,,,,,,,,,,,AR-RP01
 653,,,,,,,,,,,,AR-RP01
+654,,,,,,,,,,,,AR-RP01
+655,,,,,,,,,,,,AR-RP01
