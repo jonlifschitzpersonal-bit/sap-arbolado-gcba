@@ -213,7 +213,7 @@ HORARIOS = {
     LBL_RUBRO_B:                     "13:45",
     LBL_EEVV:                        "14:00",
     LBL_INTERVENCION:                "13:15 y 15:00",
-    LBL_BAJADA:                      "09:00, 12:00 y 19:00",
+    LBL_BAJADA:                      "09:15, 12:00 y 19:00",
     LBL_RUBRO_B_ARBOLADO:            "10:45",
     LBL_ACEPTAR_CORTE_RAIZ:          "15:30",
     LBL_RU_FACHADAS:                 "09:45",
@@ -222,7 +222,7 @@ HORARIOS = {
 
 # Cronograma del cliente del 14/12/2026 (planilla de Jonathan).
 AGENDA = [
-    ("09:00", "Bajada de reclamos (de SAP al Drive)"),
+    ("09:15", "Bajada de reclamos (de SAP al Drive)"),
     ("09:45", "Carga de órdenes · Fachada"),
     ("10:00", "Carga de órdenes · Vereda"),
     ("10:15", "Carga de órdenes · Extracciones + cancelar denegados"),

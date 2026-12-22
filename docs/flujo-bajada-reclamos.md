@@ -12,18 +12,14 @@ En el Drive sólo **agrega** filas al final de cada solapa.
 | SAP | `sap_bajada_reclamos.py` (IW67 la lista, IW23 el comentario) |
 | Memoria | `bajada_reclamos_cargados.json` (avisos ya copiados, en git) · `bajada_reclamos_estado.json` (última bajada OK) |
 | Log | `bajada_reclamos.log` · historial `..\reportes\bajada_reclamos_historial_AAAA-MM-DD.json` |
-| Horario | **09:00, 12:00 y 19:00 L-V** (`ArboladoGCBA_BajadaReclamos_Diaria` → `run_bajada_reclamos.bat`, log `scheduler_bajada_reclamos.log`) |
+| Horario | **09:15, 12:00 y 19:00 L-V** (`ArboladoGCBA_BajadaReclamos_Diaria` → `run_bajada_reclamos.bat`, log `scheduler_bajada_reclamos.log`) |
 | Tests | `test_bajada_reclamos.py` |
 | Calibración (read-only) | `_calibrar_bajada.py seleccion` · `_calibrar_bajada.py aviso NRO` |
 
 Alertas: todo lo que falla va al **canal técnico** (Telegram), nunca al PDF de Guido
 (`incidencias.FLUJOS_SIEMPRE_TECNICOS`): no hay dato del Sheet que corregir.
 
-**Aviso de fin (Jonathan, 15/12/2026):** cada corrida que llega al final manda un 📥 por
-Telegram con lo que copió (por solapa y reclamo por reclamo: aviso + dirección → solapa) o
-"Sin reclamos nuevos" — también con 0, para que el silencio no se lea como "no corrió".
-`main_bajada_reclamos.mensaje_fin`; no sale en `--dry-run`. El 📥 no es ícono de problema:
-no pasa por el diagnosticador. Lo que no llega al final lo avisan el watchdog y el watcher.
+**Sin aviso de fin por Telegram.** El 15/12/2026 mandó un 📥 con lo copiado en cada corrida; era por única vez y Jonathan lo sacó ese mismo día. Lo que no llega al final lo avisan el watchdog y el watcher.
 
 ## Qué lee de SAP
 

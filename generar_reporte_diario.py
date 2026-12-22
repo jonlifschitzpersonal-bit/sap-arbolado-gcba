@@ -91,7 +91,7 @@ FLUJOS_JSON = [
     # Puntuales sin aviso (fenómeno del Niño): faltaba en este reporte; tarea propia
     # 14:30 desde el 14/12/2026.
     ("Aceptación · Puntuales sin aviso (fenómeno del Niño)", "puntuales_sin_aviso_historial", OUT_DIR),
-    # Bajada de reclamos (15/12/2026): 09:00, 12:00 y 19:00. Por eso el reporte
+    # Bajada de reclamos (15/12/2026): 09:15, 12:00 y 19:00. Por eso el reporte
     # corre a las 19:30: tiene que incluir todas las corridas del día.
     (FLUJO_BAJADA, "bajada_reclamos_historial", OUT_DIR),
 ]

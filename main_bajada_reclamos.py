@@ -22,7 +22,7 @@ Uso:
     py main_bajada_reclamos.py --desde 11/12/2026 # ventana a mano
     py main_bajada_reclamos.py --limit 3
 
-Programada 09:00, 12:00 y 19:00 L-V (`ArboladoGCBA_BajadaReclamos_Diaria`).
+Programada 09:15, 12:00 y 19:00 L-V (`ArboladoGCBA_BajadaReclamos_Diaria`).
 """
 
 from __future__ import annotations
@@ -58,62 +58,6 @@ def _guardar_historial(inicio: datetime, ok: list, errores: list) -> None:
                   "fin": datetime.now().isoformat(timespec="seconds"),
                   "exitosos": ok, "errores": errores})
     ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
-MAX_RECLAMOS_EN_MENSAJE = 20
-
-
-def mensaje_fin(inicio: datetime, ok: list, errores: list, n_medidas: int,
-                ya_en_drive: int, parcial: bool = False) -> str:
-    """Aviso de fin de corrida para Telegram (Jonathan, 15/12/2026).
-
-    Sale en cada corrida que llegó al final, también con 0 reclamos nuevos: el
-    silencio no distingue "no había nada" de "no corrió". Lo que NO llegó al final
-    (VPN, SAP, Drive) lo avisan el watchdog y las alertas de siempre. Arranca con
-    📥 y no con un ícono de problema: no tiene que ir al diagnosticador."""
-    from html import escape
-    titulo = f"📥 <b>Bajada de reclamos — {inicio:%d/%m %H:%M}</b>"
-    if parcial:
-        titulo += " <i>(corrida a mano, parcial)</i>"
-    lineas = [titulo, ""]
-    if not ok and not errores:
-        lineas.append(f"Sin reclamos nuevos: de las {n_medidas} medidas abiertas en SAP, "
-                      f"{ya_en_drive} ya estaban en el Drive.")
-        return "\n".join(lineas)
-    if ok:
-        lineas.append(f"<b>{len(ok)} reclamo{'s' if len(ok) != 1 else ''} nuevo"
-                      f"{'s' if len(ok) != 1 else ''} copiado{'s' if len(ok) != 1 else ''} al Drive</b>")
-        for solapa, n in sorted(Counter(r["solapa"] for r in ok).items()):
-            lineas.append(f"• {escape(solapa)}: {n}")
-        lineas.append("")
-        for r in ok[:MAX_RECLAMOS_EN_MENSAJE]:
-            lineas.append(f"{escape(r['aviso'])} · {escape(r['direccion'] or 's/dirección')} "
-                          f"→ {escape(r['solapa'])} (fila {r['fila']})")
-        if len(ok) > MAX_RECLAMOS_EN_MENSAJE:
-            lineas.append(f"… y {len(ok) - MAX_RECLAMOS_EN_MENSAJE} más")
-    if errores:
-        if ok:
-            lineas.append("")
-        lineas.append(f"<b>{len(errores)} no se pudo copiar</b> (quedan para la próxima corrida):")
-        for e in errores[:MAX_RECLAMOS_EN_MENSAJE]:
-            lineas.append(f"{escape(e['aviso'])} · {escape(e['direccion'] or 's/dirección')}: "
-                          f"{escape(str(e['error'])[:150])}")
-    return "\n".join(lineas)
-
-
-def _avisar_telegram(texto: str) -> None:
-    """Nunca corta la corrida: el Drive ya quedó escrito."""
-    try:
-        alertas = str(Path(__file__).resolve().parent.parent / "_alertas")
-        if alertas not in sys.path:
-            sys.path.insert(0, alertas)
-        from telegram import enviar
-        if enviar(texto):
-            logger.info(f"{FLUJO}: resumen enviado por Telegram")
-        else:
-            logger.warning(f"{FLUJO}: el resumen no salió por Telegram (ver _alertas\\telegram.log)")
-    except Exception as e:
-        logger.warning(f"{FLUJO}: el resumen no salió por Telegram: {type(e).__name__}: {e}")
 
 
 def main() -> int:
@@ -225,7 +169,6 @@ def main() -> int:
         drive.guardar_json(drive.ESTADO, estado)
     _guardar_historial(inicio, ok, errores)
     logger.info(f"Resumen {FLUJO}: {len(ok)}/{len(nuevos)} reclamos copiados, {len(errores)} con error")
-    _avisar_telegram(mensaje_fin(inicio, ok, errores, len(medidas), sel.ya_en_drive, parcial))
     return 0 if not errores else 3
 
 

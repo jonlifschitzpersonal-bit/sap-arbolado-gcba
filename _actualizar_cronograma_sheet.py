@@ -21,7 +21,7 @@ SLOT_MIN    = 15
 # Para agregar, editar o sacar, modificar esta lista y re-correr. Hora en HH:MM.
 # La fuente de verdad de qué corre es el Task Scheduler.
 CORRIDAS = [
-    ("09:00", "Bajada de reclamos (de SAP al Drive)",                  "arbolado todas las solapas"),
+    ("09:15", "Bajada de reclamos (de SAP al Drive)",                  "arbolado todas las solapas"),
     # Resoluciones Urbanas (22/12/2026).
     ("09:45", "Carga de órdenes · Fachada",                            "resoluciones urbanas fachadas"),
     ("10:00", "Carga de órdenes · Vereda",                             "resoluciones urbanas veredas"),
@@ -33,8 +33,8 @@ CORRIDAS = [
     ("12:45", "Carga de órdenes · Agrandar plantera",                  "arbolado plantaciones"),
     ("13:00", "Carga de órdenes · Puntuales",                          "arbolado puntuales"),
     ("13:15", "Problemas de intervención de arbolado",                 "arbolado problemas de intervención"),
-    ("13:45", "Carga de órdenes · Rubro B: Espacios Verdes (presupuestos)", "espacios verdes"),
-    ("14:00", "Carga de órdenes · Arbolado en espacios verdes (presupuestos)", "arbolado solapa eevv"),
+    ("13:45", "Carga de órdenes · Rubro B: Espacios Verdes (presupuestos) — EN PAUSA del 22/12 al 31/12, vuelve el 4/1", "espacios verdes"),
+    ("14:00", "Carga de órdenes · Arbolado en espacios verdes (presupuestos) — EN PAUSA del 22/12 al 31/12, vuelve el 4/1", "arbolado solapa eevv"),
     ("14:30", "Carga y aceptación · Puntuales fenómeno del Niño",       "arbolado puntuales"),
     ("14:45", "Aceptación · Puntuales aceptados",                      "arbolado puntuales"),
     ("15:00", "Problemas de intervención de arbolado",                 "arbolado problemas de intervención"),

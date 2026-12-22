@@ -214,31 +214,6 @@ h = _HojaFalsa({80: "=F80+20"})
 _completar_fecha_limite(h, hdr_e, lay_e, 103)
 check("fórmula a más de 10 filas: no se inventa nada", h.escrito, {})
 
-# --- Aviso de fin por Telegram (15/12/2026) ---------------------------------
-from main_bajada_reclamos import mensaje_fin  # noqa: E402
-from cola_diagnostico import es_problema  # noqa: E402
-t0 = datetime(2026, 12, 15, 9, 0, 5)
-ok2 = [{"aviso": "S01339332/26", "direccion": "BONPLAND 1481", "solapa": "PUNTUALES", "fila": 223},
-       {"aviso": "S01339773/26", "direccion": "GORRITI <5113>", "solapa": "PUNTUALES", "fila": 224},
-       {"aviso": "S01340001/26", "direccion": "HONDURAS 4100", "solapa": "EXTRACCIONES", "fila": 98}]
-m = mensaje_fin(t0, ok2, [], 25, 22)
-check("fin: título con fecha y hora", m.splitlines()[0], "📥 <b>Bajada de reclamos — 15/12 09:00</b>")
-check("fin: total copiado", "<b>3 reclamos nuevos copiados al Drive</b>" in m, True)
-check("fin: conteo por solapa", ("• EXTRACCIONES: 1" in m, "• PUNTUALES: 2" in m), (True, True))
-check("fin: cada reclamo con aviso + dirección, no sólo la fila",
-      "S01339332/26 · BONPLAND 1481 → PUNTUALES (fila 223)" in m, True)
-check("fin: la dirección se escapa para el HTML de Telegram", "GORRITI &lt;5113&gt;" in m, True)
-check("fin: no va al diagnosticador", es_problema(m), False)
-m = mensaje_fin(t0, [], [], 25, 25)
-check("fin con 0 nuevos: igual sale, y lo dice",
-      m.splitlines()[2], "Sin reclamos nuevos: de las 25 medidas abiertas en SAP, 25 ya estaban en el Drive.")
-m = mensaje_fin(t0, ok2[:1], [{"aviso": "S1/26", "direccion": "", "error": "APIError 503"}], 25, 23)
-check("fin con error: singular y el error con su caso",
-      ("<b>1 reclamo nuevo copiado al Drive</b>" in m, "S1/26 · s/dirección: APIError 503" in m), (True, True))
-check("fin con error: tampoco va al diagnosticador (lo técnico lo avisa el watcher)", es_problema(m), False)
-m = mensaje_fin(t0, [dict(ok2[0], aviso=f"S{i}/26") for i in range(25)], [], 30, 5)
-check("fin: lista topeada", ("… y 5 más" in m, "S20/26" in m), (True, False))
-check("fin parcial: se marca", "corrida a mano" in mensaje_fin(t0, [], [], 0, 0, parcial=True), True)
 
 print("\n" + "=" * 70)
 print(f"{_ok}/{_ok + _fail} OK")

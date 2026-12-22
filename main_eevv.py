@@ -87,6 +87,9 @@ EEVV_BASE_DIR = Path(r"C:\Users\GCBA\Desktop\claude\arbolado")
 if str(EEVV_HELPERS_DIR) not in sys.path:
     sys.path.insert(0, str(EEVV_HELPERS_DIR))
 
+sys.path.append(str(EEVV_BASE_DIR.parent / "_alertas"))
+from pausas import frenar_si_pausado  # noqa: E402
+
 from procesar_caso import (   # noqa: E402  (path manipulation arriba)
     descargar_pdf,
     extraer_claves,
@@ -333,6 +336,10 @@ def main() -> int:
     parser.add_argument("--continue-on-error", action="store_true",
                         help="Default: STOP al primer fallo. Con este flag continúa.")
     args = parser.parse_args()
+
+    # Pausa pedida por el cliente (..\_alertas\pausas.py): tampoco a mano.
+    if not args.dry_run and frenar_si_pausado("Arbolado en espacios verdes"):
+        return 0
 
     configurar_logging()
     inicio = datetime.now()

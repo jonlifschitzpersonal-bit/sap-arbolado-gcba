@@ -11,7 +11,7 @@ así que un "0 pendientes, estructura OK" en el log es una corrida sana.
 
 | Flujo | Horario | Cómo se sabe que anduvo |
 |---|---|---|
-| Bajada de reclamos (SAP → Drive, desde el 15/12/2026) | 09:00 / 12:00 | `bajada_reclamos.log` · `reportes/bajada_reclamos_historial_*.json` |
+| Bajada de reclamos (SAP → Drive, desde el 15/12/2026) | 09:15 / 12:00 / 19:00 | `bajada_reclamos.log` · `reportes/bajada_reclamos_historial_*.json` |
 | Carga · Extracciones + cancelados | 10:15 | `extracciones.log` · `reportes/extracciones_historial_*.json` |
 | Carga · Corte de raíz + cancelados | 10:30 | `..\corte-raiz\scheduler.log` |
 | Carga · Agrandar plantera | 12:45 | `reportes/plantaciones_historial_*.json` |

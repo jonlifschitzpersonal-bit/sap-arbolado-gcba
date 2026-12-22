@@ -19,6 +19,12 @@ REM Centinela 97: si otra instancia tiene tomado el log, cmd SALTEA el comando
 REM redirigido y ERRORLEVEL queda en 97 -> se aborta en vez de seguir (09/12/2026).
 cmd /c exit /b 97
 "C:\Windows\py.exe" "..\_alertas\control_horario.py" "Arbolado en espacios verdes" >> scheduler_eevv.log 2>&1
+REM 4 = flujo en pausa por pedido del cliente (..\_alertas\pausas.py)
+if %ERRORLEVEL% EQU 4 (
+    echo [%date% %time%] PAUSADO - no se carga nada >> scheduler_eevv.log
+    echo ============================================================ >> scheduler_eevv.log
+    exit /b 0
+)
 if %ERRORLEVEL% EQU 3 (
     echo [%date% %time%] ABORTADO - CORRIDA ATRASADA, no se ejecuta >> scheduler_eevv.log
     echo ============================================================ >> scheduler_eevv.log
