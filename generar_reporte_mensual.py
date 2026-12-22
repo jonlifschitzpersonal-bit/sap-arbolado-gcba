@@ -101,8 +101,8 @@ LBL_RUBRO_B = "Carga de órdenes · Rubro B: Espacios Verdes"
 LBL_RUBRO_B_ARBOLADO = "Aceptación · Rubro B arbolado"
 LBL_ACEPTAR_CORTE_RAIZ = "Aceptación · Corte de raíz"
 # 21/12/2026 (videollamada con Guido): Resoluciones Urbanas, proyecto propio.
-LBL_RU_FACHADAS = "Carga de órdenes · Resueltas fachadas"
-LBL_RU_VEREDAS = "Carga de órdenes · Resueltas veredas"
+LBL_RU_FACHADAS = "Carga de órdenes · Fachada"
+LBL_RU_VEREDAS = "Carga de órdenes · Vereda"
 
 # Flujos con historial JSON: nombre -> (carpeta, glob, color)
 FLUJOS_JSON = [
@@ -154,8 +154,8 @@ LBL_BAJADA = "Bajada de reclamos (de SAP al Drive)"
 # 11 desde el 14/12/2026, con puntuales aceptados. 13 en el KPI desde el 15/12/2026,
 # sumando FLUJOS_SIN_ORDENES (abajo); 15 desde el mismo 15/12, con emergencias de
 # poda y aceptación de extracciones (videollamada con Alexis); 17 desde el 16/12, con
-# Rubro B arbolado y la aceptación de corte de raíz; 19 desde el 21/12, con Resueltas
-# fachadas y Resueltas veredas (Resoluciones Urbanas).
+# Rubro B arbolado y la aceptación de corte de raíz; 19 desde el 21/12, con Fachada
+# y Vereda (Resoluciones Urbanas).
 FLUJOS_DE_CARGA = (
     LBL_CORTE_RAIZ,
     LBL_EXTRACCIONES,
@@ -209,13 +209,15 @@ HORARIOS = {
     LBL_BAJADA:                      "09:00, 12:00 y 19:00",
     LBL_RUBRO_B_ARBOLADO:            "10:45",
     LBL_ACEPTAR_CORTE_RAIZ:          "15:30",
-    LBL_RU_FACHADAS:                 "a mano (sin horario todavía)",
-    LBL_RU_VEREDAS:                  "a mano (sin horario todavía)",
+    LBL_RU_FACHADAS:                 "09:30",
+    LBL_RU_VEREDAS:                  "09:55",
 }
 
 # Cronograma del cliente del 14/12/2026 (planilla de Jonathan).
 AGENDA = [
     ("09:00", "Bajada de reclamos (de SAP al Drive)"),
+    ("09:30", "Carga de órdenes · Fachada"),
+    ("09:55", "Carga de órdenes · Vereda"),
     ("10:15", "Carga de órdenes · Extracciones + cancelar denegados"),
     ("10:30", "Carga de órdenes · Corte de raíz + cancelar denegados"),
     ("10:45", "Aceptación · Rubro B arbolado"),
