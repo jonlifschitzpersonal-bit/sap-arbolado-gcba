@@ -22,9 +22,9 @@ SLOT_MIN    = 15
 # La fuente de verdad de qué corre es el Task Scheduler.
 CORRIDAS = [
     ("09:00", "Bajada de reclamos (de SAP al Drive)",                  "arbolado todas las solapas"),
-    # Resoluciones Urbanas (22/12/2026). Vereda arranca 09:55: va en el tramo de 09:45.
-    ("09:30", "Carga de órdenes · Fachada",                            "resoluciones urbanas fachadas"),
-    ("09:45", "Carga de órdenes · Vereda (arranca 09:55)",             "resoluciones urbanas veredas"),
+    # Resoluciones Urbanas (22/12/2026).
+    ("09:45", "Carga de órdenes · Fachada",                            "resoluciones urbanas fachadas"),
+    ("10:00", "Carga de órdenes · Vereda",                             "resoluciones urbanas veredas"),
     ("10:15", "Carga de órdenes · Extracciones",                       "arbolado extracciones"),
     ("10:30", "Carga de órdenes · Corte de raíz",                      "arbolado corte de raiz"),
     ("10:45", "Aceptación · Rubro B arbolado",                         "arbolado solapa rubro b"),
