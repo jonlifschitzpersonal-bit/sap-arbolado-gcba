@@ -35,7 +35,7 @@ HDR = ["aviso", "Calle", "Chapa", "Ubicación", "ARRE", "ARME", "Estado SAP",
        "Especie", "Observaciones", "Mes de Liquidación", "clave modelo", "Clave modelo RP",
        "Observaciones"]
 IDX = {h: i for i, h in enumerate(HDR) if h != "Observaciones"}
-D = "INIC"                     # disparador de prueba (el real está SIN DEFINIR)
+D = "INIC"
 HOY = date(2026, 12, 22)
 
 
@@ -61,7 +61,7 @@ def agrupar(rows, disparador=D):
 
 print("\n1. sin disparador definido no carga nada (y la estructura igual se valida)")
 rows = hoja(fila("Bullrich", "20"))
-check("DISPARADOR de producción sin definir", cc.DISPARADOR, None)
+check("DISPARADOR de producción: INIC (Alexis, 23/12/2026)", cc.DISPARADOR, "INIC")
 check("con None: 0 órdenes, 0 avisos", agrupar(rows, None), ([], []))
 try:
     cc.agrupar_carga([[""] * 3, ["aviso", "Calle"]], None)
@@ -95,7 +95,7 @@ check("clave de registro con cuadra y mes", o.clave_registro(), "carga :: bullri
 
 print("\n3. el bloque con un problema espera ENTERO y va al PDF con la dirección")
 rows = hoja(
-    fila("bullrich", "20"), fila("bullrich", ""), fila("bullrich", ""),   # el ejemplo real
+    fila("bullrich", ""), fila("bullrich", ""), fila("bullrich", ""),     # ninguna con chapa
     BLANCO,
     fila("Olleros Av.", "2222", ae=""),
     fila("Olleros Av.", "2229"),
@@ -108,6 +108,11 @@ ordenes, avisos = agrupar(rows)
 check("ninguna orden", ordenes, [])
 check("4 avisos, uno por bloque", len(avisos), 4)
 check("sin chapa: lo dice con la dirección", "Fila 4 (bullrich): no tiene chapa" in avisos[0], True)
+o = agrupar(hoja(fila("bullrich", "20"), fila("bullrich", ""), fila("bullrich", "")))[0][0]
+check("chapa sólo en la primera (el ejemplo real): va la misma en todas",
+      ([f.destinatario for f in o.filas], o.titulo_base()), (["20"] * 3, "bullrich 20"))
+o_, a_ = agrupar(hoja(fila("", "", ae="-")))
+check("INIC sin calle ni chapa: al PDF", (o_, len(a_), a_[0].startswith("Fila 3 (sin dirección): dice INIC")), ([], 1, True))
 check("sin AE: lo dice", "Fila 7 (Olleros Av. 2222): le falta la clave modelo de poda" in avisos[1], True)
 check("con reclamo: lo dice", "trae el reclamo S00489800/26" in avisos[2], True)
 check("dos cuadras en un bloque", "mezcla cuadras (arenales 3800, arenales 3900)" in avisos[3], True)
@@ -122,20 +127,25 @@ rows = hoja(
 )
 ordenes, avisos = agrupar(rows)
 check("ninguna orden", ordenes, [])
-check("orden abierta: lo dice", "ya tiene la orden 408388046 abierta" in avisos[0], True)
+check("orden abierta: lo dice", "ya tiene la orden 408388046 sin liquidar" in avisos[0], True)
+CAB = hoja(fila("Zabala", "2.300,00", ae="-", estado="OPER", arre="408388046", arme="408388048"),
+           BLANCO, fila("Zabala", "2348"))
+check("también con la cabecera '2.300,00'", (agrupar(CAB)[0], "408388046" in agrupar(CAB)[1][0]), ([], True))
+check("si esa orden ya se aceptó, la cuadra se puede relevar otra vez",
+      len(cc.agrupar_carga(CAB, D, hoy=HOY, verificadas=frozenset({"408388048"}))[0]), 1)
 check("dos bloques de la misma cuadra: ninguno se carga", "está en otro bloque" in avisos[1], True)
 
 print("\n5. textos para Guido: operativos y con el caso identificado")
 sys.path.insert(0, r"C:\Users\GCBA\Desktop\claude\_alertas")
 try:
     import incidencias as inc
-    rows = hoja(fila("bullrich", "20"), fila("bullrich", ""), BLANCO,
+    rows = hoja(fila("bullrich", ""), fila("bullrich", ""), BLANCO, fila("", "", ae="-"), BLANCO,
                 fila("Santa Fe Av.", "3205", aviso="S00489800/26"), BLANCO,
                 fila("Arenales", "3832"), fila("Arenales", "3910"), BLANCO,
                 fila("Zabala", "2360", estado="OPER", arre="408388046", arme="408388048"),
                 BLANCO, fila("Zabala", "2348"))
     _, avisos = agrupar(rows)
-    check("4 avisos", len(avisos), 4)
+    check("5 avisos", len(avisos), 5)
     for a in avisos:
         check(f"operativo: {a[:50]}…", inc.es_motivo_tecnico(a), False)
         check(f"sin 'aviso ' + palabra: {a[:40]}…", bool(inc.RE_AVISO_INVALIDO.search(a)), False)
@@ -178,6 +188,8 @@ reg = {"carga :: bullrich :: 0 :: 11/2026": {"arre": "", "fecha": "2026-11-30T13
 check("incierta de noviembre", mc.incierta_de_la_cuadra(o, reg)["fecha"], "2026-11-30T13:00:00")
 reg = {"carga :: bullrich :: 0 :: 11/2026": {"arre": "408400001", "arme": "408400002"}}
 check("completa de noviembre: no traba (relevamiento nuevo)", mc.incierta_de_la_cuadra(o, reg), None)
+
+check("la carga real espera el OK de Jonathan", mc.CARGA_HABILITADA, False)
 
 print("\n8. motor: el ARME de la carga se verifica como ARC / EJEC / liberado")
 try:

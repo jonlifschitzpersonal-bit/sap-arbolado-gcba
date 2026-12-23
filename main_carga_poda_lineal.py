@@ -15,9 +15,10 @@ La aceptación (cuando la cuadra ya tiene mes de liquidación) es OTRO flujo:
 
 Uso:
     py main_carga_poda_lineal.py --dry-run                   # lista, no toca nada
-    py main_carga_poda_lineal.py --dry-run --disparador INIC # simula el disparador
+    py main_carga_poda_lineal.py --dry-run --disparador X    # prueba otra marca
     py main_carga_poda_lineal.py --no-guardar-sap            # arma la 1ª en IW31 sin grabar
     py main_carga_poda_lineal.py --fila 882                  # sólo el bloque de esa fila
+    py main_carga_poda_lineal.py --fila 882 --primera-real   # la 1ª real, con el OK de Jonathan
 
 Por orden:
     1. memoria anti-duplicado: si la cuadra ya está registrada, NO se crea otra
@@ -46,6 +47,11 @@ LOG_FILE = "carga_poda_lineal.log"
 SKIP_FILE = Path("skip_carga_poda_lineal.txt")
 REGISTRO = Path("carga_poda_lineal_ordenes.json")
 FLUJO = "CARGA PODA LINEAL"
+
+# False = lista lo que cargaría y no toca SAP ni el Drive. Se prende con el OK
+# explícito de Jonathan para la primera orden real; una corrida a mano de UN bloque
+# (`--fila N --primera-real`) sirve para esa primera.
+CARGA_HABILITADA = False
 
 logger = logging.getLogger(__name__)
 
@@ -273,7 +279,12 @@ def main() -> int:
     p.add_argument("--disparador", default=None,
                    help="Estado SAP que dispara la carga, para probar mientras no esté definido "
                         "(sólo con --dry-run o --no-guardar-sap)")
+    p.add_argument("--primera-real", action="store_true",
+                   help="con --fila: carga ese bloque aunque CARGA_HABILITADA sea False "
+                        "(la primera orden real, con el OK de Jonathan)")
     args = p.parse_args()
+    if args.primera_real and args.fila is None:
+        p.error("--primera-real va siempre con --fila")
 
     configurar_logging()
     inicio = datetime.now()
@@ -298,8 +309,7 @@ def main() -> int:
         _estructura.reportar_estructura(problemas, FLUJO, logger)
         return 2
     if not disparador:
-        logger.info(f"{FLUJO}: el disparador todavía no está definido (se le preguntó a "
-                    f"Alexis) — no se carga nada")
+        logger.info(f"{FLUJO}: sin disparador definido — no se carga nada")
         logger.info(f"{FLUJO}: fin")
         return 0
 
@@ -342,6 +352,12 @@ def main() -> int:
         logger.info(f"--- SIN GRABAR: {_describir(o)}")
         _, titulo = sap.crear_arre(o, guardar=False)
         logger.info(f"{FLUJO}: armada sin grabar ('{titulo}') — no se creó nada")
+        return 0
+
+    if not (CARGA_HABILITADA or args.primera_real):
+        logger.info(f"{FLUJO}: la carga real todavía no está habilitada (CARGA_HABILITADA) — "
+                    f"{len(ordenes)} orden(es) esperan el OK de Jonathan, no se tocó nada")
+        logger.info(f"{FLUJO}: fin")
         return 0
 
     sheet = get_sheet()

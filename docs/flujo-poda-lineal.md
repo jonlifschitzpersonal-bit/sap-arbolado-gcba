@@ -53,8 +53,9 @@ del mes de liquidación.
 - **Oper**: todas las AE en orden de fila y después todas las AF, duración 1. **Destinatario** (columna
   de la tabla Oper) = **chapa de la col C**, sólo en las de poda: "la altura" es la de la dirección, no
   la del árbol.
-- **Ampliación**: se marcan sólo las de poda → clave de campo `ARB-DG`, sin especie. Se recorren con
-  *Primera operación* (`btn[38]`) / *Operación siguiente* (`btn[40]`) verificando la clave del detalle,
+- **Ampliación: no se carga** (`CARGAR_AMPLIACION = False`; Alexis, 23/12/2026: *"eso no hay que cargarlo
+  en poda lineal"*; ninguna orden manual la tiene). Hasta ese día iba la clave de campo `ARB-DG` en las de
+  poda, sin especie, como en el video del 11/12. La mecánica quedó calibrada: se recorren con *Primera operación* (`btn[38]`) / *Operación siguiente* (`btn[40]`) verificando la clave del detalle,
   y se vuelve con *Operaciones* (`btn[17]`): **F3 descarta lo cargado**.
 - **Emplaz.**: `0022` / `C14` / `MM/AAAA`.
 - **Status**: VERI → PROG. SAP la pasa **sola** a `TFIN` al aceptar el ARME (408397018: PROG el 24/11,
@@ -69,6 +70,8 @@ del mes de liquidación.
 - **La tabla Oper muestra 22 filas**: se escribe y se relee con scroll (`VerticalScrollbar.Position`).
   Una operación que no se escribe **corta la orden** (el motor de puntuales sólo deja un warning). La
   verificación relee **todas** las operaciones y sus destinatarios.
+- **Scrollear un ARME aceptado en IW33 abre ventanas** (ficha de la operación externa + "Error" por el
+  grupo de artículos) que traban la tabla: `_cerrar_fichas_de_operacion` las cierra (18/12/2026).
 - **Una lectura a medias no es una orden incompleta** (18/12/2026): si la tabla no scrollea, se reintenta y
   se reabre la orden; si tampoco, el error dice "no se pudieron releer". Una orden con ARRE y ARME pero sin
   Estado SAP se vuelve a verificar en cada corrida (`reverificar_sin_estado`) y se marca REOK si está bien.
@@ -78,7 +81,7 @@ del mes de liquidación.
   antes de IW31; ARRE incierta ⇒ la orden se traba hasta que alguien mire; ARRE sin ARME ⇒ se completa
   sola en la corrida siguiente.
 - **Cl.actv.PM por mes** (`CL_ACTV_PM_POR_MES`): `V26` en 2026, `V27` de enero a abril de 2027 (Alexis,
-  22/12/2026). El invierno es `P27` pero no se dijo desde qué mes: un mes que no está **frena**.
+  22/12/2026). El invierno es `P27`, desde cuándo lo avisa Alexis: un mes que no está **frena**.
 
 ## La orden ya existe (2ª pasada, 22/12/2026)
 
@@ -92,24 +95,30 @@ así. Las **filas de árboles** de la ejecución se agregan después, con el ARM
 - **Se agrupa por ARME, sólo con las filas de árboles** (`poda_lineal_client.agrupar_existentes`). La
   cabecera (`es_cabecera`: sin clave de poda y sin mes) no da operaciones ni se toca. La ARRE muchas
   veces está sólo en la primera fila.
+- **Una orden por cuadra** (`ordenes_de_su_cuadra`; Alexis, 23/12/2026: *"poda lineal es por cuadra …
+  tenga o no tenga la orden en el renglón"*): el árbol con mes y sin nº entra en el ARME de su cuadra —el
+  de los árboles de ese mes o el de la cabecera de la carga— y **nunca se le crea otra orden**. Al aceptar
+  se le anota el ARME. La cuadra de la cabecera se lee también de `2.300,00` y `5600 5700`.
+- **Fila sin chapa**: destinatario = la de la primera fila de la orden.
 - **Entra** cuando todos los árboles del ARME tienen el mismo mes. **El Estado SAP del Drive no decide**:
   Zabala 2300 decía `REOK` en el Drive con el ARME en `EJEC` en SAP. Lo decide SAP al abrirlo: `ACEP` →
-  se anota en `poda_lineal_aceptadas.json` y no se vuelve a abrir (`ya_aceptadas` en el historial, no
-  cuenta como orden).
+  se comparan sus claves con las del Drive (`diferencia_claves`, cantidad por cantidad; Alexis: *"verificar
+  que coincidan todas las claves modelos volcadas con el mes"*). Iguales: se anota en
+  `poda_lineal_aceptadas.json` (`claves_ok`) y no se vuelve a abrir (`ya_aceptadas` en el historial, no
+  cuenta como orden). Distintas: PDF, con qué falta y qué sobra, y no se toca nada.
 - **Espera y va al PDF**: árboles con y sin mes, meses distintos, Estado SAP que no es
-  `OPER`/`REOK`/vacío, AE / AF / chapa faltantes, y **árboles de la misma cuadra y mes sin el ARME**
-  (Cnel. Díaz 2690: 1 árbol con el ARME `408386249` y 12 sin él; aceptar con árboles de menos se paga de
-  menos y una orden aceptada ya no admite cambios).
+  `OPER`/`INIC`/`REOK`/vacío, AE / AF / chapa faltantes, y árboles sin nº cuya cuadra tiene **más de una
+  orden** (no se sabe en cuál van) o una **ya aceptada** (no admite cambios).
 
 **IW32 sobre el ARME** (`sap_poda_lineal_aceptar.py`, portado de aceptación de extracciones): status
 `ACEP` → no se toca; fuera de `EJEC`/`TFIN` → PDF. Grupo plan → `AR3`; Oper **igual a la ejecución**
 (AE en orden de fila, después AF, Dur. 1, destinatario = chapa en las de poda y vacío en las de retiro;
 lo que sobra **se borra**, de abajo hacia arriba) y se relee **antes** de grabar; campo clasif. = mes de
 liquidación; TFIN → ACEP; liberar si no está; grabar; releer en IW33. Drive: `REOK` en las filas de
-árboles. La ampliación `ARB-DG` no se toca (pregunta abierta).
+árboles, y el ARME en las que no lo tenían.
 
 **Hasta el OK de Jonathan la pasada sólo lee** (`main_poda_lineal.ACEPTAR_EXISTENTES_HABILITADO =
-False`): verifica en IW33 cuáles ya están aceptados y deja esperando el resto sin tocar SAP.
+False`): verifica en IW33 cuáles ya están aceptados y deja esperando el resto sin tocar SAP. La primera real: `--fila N --primera-real`.
 **Borrar operaciones en IW32** usa `sap_aceptar_extracciones.BTN_BORRAR_OPERACION`, el mismo botón que
 aceptación de extracciones: mientras no esté calibrado, un ARME con operaciones de más no se toca
 (falla nuestra, Telegram).
@@ -127,9 +136,6 @@ aceptación de extracciones: mientras no esté calibrado, un ARME con operacione
 
 ## Preguntas abiertas para Guido
 
-- (22/12) Aceptando una orden que ya existe, ¿la ampliación `ARB-DG` de las podas se vuelve a cargar?
-- (22/12) ¿Desde qué mes de 2027 va `P27`?
-
-- Ninguna orden manual tiene Destinatario ni `ARB-DG`, aunque los pidió en el video: ¿se exigen?
+- (22/12) ¿Desde qué mes de 2027 va `P27`? Alexis avisa.
 - Filas con aviso (~10 %): ¿IW31 igual, o desde el aviso (IW22) como corte de raíz?
 - ¿El robot escribe también el ARRE en la fila "cabecera de cuadra" (clave `-`)? En las manuales está.

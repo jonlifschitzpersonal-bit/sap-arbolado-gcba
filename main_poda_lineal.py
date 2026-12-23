@@ -12,14 +12,17 @@ FLUJO PODA LINEAL — NO MEZCLAR CON PUNTUALES NI CON PUNTUALES SIN AVISO
   2. Cuadra que YA tiene orden (la dejó la carga de órdenes, en OPER) y sus
      árboles ya tienen el mes: acepta ese ARME en IW32 con lo ejecutado
      (`poda_lineal_client.agrupar_existentes`, `sap_poda_lineal_aceptar.py`).
-     Los ARME que se ven aceptados se anotan en `poda_lineal_aceptadas.json`
-     para no volver a abrirlos.
+     El árbol con mes y sin nº entra en la orden de su cuadra. Los ARME que se
+     ven aceptados con las claves del Drive se anotan en
+     `poda_lineal_aceptadas.json` para no volver a abrirlos.
 
 Uso:
     py main_poda_lineal.py --dry-run          # lista las órdenes, no toca nada
     py main_poda_lineal.py --no-guardar-sap   # arma la 1ª en IW31 y sale SIN grabar
     py main_poda_lineal.py --limit 1          # carga sólo la primera orden
     py main_poda_lineal.py --fila 1027        # sólo la orden que contiene esa fila
+    py main_poda_lineal.py --fila 991 --primera-real   # acepta ese ARME existente (con el
+                                                       # OK de Jonathan, sin habilitar el resto)
 
 Por orden:
     1. memoria anti-duplicado: si la orden ya está registrada, NO se crea otra
@@ -45,13 +48,12 @@ import _estructura
 from poda_lineal_client import (
     OrdenPoda, FilaPoda, OrdenExistente, leer_ordenes, leer_ordenes_existentes, get_sheet,
     escribir, marcar_aceptada, resolver_columnas, _fila_de, ESTADO_FINAL, FILA_HEADER,
-    FILA_PRIMER_DATO,
+    FILA_PRIMER_DATO, ACEPTADAS,
 )
 
 LOG_FILE = "poda_lineal.log"
 SKIP_FILE = Path("skip_poda_lineal.txt")
 REGISTRO = Path("poda_lineal_ordenes.json")
-ACEPTADAS = Path("poda_lineal_aceptadas.json")    # ARME vistos ACEP en SAP (2ª pasada)
 
 # 2ª pasada: aceptar en IW32 un ARME que ya existe. Hasta el OK de Jonathan con
 # la primera aceptación real (22/12/2026) sólo LEE: anota los que SAP ya tiene
@@ -376,7 +378,7 @@ def mensaje_primera_orden(dato: dict) -> str:
             f"ARRE <b>{dato.get('arre')}</b> · ARME <b>{dato.get('arme')}</b> (aceptado)\n"
             f"{len(filas)} árboles · filas {rango} de la solapa PODA\n\n"
             f"Pasale los dos números a Guido para que la revise en IW33: título, "
-            f"operaciones (poda + retiro), Destinatario, ARB-DG y emplazamiento.")
+            f"operaciones (poda + retiro), Destinatario y emplazamiento.")
 
 
 def avisar_primera_orden(registro: dict, enviar=None) -> bool:
@@ -428,7 +430,8 @@ def _describir_existente(o: OrdenExistente) -> str:
 
 
 def aceptar_existentes(existentes: list[OrdenExistente], sheet, aceptadas: dict,
-                       seguir_en_error: bool, aceptar=None, marcar=None
+                       seguir_en_error: bool, aceptar=None, marcar=None,
+                       habilitado: bool | None = None
                        ) -> tuple[list, list, list]:
     """2ª pasada: acepta en IW32 cada ARME que ya existe. (ok, ya_aceptadas, errores).
 
@@ -438,9 +441,9 @@ def aceptar_existentes(existentes: list[OrdenExistente], sheet, aceptadas: dict,
     if aceptar is None:
         import sap_poda_lineal_aceptar as sapa
         aceptar, no_se_acepta = sapa.aceptar, sapa.NoSeAcepta
-        if not ACEPTAR_EXISTENTES_HABILITADO:
+        if not (ACEPTAR_EXISTENTES_HABILITADO if habilitado is None else habilitado):
             def aceptar(o):                 # sólo lectura (IW33)
-                return "ya_aceptado" if sapa.esta_aceptado(o.arme) else "pendiente"
+                return sapa.revisar(o)
     else:
         from sap_poda_lineal_aceptar import NoSeAcepta as no_se_acepta
     marcar = marcar or marcar_aceptada
@@ -456,7 +459,8 @@ def aceptar_existentes(existentes: list[OrdenExistente], sheet, aceptadas: dict,
                 logger.info(f"{o.ident()}: espera — la aceptación de órdenes que ya existen "
                             f"todavía no está habilitada (ACEPTAR_EXISTENTES_HABILITADO)")
                 continue
-            aceptadas[o.arme] = {"fecha": datetime.now().isoformat(timespec="seconds"), "como": r}
+            aceptadas[o.arme] = {"fecha": datetime.now().isoformat(timespec="seconds"), "como": r,
+                                 "claves_ok": True}
             _guardar_aceptadas(aceptadas)
             fallidas = marcar(sheet, o)
             if fallidas:
@@ -464,7 +468,7 @@ def aceptar_existentes(existentes: list[OrdenExistente], sheet, aceptadas: dict,
                                    f"{ESTADO_FINAL} en el Drive ({', '.join(fallidas)})")
             if r == "ya_aceptado":
                 ya.append(dato)
-                logger.info(f"{o.ident()}: ya estaba aceptado en SAP — anotado, no se tocó")
+                logger.info(f"{o.ident()}: ya estaba aceptado en SAP con las claves del Drive — anotado, no se tocó")
             else:
                 ok.append(dato)
                 logger.info(f"{o.ident()}: OK — ARME {o.arme} aceptado con lo ejecutado")
@@ -501,7 +505,12 @@ def main() -> int:
     p.add_argument("--limit", type=int, default=None, help="máximo de órdenes a crear")
     p.add_argument("--fila", type=int, default=None, help="sólo la orden que contiene esa fila")
     p.add_argument("--seguir-en-error", action="store_true", help="no cortar al primer error")
+    p.add_argument("--primera-real", action="store_true",
+                   help="con --fila: acepta ese ARME existente aunque "
+                        "ACEPTAR_EXISTENTES_HABILITADO sea False (con el OK de Jonathan)")
     args = p.parse_args()
+    if args.primera_real and args.fila is None:
+        p.error("--primera-real va siempre con --fila")
 
     configurar_logging()
     inicio = datetime.now()
@@ -520,7 +529,7 @@ def main() -> int:
 
     aceptadas = _leer_aceptadas()
     try:
-        existentes, avisos_ex, problemas_ex = leer_ordenes_existentes(frozenset(aceptadas))
+        existentes, avisos_ex, problemas_ex = leer_ordenes_existentes()
     except Exception as e:
         logger.error(f"{FLUJO}: error leyendo el Drive (órdenes que ya existen): {e}", exc_info=True)
         return 1
@@ -627,7 +636,8 @@ def main() -> int:
                 break
 
     if existentes and (not errores or args.seguir_en_error):
-        ok2, ya, err2 = aceptar_existentes(existentes, sheet, aceptadas, args.seguir_en_error)
+        ok2, ya, err2 = aceptar_existentes(existentes, sheet, aceptadas, args.seguir_en_error,
+                                          habilitado=ACEPTAR_EXISTENTES_HABILITADO or args.primera_real)
         ok += ok2
         errores += err2
 

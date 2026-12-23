@@ -15,7 +15,7 @@ contrastado con las órdenes manuales 408404550 / 408386191 en IW33 (13/12/2026)
      Oper: todas las claves de poda (col AE) en orden de fila, después todas las
        de retiro (col AF). Duración 1. En las de poda, Destinatario = chapa de la
        fila (col C) — "la altura" de la dirección, NO la del árbol.
-     Ampliación: se marcan SÓLO las de poda -> clave de campo ARB-DG (sin especie).
+     Ampliación: no se carga (`CARGAR_AMPLIACION`, Alexis 23/12/2026).
      Emplaz.: 0022 · C14 · campo clasif. = mes de liquidación.
      Status VERI -> PROG (SAP la pasa sola a TFIN al aceptar el ARME: visto en
      408397018, que el robot dejó en PROG el 24/11 y hoy está en TFIN).
@@ -71,11 +71,16 @@ STATUS_ARRE = ["VERI", "PROG"]
 STATUS_ARME = ["EJEC", "TFIN", "ACEP"]
 STATUS_ARME_CARGA = ["EJEC"]
 CLAVE_AMPLIACION = "ARB-DG"
+# La Ampliación NO se carga en poda lineal (Alexis, 23/12/2026: "eso no hay que
+# cargarlo en poda lineal"; ninguna orden manual la tiene). La mecánica queda
+# calibrada por si la vuelven a pedir.
+CARGAR_AMPLIACION = False
 
 # Cl.actv.PM por año y mes ("PODA VERDE 2026"; en las transcripciones "B-26",
 # "Bering 16"). Alexis, 22/12/2026: "en enero, febrero, marzo, abril va a ser V27
-# … y si hacemos en invierno, P27" — desde qué mes va P27 no se dijo. Un mes que
-# no está acá FRENA: no se adivina el código.
+# … y si hacemos en invierno, P27". Desde qué mes: "avisamos, porque depende de la
+# época, no tengo fechas exactas" (23/12/2026). Un mes que no está acá FRENA: no se
+# adivina el código; se agrega cuando avisen.
 CL_ACTV_PM_POR_MES = {(2026, m): "V26" for m in range(1, 13)}
 CL_ACTV_PM_POR_MES.update({(2027, m): "V27" for m in (1, 2, 3, 4)})
 
@@ -113,8 +118,8 @@ def cl_actv_pm(periodo: str) -> str:
     if (anio, mes) not in CL_ACTV_PM_POR_MES:
         raise OrdenNoCreada(
             f"no hay Cl.actv.PM de poda lineal para {periodo} (2026 = V26; enero a abril "
-            f"2027 = V27; el invierno es P27 pero no sabemos desde qué mes) — preguntarle "
-            f"a Guido y agregarlo en CL_ACTV_PM_POR_MES")
+            f"2027 = V27; en invierno P27, Alexis avisa desde cuándo) — preguntarle a "
+            f"Alexis y agregarlo en CL_ACTV_PM_POR_MES")
     return CL_ACTV_PM_POR_MES[(anio, mes)]
 
 
@@ -215,6 +220,34 @@ class LecturaIncompleta(RuntimeError):
     """La tabla Oper no se pudo recorrer entera: lo leído NO sirve para comparar."""
 
 
+def _cerrar_fichas_de_operacion(session, maximo: int = 200) -> int:
+    """Cierra, sin grabar, las ventanas que SAP abre al scrollear un ARME aceptado.
+
+    En IW33, al pasar cada operación externa sin grupo de artículos, SAP abre la
+    ficha de la operación ('... Operación tratamiento externo') y encima un 'Error'
+    ("entre el grupo de artículos"). Mientras estén abiertas la tabla no se mueve
+    (18/12/2026, ARME 408409467: 44 ventanas por scroll). Sólo en IW33, que no
+    modifica nada, y sólo esas dos: cualquier otra ventana se deja como está.
+    """
+    cerradas = 0
+    try:
+        if session.Info.Transaction != "IW33":
+            return 0
+        while session.Children.Count > 1 and cerradas < maximo:
+            w = session.findById(f"wnd[{session.Children.Count - 1}]")
+            if w.Text.strip() == "Error":
+                w.sendVKey(0)
+            elif "Operación tratamiento e" in w.Text:
+                w.sendVKey(12)
+            else:
+                break
+            cerradas += 1
+            _pausa(0.2)
+    except Exception as e:
+        logger.warning(f"Oper: no pude cerrar las ventanas de la operación externa: {e}")
+    return cerradas
+
+
 def _avanzar_scroll(session, destino: int, intentos: int = 3) -> bool:
     """Scrollea a `destino` y confirma que la tabla se movió. False si no se movió."""
     antes = _tabla(session).VerticalScrollbar.Position
@@ -222,6 +255,7 @@ def _avanzar_scroll(session, destino: int, intentos: int = 3) -> bool:
         _tabla(session).VerticalScrollbar.Position = destino
         for _ in range(4):
             _pausa(PAUSA)
+            _cerrar_fichas_de_operacion(session)
             if _tabla(session).VerticalScrollbar.Position > antes:
                 return True
     return False
@@ -510,7 +544,8 @@ def _crear_arre(orden: OrdenPoda, guardar: bool, paso: dict) -> tuple[str, str]:
     _completar_cabecera(session, ilart, fecha_ini, fecha_fin)
 
     escribir_operaciones(session, operaciones_de(orden))
-    ampliacion_operaciones_poda(session, orden.claves_poda())
+    if CARGAR_AMPLIACION:
+        ampliacion_operaciones_poda(session, orden.claves_poda())
 
     _asegurar_emplazamiento(session, periodo)
     _completar_emplazamiento_area(session)

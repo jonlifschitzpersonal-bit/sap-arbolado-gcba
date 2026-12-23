@@ -26,7 +26,7 @@ spec.** Nunca reusar código de un flujo en otro sin confirmarlo con Guido.
 | **Cancelar denegados** (puntuales) | `_cancelar_denegados.py` | — | `docs/flujo-cancelaciones.md` | — | paso 5 de `run_main.bat` | col E = `CANC` |
 | **Cancelar denegados** (extracciones) | `_cancelar_denegados_extracciones.py` | — | `docs/flujo-cancelaciones.md` | — | paso 4 de `run_extracciones.bat` | col E = `CANC` |
 | **Aceptación · Poda lineal** (poda por corredor, desde ~abril; crea y acepta, o acepta en IW32 la orden de la carga) | `main_poda_lineal.py` | `poda_lineal_client` · `sap_poda_lineal` · `sap_poda_lineal_aceptar` | `docs/flujo-poda-lineal.md` | `skip_poda_lineal.txt` | 16:30 (`ArboladoGCBA_PodaLineal_Diaria`) | ARRE + ARME aceptado, `Estado SAP` = `REOK` |
-| **Carga de órdenes · Poda lineal** (el relevamiento: la orden antes de podar) | `main_carga_poda_lineal.py` | `carga_poda_lineal_client` · `sap_poda_lineal` | `docs/flujo-carga-poda-lineal.md` | `skip_carga_poda_lineal.txt` | 11:00 (`ArboladoGCBA_CargaPodaLineal_Diaria`; sin disparador no carga nada) | ARRE + ARME en EJEC liberado, `Estado SAP` = `OPER` |
+| **Carga de órdenes · Poda lineal** (el relevamiento: la orden antes de podar) | `main_carga_poda_lineal.py` | `carga_poda_lineal_client` · `sap_poda_lineal` | `docs/flujo-carga-poda-lineal.md` | `skip_carga_poda_lineal.txt` | 11:00 (`ArboladoGCBA_CargaPodaLineal_Diaria`; marca `INIC`, no carga hasta `CARGA_HABILITADA`) | ARRE + ARME en EJEC liberado, `Estado SAP` = `OPER` |
 | **Problemas de intervención** (deriva o cancela reclamos 6.13/6.02/6.12; no crea órdenes) | `main_intervencion.py` | `intervencion_drive` · `sap_intervencion` | `docs/flujo-intervencion.md` | `skip_intervencion.txt` | 13:15 / 15:00 (`ArboladoGCBA_Intervencion_Diaria`) | `estado en sap` = `DERIVADO` / `CANC` |
 | **Emergencias de poda** (una orden por fila con mes de liquidación) | `main_emergencias_poda.py` | `emergencias_poda_client` · `sap_emergencias_poda` | `docs/flujo-emergencias-poda.md` | `skip_emergencias_poda.txt` | 11:30 (`ArboladoGCBA_EmergenciasPoda_Diaria`, `run_emergencias_poda.bat`) | E = ARRE, F = ARME aceptado, G = `REOK` |
 | **Aceptación de extracciones** (ARME de la carga + lo ejecutado; no crea órdenes) | `main_aceptar_extracciones.py` | `aceptar_extracciones_client` · `sap_aceptar_extracciones` | `docs/flujo-aceptar-extracciones.md` | `skip_aceptar_extracciones.txt` | 15:45 (`ArboladoGCBA_AceptarExtracciones_Diaria`, `run_aceptar_extracciones.bat`) | col E = `REOK` |
@@ -201,7 +201,9 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   filas) y una operación que no se escribe corta la orden. Destinatario = chapa (col C), sólo en las de
   poda. Para salir sin grabar, `sap_poda_lineal.salir_sin_grabar`, nunca el 'Sí' ciego del reset.
 - **Poda lineal, orden que ya existe: se agrupa por ARME con las filas de ÁRBOLES y decide SAP, no el
-  Estado SAP del Drive.** La cabecera de cuadra de la carga no cuenta; árboles de la cuadra sin el ARME ⇒ espera y PDF.
+  Estado SAP del Drive.** La cabecera de cuadra de la carga no cuenta. `ACEP` con otras claves que el Drive ⇒ PDF.
+- **Poda lineal: una sola orden por cuadra, tenga o no el nº en el renglón** (Alexis, 23/12/2026): el árbol sin
+  nº entra en la de su cuadra (`ordenes_de_su_cuadra`), nunca se le crea otra. Sin ampliación `ARB-DG`.
 - **Reset a menú principal entre avisos** (`_reset_a_menu_principal`): aísla cada aviso del estado
   residual del anterior.
 - **Escritura al Drive por contenido** (`_localizar_fila_para_escribir`): verifica la col B antes de

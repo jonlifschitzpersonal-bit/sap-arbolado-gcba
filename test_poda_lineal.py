@@ -368,6 +368,58 @@ try:
 except sp.LecturaIncompleta as e:
     check("si no scrollea nunca, levanta", "22 operaciones" in str(e), True)
 
+
+
+class SesionConFichas:
+    """Cada scroll abre ficha + 'Error' y la tabla no se mueve hasta cerrarlas."""
+    def __init__(self, ops, tx="IW33", titulo="Visual.Arbolado: Operación tratamiento e"):
+        self.abiertas, self.pedido, self.teclas, self.titulo = [], None, [], titulo
+        self.Info = type("I", (), {"Transaction": tx})()
+        ses = self
+
+        class T(TablaLectura):
+            Position = property(lambda t: t._pos, lambda t, v: ses.scroll(t, v))
+        self.tabla = T(ops)
+
+    def scroll(self, t, v):
+        if v == 0:
+            t._pos = 0
+        elif not self.abiertas:
+            self.pedido, self.abiertas = v, [self.titulo, "Error"]
+
+    @property
+    def Children(self):
+        return type("C", (), {"Count": 1 + len(self.abiertas)})()
+
+    def findById(self, cid):
+        if not cid.startswith("wnd[") or "/" in cid:
+            return self.tabla
+        ses, i = self, int(cid[4:-1]) - 1
+
+        class W:
+            Text = ses.abiertas[i]
+
+            def sendVKey(self, k):
+                ses.teclas.append((self.Text, k))
+                ses.abiertas.pop()
+                if not ses.abiertas:
+                    ses.tabla._pos = ses.pedido
+        return W()
+
+
+sf = SesionConFichas(OPS56)
+check("ARME aceptado: cierra las fichas y lee las 56", sp.leer_operaciones(sf), OPS56)
+check("el Error con Enter y la ficha con F12", {(t[:5], k) for t, k in sf.teclas},
+      {("Error", 0), ("Visua", 12)})
+for nombre, s2 in (("fuera de IW33 no cierra nada", SesionConFichas(OPS56, tx="IW32")),
+                   ("una ventana desconocida no se cierra con F12",
+                    SesionConFichas(OPS56, titulo="Grabar orden"))):
+    try:
+        sp.leer_operaciones(s2)
+        check(nombre, "leyó", "LecturaIncompleta")
+    except sp.LecturaIncompleta:
+        check(nombre, 12 in {k for _, k in s2.teclas}, False)
+
 COST = [fila("Av. Costanera Rafael Obligado 1055", str(i + 1), "AR-P112", "AR-RP03", mes="Diciembre")
         for i in range(28)]
 o28 = c.agrupar(hoja(*COST))[0][0]
@@ -421,7 +473,7 @@ EX = hoja(
     fila("Zabala", "2.300,00", "", "", mes="", arre="408388046", arme="408388048", estado="OPER"),
     fila("CNEL DIAZ", "2.600,00", "-", "AR-RP01", mes="", arre="408386248", arme="408386249", estado="OPER"),
     fila("Cnel Diaz", "2690", "AR-P208", "AR-RP01", mes="Diciembre", arre="408386248", arme="408386249"),
-    fila("Cnel Diaz", "2680", "AR-P309", "AR-RP01", mes="Diciembre"),          # árbol sin el ARME
+    fila("Cnel Diaz", "2680", "AR-P309", "AR-RP01", mes="Diciembre"),          # árbol sin el nº
     fila("Thames", "1.300,00", "-", "AR-RP01", mes="", arre="408186184", arme="408186185", estado="OPER"),
     fila("Gorriti", "5910", "AR-P112", "AR-RP03", mes="Diciembre", arme="408350555", estado="OPER"),
     fila("Gorriti", "5920", "AR-P112", "AR-RP03", mes="", arme="408350555", estado="OPER"),
@@ -429,21 +481,53 @@ EX = hoja(
 )
 ex, avisos_ex = c.agrupar_existentes(EX)
 check("Zabala: la cabecera no cuenta, 3 árboles", [(o.arme, [f.row_index for f in o.filas]) for o in ex],
-      [("408388048", [3, 4, 5])])
+      [("408388048", [3, 4, 5]), ("408386249", [8, 9])])
+check("Cnel. Díaz 2690: el árbol sin nº entra en la orden de su cuadra",
+      ex[1].operaciones(), ["AR-P208", "AR-P309", "AR-RP01", "AR-RP01"])
+check("y no se le crea otra", c.agrupar(EX)[0], [])
 check("REOK del Drive no la saca: decide SAP", ex[0].mes, "Diciembre")
 check("ARRE tomada de la fila que la tiene", ex[0].arre, "408388046")
 check("Thames (sólo cabecera, sin árboles): ni orden ni aviso",
       any("408186185" in a for a in avisos_ex), False)
-check("3 avisos", len(avisos_ex), 3)
-check("árbol de la cuadra sin el ARME: espera", "sin el nº de ARME (filas 9)" in avisos_ex[0], True)
-check("árboles con y sin mes: espera", "Gorriti 5910" in avisos_ex[1] and "filas 12" in avisos_ex[1], True)
-check("estado raro: espera", "CANC" in avisos_ex[2], True)
-check("ya vista aceptada: no se vuelve a abrir",
-      c.agrupar_existentes(EX, frozenset({"408388048"}))[0], [])
+check("2 avisos", len(avisos_ex), 2)
+check("árboles con y sin mes: espera", "Gorriti 5910" in avisos_ex[0] and "filas 12" in avisos_ex[0], True)
+check("estado raro: espera", "CANC" in avisos_ex[1], True)
+ex2, av2 = c.agrupar_existentes(EX, frozenset({"408388048", "408386249"}))
+check("ya verificadas: no se vuelven a abrir", ex2, [])
+check("árbol sin nº y la orden ya aceptada: al PDF, sin orden nueva",
+      [a for a in av2 if "ya está aceptada" in a and "Cnel Diaz 2680" in a and "filas 9" in a] != [], True)
+avisos_ex += [a for a in av2 if "ya está aceptada" in a]
+
+print("\n11b. una orden por cuadra: la que dejó la carga, aunque la chapa sea '2.300,00'")
+CAB = dict(arre="408386183", arme="408386267", estado="OPER")
+for chapa in ("1.400,00", "1400 1500", "1400"):
+    h_ = hoja(fila("CNEL DIAZ", chapa, "-", "AR-RP01", mes="", **CAB),
+              fila("Cnel. Díaz", "1432", "AR-P209", "AR-RP01", mes="Enero"))
+    check(f"cabecera '{chapa}': no crea otra", c.agrupar(h_), ([], []))
+    check(f"cabecera '{chapa}': acepta la suya",
+          [(o.arme, o.arre, [f.row_index for f in o.filas]) for o in c.agrupar_existentes(h_)[0]],
+          [("408386267", "408386183", [4])])
+h_ = hoja(fila("CNEL DIAZ", "1.500,00", "-", "AR-RP01", mes="", **CAB),
+          fila("Cnel Diaz", "1432", "AR-P209", "AR-RP01", mes="Enero"))
+check("otra cuadra: esa sí se crea", len(c.agrupar(h_)[0]), 1)
+h_ = hoja(fila("CNEL DIAZ", "1400", "-", "AR-RP01", mes="", arre="1", arme="2", estado="REOK"),
+          fila("Cnel Diaz", "1432", "AR-P209", "AR-RP01", mes="Enero"))
+check("la de la cuadra ya se liquidó (REOK): se crea", len(c.agrupar(h_)[0]), 1)
+h_ = hoja(fila("Del Libertador", "2200", "-", "AR-RP01", mes="", arre="1", arme="408244501", estado="OPER"),
+          fila("Del Libertador", "2250", "-", "AR-RP01", mes="", arre="2", arme="408213756", estado="OPER"),
+          fila("Del Libertador Av.", "2210", "AR-P209", "AR-RP01", mes="Enero"))
+check("dos órdenes en la cuadra: no crea", c.agrupar(h_), ([], []))
+ex2, av2 = c.agrupar_existentes(h_)
+check("ni adivina: al PDF", (ex2, len(av2), "más de una orden (408213756, 408244501)" in av2[0]), ([], 1, True))
+avisos_ex += av2
+h_ = hoja(fila("bullrich", "20", "AR-P112", "AR-RP03", mes="Enero", arre="408411226", arme="408411228", estado="OPER"),
+          fila("bullrich", "", "AR-P212", "AR-RP03", mes="Enero", arme="408411228", estado="OPER"))
 check("operaciones de la ejecución: AE y después AF, destinatario = chapa",
       sp.operaciones_de(ex[0]),
       [("AR-P312", "2360"), ("AR-P112", "2348"), ("AR-P212", "2318"),
        ("AR-RP03", ""), ("AR-RP03", ""), ("AR-RP03", "")])
+check("sin chapa: destinatario = el de la primera", sp.operaciones_de(c.agrupar_existentes(h_)[0][0])[:2],
+      [("AR-P112", "20"), ("AR-P212", "20")])
 sys.path.insert(0, r"C:\Users\GCBA\Desktop\claude\_alertas")
 import incidencias as inc
 for a in avisos_ex:
@@ -474,14 +558,47 @@ check("falta una operación, lo dice", "en vez de" in p[0], True)
 p = sa.problemas_aceptado({**d_ok, "operaciones": [], "lectura_incompleta": "no scrollea"}, ex[0])
 check("lectura a medias no es orden incompleta", "no quiere decir que falten" in p[0], True)
 
+MANO = [(k, "") for k in reversed(ex[0].operaciones())]     # aceptada a mano: otro orden, sin chapa
+check("mismas claves en otro orden: coincide", sa.diferencia_claves(MANO, ex[0]), "")
+check("dice qué falta y qué sobra", sa.diferencia_claves(MANO[:-1] + [("AR-P109", "")], ex[0]),
+      "en la orden faltan 1 AR-P312 y en la orden sobran 1 AR-P109")
+_leer = sa.leer_orden
+sa.leer_orden = lambda n: {**d_ok, "operaciones": MANO}
+check("ACEP con las claves del Drive: ya aceptada", sa.revisar(ex[0]), "ya_aceptado")
+sa.leer_orden = lambda n: {**d_ok, "status": "EJEC"}
+check("EJEC: pendiente", sa.revisar(ex[0]), "pendiente")
+sa.leer_orden = lambda n: {**d_ok, "operaciones": MANO[1:]}
+try:
+    sa.revisar(ex[0])
+    check("ACEP con otras claves", "pasó", "NoSeAcepta")
+except sa.NoSeAcepta as e:
+    msg = f"{ex[0].ident()}: {e}"
+    check("ACEP con otras claves: al PDF, no se da por buena",
+          (inc.es_motivo_tecnico(msg), bool(inc.RE_AVISO_INVALIDO.search(msg)), "faltan 1 AR-RP03" in msg),
+          (False, False, True))
+sa.leer_orden = lambda n: {**d_ok, "operaciones": [], "lectura_incompleta": "no scrollea"}
+try:
+    sa.revisar(ex[0])
+    check("lectura a medias", "pasó", "RuntimeError")
+except RuntimeError:
+    check("lectura a medias: falla nuestra, no diferencia de claves", True, True)
+sa.leer_orden = _leer
+
 print("\n14. 2ª pasada: canal de cada resultado y Drive")
 h = HojaFalsa(EX)
 check("marca REOK en los árboles (no en la cabecera)", c.marcar_aceptada(h, ex[0]), [])
 check("REOK en las 3 filas de árboles", [h.rows[i][IDX["Estado SAP"]] for i in (2, 3, 4)], ["REOK"] * 3)
 check("la cabecera queda como estaba", h.rows[5][IDX["Estado SAP"]], "OPER")
+check("Cnel. Díaz: marca los dos árboles", c.marcar_aceptada(h, ex[1]), [])
+check("y anota el ARME en el que no lo tenía", (h.rows[8][IDX["ARME"]], h.rows[8][IDX["Estado SAP"]]),
+      ("408386249", "REOK"))
 import main_poda_lineal as mp2
 import tempfile, pathlib
 mp2.ACEPTADAS = pathlib.Path(tempfile.mkdtemp()) / "aceptadas.json"
+c.ACEPTADAS = mp2.ACEPTADAS
+mp2._guardar_aceptadas({"1": {"como": "ya_aceptado"}, "2": {"como": "ya_aceptado", "claves_ok": True}})
+check("vista ACEP sin comparar claves: se vuelve a revisar", c.armes_verificados(), frozenset({"2"}))
+ex = ex[:1]
 marcadas = []
 reg_ac = {}
 ok_, ya_, err_ = mp2.aceptar_existentes(ex, None, reg_ac, False,

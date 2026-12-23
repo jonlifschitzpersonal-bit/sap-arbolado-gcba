@@ -14,13 +14,13 @@ corta de los scripts de `_alertas`: "Carga de poda lineal").
 
 | Pieza | Archivo |
 |---|---|
-| Orquestador | `main_carga_poda_lineal.py` (`--dry-run`, `--no-guardar-sap`, `--limit`, `--fila`, `--seguir-en-error`, `--disparador X` sólo para probar) |
+| Orquestador | `main_carga_poda_lineal.py` (`--dry-run`, `--no-guardar-sap`, `--limit`, `--fila`, `--seguir-en-error`, `--disparador X` sólo para probar, `--primera-real`) |
 | Drive | `carga_poda_lineal_client.py` (reusa `resolver_columnas`, `FilaPoda`, `OrdenPoda` y `escribir` de `poda_lineal_client.py`) |
 | Motor SAP | `sap_poda_lineal.py`: `crear_arre` (el mismo de la aceptación) + `crear_arme(..., aceptar=False)` |
 | Log / skip / memoria | `carga_poda_lineal.log` · `skip_carga_poda_lineal.txt` · `carga_poda_lineal_ordenes.json` |
 | Historial | `..\reportes\carga_poda_lineal_historial_YYYY-MM-DD.json` |
 | Tests | `test_carga_poda_lineal.py` · `..\_alertas\test_canal_poda_lineal_existentes.py` |
-| Horario | L-V **11:00** (`ArboladoGCBA_CargaPodaLineal_Diaria` → `run_carga_poda_lineal.bat`, log `scheduler_carga_poda_lineal.log`), desde el 23/12/2026. Corre sin cargar nada hasta que Alexis confirme el disparador |
+| Horario | L-V **11:00** (`ArboladoGCBA_CargaPodaLineal_Diaria` → `run_carga_poda_lineal.bat`, log `scheduler_carga_poda_lineal.log`), desde el 23/12/2026. **Lista y no toca SAP hasta el OK de Jonathan** (`CARGA_HABILITADA = False`); la primera real: `--fila N --primera-real` |
 
 ## Qué se carga
 
@@ -31,22 +31,23 @@ Solapa `PODA`, headers en la fila 2 por nombre (los mismos que la aceptación).
   (centena), como en la aceptación.
 - **Fila candidata**: tiene el **disparador** en Estado SAP, **no** tiene mes de liquidación (con mes
   la crea y la acepta directo la aceptación) y no tiene ARRE / ARME.
-- **Disparador SIN DEFINIR** (`carga_poda_lineal_client.DISPARADOR = None`): el audio quedó ilegible
-  (*"pongamos por el estado S…"*). Mientras sea `None`, el flujo no carga nada y lo dice en el log.
-  Para probar: `--dry-run --disparador INIC`.
+- **Disparador: `INIC`** en Estado SAP (`carga_poda_lineal_client.DISPARADOR`; Alexis, 23/12/2026:
+  *"INIC SI"*).
+- **Fila sin chapa**: va con la altura de la primera del bloque (*"en la orden va siempre la misma
+  altura, en el Drive lo completo yo"*). La IA no completa la chapa en el Drive.
 - **Mes de la orden = el de la carga** (fechas, campo clasif. y Cl.actv.PM), como la del ejemplo
   (01.12–31.12.2026, `12/2026`).
 
-Va al **PDF de Guido**, sin cargar, y **el bloque entero espera**: fila sin chapa numérica (va de
-destinatario), sin AE o sin AF, con un reclamo en la col A, bloque que mezcla cuadras, la misma cuadra
-en dos bloques, y cuadra que ya tiene una orden abierta (ARRE en `OPER` sin mes).
+Va al **PDF de Guido**, sin cargar, y **el bloque entero espera**: ninguna chapa o una que no es
+número, fila sin AE o sin AF, con un reclamo en la col A, bloque que mezcla cuadras, la misma cuadra en
+dos bloques, y cuadra que ya tiene una orden sin liquidar (ARRE sin mes, también la cabecera con chapa
+`2.300,00` o `5600 5700`). Y la fila en `INIC` sin calle ni chapa.
 
 ## SAP
 
 **IW31 (ARRE)**: idéntica a la aceptación (`sap_poda_lineal.crear_arre`): `ARRE`, `B-VP`, título calle +
 cuadra + ` - PODA LINEAL`, `AR1`, `C14-0001` (Alexis usa `CUADC14`: *"es el mismo"*), Cl.actv.PM del
-mes, Oper AE + AF con Dur. 1 y destinatario = chapa en las de poda, ampliación `ARB-DG` en las de
-poda, Emplaz. `0022` / `C14` / `MM/AAAA`, VERI → PROG.
+mes, Oper AE + AF con Dur. 1 y destinatario = chapa en las de poda, **sin ampliación**, Emplaz. `0022` / `C14` / `MM/AAAA`, VERI → PROG.
 
 **IW36 (ARME)**: **`ARC`** ("Contratistas DGARB"), `AR-MA-14`, Cl.actv.PM del mes, INIC → **`EJEC`**
 sólo, **liberar**, grabar. Se verifica en IW33: `ARC`, `EJEC` y status de sistema `LIB.`.
@@ -55,7 +56,7 @@ sólo, **liberar**, grabar. Se verifica en IW33: `ARC`, `EJEC` y status de siste
 en la primera; el flujo la escribe en todas, como la aceptación).
 
 **Cl.actv.PM** (`sap_poda_lineal.CL_ACTV_PM_POR_MES`): `V26` en 2026; `V27` de enero a abril de 2027.
-El invierno es `P27`, pero no se dijo desde qué mes: un mes que no está en la tabla **frena**.
+El invierno es `P27`: Alexis avisa desde cuándo (depende de la época). Un mes que no está en la tabla **frena**.
 
 ## Guardas
 
@@ -64,10 +65,3 @@ ciego, relectura en IW33 antes de escribir al Drive. **Memoria anti-duplicado** 
 IW31, clave `carga :: calle :: cuadra :: MM/AAAA`; una ARRE incierta de la misma cuadra en otro mes
 (corte grabando el 31, reintento el 1º) también traba la orden. ARRE anotada sin ARME → ERROR en cada
 corrida hasta que alguien lo cree.
-
-## Preguntas abiertas (para Alexis)
-
-1. ¿Qué marca pone en la col G para que la IA cree la orden de una cuadra? (¿`INIC`?)
-2. ¿Desde qué mes de 2027 pasa de `V27` a `P27`, y cuándo vuelve?
-3. Fila de la cuadra sin chapa (el ejemplo Bullrich: sólo la 882 tiene `20`): ¿destinatario = la de la
-   primera fila, o se completa?

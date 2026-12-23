@@ -608,3 +608,16 @@ estos hay que aceptarlos, nada más que en este caso ya la orden la tiene genera
 3. Aceptando una orden que ya existe: ¿la ampliación `ARB-DG` de las podas se vuelve a cargar?
 4. Fila de la cuadra sin chapa (el ejemplo Bullrich: sólo la 882 tiene `20`): ¿destinatario = la de
    la primera fila, o se completa?
+
+### 5. Respuestas de Alexis (WhatsApp, 23/12/2026)
+
+1. Disparador: ¿`INIC`? — *"INIC SI"*.
+2. V27 → P27: *"AVISAMOS PORQUE DEPENDE DE LA EPOCA NO TENGO FECHAS EXACTAS"*.
+3. ¿Volver a cargar la ampliación `ARB-DG`? — *"TE REFERIS A ESPECIE? Y DATOS DEL ARBOL? NO ESO NO HAY QUE
+   CARGARLO EN PODA LINEAL"*.
+4. Bullrich 20, filas sin chapa — *"EN LA ORDEN VA SIEMPRE LA MISMA ALTURA EN EL DRIVE LO COMPLETO YO"*.
+5. Zabala 2300, `408388048` — *"SI HAY QUE PASARLA A REOK Y VERIFICAR QUE COINCIDAN TODAS LAS CLAVES MODELOS
+   VOLCADAS CON EL MES"*.
+6. Cnel. Díaz 2690, `408386249` — *"SON TODAS DE ESA CUADRA, PODA LINEAL ES POR CUADRA POR LO QUE TODAS LAS
+   POSICIONES QUE TENGAN POR EJ EN CNEL DIAZ 2600 VAN CON LA MISMA ORDEN SEA 2602 O 2698 TENGA O NO TENGA LA
+   ORDEN EN EL RENGLON"*.

@@ -1276,3 +1276,20 @@ Leyendo la solapa `PODA` el mismo día:
 - El Estado SAP de la carga (`OPER`) no alcanza como disparador: hay 41 filas en `OPER` sin nº de orden
   (cargadas a mano sin anotar) y 368 sin nada. El disparador quedó ilegible en el audio y se le pregunta
   a Alexis; mientras tanto la carga no carga nada (`DISPARADOR = None`).
+
+## 23/12/2026 — Poda lineal es una orden por cuadra, tenga o no el nº en el renglón
+
+Respuestas de Alexis (`transcripcion-videollamada-guido.md`, videollamada 7, §5). Lo que cambió:
+
+- **El árbol sin nº va en la orden de su cuadra.** Hasta hoy sólo se miraba la ARRE de filas con el mismo
+  mes: un árbol con mes en una cuadra que la carga ya había abierto (cabecera `CNEL DIAZ | 1.400,00`, sin
+  mes) habría creado **una segunda orden**. Eran 23 cabeceras con la chapa `9.999,99` y 24 con `9999 9999`,
+  que el código no leía como cuadra. No llegó a pasar: no había ningún árbol así. Dos órdenes en la cuadra
+  (Del Libertador 2200, 11 de Septiembre 1800) ⇒ no se adivina, PDF.
+- **`ACEP` en SAP no alcanza para dar por buena una orden**: se comparan las claves. El 22/12 16:30 se habían
+  anotado 4 sólo por el status; sin `claves_ok` se vuelven a revisar.
+- **Sin ampliación.** En el video del 11/12 había pedido la clave de campo `ARB-DG` sin especie; el 23/12
+  escribió que en poda lineal eso no se carga. Las órdenes manuales nunca la tuvieron y en la carga que
+  grabó el 22/12 tampoco la puso.
+- **`INIC` es la marca de la carga**, y la tarea de las 11:00 ya estaba dada de alta: por eso la primera orden
+  real espera en `CARGA_HABILITADA`, no en el disparador.

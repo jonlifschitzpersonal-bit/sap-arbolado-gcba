@@ -18,16 +18,20 @@ EJECUTADO. Paso a paso de Alexis (videollamada 22/12/2026, ARME 408386253 y
   4. Status -> TFIN -> ACEP; "liberás si no está liberada"; grabar.
   5. Releer en IW33: ACEP, AR3, campo clasif. y TODAS las operaciones.
 
-Antes de tocar nada: ARME ya ACEP -> no se toca ("ya_aceptado"); status fuera
+Antes de tocar nada: ARME ya ACEP -> no se toca, pero se comparan sus claves con
+las del Drive (Alexis, 23/12/2026: "verificar que coincidan todas las claves
+modelos volcadas con el mes"): iguales -> "ya_aceptado"; si no -> `NoSeAcepta`
+con la diferencia; status fuera
 de EJEC/TFIN o clase que no es ARME -> `NoSeAcepta` (dato para Guido, SAP sin
 tocar). Si hay que borrar operaciones y el botón de borrar de IW32 no está
 calibrado (`sap_aceptar_extracciones.BTN_BORRAR_OPERACION`), no se toca y es
-falla nuestra (Telegram). La ampliación ARB-DG no se toca: pregunta abierta.
+falla nuestra (Telegram). La ampliación no se carga (Alexis, 23/12/2026).
 """
 
 from __future__ import annotations
 
 import logging
+from collections import Counter
 
 import sap_aceptar_extracciones as ext
 from poda_lineal_client import OrdenExistente
@@ -186,7 +190,7 @@ def aceptar(orden: OrdenExistente, guardar: bool = True) -> str:
             raise NoSeAcepta(f"la orden {orden.arme} de la col ARME es clase '{clase}', no ARME")
         if "ACEP" in status.split():
             salir_sin_grabar(session)
-            return "ya_aceptado"
+            return revisar(orden)
         if not any(s in status.split() for s in STATUS_ACEPTABLES):
             raise NoSeAcepta(f"el ARME {orden.arme} está en status '{status}' (se acepta desde "
                              f"EJEC) — revisar antes de aceptar")
@@ -250,11 +254,42 @@ def aceptar(orden: OrdenExistente, guardar: bool = True) -> str:
     return "aceptado"
 
 
-def esta_aceptado(arme: str) -> bool:
-    """Sólo lectura (IW33): el ARME ya está ACEP. Para no volver a abrirlo."""
-    d = leer_orden(arme)
-    return d.get("aufnr") == arme.lstrip("0") and "ACEP" in d.get("status", "").upper().split()
+def diferencia_claves(leidas: list[tuple[str, str]], orden: OrdenExistente) -> str:
+    """'' si la orden tiene las mismas claves que el Drive (cantidad por cantidad). El
+    orden de las filas y el destinatario no cuentan: las aceptadas a mano no los traen
+    igual. Sin SAP: se testea."""
+    sap = Counter(c.upper() for c, _ in leidas)
+    drive = Counter(c.upper() for c in orden.operaciones())
+
+    def lista(d: Counter) -> str:
+        return ", ".join(f"{n} {c}" for c, n in sorted(d.items()))
+    partes = []
+    if drive - sap:
+        partes.append(f"en la orden faltan {lista(drive - sap)}")
+    if sap - drive:
+        partes.append(f"en la orden sobran {lista(sap - drive)}")
+    return " y ".join(partes)
 
 
-__all__ = ["aceptar", "esta_aceptado", "plan_oper", "problemas_aceptado", "esperadas",
+def revisar(orden: OrdenExistente) -> str:
+    """Sólo lectura (IW33). "pendiente" si no está ACEP; "ya_aceptado" si está ACEP con
+    las claves del Drive; si está ACEP con otras, `NoSeAcepta` (PDF)."""
+    d = leer_orden(orden.arme)
+    if d.get("aufnr") != orden.arme.lstrip("0"):
+        raise RuntimeError(f"IW33 no abrió el ARME {orden.arme}")
+    if "ACEP" not in d.get("status", "").upper().split():
+        logger.info(f"ARME {orden.arme}: status '{d.get('status')}', "
+                    f"{diferencia_claves(d['operaciones'], orden) or 'claves iguales al Drive'}")
+        return "pendiente"
+    if d.get("lectura_incompleta") or not d["operaciones"]:
+        raise RuntimeError(f"no se pudieron releer todas las operaciones del ARME {orden.arme} "
+                           f"({d.get('lectura_incompleta') or 'tabla vacía'}): no quiere decir que falten")
+    dif = diferencia_claves(d["operaciones"], orden)
+    if dif:
+        raise NoSeAcepta(f"la orden ya está aceptada en SAP y sus claves modelo no coinciden con "
+                         f"las del Drive de {orden.mes}: {dif} — revisar cuál está bien")
+    return "ya_aceptado"
+
+
+__all__ = ["aceptar", "revisar", "diferencia_claves", "plan_oper", "problemas_aceptado", "esperadas",
            "NoSeAcepta", "SUFIJO_TITULO"]

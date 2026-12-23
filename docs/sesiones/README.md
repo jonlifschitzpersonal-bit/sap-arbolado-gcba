@@ -16,6 +16,7 @@ quedan en esta carpeta.
 ## Índice
 
 ### Diciembre 2026
+- [Sesión 70 — 23/12](sesion-70_2026-12-23.md) — poda lineal, respuestas de Alexis: disparador `INIC`, una sola orden por cuadra tenga o no el nº en el renglón, comparar claves de las ya aceptadas, sin ampliación. Las dos ramas nuevas esperan el OK para la primera orden real.
 - [Sesión 69 — 22/12](sesion-69_2026-12-22.md) — poda lineal en dos flujos: **Carga de órdenes · Poda lineal** (nuevo: ARRE + ARME en EJEC liberado, OPER; sin disparador todavía) y **Aceptación · Poda lineal** (ahora también acepta en IW32 el ARME que ya existe; sólo lee hasta el OK). Cl.actv.PM V27 ene–abr 2027. Plantaciones unificadas: sólo documentado, espera el Drive de Alexis. SAP sin tocar.
 - [Sesión 68 — 16/12](sesion-68_2026-12-16.md) — flujo nuevo **Rubro B arbolado** (solapa RUBRO B): orden desde el aviso (título ' - RUBRO B', VERI, Riesgo Bajo si es 6.11) + ARME aceptado, MT1. Primera carga real: ELIZALDE 2820, ARRE 408408020 / ARME 408408021. Sin horario todavía.
 - [Sesión 67 — 13/12](sesion-67_2026-12-13.md) — flujo nuevo **poda lineal** (solapa PODA): una orden por calle + cuadra, AE + AF con scroll, Destinatario = chapa, ARB-DG, ARME aceptado. Calibrado en IW31 sin grabar con el ejemplo del video (40/40). Programado L-V 15:30; la primera orden sale avisada por Telegram para que Guido la revise. Mensual: 10 flujos automatizados
