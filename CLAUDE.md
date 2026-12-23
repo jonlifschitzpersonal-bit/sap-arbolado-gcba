@@ -168,6 +168,8 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   18/12/2026; hasta ese día era `AR-PP01`): el caso entero espera y va al PDF de Guido
   (`drive_client.completar_claves`, también en `_completar_ordenes.py`). Sólo sin aviso (Niño) sigue
   completando la U de la 1ª, con `completar_primera=True`, hasta que lo definan. `..\_alertas\test_canal_claves_faltantes.py`.
+- **Aceptar una orden ya creada corrige SOLO las claves que autocompletó la IA** (`claves_autocompletadas.json`,
+  lista cerrada); cualquier otra diferencia con la planilla frena. `docs/decisiones.md`, 23/12/2026.
 - **Títulos: los campos topan en 40 y el sufijo (` PPU`, ` PLAN`) NO se recorta — cede la base.**
   Pasarse hace fallar el `.Text` con `invalid argument` (613) y aborta el aviso. Usar
   `sap_client._escribir_titulo_con_sufijo` (puntuales, IW22 + IW36); truncar el texto entero deja el

@@ -101,7 +101,7 @@ print("--- aceptar (SAP simulado) ---")
 una = leer(fila("CABELLO 3914", A))[0][0]
 
 
-def simular(antes, despues=None, abre=True, status_ok=True, barra="S"):
+def simular(antes, despues=None, abre=True, status_ok=True, barra="S", orden=None):
     hechos, lecturas = [], [antes, despues or antes]
     s.leer_arme = lambda n: lecturas.pop(0)
     s._get_session = lambda: None
@@ -116,7 +116,7 @@ def simular(antes, despues=None, abre=True, status_ok=True, barra="S"):
     s._tipo_barra = lambda ses: barra
     s.salir_sin_grabar = lambda ses: hechos.append("SALIR")
     try:
-        return pe.aceptar(una), hechos
+        return pe.aceptar(orden or una), hechos
     except Exception as e:
         return str(e), hechos
 
@@ -136,8 +136,71 @@ r, h = simular(bien, status_ok=False)
 check("no toma el status: sale SIN grabar", ("GRABAR" in h, h[-1]), (False, "SALIR"))
 r, h = simular(bien, bien)
 check("grabó pero la relectura no da ACEP: levanta", "sin marcar REOK" in r)
+lecturas_ = [{**acep, "operaciones": []}, acep]
+s._pausa, _leer = (lambda *a: None), s.leer_arme
+s.leer_arme = lambda n: lecturas_.pop(0)
+check("Oper sin dibujar recién aceptado: se reabre y se lee", pe._releer_aceptado("1"), acep)
+s.leer_arme = lambda n: {**acep, "operaciones": []}
+check("nunca se pudo leer: sigue siendo un problema",
+      len(pe.problemas_aceptado(pe._releer_aceptado("1"), una, "12/2026")), 1)
+s.leer_arme = _leer
 r, h = simular(bien, acep, barra="E")
 check("SAP rechaza el grabado: levanta y sale", ("rechazó" in r, h[-1]), (True, "SALIR"))
+
+print("--- clave que autocompletó la IA (OLLEROS 2141, 23/12/2026) ---")
+ollero = leer(fila("OLLEROS 2141", "S01062211/26", v="AR-RP03", orden="408378283", arme="408378284"))[0][0]
+oll = {**arme("AR-PP01", "AR-RP01"), "aufnr": "408378284"}
+listo = {**arme("AR-PP01", "AR-RP03", status="ACEP", ingpr="AR3"), "aufnr": "408378284"}
+check("el registro real tiene el caso", pe.claves_a_corregir(oll, ollero), [(1, "AR-RP01", "AR-RP03")])
+pe._corregir_claves, _real = (lambda ses, c: _hechos.append(c)), pe._corregir_claves
+_hechos = []
+check("se corrige y se acepta", (simular(oll, listo, orden=ollero), _hechos),
+      (("aceptado", ["IW32", "AR3", "12/2026", "TFIN", "ACEP", "GRABAR"]), [[(1, "AR-RP01", "AR-RP03")]]))
+r, h = simular(oll, {**listo, "operaciones": oll["operaciones"]}, orden=ollero)
+check("la clave no persistió: no se marca REOK", "sin marcar REOK" in r)
+r, h = simular({**oll, "status": "ACEP", "ingpr": "AR3"}, orden=ollero)
+check("ya aceptado por una persona: no se toca", ("sin marcar REOK" in r, h), (True, []))
+r, h = simular({**oll, "operaciones": [(0, "AR-PP01", "1"), (1, "AR-RP02", "1")]}, orden=ollero)
+check("clave distinta que NO puso la IA: frena sin entrar a IW32", ("le sobran AR-RP02" in r, h), (True, []))
+r, h = simular({**oll, "operaciones": [(0, "AR-PP01", "1")]}, orden=ollero)
+check("falta una operación: frena", ("le faltan AR-RP03" in r, h), (True, []))
+pe._corregir_claves = _real
+otra = leer(fila("X 1", A, v="AR-RP03"))[0][0]
+check("orden que no autocompletó la IA: no se corrige",
+      pe.claves_a_corregir(arme("AR-PP01", "AR-RP01"), otra), [])
+
+
+class Celda:
+    def __init__(self, f): self.f = f
+    Text = property(lambda c: OPER[c.f], lambda c, v: OPER.__setitem__(c.f, v))
+
+
+class Tabla:
+    def GetCell(self, r, c): return Celda(r)
+
+
+s._ir_a_pestana_oper = lambda ses: None
+s._tabla = lambda ses: None
+s._columnas = lambda t: {"clave": 5}
+s._llevar_a_la_vista = lambda ses, f: (Tabla(), f)
+s._validar = lambda ses, n: None
+s.leer_operaciones = lambda ses: ([(f, c, "1") for f, c in OPER.items()], 9)
+
+
+def corregir(oper, cambios):
+    global OPER
+    OPER = dict(oper)
+    try:
+        pe._corregir_claves(None, cambios)
+        return OPER
+    except RuntimeError as e:
+        return str(e)
+
+
+check("escribe sólo esa operación", corregir({0: "AR-PP01", 1: "AR-RP01"}, [(1, "AR-RP01", "AR-RP03")]),
+      {0: "AR-PP01", 1: "AR-RP03"})
+check("IW32 muestra otra clave: levanta sin pisarla",
+      "esperaba AR-RP01" in corregir({0: "AR-PP01", 1: "AR-RP02"}, [(1, "AR-RP01", "AR-RP03")]))
 
 
 class Hoja:

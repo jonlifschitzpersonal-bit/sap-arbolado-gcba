@@ -1293,3 +1293,26 @@ Respuestas de Alexis (`transcripcion-videollamada-guido.md`, videollamada 7, §5
   grabó el 22/12 tampoco la puso.
 - **`INIC` es la marca de la carga**, y la tarea de las 11:00 ya estaba dada de alta: por eso la primera orden
   real espera en `CARGA_HABILITADA`, no en el disparador.
+
+## 23/12/2026 — Aceptar una orden ya creada corrige la clave que había autocompletado la IA
+
+OLLEROS 2141 (S01062211/26, ARRE 408378283 / ARME 408378284). El 05/10/2026 se cargó con U y V vacías en
+la planilla y la IA puso `AR-PP01` / `AR-RP01`. Ellos escribieron después `AR-RP03` (tipa de 25 m) y el
+22–23/12 el mes de liquidación. La corrida de las 17:40 frenó bien: "le faltan AR-RP03, le sobran AR-RP01".
+Reintentarla no servía: la diferencia la habíamos creado nosotros. Guido ya había pedido (26/11/2026)
+corregir las órdenes con claves de la IA que no estuvieran aceptadas; ésta tenía sólo la 1ª posición y
+aquel relevamiento miraba 2ª/3ª.
+
+- `claves_autocompletadas.json`: qué claves puso la IA en cada ARME, sacado de `arbolado.log` (395 órdenes).
+  Es una lista cerrada: desde el 18/12/2026 no se autocompleta nada.
+- `puntuales_existentes.claves_a_corregir`: sólo si TODA la diferencia con la planilla es de claves de esa
+  lista y el ARME tiene sus 2 operaciones por posición. Cualquier otra diferencia frena como antes.
+- Se corrige el ARME, que es lo que se liquida. La ARRE queda con la clave vieja, igual que en las que
+  corrigieron ellos a mano (26/11/2026).
+- Calibrado en IW32: al cambiar la clave, SAP cambia también el texto de la operación.
+- La primera relectura en IW33 tras grabar ACEP no encontró la tabla Oper; un minuto después leía bien.
+  `_releer_aceptado` la reabre hasta 3 veces.
+
+Test: `test_puntuales_existentes.py`. Entre las que siguen en PROG hay otra con claves de la IA distintas
+de la planilla: CARRANZA 2045 (S00921673/26, ARME 408365560). Además le falta la 3ª posición en el ARME,
+así que cuando le pongan el mes va a frenar.

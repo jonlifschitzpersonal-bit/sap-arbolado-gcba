@@ -17,14 +17,19 @@ todas sus filas (en curso o anterior, como el resto del flujo). NO crea órdenes
      de menos, y después no se puede agregar.
   2. IW32: ARC -> AR3, campo clasif. = mes de la fila, EJEC -> TFIN -> ACEP, grabar.
      Es la misma mecánica de la aceptación de extracciones y se usa la de ahí.
+     Única clave que se corrige: la que autocompletó la IA con la celda vacía (regla
+     vieja, hasta el 18/12/2026) y ellos cargaron después con otra. Guido, 26/11/2026:
+     corregir las que no están aceptadas. Cuáles son: `claves_autocompletadas.json`.
   3. Releer en IW33 y recién entonces REOK en la col E, por contenido (reclamo +
      ARME + PROG), nunca por nº de fila.
 """
 from __future__ import annotations
 
+import json
 import logging
 from collections import Counter
 from dataclasses import dataclass
+from pathlib import Path
 
 import drive_client as dc
 
@@ -35,6 +40,9 @@ GRUPO_PLAN_ARME = "AR3"
 # El lector de Oper ve una ventana de 22 filas: con más, no se puede asegurar que
 # se haya leído todo (ver SOLUCIONES_CONOCIDAS, ARME 408409467).
 MAX_OPERACIONES = 20
+# {ARME: {aviso, claves}} — las claves que puso la IA, sacadas del log de carga. Es una
+# lista CERRADA: desde el 18/12/2026 no se autocompleta ninguna clave.
+AUTOCOMPLETADAS = Path(__file__).resolve().parent / "claves_autocompletadas.json"
 
 
 @dataclass
@@ -172,6 +180,49 @@ def problemas_arme(d: dict, o: OrdenExistente) -> list[str]:
     return []
 
 
+def claves_a_corregir(d: dict, o: OrdenExistente) -> list[tuple[int, str, str]]:
+    """[(fila de Oper, clave que puso la IA, clave de la planilla)]; [] = nada, o no se puede.
+
+    Todo o nada: si hay UNA diferencia que no sea de una clave autocompletada, o el ARME
+    no tiene las 2 operaciones por posición de la carga (primero todas las de poda, después
+    todas las de retiro), no se corrige nada y `problemas_arme` frena como siempre.
+    """
+    try:
+        dato = json.loads(AUTOCOMPLETADAS.read_text(encoding="utf-8")).get(o.arme.lstrip("0"))
+    except (OSError, ValueError) as e:
+        logger.warning(f"no pude leer {AUTOCOMPLETADAS.name}: {e}")
+        return []
+    if not dato or dato["aviso"] != o.aviso.numero:
+        return []
+    ops, pos = d.get("operaciones", []), o.aviso.posiciones
+    esperadas = [p.clave_poda.upper() for p in pos] + [p.clave_retiro.upper() for p in pos]
+    if len(ops) != len(esperadas) or Counter(c.upper() for _, c, _ in ops) == Counter(esperadas):
+        return []
+    cambios = [(fila, c.upper(), a) for (fila, c, _), a in zip(ops, esperadas) if c.upper() != a]
+    if Counter(de for _, de, _ in cambios) - Counter(dato["claves"]):
+        return []
+    return cambios
+
+
+def _corregir_claves(session, cambios: list[tuple[int, str, str]]) -> None:
+    """Escribe las claves en la Oper abierta en IW32 y la relee. No graba."""
+    import sap_aceptar_extracciones as s
+    s._ir_a_pestana_oper(session)
+    col = s._columnas(s._tabla(session))["clave"]
+    for fila, de, a in cambios:
+        t, rel = s._llevar_a_la_vista(session, fila)
+        hay = t.GetCell(rel, col).Text.strip().upper()
+        if hay != de:
+            raise RuntimeError(f"Oper: en la fila {fila} esperaba {de} y hay '{hay}'")
+        t.GetCell(rel, col).Text = a
+        logger.info(f"Oper: fila {fila} {de} -> {a} (la había autocompletado la IA)")
+    s._validar(session, len(cambios) + 2)
+    quedo = {fila: c for fila, c, _ in s.leer_operaciones(session)[0]}
+    mal = [f"{a} (hay '{quedo.get(fila, '')}')" for fila, _, a in cambios if quedo.get(fila) != a]
+    if mal:
+        raise RuntimeError(f"Oper: no quedó escrita la clave {', '.join(mal)}")
+
+
 def problemas_aceptado(d: dict, o: OrdenExistente, periodo: str) -> list[str]:
     """Lo que no quedó bien en un ARME ya aceptado ([] = OK)."""
     p = problemas_arme(d, o)
@@ -182,6 +233,20 @@ def problemas_aceptado(d: dict, o: OrdenExistente, periodo: str) -> list[str]:
     if d.get("eqfnr") != periodo:
         p.append(f"campo clasif. '{d.get('eqfnr')}' en vez de {periodo}")
     return p
+
+
+def _releer_aceptado(arme: str) -> dict:
+    """IW33 después de grabar. Recién aceptado, SAP a veces no dibuja la tabla Oper
+    (ARME 408378284, 23/12/2026): se vuelve a abrir, hasta 3 veces. No modifica nada."""
+    import sap_aceptar_extracciones as s
+    d = {}
+    for intento in range(3):
+        if intento:
+            s._pausa(5)
+        d = s.leer_arme(arme)
+        if d.get("operaciones"):
+            break
+    return d
 
 
 def aceptar(o: OrdenExistente) -> str:
@@ -200,7 +265,10 @@ def aceptar(o: OrdenExistente) -> str:
             raise RuntimeError(f"el ARME {o.arme} ya está aceptado en SAP pero "
                                f"{'; '.join(problemas)} — sigue sin marcar REOK; revisar a mano")
         return "ya_aceptado"
-    problemas = problemas_arme(d, o)
+    cambios = claves_a_corregir(d, o)
+    nuevas = {fila: a for fila, _, a in cambios}
+    problemas = problemas_arme({**d, "operaciones": [
+        (fila, nuevas.get(fila, c), dur) for fila, c, dur in d.get("operaciones", [])]}, o)
     if not any(x in status for x in s.STATUS_ACEPTABLES):
         problemas.append(f"está en status '{status}' y se acepta desde EJEC")
     if problemas:
@@ -212,6 +280,8 @@ def aceptar(o: OrdenExistente) -> str:
         raise RuntimeError(f"IW32 no abrió el ARME {o.arme}. SAP dice: {s._texto_sap(session)}")
     try:
         s._escribir_grupo_plan(session)
+        if cambios:
+            _corregir_claves(session, cambios)
         s._escribir_campo_clasif(session, periodo)
         s._seleccionar_tab(session, "tabpIHKZ")
         for codigo in s.STATUS_ACEPTAR:
@@ -235,7 +305,7 @@ def aceptar(o: OrdenExistente) -> str:
         except Exception as e2:
             logger.error(f"ARME {o.arme}: no pude salir limpio sin grabar: {e2}")
         raise RuntimeError(f"SAP rechazó el grabado del ARME {o.arme}: {barra}")
-    problemas = problemas_aceptado(s.leer_arme(o.arme), o, periodo)
+    problemas = problemas_aceptado(_releer_aceptado(o.arme), o, periodo)
     if problemas:
         raise RuntimeError(f"el ARME {o.arme} se grabó pero al releerlo {'; '.join(problemas)} "
                            f"— sigue sin marcar REOK; revisar a mano")
