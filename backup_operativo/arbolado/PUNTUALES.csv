@@ -260,17 +260,17 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 252,CONVENCION 1993,S01349558/26,,,CANC,Denegado,Nonrequiere poda,,,,,AR-RP01
 253,COSTA RICA 5863,S01348735/26,408410898,408410940,REOK,Cambiar prestacion y aceptado,,fresno,9,diciembre,AR-PP01,AR-RP01
 254,ARAOZ 2611,S01354620/26,,,CANC,Denegado,No se observan inconvenientes con el arbolado de la direccion mencionada,,,,,AR-RP01
-255,GASCON 1240,S01351955/26,,,INIC,Aceptado,,gomero,16,,AR-PP01,AR-RP02
+255,GASCON 1240,S01351955/26,408411824,408411825,PROG,Aceptado,,gomero,16,,AR-PP01,AR-RP02
 256,MIGUELETES 863,S01352482/26,,,CANC,Denegado,,,,,,AR-RP01
 257,REPUBLICA DE LA INDIA 2988,S01353848/26,,,INIC,Cambiar prestacion y aceptado,"Mismo reclamo que Rep de la India 2994..Falta hacer info, faltaba el ID",,,,,AR-RP01
-258,URIARTE 1975 EX,S01351605/26,,,INIC,Aceptado,,fresno,10,diciembre,AR-PP01,AR-RP01
-259,URIARTE 1995 LD1,S01351605/26,,,INIC,segunda posicion,,fresno,9,diciembre,AR-PP02,AR-RP01
-260,URIARTE 1976 EX,S01351605/26,,,INIC,tercer posicion,,fresno,10,diciembre,AR-PP02,AR-RP01
-261,GODOY CRUZ 2499,S01355839/26,,,INIC,Aceptado,,fresno,8,,AR-PP01,AR-RP01
-262,"CHENAUT, INDALESIO, GRAL. AV. 1814",S01360143/26,,,INIC,Aceptado,,fresno,15,,AR-PP01,AR-RP02
-263,LAFINUR 2964,S01364170/26,,,INIC,Aceptado,,Platano,24,,AR-PP01,AR-RP03
+258,URIARTE 1975 EX,S01351605/26,408412179,408412240,REOK,Aceptado,,fresno,10,diciembre,AR-PP01,AR-RP01
+259,URIARTE 1995 LD1,S01351605/26,408412179,408412240,REOK,segunda posicion,,fresno,9,diciembre,AR-PP02,AR-RP01
+260,URIARTE 1976 EX,S01351605/26,408412179,408412240,REOK,tercer posicion,,fresno,10,diciembre,AR-PP02,AR-RP01
+261,GODOY CRUZ 2499,S01355839/26,408411826,408411827,PROG,Aceptado,,fresno,8,,AR-PP01,AR-RP01
+262,"CHENAUT, INDALESIO, GRAL. AV. 1814",S01360143/26,408411828,408411829,PROG,Aceptado,,fresno,15,,AR-PP01,AR-RP02
+263,LAFINUR 2964,S01364170/26,408411830,408411831,PROG,Aceptado,,Platano,24,,AR-PP01,AR-RP03
 264,LAS HERAS GENERAL AV. 3744,S01360438/26,,,CANC,Denegado,No se observa invasion,,,,,AR-RP01
-265,REPUBLICA DE LA INDIA 2945,S01356907/26,,,INIC,Aceptado,,platano,25,,AR-PP01,AR-RP03
+265,REPUBLICA DE LA INDIA 2945,S01356907/26,408411832,408411833,PROG,Aceptado,,platano,25,,AR-PP01,AR-RP03
 266,AREVALO 2955,S01364573/26,,,INIC,,,,,,,AR-RP01
 267,TAGLE 2772 LA1,S01358278/26,,,INIC,Cambiar prestacion y aceptado,,fresno,15,,,AR-RP02
 268,TAGLE 2772 LD1,S01358278/26,,,INIC,segunda posicion,,fresno,12,,AR-PP02,AR-RP01
@@ -287,140 +287,140 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 279,FITZ ROY 1513,S01368835/26,,,INIC,,,,,,,AR-RP01
 280,NICARAGUA 5127,S01368834/26,,,INIC,,,,,,,AR-RP01
 281,"DIAZ, CNEL. AV. 2680",S01370473/26,,,INIC,,,,,,,AR-RP01
-282,GUATEMALA 4691,S01370456/26,,,INIC,Aceptado,,Robinia sp. (Robinia),15,diciembre,AR-PP01,AR-RP02
-283,GUATEMALA 5128,S01372431/26,,,,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
-284,GUATEMALA 5128,S01372431/26,,,,segunda posicion,,Acer negundo (Arce negundo),5,diciembre,AR-PP02,AR-RP01
-285,CABRERA 4758,S01372434/26,,,,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
-286,CABRERA 4758,S01372434/26,,,,segunda posicion,,Lagerstroemia indica (Crespon - Arbol de Jupiter),5,diciembre,AR-PP02,AR-RP01
-287,CABRERA 4758,S01372434/26,,,,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),9,diciembre,AR-PP02,AR-RP01
+282,GUATEMALA 4691,S01370456/26,408412241,408412242,REOK,Aceptado,,Robinia sp. (Robinia),15,diciembre,AR-PP01,AR-RP02
+283,GUATEMALA 5128,S01372431/26,408412243,408412244,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
+284,GUATEMALA 5128,S01372431/26,408412243,408412244,REOK,segunda posicion,,Acer negundo (Arce negundo),5,diciembre,AR-PP02,AR-RP01
+285,CABRERA 4758,S01372434/26,408412245,408412246,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
+286,CABRERA 4758,S01372434/26,408412245,408412246,REOK,segunda posicion,,Lagerstroemia indica (Crespon - Arbol de Jupiter),5,diciembre,AR-PP02,AR-RP01
+287,CABRERA 4758,S01372434/26,408412245,408412246,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),9,diciembre,AR-PP02,AR-RP01
 288,ANCON 5224,,,,,Aceptado,,Jacaranda mimosifolia (Jacaranda),7,,AR-PP01,AR-RP01
-289,URIARTE 1501,S01372461/26,,,,Aceptado,,Platanus x acerifolia (Platano),22,diciembre,AR-PP01,AR-RP03
-290,ORTIZ DE OCAMPO 2592,S01372475/26,,,,Aceptado,,Fraxinus pennsylvanica (Fresno americano),19,diciembre,AR-PP01,AR-RP02
-291,GUEMES 4027,S01372530/26,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
-292,,S01372530/26,,,INIC,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),6,diciembre,AR-PP02,AR-RP01
+289,URIARTE 1501,S01372461/26,408412247,408412248,REOK,Aceptado,,Platanus x acerifolia (Platano),22,diciembre,AR-PP01,AR-RP03
+290,ORTIZ DE OCAMPO 2592,S01372475/26,408412249,408412250,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),19,diciembre,AR-PP01,AR-RP02
+291,GUEMES 4027,S01372530/26,408412251,408412252,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
+292,,S01372530/26,408412251,408412252,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),6,diciembre,AR-PP02,AR-RP01
 293,UGARTECHE 3306,S01372030/26,,,INIC,,,,,,,AR-RP01
-294,EL SALVADOR 4890,S01307033/26,,,INIC,Cambiar prestacion y aceptado,,Nerium oleander (Laurel de jardin - Laurel de flor),5,diciembre,AR-PP01,AR-RP01
-295,LIBERTADOR 3590,S01372901/26,,,INIC,Aceptado,,TPA,18,diciembre,AR-PP01,AR-RP02
-296,EL SALVADOR 4573,S01372952/26,,,INIC,Aceptado,,Fraxinus sp. (Fresno),9,diciembre,AR-PP01,AR-RP01
-297,EL SALVADOR 4559,S01372952/26,,,INIC,segunda posicion,,Fraxinus sp. (Fresno),9,diciembre,AR-PP02,AR-RP01
-298,11 de Septiembre de 1888 1233 Exacta,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP01,AR-RP02
-299,11 de Septiembre de 1888 1236 Exacta,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),22,diciembre,AR-PP02,AR-RP03
-300,11 de Septiembre de 1888 1236 LD1,,,,INIC,tercer posicion,,Tipuana Tipu (Tipa blanca),22,diciembre,AR-PP02,AR-RP03
-301,11 de Septiembre de 1888 1249 LA1,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),22,diciembre,AR-PP01,AR-RP03
-302,11 de Septiembre de 1888 1315 LA2,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP01,AR-RP02
-303,Alvarez Julián 2184 Exacta,,,,INIC,Aceptado,,Fraxinus sp. (Fresno),12,diciembre,AR-PP01,AR-RP01
-304,Alvarez Julián 2387 LA1,,,,INIC,Aceptado,,Jacaranda mimosifolia (Jacaranda),17,diciembre,AR-PP01,AR-RP02
-305,Alvarez Julián 2395 LA2,,,,INIC,segunda posicion,,Jacaranda mimosifolia (Jacaranda),17,diciembre,AR-PP02,AR-RP02
-306,Ancon 5120 Exacta,,,,INIC,Aceptado,,Ceiba insignis (Palo borracho blanco),12,diciembre,AR-PP01,AR-RP01
-307,Av. Sarmiento 2874 LA6,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),5,diciembre,AR-PP01,AR-RP01
-308,Av. Sarmiento 2874 LD7,,,,INIC,segunda posicion,,Platanus x acerifolia (Platano),17,diciembre,AR-PP02,AR-RP02
-309,Belisario Roldan 1 LA10,,,,INIC,Aceptado,,Casuarina cunninghamiana (Casuarina),8,diciembre,AR-PP01,AR-RP01
-310,Belisario Roldan 1 LA12,,,,INIC,segunda posicion,,Casuarina cunninghamiana (Casuarina),12,diciembre,AR-PP02,AR-RP01
-311,Belisario Roldan 1 LA8,,,,INIC,tercer posicion,,Casuarina cunninghamiana (Casuarina),8,diciembre,AR-PP02,AR-RP01
-312,Belisario Roldan 4950 FRENTE1,,,,INIC,Aceptado,,Liquidambar styraciflua (Liquidambar),12,diciembre,AR-PP01,AR-RP01
-313,Bonpland 1460 Exacta,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),18,diciembre,AR-PP01,AR-RP02
-314,Borges Jorge Luis 2232 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),16,diciembre,AR-PP01,AR-RP02
-315,Borges Jorge Luis 2237 Exacta,,,,INIC,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),17,diciembre,AR-PP02,AR-RP02
-316,Borges Jorge Luis 2240 Exacta,,,,INIC,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),17,diciembre,AR-PP02,AR-RP02
-317,Borges Jorge Luis 2252 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
-318,Bullrich Intendente Av. 150 LD8,,,,INIC,Aceptado,,Enterolobium contortisiliquum (Timbo),9,diciembre,AR-PP01,AR-RP01
-319,Bullrich Intendente Av. 2 LA1,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP02,AR-RP02
-320,Bullrich Intendente Av. 300 LD1,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP01,AR-RP02
-321,Bullrich Intendente Av. 300 LD23,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP02,AR-RP02
-322,Bullrich Intendente Av. 300 LD25,,,,INIC,tercer posicion,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP02,AR-RP02
-323,Cabrera José Antonio 4827 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
-324,Cabrera José Antonio 5046 Exacta,,,,INIC,Aceptado,,Melia azedarach (Paraiso),14,diciembre,AR-PP01,AR-RP02
-325,Cerviño Av. 4600 FRENTE1,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),11,diciembre,AR-PP01,AR-RP01
-326,Cerviño Av. 4602 FRENTE1,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),12,diciembre,AR-PP02,AR-RP01
-327,Cerviño Av. 4643 FRENTE1,,,,INIC,tercer posicion,,Tipuana Tipu (Tipa blanca),12,diciembre,AR-PP02,AR-RP01
-328,Cerviño Av. 4709 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
-329,Cerviño Av. 4747 LD3,,,,INIC,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP02,AR-RP02
-330,Charcas 3627 LA1,,,,INIC,Aceptado,,Ailanthus altissima (Arbol del cielo - Ailanto o Arbol de los dioses),18,diciembre,AR-PP01,AR-RP02
-331,Charcas 3776 Exacta,,,,INIC,Aceptado,,Persea americana (Palto),8,diciembre,AR-PP01,AR-RP01
-332,Charcas 3789 LA2,,,,INIC,segunda posicion,,Fraxinus sp. (Fresno),10,diciembre,AR-PP02,AR-RP01
-333,Charcas 3837 LA1,,,,INIC,Aceptado,,Fraxinus sp. (Fresno),12,diciembre,AR-PP01,AR-RP01
-334,Charcas 3999 LD1,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),8,diciembre,AR-PP01,AR-RP01
-335,Charcas 4340 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),18,diciembre,AR-PP01,AR-RP02
-336,Charcas 4355 Exacta,,,,INIC,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),18,diciembre,AR-PP02,AR-RP02
-337,Charcas 4355 LA2,,,,INIC,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),21,diciembre,AR-PP02,AR-RP03
-338,Chenaut Indalecio Gral. Av. 1940 LA2,,,,INIC,Aceptado,,Fraxinus sp. (Fresno),16,diciembre,AR-PP01,AR-RP02
-339,Costa Rica 4751 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
-340,Darwin 1495 Exacta,,,,INIC,segunda posicion,,Fraxinus sp. (Fresno),14,diciembre,AR-PP02,AR-RP02
-341,Dorrego Av. 1707 LA15,,,,INIC,Aceptado,,Fraxinus americana (Fresno blanco americano),8,diciembre,AR-PP01,AR-RP01
-342,Dorrego Av. 3101 LD23,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),24,diciembre,AR-PP01,AR-RP03
-343,Dorrego Av. 3101 LD23,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),22,diciembre,AR-PP02,AR-RP03
-344,Dorrego Av. 3101 LD23,,,,INIC,tercer posicion,,Tipuana Tipu (Tipa blanca),24,diciembre,AR-PP02,AR-RP03
-345,Dorrego Av. 3550 FRENTE1,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),8,diciembre,AR-PP01,AR-RP01
-346,Dorrego Av. 3600 LA23,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),8,diciembre,AR-PP01,AR-RP01
-347,El Salvador 4235 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),15,diciembre,AR-PP01,AR-RP02
-348,El Salvador 5847 Exacta,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),24,diciembre,AR-PP01,AR-RP03
-349,El Salvador 5848 Exacta,,,,INIC,segunda posicion,,Platanus x acerifolia (Platano),20,diciembre,AR-PP02,AR-RP02
-350,Figueroa Alcorta Presidente Av 4801 Exacta,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP01,AR-RP02
-351,Figueroa Alcorta Presidente Av 4801 LD2,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
-352,Figueroa Alcorta Presidente Av 4801 LD4,,,,INIC,tercer posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
-353,Figueroa Alcorta Presidente Av 4811 LA2,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP01,AR-RP02
-354,Figueroa Alcorta Presidente Av 4811 LA4,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
-355,Figueroa Alcorta Presidente Av 4811 LA5,,,,INIC,tercer posicion,,Tipuana Tipu (Tipa blanca),20,diciembre,AR-PP02,AR-RP02
-356,Figueroa Alcorta Presidente Av 4811 LA6,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP01,AR-RP02
-357,Figueroa Alcorta Presidente Av 4811 LD1,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
-358,Figueroa Alcorta Presidente Av 4811 LD5,,,,INIC,tercer posicion,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP02,AR-RP02
-359,Figueroa Alcorta Presidente Av 4811 LD7,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP01,AR-RP02
-360,Figueroa Alcorta Presidente Av 4811 LD8,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
-361,Figueroa Alcorta Presidente Av 5575 LA19,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),18,diciembre,AR-PP01,AR-RP02
-362,Fray Justo Santa María de Oro 2175 Exacta,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),26,diciembre,AR-PP01,AR-RP03
-363,García Teodoro 2316 Exacta,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),25,diciembre,AR-PP01,AR-RP03
-364,García Teodoro 2317 Exacta,,,,INIC,segunda posicion,,Fraxinus sp. (Fresno),22,diciembre,AR-PP02,AR-RP03
-365,Godoy Cruz 2369 LA2,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),23,diciembre,AR-PP01,AR-RP03
-366,Godoy Cruz 3056 LD3,,,,INIC,Aceptado,,Fraxinus sp. (Fresno),13,diciembre,AR-PP01,AR-RP02
-367,Godoy Cruz 3090 LD5,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
-368,Godoy Cruz 3215 Exacta,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),30,diciembre,AR-PP01,AR-RP03
-369,Godoy Cruz 3225 Exacta,,,,INIC,segunda posicion,,Platanus x acerifolia (Platano),30,diciembre,AR-PP02,AR-RP03
-370,Godoy Cruz 3232 Exacta,,,,INIC,tercer posicion,,Platanus x acerifolia (Platano),30,diciembre,AR-PP02,AR-RP03
-371,Godoy Cruz 3257 Exacta,,,,INIC,Aceptado,,Fraxinus sp. (Fresno),14,diciembre,AR-PP01,AR-RP02
-372,Godoy Cruz 3261 Exacta,,,,INIC,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP02,AR-RP02
-373,Godoy Cruz 3263 LA2,,,,INIC,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),11,diciembre,AR-PP02,AR-RP01
-374,Guatemala 4437 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),12,diciembre,AR-PP01,AR-RP01
-375,Guatemala 4445 Exacta,,,,INIC,segunda posicion,,Styphnolobium japonicum (Sofora japonica),17,diciembre,AR-PP02,AR-RP02
-376,Guatemala 5132 Exacta,,,,INIC,Aceptado,,Ficus benjamina (Ficus),15,diciembre,AR-PP01,AR-RP02
-377,Honduras 4031 Exacta,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),26,diciembre,AR-PP01,AR-RP03
-378,Honduras 4039 Exacta,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),26,diciembre,AR-PP02,AR-RP03
-379,Honduras 5488 LD1,,,,INIC,Aceptado,,Fraxinus sp. (Fresno),10,diciembre,AR-PP01,AR-RP01
-380,Malabia 2208 LD1,,,,INIC,Aceptado,,Fraxinus sp. (Fresno),17,diciembre,AR-PP01,AR-RP02
-381,Malabia 2215 LD1,,,,INIC,segunda posicion,,Fraxinus sp. (Fresno),16,diciembre,AR-PP02,AR-RP02
-382,Malabia 2222 Exacta,,,,INIC,tercer posicion,,Fraxinus sp. (Fresno),18,diciembre,AR-PP02,AR-RP02
-383,Malabia 2233 Exacta,,,,INIC,Aceptado,,Fraxinus sp. (Fresno),21,diciembre,AR-PP01,AR-RP03
-384,Malabia 2244 Exacta,,,,INIC,segunda posicion,,Robinia sp. (Robinia),18,diciembre,AR-PP02,AR-RP02
-385,Malabia 2252 Exacta,,,,INIC,tercer posicion,,Robinia sp. (Robinia),18,diciembre,AR-PP02,AR-RP02
-386,Malabia 2260 Exacta,,,,INIC,Aceptado,,Fraxinus sp. (Fresno),16,diciembre,AR-PP01,AR-RP02
-387,Malabia 2260 LD1,,,,INIC,segunda posicion,,Fraxinus sp. (Fresno),16,diciembre,AR-PP02,AR-RP02
-388,Malabia 2315 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),12,diciembre,AR-PP01,AR-RP01
-389,Malabia 2321 Exacta,,,,INIC,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),15,diciembre,AR-PP02,AR-RP02
-390,Malabia 2470 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),18,diciembre,AR-PP01,AR-RP02
-391,Mansilla Lucio N. Gral. 3640 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),12,diciembre,AR-PP01,AR-RP01
-392,Mansilla Lucio N. Gral. 4038 Exacta,,,,INIC,Aceptado,,Fraxinus sp. (Fresno),18,diciembre,AR-PP01,AR-RP02
-393,Mansilla Lucio N. Gral. 4072 Exacta,,,,INIC,segunda posicion,,Liquidambar styraciflua (Liquidambar),19,diciembre,AR-PP02,AR-RP02
-394,Nicaragua 5793 Exacta,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),12,diciembre,AR-PP01,AR-RP01
-395,Nicaragua 5855 Exacta,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),21,diciembre,AR-PP01,AR-RP03
-396,"Noble, Julio argentino 4045 LA25",,,,INIC,Aceptado,,Salix sp. (Sauce),7,diciembre,AR-PP01,AR-RP01
-397,"Noble, Julio Argentino 4045 LA26",,,,INIC,segunda posicion,,Salix sp. (Sauce),11,diciembre,AR-PP02,AR-RP01
-398,Olleros Av. 1528 LA6,,,,INIC,Aceptado,,Jacaranda mimosifolia (Jacaranda),6,diciembre,AR-PP01,AR-RP01
-399,Olleros Av. 1546 Exacta,,,,INIC,segunda posicion,,Jacaranda mimosifolia (Jacaranda),5,diciembre,AR-PP02,AR-RP01
-400,Olleros Av. 1546 LA2,,,,INIC,tercer posicion,,Jacaranda mimosifolia (Jacaranda),6,diciembre,AR-PP02,AR-RP01
-401,Ortiz de Ocampo Av. 3188 LD5,,,,INIC,Aceptado,,Acacia visco (Visco),11,diciembre,AR-PP01,AR-RP01
-402,Paraguay 3457 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),8,diciembre,AR-PP01,AR-RP01
-403,Paraguay 3967 Exacta,,,,INIC,Aceptado,,Jacaranda mimosifolia (Jacaranda),17,diciembre,AR-PP01,AR-RP02
-404,Rufino de Elizalde 2820 LD6,,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),13,diciembre,AR-PP01,AR-RP02
-405,Rufino de Elizalde 4820 LD2,,,,INIC,segunda posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
-406,Rufino de Elizalde 4820 LD5,,,,INIC,tercer posicion,,Tipuana Tipu (Tipa blanca),13,diciembre,AR-PP02,AR-RP02
-407,Santa Fe Av. 4201 LA2,,,,INIC,Aceptado,,Jacaranda mimosifolia (Jacaranda),10,diciembre,AR-PP01,AR-RP01
-408,"Scalabrini Ortíz Raúl, Av 2375 Exacta",,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP01,AR-RP02
-409,Seguí Juan Francisco 4636 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP01,AR-RP02
-410,Seguí Juan Francisco 4653 LA1,,,,INIC,segunda posicion,,Acacia visco (Visco),10,diciembre,AR-PP02,AR-RP01
-411,Sinclair 2992 Exacta,,,,INIC,Aceptado,,Liquidambar styraciflua (Liquidambar),12,diciembre,AR-PP01,AR-RP01
-412,Sinclair 3017 LD2,,,,INIC,Aceptado,,Platanus x acerifolia (Platano),21,diciembre,AR-PP01,AR-RP03
-413,Sinclair 3022 Exacta,,,,INIC,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),12,diciembre,AR-PP02,AR-RP01
-414,Sinclair 3148 Exacta,,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),26,diciembre,AR-PP01,AR-RP03
-415,Uriarte 1967 Exacta,,,,INIC,Aceptado,,Ficus benjamina (Ficus),15,diciembre,AR-PP01,AR-RP02
+294,EL SALVADOR 4890,S01307033/26,408412253,408412254,REOK,Cambiar prestacion y aceptado,,Nerium oleander (Laurel de jardin - Laurel de flor),5,diciembre,AR-PP01,AR-RP01
+295,LIBERTADOR 3590,S01372901/26,408412255,408412256,REOK,Aceptado,,TPA,18,diciembre,AR-PP01,AR-RP02
+296,EL SALVADOR 4573,S01372952/26,408412257,408412258,REOK,Aceptado,,Fraxinus sp. (Fresno),9,diciembre,AR-PP01,AR-RP01
+297,EL SALVADOR 4559,S01372952/26,408412257,408412258,REOK,segunda posicion,,Fraxinus sp. (Fresno),9,diciembre,AR-PP02,AR-RP01
+298,11 de Septiembre de 1888 1233 Exacta,,408411902,408411903,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP01,AR-RP02
+299,11 de Septiembre de 1888 1236 Exacta,,408411902,408411903,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),22,diciembre,AR-PP02,AR-RP03
+300,11 de Septiembre de 1888 1236 LD1,,408411902,408411903,REOK,tercer posicion,,Tipuana Tipu (Tipa blanca),22,diciembre,AR-PP02,AR-RP03
+301,11 de Septiembre de 1888 1249 LA1,,408411905,408411906,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),22,diciembre,AR-PP01,AR-RP03
+302,11 de Septiembre de 1888 1315 LA2,,408411907,408411908,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP01,AR-RP02
+303,Alvarez Julián 2184 Exacta,,408411909,408411911,REOK,Aceptado,,Fraxinus sp. (Fresno),12,diciembre,AR-PP01,AR-RP01
+304,Alvarez Julián 2387 LA1,,408411913,408411915,REOK,Aceptado,,Jacaranda mimosifolia (Jacaranda),17,diciembre,AR-PP01,AR-RP02
+305,Alvarez Julián 2395 LA2,,408411913,408411915,REOK,segunda posicion,,Jacaranda mimosifolia (Jacaranda),17,diciembre,AR-PP02,AR-RP02
+306,Ancon 5120 Exacta,,408411917,408411918,REOK,Aceptado,,Ceiba insignis (Palo borracho blanco),12,diciembre,AR-PP01,AR-RP01
+307,Av. Sarmiento 2874 LA6,,408411920,408411921,REOK,Aceptado,,Platanus x acerifolia (Platano),5,diciembre,AR-PP01,AR-RP01
+308,Av. Sarmiento 2874 LD7,,408411920,408411921,REOK,segunda posicion,,Platanus x acerifolia (Platano),17,diciembre,AR-PP02,AR-RP02
+309,Belisario Roldan 1 LA10,,408411922,408411923,REOK,Aceptado,,Casuarina cunninghamiana (Casuarina),8,diciembre,AR-PP01,AR-RP01
+310,Belisario Roldan 1 LA12,,408411922,408411923,REOK,segunda posicion,,Casuarina cunninghamiana (Casuarina),12,diciembre,AR-PP02,AR-RP01
+311,Belisario Roldan 1 LA8,,408411922,408411923,REOK,tercer posicion,,Casuarina cunninghamiana (Casuarina),8,diciembre,AR-PP02,AR-RP01
+312,Belisario Roldan 4950 FRENTE1,,408411924,408411925,REOK,Aceptado,,Liquidambar styraciflua (Liquidambar),12,diciembre,AR-PP01,AR-RP01
+313,Bonpland 1460 Exacta,,408411926,408411928,REOK,Aceptado,,Platanus x acerifolia (Platano),18,diciembre,AR-PP01,AR-RP02
+314,Borges Jorge Luis 2232 Exacta,,408411930,408411931,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),16,diciembre,AR-PP01,AR-RP02
+315,Borges Jorge Luis 2237 Exacta,,408411930,408411931,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),17,diciembre,AR-PP02,AR-RP02
+316,Borges Jorge Luis 2240 Exacta,,408411930,408411931,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),17,diciembre,AR-PP02,AR-RP02
+317,Borges Jorge Luis 2252 Exacta,,408411932,408411933,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
+318,Bullrich Intendente Av. 150 LD8,,408411934,408411935,REOK,Aceptado,,Enterolobium contortisiliquum (Timbo),9,diciembre,AR-PP01,AR-RP01
+319,Bullrich Intendente Av. 2 LA1,,408411934,408411935,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP02,AR-RP02
+320,Bullrich Intendente Av. 300 LD1,,408411936,408411937,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP01,AR-RP02
+321,Bullrich Intendente Av. 300 LD23,,408411936,408411937,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP02,AR-RP02
+322,Bullrich Intendente Av. 300 LD25,,408411936,408411937,REOK,tercer posicion,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP02,AR-RP02
+323,Cabrera José Antonio 4827 Exacta,,408411938,408411960,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
+324,Cabrera José Antonio 5046 Exacta,,408411961,408411962,REOK,Aceptado,,Melia azedarach (Paraiso),14,diciembre,AR-PP01,AR-RP02
+325,Cerviño Av. 4600 FRENTE1,,408411964,408411965,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),11,diciembre,AR-PP01,AR-RP01
+326,Cerviño Av. 4602 FRENTE1,,408411964,408411965,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),12,diciembre,AR-PP02,AR-RP01
+327,Cerviño Av. 4643 FRENTE1,,408411964,408411965,REOK,tercer posicion,,Tipuana Tipu (Tipa blanca),12,diciembre,AR-PP02,AR-RP01
+328,Cerviño Av. 4709 Exacta,,408411966,408411967,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
+329,Cerviño Av. 4747 LD3,,408411966,408411967,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP02,AR-RP02
+330,Charcas 3627 LA1,,408411968,408411969,REOK,Aceptado,,Ailanthus altissima (Arbol del cielo - Ailanto o Arbol de los dioses),18,diciembre,AR-PP01,AR-RP02
+331,Charcas 3776 Exacta,,408411970,408411971,REOK,Aceptado,,Persea americana (Palto),8,diciembre,AR-PP01,AR-RP01
+332,Charcas 3789 LA2,,408411970,408411971,REOK,segunda posicion,,Fraxinus sp. (Fresno),10,diciembre,AR-PP02,AR-RP01
+333,Charcas 3837 LA1,,408411972,408411973,REOK,Aceptado,,Fraxinus sp. (Fresno),12,diciembre,AR-PP01,AR-RP01
+334,Charcas 3999 LD1,,408411974,408411975,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),8,diciembre,AR-PP01,AR-RP01
+335,Charcas 4340 Exacta,,408411977,408411979,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),18,diciembre,AR-PP01,AR-RP02
+336,Charcas 4355 Exacta,,408411977,408411979,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),18,diciembre,AR-PP02,AR-RP02
+337,Charcas 4355 LA2,,408411977,408411979,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),21,diciembre,AR-PP02,AR-RP03
+338,Chenaut Indalecio Gral. Av. 1940 LA2,,408412021,408412023,REOK,Aceptado,,Fraxinus sp. (Fresno),16,diciembre,AR-PP01,AR-RP02
+339,Costa Rica 4751 Exacta,,408412025,408412027,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
+340,Darwin 1495 Exacta,,408412025,408412027,REOK,segunda posicion,,Fraxinus sp. (Fresno),14,diciembre,AR-PP02,AR-RP02
+341,Dorrego Av. 1707 LA15,,408412029,408412030,REOK,Aceptado,,Fraxinus americana (Fresno blanco americano),8,diciembre,AR-PP01,AR-RP01
+342,Dorrego Av. 3101 LD23,,408412032,408412033,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),24,diciembre,AR-PP01,AR-RP03
+343,Dorrego Av. 3101 LD23,,408412032,408412033,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),22,diciembre,AR-PP02,AR-RP03
+344,Dorrego Av. 3101 LD23,,408412032,408412033,REOK,tercer posicion,,Tipuana Tipu (Tipa blanca),24,diciembre,AR-PP02,AR-RP03
+345,Dorrego Av. 3550 FRENTE1,,408412034,408412035,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),8,diciembre,AR-PP01,AR-RP01
+346,Dorrego Av. 3600 LA23,,408412036,408412037,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),8,diciembre,AR-PP01,AR-RP01
+347,El Salvador 4235 Exacta,,408412080,408412081,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),15,diciembre,AR-PP01,AR-RP02
+348,El Salvador 5847 Exacta,,408412082,408412083,REOK,Aceptado,,Platanus x acerifolia (Platano),24,diciembre,AR-PP01,AR-RP03
+349,El Salvador 5848 Exacta,,408412082,408412083,REOK,segunda posicion,,Platanus x acerifolia (Platano),20,diciembre,AR-PP02,AR-RP02
+350,Figueroa Alcorta Presidente Av 4801 Exacta,,408412084,408412085,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP01,AR-RP02
+351,Figueroa Alcorta Presidente Av 4801 LD2,,408412084,408412085,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
+352,Figueroa Alcorta Presidente Av 4801 LD4,,408412084,408412085,REOK,tercer posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
+353,Figueroa Alcorta Presidente Av 4811 LA2,,408412086,408412087,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP01,AR-RP02
+354,Figueroa Alcorta Presidente Av 4811 LA4,,408412086,408412087,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
+355,Figueroa Alcorta Presidente Av 4811 LA5,,408412086,408412087,REOK,tercer posicion,,Tipuana Tipu (Tipa blanca),20,diciembre,AR-PP02,AR-RP02
+356,Figueroa Alcorta Presidente Av 4811 LA6,,408412088,408412089,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP01,AR-RP02
+357,Figueroa Alcorta Presidente Av 4811 LD1,,408412088,408412089,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
+358,Figueroa Alcorta Presidente Av 4811 LD5,,408412088,408412089,REOK,tercer posicion,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP02,AR-RP02
+359,Figueroa Alcorta Presidente Av 4811 LD7,,408412091,408412092,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),16,diciembre,AR-PP01,AR-RP02
+360,Figueroa Alcorta Presidente Av 4811 LD8,,408412091,408412092,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
+361,Figueroa Alcorta Presidente Av 5575 LA19,,408412093,408412094,REOK,Aceptado,,Platanus x acerifolia (Platano),18,diciembre,AR-PP01,AR-RP02
+362,Fray Justo Santa María de Oro 2175 Exacta,,408412095,408412097,REOK,Aceptado,,Platanus x acerifolia (Platano),26,diciembre,AR-PP01,AR-RP03
+363,García Teodoro 2316 Exacta,,408412098,408412099,REOK,Aceptado,,Platanus x acerifolia (Platano),25,diciembre,AR-PP01,AR-RP03
+364,García Teodoro 2317 Exacta,,408412098,408412099,REOK,segunda posicion,,Fraxinus sp. (Fresno),22,diciembre,AR-PP02,AR-RP03
+365,Godoy Cruz 2369 LA2,,408412120,408412121,REOK,Aceptado,,Platanus x acerifolia (Platano),23,diciembre,AR-PP01,AR-RP03
+366,Godoy Cruz 3056 LD3,,408412122,408412123,REOK,Aceptado,,Fraxinus sp. (Fresno),13,diciembre,AR-PP01,AR-RP02
+367,Godoy Cruz 3090 LD5,,408412124,408412125,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
+368,Godoy Cruz 3215 Exacta,,408412126,408412127,REOK,Aceptado,,Platanus x acerifolia (Platano),30,diciembre,AR-PP01,AR-RP03
+369,Godoy Cruz 3225 Exacta,,408412126,408412127,REOK,segunda posicion,,Platanus x acerifolia (Platano),30,diciembre,AR-PP02,AR-RP03
+370,Godoy Cruz 3232 Exacta,,408412126,408412127,REOK,tercer posicion,,Platanus x acerifolia (Platano),30,diciembre,AR-PP02,AR-RP03
+371,Godoy Cruz 3257 Exacta,,408412128,408412129,REOK,Aceptado,,Fraxinus sp. (Fresno),14,diciembre,AR-PP01,AR-RP02
+372,Godoy Cruz 3261 Exacta,,408412128,408412129,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP02,AR-RP02
+373,Godoy Cruz 3263 LA2,,408412128,408412129,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),11,diciembre,AR-PP02,AR-RP01
+374,Guatemala 4437 Exacta,,408412130,408412131,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),12,diciembre,AR-PP01,AR-RP01
+375,Guatemala 4445 Exacta,,408412130,408412131,REOK,segunda posicion,,Styphnolobium japonicum (Sofora japonica),17,diciembre,AR-PP02,AR-RP02
+376,Guatemala 5132 Exacta,,408412132,408412133,REOK,Aceptado,,Ficus benjamina (Ficus),15,diciembre,AR-PP01,AR-RP02
+377,Honduras 4031 Exacta,,408412134,408412135,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),26,diciembre,AR-PP01,AR-RP03
+378,Honduras 4039 Exacta,,408412134,408412135,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),26,diciembre,AR-PP02,AR-RP03
+379,Honduras 5488 LD1,,408412136,408412137,REOK,Aceptado,,Fraxinus sp. (Fresno),10,diciembre,AR-PP01,AR-RP01
+380,Malabia 2208 LD1,,408412138,408412139,REOK,Aceptado,,Fraxinus sp. (Fresno),17,diciembre,AR-PP01,AR-RP02
+381,Malabia 2215 LD1,,408412138,408412139,REOK,segunda posicion,,Fraxinus sp. (Fresno),16,diciembre,AR-PP02,AR-RP02
+382,Malabia 2222 Exacta,,408412138,408412139,REOK,tercer posicion,,Fraxinus sp. (Fresno),18,diciembre,AR-PP02,AR-RP02
+383,Malabia 2233 Exacta,,408412180,408412181,REOK,Aceptado,,Fraxinus sp. (Fresno),21,diciembre,AR-PP01,AR-RP03
+384,Malabia 2244 Exacta,,408412180,408412181,REOK,segunda posicion,,Robinia sp. (Robinia),18,diciembre,AR-PP02,AR-RP02
+385,Malabia 2252 Exacta,,408412180,408412181,REOK,tercer posicion,,Robinia sp. (Robinia),18,diciembre,AR-PP02,AR-RP02
+386,Malabia 2260 Exacta,,408412182,408412183,REOK,Aceptado,,Fraxinus sp. (Fresno),16,diciembre,AR-PP01,AR-RP02
+387,Malabia 2260 LD1,,408412182,408412183,REOK,segunda posicion,,Fraxinus sp. (Fresno),16,diciembre,AR-PP02,AR-RP02
+388,Malabia 2315 Exacta,,408412184,408412185,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),12,diciembre,AR-PP01,AR-RP01
+389,Malabia 2321 Exacta,,408412184,408412185,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),15,diciembre,AR-PP02,AR-RP02
+390,Malabia 2470 Exacta,,408412186,408412187,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),18,diciembre,AR-PP01,AR-RP02
+391,Mansilla Lucio N. Gral. 3640 Exacta,,408412188,408412189,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),12,diciembre,AR-PP01,AR-RP01
+392,Mansilla Lucio N. Gral. 4038 Exacta,,408412190,408412191,REOK,Aceptado,,Fraxinus sp. (Fresno),18,diciembre,AR-PP01,AR-RP02
+393,Mansilla Lucio N. Gral. 4072 Exacta,,408412190,408412191,REOK,segunda posicion,,Liquidambar styraciflua (Liquidambar),19,diciembre,AR-PP02,AR-RP02
+394,Nicaragua 5793 Exacta,,408412192,408412193,REOK,Aceptado,,Platanus x acerifolia (Platano),12,diciembre,AR-PP01,AR-RP01
+395,Nicaragua 5855 Exacta,,408412194,408412195,REOK,Aceptado,,Platanus x acerifolia (Platano),21,diciembre,AR-PP01,AR-RP03
+396,"Noble, Julio argentino 4045 LA25",,408412196,408412197,REOK,Aceptado,,Salix sp. (Sauce),7,diciembre,AR-PP01,AR-RP01
+397,"Noble, Julio Argentino 4045 LA26",,408412196,408412197,REOK,segunda posicion,,Salix sp. (Sauce),11,diciembre,AR-PP02,AR-RP01
+398,Olleros Av. 1528 LA6,,408412198,408412199,REOK,Aceptado,,Jacaranda mimosifolia (Jacaranda),6,diciembre,AR-PP01,AR-RP01
+399,Olleros Av. 1546 Exacta,,408412198,408412199,REOK,segunda posicion,,Jacaranda mimosifolia (Jacaranda),5,diciembre,AR-PP02,AR-RP01
+400,Olleros Av. 1546 LA2,,408412198,408412199,REOK,tercer posicion,,Jacaranda mimosifolia (Jacaranda),6,diciembre,AR-PP02,AR-RP01
+401,Ortiz de Ocampo Av. 3188 LD5,,408412200,408412201,REOK,Aceptado,,Acacia visco (Visco),11,diciembre,AR-PP01,AR-RP01
+402,Paraguay 3457 Exacta,,408412202,408412203,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),8,diciembre,AR-PP01,AR-RP01
+403,Paraguay 3967 Exacta,,408412204,408412205,REOK,Aceptado,,Jacaranda mimosifolia (Jacaranda),17,diciembre,AR-PP01,AR-RP02
+404,Rufino de Elizalde 2820 LD6,,408412206,408412207,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),13,diciembre,AR-PP01,AR-RP02
+405,Rufino de Elizalde 4820 LD2,,408412206,408412207,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),18,diciembre,AR-PP02,AR-RP02
+406,Rufino de Elizalde 4820 LD5,,408412206,408412207,REOK,tercer posicion,,Tipuana Tipu (Tipa blanca),13,diciembre,AR-PP02,AR-RP02
+407,Santa Fe Av. 4201 LA2,,408412208,408412209,REOK,Aceptado,,Jacaranda mimosifolia (Jacaranda),10,diciembre,AR-PP01,AR-RP01
+408,"Scalabrini Ortíz Raúl, Av 2375 Exacta",,408412210,408412211,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP01,AR-RP02
+409,Seguí Juan Francisco 4636 Exacta,,408412212,408412213,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),14,diciembre,AR-PP01,AR-RP02
+410,Seguí Juan Francisco 4653 LA1,,408412212,408412213,REOK,segunda posicion,,Acacia visco (Visco),10,diciembre,AR-PP02,AR-RP01
+411,Sinclair 2992 Exacta,,408412214,408412215,REOK,Aceptado,,Liquidambar styraciflua (Liquidambar),12,diciembre,AR-PP01,AR-RP01
+412,Sinclair 3017 LD2,,408412216,408412217,REOK,Aceptado,,Platanus x acerifolia (Platano),21,diciembre,AR-PP01,AR-RP03
+413,Sinclair 3022 Exacta,,408412216,408412217,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),12,diciembre,AR-PP02,AR-RP01
+414,Sinclair 3148 Exacta,,408412218,408412219,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),26,diciembre,AR-PP01,AR-RP03
+415,Uriarte 1967 Exacta,,408412220,408412221,REOK,Aceptado,,Ficus benjamina (Ficus),15,diciembre,AR-PP01,AR-RP02
 416,CHARCAS 3379,S01373079/26,,,INIC,,,,,,,AR-RP01
 417,LAS HERAS GENERAL AV. 3655,S01372719/26,,,INIC,,,,,,,AR-RP01
 418,,,,,,,,,,,,AR-RP01
