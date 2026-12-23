@@ -20,7 +20,7 @@ corta de los scripts de `_alertas`: "Carga de poda lineal").
 | Log / skip / memoria | `carga_poda_lineal.log` · `skip_carga_poda_lineal.txt` · `carga_poda_lineal_ordenes.json` |
 | Historial | `..\reportes\carga_poda_lineal_historial_YYYY-MM-DD.json` |
 | Tests | `test_carga_poda_lineal.py` · `..\_alertas\test_canal_poda_lineal_existentes.py` |
-| Horario | **sin tarea todavía** (se corre a mano). Va L-V **11:00** cuando Alexis confirme el disparador |
+| Horario | L-V **11:00** (`ArboladoGCBA_CargaPodaLineal_Diaria` → `run_carga_poda_lineal.bat`, log `scheduler_carga_poda_lineal.log`), desde el 23/12/2026. Corre sin cargar nada hasta que Alexis confirme el disparador |
 
 ## Qué se carga
 

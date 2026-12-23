@@ -11,7 +11,7 @@ así que un "0 pendientes, estructura OK" en el log es una corrida sana.
 
 | Flujo | Horario | Cómo se sabe que anduvo |
 |---|---|---|
-| Bajada de reclamos (SAP → Drive, desde el 15/12/2026) | 09:15 / 12:00 / 19:00 | `bajada_reclamos.log` · `reportes/bajada_reclamos_historial_*.json` |
+| Bajada de reclamos (SAP → Drive, desde el 15/12/2026) | 09:00 / 12:00 / 19:00 | `bajada_reclamos.log` · `reportes/bajada_reclamos_historial_*.json` |
 | Carga · Extracciones + cancelados | 10:15 | `extracciones.log` · `reportes/extracciones_historial_*.json` |
 | Carga · Corte de raíz + cancelados | 10:30 | `..\corte-raiz\scheduler.log` |
 | Carga · Agrandar plantera | 12:45 | `reportes/plantaciones_historial_*.json` |
@@ -19,7 +19,7 @@ así que un "0 pendientes, estructura OK" en el log es una corrida sana.
 | Problemas de intervención (deriva / cancela) | 13:15 / 15:00 | `intervencion.log` · `..\reportes\intervencion_historial_*.json` |
 | Aceptación · Puntuales aceptados | 14:45 | `puntuales_aceptados.log` · `reportes/puntuales_aceptados_historial_*.json` |
 | Aceptación · Poda lineal | 16:30 | `poda_lineal.log` |
-| Carga · Poda lineal (flujo nuevo, 22/12/2026) | **a mano**: sin disparador no carga nada; 11:00 cuando Alexis lo defina | `carga_poda_lineal.log` |
+| Carga · Poda lineal (flujo nuevo, 22/12/2026) | 11:00 (desde el 23/12); **sin disparador no carga nada** hasta que Alexis lo defina | `carga_poda_lineal.log` |
 | Aceptación · Reposiciones ejecutadas | 16:45 | `reposiciones.log` · `reportes/reposiciones_historial_*.json` |
 | Aceptación · Plantaciones | 17:00 | `reportes/aceptar_plantaciones_historial_*.json` |
 | Carga · Rubro B: espacios verdes | 13:45 | `..\espacios verdes\scheduler.log` |
