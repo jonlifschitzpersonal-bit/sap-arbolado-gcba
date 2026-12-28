@@ -216,6 +216,15 @@ def motivo_no_carga(f: FilaRubroB) -> Optional[str]:
                 f"parece cargada a mano sin anotar la orden; no se carga. Anotar el nº de "
                 f"orden en la col ARRE")
     if not f.aviso:
+        # Lo que además le falta va en el mismo renglón: si no, lo corrigen y
+        # vuelve al informe por el dato siguiente (28/12/2026, fila 39 y Roldán).
+        faltan = [n for n, falta in (
+            ("la CLAVE MODELO", not f.clave or _CLAVE_INVALIDA.match(f.clave)),
+            ("la cantidad (CANT)", not es_numero(f.cant))) if falta]
+        if faltan:
+            return (f"{f.ident()}: no tiene número de reclamo y además falta "
+                    f"{' y '.join(faltan)}. Sin reclamo la orden va por IW31 — no se carga "
+                    f"hasta que se complete en el Drive")
         return (f"{f.ident()}: no tiene número de reclamo. Sin reclamo la orden va por IW31 "
                 f"y falta definir con qué título (la col A no tiene encabezado) — no se "
                 f"carga hasta que se defina; por ahora, cargarla a mano")

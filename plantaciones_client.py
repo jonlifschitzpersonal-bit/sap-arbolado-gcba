@@ -331,13 +331,21 @@ def get_sheet_instance() -> gspread.Worksheet:
 # ---------------------------------------------------------------------------
 
 def msg_fecha_liberacion_vencida(row_index: int, direccion: str, aviso: str,
-                                 fecha_raw: str, estado: str) -> str:
+                                 fecha_raw: str, estado: str, arre: str = "",
+                                 arme: str = "") -> str:
     """Renglón del PDF de Guido para una fila con fecha de liberación pasada que
     nunca se cargó. Identifica con dirección + reclamo (no sólo el nº de fila)."""
     partes = [p for p in (" ".join(direccion.split()), " ".join(aviso.split())) if p]
     ident = f"Fila {row_index} ({' / '.join(partes)})" if partes else f"Fila {row_index}"
+    if arre and not arme:
+        # Ya tiene orden: decir "nunca llegó a OPER" hacía pensar que faltaba crearla
+        # (Dorrego 4019, Rep. Dominicana 3340 y Olleros 1806; 28/12/2026).
+        return (f"{ident}: ya tiene la orden {arre} pero le falta el ARME, y la fecha de "
+                f"liberación de orden ({fecha_raw}) ya pasó — la IA sólo carga las filas con la "
+                f"fecha del día. Si hay que completarla, poner la fecha de hoy en la columna "
+                f"'Fecha de liberacion de orden'; si ya no va, corregir el Estado SAP")
     return (f"{ident}: la fecha de liberación de orden es {fecha_raw} y la fila nunca llegó "
-            f"a OPER (Estado SAP '{estado or 'vacío'}') — el robot sólo carga las filas con la "
+            f"a OPER (Estado SAP '{estado or 'vacío'}') — la IA sólo carga las filas con la "
             f"fecha del día. Si todavía hay que liberarla, poner la fecha de hoy en la "
             f"columna 'Fecha de liberacion de orden'; si ya no va, corregir el Estado SAP")
 
@@ -410,7 +418,8 @@ def leer_filas_pendientes(
             # —la fecha la decide el área—: va al PDF de Guido para que la ponga
             # al día o la cierre. Jonathan, 16/12/2026.
             logger.warning(msg_fecha_liberacion_vencida(
-                row_index, col(cols.direccion), col(cols.aviso), fecha_liberacion_raw, estado))
+                row_index, col(cols.direccion), col(cols.aviso), fecha_liberacion_raw, estado,
+                col(cols.arre), col(cols.arme)))
             continue
         if fecha_liberacion != referencia:
             continue

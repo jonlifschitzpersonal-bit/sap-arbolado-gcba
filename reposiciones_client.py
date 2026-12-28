@@ -85,6 +85,14 @@ OBSERVACION_REPOSICION = "REPOSICION REALIZADA"
 # es reposicion/ Sacar unos buxus..."): no se carga ni se lista para revisar.
 NEGACION_REPOSICION = "NO ES REPOSICION"
 
+# Col 'Estado' (la del relevamiento, no 'Estado SAP'): 'Planificado' quiere decir
+# que el trabajo todavía no se hizo, así que no hay nada que corregir y no va al
+# informe de Guido (Jonathan, 28/12/2026: eran 12 de los 64 casos). Sólo afecta al
+# AVISO de las observaciones parecidas; lo que se carga no cambia. Es OPCIONAL,
+# como la col A: sin ese encabezado se avisa todo, igual que antes.
+HEADER_ESTADO_TRABAJO = "ESTADO"
+TRABAJO_SIN_HACER = "PLANIFICADO"
+
 # Estado de la col F que se procesa. Al 10/08/2026: 178 filas en INIC (el lote
 # pendiente) y 358 ya en REOK (las que se cargaron a mano).
 ESTADO_PROCESABLE = "INIC"
@@ -452,6 +460,8 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaReposicion]:
     data_rows = all_rows[FILA_PRIMER_DATO - 1:]
     idx_numero = next(
         (i for i, h in enumerate(header) if _norm_header(h) == HEADER_NUMERO), None)
+    idx_trabajo = next(
+        (i for i, h in enumerate(header) if _norm_header(h) == HEADER_ESTADO_TRABAJO), None)
 
     # Nº de orden anotado (col ARRE o ARME) -> filas donde aparece.
     filas_por_orden: dict[str, set[int]] = {}
@@ -503,6 +513,14 @@ def leer_filas_pendientes(dry_run: bool = False) -> list[FilaReposicion]:
                 nro = col(idx_numero) if idx_numero is not None else ""
                 extra = f", nro {nro}" if not direccion and nro else ""
                 obs = " ".join(observaciones.split())
+                trabajo = _normalizar(col(idx_trabajo)) if idx_trabajo is not None else ""
+                if trabajo == TRABAJO_SIN_HACER or col(cols.arre) or col(cols.arme):
+                    # Sin hacer, o ya con orden (Nicaragua 5117, cargada por
+                    # puntuales): no falta corregir nada.
+                    logger.info(f"Reposición que no se informa — '{direccion}' (fila "
+                                f"{row_index}{extra}): Estado '{col(idx_trabajo) if idx_trabajo is not None else ''}', "
+                                f"ARRE '{col(cols.arre)}', ARME '{col(cols.arme)}'")
+                    continue
                 parecidas.append(f"'{direccion}' (fila {row_index}{extra}): '{obs}'")
             continue
 
