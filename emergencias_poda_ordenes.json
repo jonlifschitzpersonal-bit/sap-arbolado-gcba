@@ -1,0 +1,420 @@
+{
+  "diciembre :: julian alvarez 1205 :: AR-P108 :: AR-RP01": {
+    "arre": "408407692",
+    "arme": "408407693",
+    "fecha": "2026-12-15T15:52:13",
+    "filas": [
+      37
+    ],
+    "direccion": "Julian Alvarez 1205",
+    "estado": "",
+    "titulo": "Julian Alvarez 1205 - EME PODA"
+  },
+  "diciembre :: gascon 1460 :: AR-P110 :: AR-RP02": {
+    "arre": "408407699",
+    "arme": "408407700",
+    "fecha": "2026-12-15T16:06:20",
+    "filas": [
+      34
+    ],
+    "direccion": "Gascon 1460",
+    "estado": "",
+    "titulo": "Gascon 1460 - EME PODA"
+  },
+  "diciembre :: godoy cruz 1724 la1 :: AR-P109 :: AR-RP01": {
+    "arre": "408407701",
+    "arme": "408407702",
+    "fecha": "2026-12-15T16:08:39",
+    "filas": [
+      38
+    ],
+    "direccion": "Godoy Cruz 1724 LA1",
+    "estado": "",
+    "titulo": "Godoy Cruz 1724 LA1 - EME PODA"
+  },
+  "diciembre :: silvio ruggieri 2944 la1 :: AR-P109 :: AR-RP01": {
+    "arre": "408407703",
+    "arme": "408407704",
+    "fecha": "2026-12-15T16:11:02",
+    "filas": [
+      43
+    ],
+    "direccion": "Silvio Ruggieri 2944 LA1",
+    "estado": "",
+    "titulo": "Silvio Ruggieri 2944 LA1 - EME PODA"
+  },
+  "diciembre :: maure 2200 2265 :: AR-P112 :: AR-RP03": {
+    "arre": "408407705",
+    "arme": "408407706",
+    "fecha": "2026-12-15T16:13:23",
+    "filas": [
+      44
+    ],
+    "direccion": "Maure 2200 2265",
+    "estado": "",
+    "titulo": "Maure 2200 2265 - EME PODA"
+  },
+  "diciembre :: cabello 3300 ex :: AR-P111 :: AR-RP02": {
+    "arre": "408407707",
+    "arme": "408407708",
+    "fecha": "2026-12-15T16:15:44",
+    "filas": [
+      46
+    ],
+    "direccion": "Cabello 3300 ex",
+    "estado": "",
+    "titulo": "Cabello 3300 ex - EME PODA"
+  },
+  "diciembre :: uriarte 1867 ex :: AR-P109 :: AR-RP01": {
+    "arre": "408407711",
+    "arme": "408407712",
+    "fecha": "2026-12-15T16:18:06",
+    "filas": [
+      47
+    ],
+    "direccion": "Uriarte 1867 ex",
+    "estado": "",
+    "titulo": "Uriarte 1867 ex - EME PODA"
+  },
+  "diciembre :: av int bulrrich 150 ld4 :: AR-P110 :: AR-RP02": {
+    "arre": "408407713",
+    "arme": "408407714",
+    "fecha": "2026-12-15T16:20:28",
+    "filas": [
+      48
+    ],
+    "direccion": "Av Int Bulrrich 150 LD4",
+    "estado": "",
+    "titulo": "Av Int Bulrrich 150 LD4 - EME PODA"
+  },
+  "diciembre :: arce 687 ex :: AR-P109 :: AR-RP01": {
+    "arre": "408407715",
+    "arme": "408407716",
+    "fecha": "2026-12-15T16:22:48",
+    "filas": [
+      49
+    ],
+    "direccion": "Arce 687 ex",
+    "estado": "",
+    "titulo": "Arce 687 ex - EME PODA"
+  },
+  "diciembre :: concepcion arenal 2323 ex :: AR-P109 :: AR-RP01": {
+    "arre": "408407717",
+    "arme": "408407718",
+    "fecha": "2026-12-15T16:25:07",
+    "filas": [
+      51
+    ],
+    "direccion": "Concepcion Arenal 2323 ex",
+    "estado": "",
+    "titulo": "Concepcion Arenal 2323 ex - EME PODA"
+  },
+  "diciembre :: plaza egipto :: AR-P111 :: AR-RP02": {
+    "arre": "408407719",
+    "arme": "408407740",
+    "fecha": "2026-12-15T16:27:27",
+    "filas": [
+      52
+    ],
+    "direccion": "Plaza Egipto",
+    "estado": "",
+    "titulo": "Plaza Egipto - EME PODA"
+  },
+  "diciembre :: malabia 2391 ex :: AR-P110 :: AR-RP02": {
+    "arre": "408407726",
+    "arme": "408407727",
+    "fecha": "2026-12-15T17:30:24",
+    "filas": [
+      45
+    ],
+    "direccion": "Malabia 2391 ex",
+    "estado": "",
+    "titulo": "Malabia 2391 ex - EME PODA"
+  },
+  "diciembre :: cabrera 5495 :: AR-P108 :: AR-RP01": {
+    "arre": "408407728",
+    "arme": "408407729",
+    "fecha": "2026-12-15T17:32:46",
+    "filas": [
+      54
+    ],
+    "direccion": "Cabrera 5495",
+    "estado": "",
+    "titulo": "Cabrera 5495 - EME PODA"
+  },
+  "diciembre :: paraguay 3475 :: AR-P108 :: AR-RP01": {
+    "arre": "408407730",
+    "arme": "408407731",
+    "fecha": "2026-12-15T17:35:07",
+    "filas": [
+      55
+    ],
+    "direccion": "Paraguay 3475",
+    "estado": "",
+    "titulo": "Paraguay 3475 - EME PODA"
+  },
+  "diciembre :: av scalabrini ortiz 2375 ex :: AR-P110 :: AR-RP02": {
+    "arre": "408407732",
+    "arme": "408407733",
+    "fecha": "2026-12-15T17:37:33",
+    "filas": [
+      56
+    ],
+    "direccion": "Av Scalabrini Ortiz 2375 ex",
+    "estado": "",
+    "titulo": "Av Scalabrini Ortiz 2375 ex - EME PODA"
+  },
+  "diciembre :: matienzo 1799 ex :: AR-P110 :: AR-RP02": {
+    "arre": "408407734",
+    "arme": "408407735",
+    "fecha": "2026-12-15T17:39:55",
+    "filas": [
+      57
+    ],
+    "direccion": "Matienzo 1799 ex",
+    "estado": "",
+    "titulo": "Matienzo 1799 ex - EME PODA"
+  },
+  "diciembre :: las heras 3283 ex :: AR-P109 :: AR-RP01": {
+    "arre": "408407736",
+    "arme": "408407737",
+    "fecha": "2026-12-15T17:42:16",
+    "filas": [
+      58
+    ],
+    "direccion": "Las Heras 3283 ex",
+    "estado": "",
+    "titulo": "Las Heras 3283 ex - EME PODA"
+  },
+  "diciembre :: ugarteche 3107 ex :: AR-P110 :: AR-RP02": {
+    "arre": "408407738",
+    "arme": "408407739",
+    "fecha": "2026-12-15T17:44:36",
+    "filas": [
+      61
+    ],
+    "direccion": "Ugarteche 3107 ex",
+    "estado": "",
+    "titulo": "Ugarteche 3107 ex - EME PODA"
+  },
+  "diciembre :: el salvador 5920 ex :: AR-P109 :: AR-RP01": {
+    "arre": "408407800",
+    "arme": "408407801",
+    "fecha": "2026-12-15T17:47:04",
+    "filas": [
+      62
+    ],
+    "direccion": "El Salvador 5920 ex",
+    "estado": "",
+    "titulo": "El Salvador 5920 ex - EME PODA"
+  },
+  "diciembre :: av dorrego 2289 ex :: AR-P110 :: AR-RP02": {
+    "arre": "408407802",
+    "arme": "408407803",
+    "fecha": "2026-12-15T17:49:29",
+    "filas": [
+      63
+    ],
+    "direccion": "Av Dorrego 2289 ex",
+    "estado": "",
+    "titulo": "Av Dorrego 2289 ex - EME PODA"
+  },
+  "diciembre :: gorriti 4231 ex :: AR-P108 :: AR-RP01": {
+    "arre": "408407804",
+    "arme": "408407805",
+    "fecha": "2026-12-15T17:51:53",
+    "filas": [
+      64
+    ],
+    "direccion": "Gorriti 4231 ex",
+    "estado": "",
+    "titulo": "Gorriti 4231 ex - EME PODA"
+  },
+  "diciembre :: gorriti 3690 ex :: AR-P109 :: AR-RP01": {
+    "arre": "408407806",
+    "arme": "408407807",
+    "fecha": "2026-12-15T17:54:20",
+    "filas": [
+      65
+    ],
+    "direccion": "Gorriti 3690 ex",
+    "estado": "",
+    "titulo": "Gorriti 3690 ex - EME PODA"
+  },
+  "diciembre :: salguero y cabrera :: AR-P110 :: AR-RP02": {
+    "arre": "408407808",
+    "arme": "408407809",
+    "fecha": "2026-12-15T17:56:46",
+    "filas": [
+      66
+    ],
+    "direccion": "Salguero y Cabrera",
+    "estado": "",
+    "titulo": "Salguero y Cabrera - EME PODA"
+  },
+  "diciembre :: darregueyra 2379 ex :: AR-P108 :: AR-RP01": {
+    "arre": "408407810",
+    "arme": "408407811",
+    "fecha": "2026-12-15T17:59:22",
+    "filas": [
+      68
+    ],
+    "direccion": "Darregueyra 2379 ex",
+    "estado": "",
+    "titulo": "Darregueyra 2379 ex - EME PODA"
+  },
+  "diciembre :: costa rica 5966 ex :: AR-P109 :: AR-RP01": {
+    "arre": "408408026",
+    "arme": "408408027",
+    "fecha": "2026-12-16T11:30:20",
+    "filas": [
+      71
+    ],
+    "direccion": "Costa Rica 5966 ex",
+    "estado": "",
+    "titulo": "Costa Rica 5966 ex - EME PODA"
+  },
+  "diciembre :: concepcion arenal 2445 ex :: AR-P108 :: AR-RP01": {
+    "arre": "408408030",
+    "arme": "408408031",
+    "fecha": "2026-12-16T11:32:47",
+    "filas": [
+      72
+    ],
+    "direccion": "Concepcion Arenal 2445 ex",
+    "estado": "",
+    "titulo": "Concepcion Arenal 2445 ex - EME PODA"
+  },
+  "diciembre :: araoz 1308 ex :: AR-P108 :: AR-RP01": {
+    "arre": "408409452",
+    "arme": "408409453",
+    "fecha": "2026-12-18T09:51:36",
+    "filas": [
+      67
+    ],
+    "direccion": "Araoz 1308 ex",
+    "estado": "",
+    "titulo": "Araoz 1308 ex - EME PODA"
+  },
+  "diciembre :: matienzo 1900 ld2 :: AR-P109 :: AR-RP01": {
+    "arre": "408409455",
+    "arme": "408409457",
+    "fecha": "2026-12-18T09:53:55",
+    "filas": [
+      74
+    ],
+    "direccion": "Matienzo 1900 LD2",
+    "estado": "",
+    "titulo": "Matienzo 1900 LD2 - EME PODA"
+  },
+  "diciembre :: soler 4167 ld1 :: AR-P110 :: AR-RP02": {
+    "arre": "408409459",
+    "arme": "408409461",
+    "fecha": "2026-12-18T09:56:14",
+    "filas": [
+      75
+    ],
+    "direccion": "Soler 4167 LD1",
+    "estado": "",
+    "titulo": "Soler 4167 LD1 - EME PODA"
+  },
+  "diciembre :: arce 931 ex :: AR-P110 :: AR-RP02": {
+    "arre": "408411303",
+    "arme": "408411304",
+    "fecha": "2026-12-22T11:30:22",
+    "filas": [
+      77
+    ],
+    "direccion": "Arce 931 ex",
+    "estado": "",
+    "titulo": "Arce 931 ex - EME PODA"
+  },
+  "diciembre :: san martin de tours 3196 ex :: AR-P110 :: AR-RP02": {
+    "arre": "408411305",
+    "arme": "408411308",
+    "fecha": "2026-12-22T11:32:18",
+    "filas": [
+      79
+    ],
+    "direccion": "San Martin de Tours 3196 ex",
+    "estado": "",
+    "titulo": "San Martin de Tours 3196 ex - EME PODA"
+  },
+  "diciembre :: soler 5747 ex :: AR-P111 :: AR-RP02": {
+    "arre": "408411769",
+    "arme": "408411770",
+    "fecha": "2026-12-23T11:30:21",
+    "filas": [
+      80
+    ],
+    "direccion": "Soler 5747 ex",
+    "estado": "",
+    "titulo": "Soler 5747 ex - EME PODA"
+  },
+  "diciembre :: scalabrini ortiz 2785 ex :: AR-P108 :: AR-RP01": {
+    "arre": "408411771",
+    "arme": "408411772",
+    "fecha": "2026-12-23T11:32:12",
+    "filas": [
+      81
+    ],
+    "direccion": "Scalabrini Ortiz 2785 ex",
+    "estado": "",
+    "titulo": "Scalabrini Ortiz 2785 ex - EME PODA"
+  },
+  "diciembre :: soldado de la independencia 1312 :: AR-P111 :: AR-RP02": {
+    "arre": "408411773",
+    "arme": "408411774",
+    "fecha": "2026-12-23T11:33:56",
+    "filas": [
+      82
+    ],
+    "direccion": "SOLDADO DE LA INDEPENDENCIA 1312",
+    "estado": "",
+    "titulo": "SOLDADO DE LA INDEPENDENCIA 1 - EME PODA"
+  },
+  "diciembre :: soldado de la independencia 1314 :: AR-P109 :: AR-RP01": {
+    "arre": "408411775",
+    "arme": "408411776",
+    "fecha": "2026-12-23T11:35:38",
+    "filas": [
+      83
+    ],
+    "direccion": "SOLDADO DE LA INDEPENDENCIA 1314",
+    "estado": "",
+    "titulo": "SOLDADO DE LA INDEPENDENCIA 1 - EME PODA"
+  },
+  "diciembre :: matienzo 2610 :: AR-P110 :: AR-RP02": {
+    "arre": "408412230",
+    "arme": "408412231",
+    "fecha": "2026-12-24T11:30:24",
+    "filas": [
+      84
+    ],
+    "direccion": "matienzo 2610",
+    "estado": "",
+    "titulo": "matienzo 2610 - EME PODA"
+  },
+  "diciembre :: amenabara 373 :: AR-P110 :: AR-RP02": {
+    "arre": "408412232",
+    "arme": "408412233",
+    "fecha": "2026-12-24T11:32:11",
+    "filas": [
+      85
+    ],
+    "direccion": "AMENABARA 373",
+    "estado": "",
+    "titulo": "AMENABARA 373 - EME PODA"
+  },
+  "diciembre :: libertador y sinclair :: AR-P109 :: AR-RP01": {
+    "arre": "408412234",
+    "arme": "408412235",
+    "fecha": "2026-12-24T11:33:52",
+    "filas": [
+      86
+    ],
+    "direccion": "LIBERTADOR Y SINCLAIR",
+    "estado": "",
+    "titulo": "LIBERTADOR Y SINCLAIR - EME PODA"
+  }
+}

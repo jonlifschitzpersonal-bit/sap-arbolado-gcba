@@ -1,0 +1,128 @@
+{
+ "408384578": {
+  "aufnr": "408384578",
+  "clase": "ARRE",
+  "titulo": "zabala 2200 - PODA LINEAL",
+  "status": "EJEC",
+  "ingpr": "ARC",
+  "ilart": "V26",
+  "operaciones": [
+   [
+    "AR-RP03",
+    ""
+   ],
+   [
+    "AR-P311",
+    ""
+   ]
+  ],
+  "stort": "0022",
+  "beber": "C14",
+  "eqfnr": "10/2026"
+ },
+ "408384579": {
+  "aufnr": "408384579",
+  "clase": "ARME",
+  "titulo": "zabala 2200 - PODA LINEAL",
+  "status": "EJEC",
+  "ingpr": "ARC",
+  "ilart": "V26",
+  "operaciones": [
+   [
+    "AR-RP03",
+    ""
+   ],
+   [
+    "AR-P311",
+    ""
+   ]
+  ],
+  "stort": "0022",
+  "beber": "C14",
+  "eqfnr": "10/2026"
+ },
+ "408386254": {
+  "aufnr": "408386254",
+  "clase": "ARRE",
+  "titulo": "CNEL DIAZ 2400 - PODA LINEAL",
+  "status": "EJEC",
+  "ingpr": "ARC",
+  "ilart": "V26",
+  "operaciones": [
+   [
+    "AR-RP01",
+    ""
+   ],
+   [
+    "AR-P311",
+    ""
+   ]
+  ],
+  "stort": "0022",
+  "beber": "C14",
+  "eqfnr": "10/2026"
+ },
+ "408386255": {
+  "aufnr": "408386255",
+  "clase": "ARME",
+  "titulo": "CNEL DIAZ 2400 - PODA LINEAL",
+  "status": "EJEC",
+  "ingpr": "ARC",
+  "ilart": "V26",
+  "operaciones": [
+   [
+    "AR-RP01",
+    ""
+   ],
+   [
+    "AR-P311",
+    ""
+   ]
+  ],
+  "stort": "0022",
+  "beber": "C14",
+  "eqfnr": "10/2026"
+ },
+ "408386252": {
+  "aufnr": "408386252",
+  "clase": "ARRE",
+  "titulo": "CNEL DIAZ 2500 - PODA LINEAL",
+  "status": "EJEC",
+  "ingpr": "ARC",
+  "ilart": "V26",
+  "operaciones": [
+   [
+    "AR-RP01",
+    ""
+   ],
+   [
+    "AR-P311",
+    ""
+   ]
+  ],
+  "stort": "0022",
+  "beber": "C14",
+  "eqfnr": "10/2026"
+ },
+ "408386253": {
+  "aufnr": "408386253",
+  "clase": "ARME",
+  "titulo": "CNEL DIAZ 2500 - PODA LINEAL",
+  "status": "EJEC",
+  "ingpr": "ARC",
+  "ilart": "V26",
+  "operaciones": [
+   [
+    "AR-RP01",
+    ""
+   ],
+   [
+    "AR-P311",
+    ""
+   ]
+  ],
+  "stort": "0022",
+  "beber": "C14",
+  "eqfnr": "10/2026"
+ }
+}

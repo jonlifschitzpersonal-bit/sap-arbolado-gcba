@@ -1,0 +1,40 @@
+[
+  {
+    "inicio": "2026-12-18T09:39:47.073747",
+    "fin": "2026-12-18T09:40:25.829449",
+    "total_casos": 1,
+    "posiciones_agregadas": 2,
+    "exitosos": [
+      {
+        "aviso": "S01338703/26",
+        "orden": "408408288",
+        "arme": "408408289",
+        "posiciones": 2
+      }
+    ],
+    "errores": [],
+    "omitidos_por_status": []
+  },
+  {
+    "inicio": "2026-12-18T15:17:34.053452",
+    "fin": "2026-12-18T15:19:11.900658",
+    "total_casos": 2,
+    "posiciones_agregadas": 2,
+    "exitosos": [
+      {
+        "aviso": "S01344177/26",
+        "orden": "408409439",
+        "arme": "408409440",
+        "posiciones": 2
+      }
+    ],
+    "errores": [],
+    "omitidos_por_status": [
+      {
+        "aviso": "S01348274/26",
+        "orden": "408410053",
+        "status": "TFIN"
+      }
+    ]
+  }
+]

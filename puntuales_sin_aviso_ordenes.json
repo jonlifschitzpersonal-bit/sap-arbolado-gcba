@@ -1596,5 +1596,744 @@
     ],
     "estado": "",
     "titulo": "Malabia 1340 Exacta PPU"
+  },
+  "diciembre :: 11 de septiembre de 1888 1233 exacta | 11 de septiembre de 1888 1236 exacta | 11 de septiembre de 1888 1236 ld1": {
+    "arre": "408411902",
+    "arme": "408411903",
+    "fecha": "2026-12-23T14:30:23",
+    "filas": [
+      298,
+      299,
+      300
+    ],
+    "estado": "",
+    "titulo": "11 de Septiembre de 1888 1233 Exacta PPU"
+  },
+  "diciembre :: 11 de septiembre de 1888 1249 la1": {
+    "arre": "408411905",
+    "arme": "408411906",
+    "fecha": "2026-12-23T14:32:35",
+    "filas": [
+      301
+    ],
+    "estado": "",
+    "titulo": "11 de Septiembre de 1888 1249 LA1 PPU"
+  },
+  "diciembre :: 11 de septiembre de 1888 1315 la2": {
+    "arre": "408411907",
+    "arme": "408411908",
+    "fecha": "2026-12-23T14:34:09",
+    "filas": [
+      302
+    ],
+    "estado": "",
+    "titulo": "11 de Septiembre de 1888 1315 LA2 PPU"
+  },
+  "diciembre :: alvarez julian 2184 exacta": {
+    "arre": "408411909",
+    "arme": "408411911",
+    "fecha": "2026-12-23T14:35:45",
+    "filas": [
+      303
+    ],
+    "estado": "",
+    "titulo": "Alvarez Julián 2184 Exacta PPU"
+  },
+  "diciembre :: alvarez julian 2387 la1 | alvarez julian 2395 la2": {
+    "arre": "408411913",
+    "arme": "408411915",
+    "fecha": "2026-12-23T14:37:19",
+    "filas": [
+      304,
+      305
+    ],
+    "estado": "",
+    "titulo": "Alvarez Julián 2387 LA1 PPU"
+  },
+  "diciembre :: ancon 5120 exacta": {
+    "arre": "408411917",
+    "arme": "408411918",
+    "fecha": "2026-12-23T14:39:13",
+    "filas": [
+      306
+    ],
+    "estado": "",
+    "titulo": "Ancon 5120 Exacta PPU"
+  },
+  "diciembre :: av. sarmiento 2874 la6 | av. sarmiento 2874 ld7": {
+    "arre": "408411920",
+    "arme": "408411921",
+    "fecha": "2026-12-23T14:40:48",
+    "filas": [
+      307,
+      308
+    ],
+    "estado": "",
+    "titulo": "Av. Sarmiento 2874 LA6 PPU"
+  },
+  "diciembre :: belisario roldan 1 la10 | belisario roldan 1 la12 | belisario roldan 1 la8": {
+    "arre": "408411922",
+    "arme": "408411923",
+    "fecha": "2026-12-23T14:42:43",
+    "filas": [
+      309,
+      310,
+      311
+    ],
+    "estado": "",
+    "titulo": "Belisario Roldan 1 LA10 PPU"
+  },
+  "diciembre :: belisario roldan 4950 frente1": {
+    "arre": "408411924",
+    "arme": "408411925",
+    "fecha": "2026-12-23T14:44:58",
+    "filas": [
+      312
+    ],
+    "estado": "",
+    "titulo": "Belisario Roldan 4950 FRENTE1 PPU"
+  },
+  "diciembre :: bonpland 1460 exacta": {
+    "arre": "408411926",
+    "arme": "408411928",
+    "fecha": "2026-12-23T14:46:33",
+    "filas": [
+      313
+    ],
+    "estado": "",
+    "titulo": "Bonpland 1460 Exacta PPU"
+  },
+  "diciembre :: borges jorge luis 2232 exacta | borges jorge luis 2237 exacta | borges jorge luis 2240 exacta": {
+    "arre": "408411930",
+    "arme": "408411931",
+    "fecha": "2026-12-23T14:48:08",
+    "filas": [
+      314,
+      315,
+      316
+    ],
+    "estado": "",
+    "titulo": "Borges Jorge Luis 2232 Exacta PPU"
+  },
+  "diciembre :: borges jorge luis 2252 exacta": {
+    "arre": "408411932",
+    "arme": "408411933",
+    "fecha": "2026-12-23T14:50:19",
+    "filas": [
+      317
+    ],
+    "estado": "",
+    "titulo": "Borges Jorge Luis 2252 Exacta PPU"
+  },
+  "diciembre :: bullrich intendente av. 150 ld8 | bullrich intendente av. 2 la1": {
+    "arre": "408411934",
+    "arme": "408411935",
+    "fecha": "2026-12-23T14:51:54",
+    "filas": [
+      318,
+      319
+    ],
+    "estado": "",
+    "titulo": "Bullrich Intendente Av. 150 LD8 PPU"
+  },
+  "diciembre :: bullrich intendente av. 300 ld1 | bullrich intendente av. 300 ld23 | bullrich intendente av. 300 ld25": {
+    "arre": "408411936",
+    "arme": "408411937",
+    "fecha": "2026-12-23T14:53:49",
+    "filas": [
+      320,
+      321,
+      322
+    ],
+    "estado": "",
+    "titulo": "Bullrich Intendente Av. 300 LD1 PPU"
+  },
+  "diciembre :: cabrera jose antonio 4827 exacta": {
+    "arre": "408411938",
+    "arme": "408411960",
+    "fecha": "2026-12-23T14:56:00",
+    "filas": [
+      323
+    ],
+    "estado": "",
+    "titulo": "Cabrera José Antonio 4827 Exacta PPU"
+  },
+  "diciembre :: cabrera jose antonio 5046 exacta": {
+    "arre": "408411961",
+    "arme": "408411962",
+    "fecha": "2026-12-23T14:57:36",
+    "filas": [
+      324
+    ],
+    "estado": "",
+    "titulo": "Cabrera José Antonio 5046 Exacta PPU"
+  },
+  "diciembre :: cervino av. 4600 frente1 | cervino av. 4602 frente1 | cervino av. 4643 frente1": {
+    "arre": "408411964",
+    "arme": "408411965",
+    "fecha": "2026-12-23T14:59:10",
+    "filas": [
+      325,
+      326,
+      327
+    ],
+    "estado": "",
+    "titulo": "Cerviño Av. 4600 FRENTE1 PPU"
+  },
+  "diciembre :: cervino av. 4709 exacta | cervino av. 4747 ld3": {
+    "arre": "408411966",
+    "arme": "408411967",
+    "fecha": "2026-12-23T15:01:20",
+    "filas": [
+      328,
+      329
+    ],
+    "estado": "",
+    "titulo": "Cerviño Av. 4709 Exacta PPU"
+  },
+  "diciembre :: charcas 3627 la1": {
+    "arre": "408411968",
+    "arme": "408411969",
+    "fecha": "2026-12-23T15:03:15",
+    "filas": [
+      330
+    ],
+    "estado": "",
+    "titulo": "Charcas 3627 LA1 PPU"
+  },
+  "diciembre :: charcas 3776 exacta | charcas 3789 la2": {
+    "arre": "408411970",
+    "arme": "408411971",
+    "fecha": "2026-12-23T15:04:50",
+    "filas": [
+      331,
+      332
+    ],
+    "estado": "",
+    "titulo": "Charcas 3776 Exacta PPU"
+  },
+  "diciembre :: charcas 3837 la1": {
+    "arre": "408411972",
+    "arme": "408411973",
+    "fecha": "2026-12-23T15:06:44",
+    "filas": [
+      333
+    ],
+    "estado": "",
+    "titulo": "Charcas 3837 LA1 PPU"
+  },
+  "diciembre :: charcas 3999 ld1": {
+    "arre": "408411974",
+    "arme": "408411975",
+    "fecha": "2026-12-23T15:08:20",
+    "filas": [
+      334
+    ],
+    "estado": "",
+    "titulo": "Charcas 3999 LD1 PPU"
+  },
+  "diciembre :: charcas 4340 exacta | charcas 4355 exacta | charcas 4355 la2": {
+    "arre": "408411977",
+    "arme": "408411979",
+    "fecha": "2026-12-23T15:09:56",
+    "filas": [
+      335,
+      336,
+      337
+    ],
+    "estado": "",
+    "titulo": "Charcas 4340 Exacta PPU"
+  },
+  "diciembre :: chenaut indalecio gral. av. 1940 la2": {
+    "arre": "408412021",
+    "arme": "408412023",
+    "fecha": "2026-12-23T15:12:09",
+    "filas": [
+      338
+    ],
+    "estado": "",
+    "titulo": "Chenaut Indalecio Gral. Av. 1940 LA2 PPU"
+  },
+  "diciembre :: costa rica 4751 exacta | darwin 1495 exacta": {
+    "arre": "408412025",
+    "arme": "408412027",
+    "fecha": "2026-12-23T15:13:44",
+    "filas": [
+      339,
+      340
+    ],
+    "estado": "",
+    "titulo": "Costa Rica 4751 Exacta PPU"
+  },
+  "diciembre :: dorrego av. 1707 la15": {
+    "arre": "408412029",
+    "arme": "408412030",
+    "fecha": "2026-12-23T15:15:40",
+    "filas": [
+      341
+    ],
+    "estado": "",
+    "titulo": "Dorrego Av. 1707 LA15 PPU"
+  },
+  "diciembre :: dorrego av. 3101 ld23 | dorrego av. 3101 ld23 | dorrego av. 3101 ld23": {
+    "arre": "408412032",
+    "arme": "408412033",
+    "fecha": "2026-12-23T15:17:14",
+    "filas": [
+      342,
+      343,
+      344
+    ],
+    "estado": "",
+    "titulo": "Dorrego Av. 3101 LD23 PPU"
+  },
+  "diciembre :: dorrego av. 3550 frente1": {
+    "arre": "408412034",
+    "arme": "408412035",
+    "fecha": "2026-12-23T15:19:22",
+    "filas": [
+      345
+    ],
+    "estado": "",
+    "titulo": "Dorrego Av. 3550 FRENTE1 PPU"
+  },
+  "diciembre :: dorrego av. 3600 la23": {
+    "arre": "408412036",
+    "arme": "408412037",
+    "fecha": "2026-12-23T15:20:57",
+    "filas": [
+      346
+    ],
+    "estado": "",
+    "titulo": "Dorrego Av. 3600 LA23 PPU"
+  },
+  "diciembre :: el salvador 4235 exacta": {
+    "arre": "408412080",
+    "arme": "408412081",
+    "fecha": "2026-12-23T15:22:33",
+    "filas": [
+      347
+    ],
+    "estado": "",
+    "titulo": "El Salvador 4235 Exacta PPU"
+  },
+  "diciembre :: el salvador 5847 exacta | el salvador 5848 exacta": {
+    "arre": "408412082",
+    "arme": "408412083",
+    "fecha": "2026-12-23T15:24:08",
+    "filas": [
+      348,
+      349
+    ],
+    "estado": "",
+    "titulo": "El Salvador 5847 Exacta PPU"
+  },
+  "diciembre :: figueroa alcorta presidente av 4801 exacta | figueroa alcorta presidente av 4801 ld2 | figueroa alcorta presidente av 4801 ld4": {
+    "arre": "408412084",
+    "arme": "408412085",
+    "fecha": "2026-12-23T15:26:03",
+    "filas": [
+      350,
+      351,
+      352
+    ],
+    "estado": "",
+    "titulo": "Figueroa Alcorta Presidente Av 4801 PPU"
+  },
+  "diciembre :: figueroa alcorta presidente av 4811 la2 | figueroa alcorta presidente av 4811 la4 | figueroa alcorta presidente av 4811 la5": {
+    "arre": "408412086",
+    "arme": "408412087",
+    "fecha": "2026-12-23T15:28:15",
+    "filas": [
+      353,
+      354,
+      355
+    ],
+    "estado": "",
+    "titulo": "Figueroa Alcorta Presidente Av 4811 PPU"
+  },
+  "diciembre :: figueroa alcorta presidente av 4811 la6 | figueroa alcorta presidente av 4811 ld1 | figueroa alcorta presidente av 4811 ld5": {
+    "arre": "408412088",
+    "arme": "408412089",
+    "fecha": "2026-12-23T15:30:30",
+    "filas": [
+      356,
+      357,
+      358
+    ],
+    "estado": "",
+    "titulo": "Figueroa Alcorta Presidente Av 4811 PPU"
+  },
+  "diciembre :: figueroa alcorta presidente av 4811 ld7 | figueroa alcorta presidente av 4811 ld8": {
+    "arre": "408412091",
+    "arme": "408412092",
+    "fecha": "2026-12-23T15:32:40",
+    "filas": [
+      359,
+      360
+    ],
+    "estado": "",
+    "titulo": "Figueroa Alcorta Presidente Av 4811 PPU"
+  },
+  "diciembre :: figueroa alcorta presidente av 5575 la19": {
+    "arre": "408412093",
+    "arme": "408412094",
+    "fecha": "2026-12-23T15:34:37",
+    "filas": [
+      361
+    ],
+    "estado": "",
+    "titulo": "Figueroa Alcorta Presidente Av 5575 PPU"
+  },
+  "diciembre :: fray justo santa maria de oro 2175 exacta": {
+    "arre": "408412095",
+    "arme": "408412097",
+    "fecha": "2026-12-23T15:36:12",
+    "filas": [
+      362
+    ],
+    "estado": "",
+    "titulo": "Fray Justo Santa María de Oro 2175 E PPU"
+  },
+  "diciembre :: garcia teodoro 2316 exacta | garcia teodoro 2317 exacta": {
+    "arre": "408412098",
+    "arme": "408412099",
+    "fecha": "2026-12-23T15:37:46",
+    "filas": [
+      363,
+      364
+    ],
+    "estado": "",
+    "titulo": "García Teodoro 2316 Exacta PPU"
+  },
+  "diciembre :: godoy cruz 2369 la2": {
+    "arre": "408412120",
+    "arme": "408412121",
+    "fecha": "2026-12-23T15:39:41",
+    "filas": [
+      365
+    ],
+    "estado": "",
+    "titulo": "Godoy Cruz 2369 LA2 PPU"
+  },
+  "diciembre :: godoy cruz 3056 ld3": {
+    "arre": "408412122",
+    "arme": "408412123",
+    "fecha": "2026-12-23T15:41:15",
+    "filas": [
+      366
+    ],
+    "estado": "",
+    "titulo": "Godoy Cruz 3056 LD3 PPU"
+  },
+  "diciembre :: godoy cruz 3090 ld5": {
+    "arre": "408412124",
+    "arme": "408412125",
+    "fecha": "2026-12-23T15:42:50",
+    "filas": [
+      367
+    ],
+    "estado": "",
+    "titulo": "Godoy Cruz 3090 LD5 PPU"
+  },
+  "diciembre :: godoy cruz 3215 exacta | godoy cruz 3225 exacta | godoy cruz 3232 exacta": {
+    "arre": "408412126",
+    "arme": "408412127",
+    "fecha": "2026-12-23T15:44:25",
+    "filas": [
+      368,
+      369,
+      370
+    ],
+    "estado": "",
+    "titulo": "Godoy Cruz 3215 Exacta PPU"
+  },
+  "diciembre :: godoy cruz 3257 exacta | godoy cruz 3261 exacta | godoy cruz 3263 la2": {
+    "arre": "408412128",
+    "arme": "408412129",
+    "fecha": "2026-12-23T15:46:35",
+    "filas": [
+      371,
+      372,
+      373
+    ],
+    "estado": "",
+    "titulo": "Godoy Cruz 3257 Exacta PPU"
+  },
+  "diciembre :: guatemala 4437 exacta | guatemala 4445 exacta": {
+    "arre": "408412130",
+    "arme": "408412131",
+    "fecha": "2026-12-23T15:48:48",
+    "filas": [
+      374,
+      375
+    ],
+    "estado": "",
+    "titulo": "Guatemala 4437 Exacta PPU"
+  },
+  "diciembre :: guatemala 5132 exacta": {
+    "arre": "408412132",
+    "arme": "408412133",
+    "fecha": "2026-12-23T15:50:42",
+    "filas": [
+      376
+    ],
+    "estado": "",
+    "titulo": "Guatemala 5132 Exacta PPU"
+  },
+  "diciembre :: honduras 4031 exacta | honduras 4039 exacta": {
+    "arre": "408412134",
+    "arme": "408412135",
+    "fecha": "2026-12-23T15:52:17",
+    "filas": [
+      377,
+      378
+    ],
+    "estado": "",
+    "titulo": "Honduras 4031 Exacta PPU"
+  },
+  "diciembre :: honduras 5488 ld1": {
+    "arre": "408412136",
+    "arme": "408412137",
+    "fecha": "2026-12-23T15:54:11",
+    "filas": [
+      379
+    ],
+    "estado": "",
+    "titulo": "Honduras 5488 LD1 PPU"
+  },
+  "diciembre :: malabia 2208 ld1 | malabia 2215 ld1 | malabia 2222 exacta": {
+    "arre": "408412138",
+    "arme": "408412139",
+    "fecha": "2026-12-23T15:55:45",
+    "filas": [
+      380,
+      381,
+      382
+    ],
+    "estado": "",
+    "titulo": "Malabia 2208 LD1 PPU"
+  },
+  "diciembre :: malabia 2233 exacta | malabia 2244 exacta | malabia 2252 exacta": {
+    "arre": "408412180",
+    "arme": "408412181",
+    "fecha": "2026-12-23T15:57:55",
+    "filas": [
+      383,
+      384,
+      385
+    ],
+    "estado": "",
+    "titulo": "Malabia 2233 Exacta PPU"
+  },
+  "diciembre :: malabia 2260 exacta | malabia 2260 ld1": {
+    "arre": "408412182",
+    "arme": "408412183",
+    "fecha": "2026-12-23T16:00:07",
+    "filas": [
+      386,
+      387
+    ],
+    "estado": "",
+    "titulo": "Malabia 2260 Exacta PPU"
+  },
+  "diciembre :: malabia 2315 exacta | malabia 2321 exacta": {
+    "arre": "408412184",
+    "arme": "408412185",
+    "fecha": "2026-12-23T16:02:03",
+    "filas": [
+      388,
+      389
+    ],
+    "estado": "",
+    "titulo": "Malabia 2315 Exacta PPU"
+  },
+  "diciembre :: malabia 2470 exacta": {
+    "arre": "408412186",
+    "arme": "408412187",
+    "fecha": "2026-12-23T16:03:59",
+    "filas": [
+      390
+    ],
+    "estado": "",
+    "titulo": "Malabia 2470 Exacta PPU"
+  },
+  "diciembre :: mansilla lucio n. gral. 3640 exacta": {
+    "arre": "408412188",
+    "arme": "408412189",
+    "fecha": "2026-12-23T16:05:34",
+    "filas": [
+      391
+    ],
+    "estado": "",
+    "titulo": "Mansilla Lucio N. Gral. 3640 Exacta PPU"
+  },
+  "diciembre :: mansilla lucio n. gral. 4038 exacta | mansilla lucio n. gral. 4072 exacta": {
+    "arre": "408412190",
+    "arme": "408412191",
+    "fecha": "2026-12-23T16:07:09",
+    "filas": [
+      392,
+      393
+    ],
+    "estado": "",
+    "titulo": "Mansilla Lucio N. Gral. 4038 Exacta PPU"
+  },
+  "diciembre :: nicaragua 5793 exacta": {
+    "arre": "408412192",
+    "arme": "408412193",
+    "fecha": "2026-12-23T16:09:03",
+    "filas": [
+      394
+    ],
+    "estado": "",
+    "titulo": "Nicaragua 5793 Exacta PPU"
+  },
+  "diciembre :: nicaragua 5855 exacta": {
+    "arre": "408412194",
+    "arme": "408412195",
+    "fecha": "2026-12-23T16:10:38",
+    "filas": [
+      395
+    ],
+    "estado": "",
+    "titulo": "Nicaragua 5855 Exacta PPU"
+  },
+  "diciembre :: noble, julio argentino 4045 la25 | noble, julio argentino 4045 la26": {
+    "arre": "408412196",
+    "arme": "408412197",
+    "fecha": "2026-12-23T16:12:13",
+    "filas": [
+      396,
+      397
+    ],
+    "estado": "",
+    "titulo": "Noble, Julio argentino 4045 LA25 PPU"
+  },
+  "diciembre :: olleros av. 1528 la6 | olleros av. 1546 exacta | olleros av. 1546 la2": {
+    "arre": "408412198",
+    "arme": "408412199",
+    "fecha": "2026-12-23T16:14:08",
+    "filas": [
+      398,
+      399,
+      400
+    ],
+    "estado": "",
+    "titulo": "Olleros Av. 1528 LA6 PPU"
+  },
+  "diciembre :: ortiz de ocampo av. 3188 ld5": {
+    "arre": "408412200",
+    "arme": "408412201",
+    "fecha": "2026-12-23T16:16:19",
+    "filas": [
+      401
+    ],
+    "estado": "",
+    "titulo": "Ortiz de Ocampo Av. 3188 LD5 PPU"
+  },
+  "diciembre :: paraguay 3457 exacta": {
+    "arre": "408412202",
+    "arme": "408412203",
+    "fecha": "2026-12-23T16:17:53",
+    "filas": [
+      402
+    ],
+    "estado": "",
+    "titulo": "Paraguay 3457 Exacta PPU"
+  },
+  "diciembre :: paraguay 3967 exacta": {
+    "arre": "408412204",
+    "arme": "408412205",
+    "fecha": "2026-12-23T16:19:27",
+    "filas": [
+      403
+    ],
+    "estado": "",
+    "titulo": "Paraguay 3967 Exacta PPU"
+  },
+  "diciembre :: rufino de elizalde 2820 ld6 | rufino de elizalde 4820 ld2 | rufino de elizalde 4820 ld5": {
+    "arre": "408412206",
+    "arme": "408412207",
+    "fecha": "2026-12-23T16:21:02",
+    "filas": [
+      404,
+      405,
+      406
+    ],
+    "estado": "",
+    "titulo": "Rufino de Elizalde 2820 LD6 PPU"
+  },
+  "diciembre :: santa fe av. 4201 la2": {
+    "arre": "408412208",
+    "arme": "408412209",
+    "fecha": "2026-12-23T16:23:11",
+    "filas": [
+      407
+    ],
+    "estado": "",
+    "titulo": "Santa Fe Av. 4201 LA2 PPU"
+  },
+  "diciembre :: scalabrini ortiz raul, av 2375 exacta": {
+    "arre": "408412210",
+    "arme": "408412211",
+    "fecha": "2026-12-23T16:24:45",
+    "filas": [
+      408
+    ],
+    "estado": "",
+    "titulo": "Scalabrini Ortíz Raúl, Av 2375 Exact PPU"
+  },
+  "diciembre :: segui juan francisco 4636 exacta | segui juan francisco 4653 la1": {
+    "arre": "408412212",
+    "arme": "408412213",
+    "fecha": "2026-12-23T16:26:19",
+    "filas": [
+      409,
+      410
+    ],
+    "estado": "",
+    "titulo": "Seguí Juan Francisco 4636 Exacta PPU"
+  },
+  "diciembre :: sinclair 2992 exacta": {
+    "arre": "408412214",
+    "arme": "408412215",
+    "fecha": "2026-12-23T16:28:13",
+    "filas": [
+      411
+    ],
+    "estado": "",
+    "titulo": "Sinclair 2992 Exacta PPU"
+  },
+  "diciembre :: sinclair 3017 ld2 | sinclair 3022 exacta": {
+    "arre": "408412216",
+    "arme": "408412217",
+    "fecha": "2026-12-23T16:29:47",
+    "filas": [
+      412,
+      413
+    ],
+    "estado": "",
+    "titulo": "Sinclair 3017 LD2 PPU"
+  },
+  "diciembre :: sinclair 3148 exacta": {
+    "arre": "408412218",
+    "arme": "408412219",
+    "fecha": "2026-12-23T16:31:42",
+    "filas": [
+      414
+    ],
+    "estado": "",
+    "titulo": "Sinclair 3148 Exacta PPU"
+  },
+  "diciembre :: uriarte 1967 exacta": {
+    "arre": "408412220",
+    "arme": "408412221",
+    "fecha": "2026-12-23T16:33:17",
+    "filas": [
+      415
+    ],
+    "estado": "",
+    "titulo": "Uriarte 1967 Exacta PPU"
   }
 }

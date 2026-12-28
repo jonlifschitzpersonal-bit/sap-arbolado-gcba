@@ -183,5 +183,370 @@
     "solapa": "PLANTACIONES",
     "fila": 752,
     "fecha": "2026-12-16T08:21:13"
+  },
+  "S01346497/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 111,
+    "fecha": "2026-12-16T12:01:33"
+  },
+  "S01346980/26": {
+    "solapa": "PUNTUALES",
+    "fila": 240,
+    "fecha": "2026-12-16T12:01:35"
+  },
+  "S01346710/26": {
+    "solapa": "PUNTUALES",
+    "fila": 241,
+    "fecha": "2026-12-16T12:01:39"
+  },
+  "S01346939/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 112,
+    "fecha": "2026-12-16T12:01:43"
+  },
+  "S01348423/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 115,
+    "fecha": "2026-12-16T19:01:36"
+  },
+  "S01348735/26": {
+    "solapa": "INTERVENCION",
+    "fila": 287,
+    "fecha": "2026-12-16T19:01:40"
+  },
+  "S01347423/26": {
+    "solapa": "INTERVENCION",
+    "fila": 288,
+    "fecha": "2026-12-16T19:01:43"
+  },
+  "S01348274/26": {
+    "solapa": "PUNTUALES",
+    "fila": 245,
+    "fecha": "2026-12-16T19:01:46"
+  },
+  "S01348256/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 116,
+    "fecha": "2026-12-16T19:01:49"
+  },
+  "S01349558/26": {
+    "solapa": "PUNTUALES",
+    "fila": 246,
+    "fecha": "2026-12-17T08:46:45"
+  },
+  "S01347912/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 117,
+    "fecha": "2026-12-17T08:46:49"
+  },
+  "S01354620/26": {
+    "solapa": "PUNTUALES",
+    "fila": 251,
+    "fecha": "2026-12-18T09:25:21"
+  },
+  "S01352665/26": {
+    "solapa": "INTERVENCION",
+    "fila": 289,
+    "fecha": "2026-12-18T09:25:26"
+  },
+  "S01351955/26": {
+    "solapa": "PUNTUALES",
+    "fila": 252,
+    "fecha": "2026-12-18T09:25:29"
+  },
+  "S01352807/26": {
+    "solapa": "INTERVENCION",
+    "fila": 290,
+    "fecha": "2026-12-18T09:25:33"
+  },
+  "S01352151/26": {
+    "solapa": "PLANTACIONES",
+    "fila": 753,
+    "fecha": "2026-12-18T09:25:37"
+  },
+  "S01352482/26": {
+    "solapa": "PUNTUALES",
+    "fila": 253,
+    "fecha": "2026-12-18T09:25:40"
+  },
+  "S01351698/26": {
+    "solapa": "PLANTACIONES",
+    "fila": 754,
+    "fecha": "2026-12-18T09:25:44"
+  },
+  "S01353848/26": {
+    "solapa": "PUNTUALES",
+    "fila": 254,
+    "fecha": "2026-12-18T09:25:47"
+  },
+  "S01351605/26": {
+    "solapa": "PUNTUALES",
+    "fila": 255,
+    "fecha": "2026-12-18T09:25:51"
+  },
+  "S01355839/26": {
+    "solapa": "PUNTUALES",
+    "fila": 256,
+    "fecha": "2026-12-18T12:01:05"
+  },
+  "S01351969/26": {
+    "solapa": "CORTE DE RAIZ",
+    "fila": 365,
+    "fecha": "2026-12-21T09:01:56"
+  },
+  "S01360143/26": {
+    "solapa": "PUNTUALES",
+    "fila": 260,
+    "fecha": "2026-12-21T09:01:59"
+  },
+  "S01362123/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 118,
+    "fecha": "2026-12-21T09:02:02"
+  },
+  "S01359354/26": {
+    "solapa": "PLANTACIONES",
+    "fila": 755,
+    "fecha": "2026-12-21T09:02:06"
+  },
+  "S01364170/26": {
+    "solapa": "PUNTUALES",
+    "fila": 261,
+    "fecha": "2026-12-21T09:02:09"
+  },
+  "S01358127/26": {
+    "solapa": "PLANTACIONES",
+    "fila": 756,
+    "fecha": "2026-12-21T09:02:12"
+  },
+  "S01360438/26": {
+    "solapa": "PUNTUALES",
+    "fila": 262,
+    "fecha": "2026-12-21T09:02:15"
+  },
+  "S01360353/26": {
+    "solapa": "INTERVENCION",
+    "fila": 291,
+    "fecha": "2026-12-21T09:02:19"
+  },
+  "S01356907/26": {
+    "solapa": "PUNTUALES",
+    "fila": 263,
+    "fecha": "2026-12-21T09:02:22"
+  },
+  "S01358278/26": {
+    "solapa": "INTERVENCION",
+    "fila": 292,
+    "fecha": "2026-12-21T09:02:26"
+  },
+  "S01359848/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 119,
+    "fecha": "2026-12-21T09:02:29"
+  },
+  "S01364573/26": {
+    "solapa": "PUNTUALES",
+    "fila": 264,
+    "fecha": "2026-12-21T12:01:04"
+  },
+  "S01365417/26": {
+    "solapa": "INTERVENCION",
+    "fila": 294,
+    "fecha": "2026-12-21T19:01:14"
+  },
+  "S01366039/26": {
+    "solapa": "PUNTUALES",
+    "fila": 276,
+    "fecha": "2026-12-21T19:01:17"
+  },
+  "S01365996/26": {
+    "solapa": "PUNTUALES",
+    "fila": 277,
+    "fecha": "2026-12-21T19:01:19"
+  },
+  "S01369320/26": {
+    "solapa": "PUNTUALES",
+    "fila": 278,
+    "fecha": "2026-12-22T12:01:38"
+  },
+  "S01368835/26": {
+    "solapa": "PUNTUALES",
+    "fila": 279,
+    "fecha": "2026-12-22T12:01:42"
+  },
+  "S01367189/26": {
+    "solapa": "INTERVENCION",
+    "fila": 295,
+    "fecha": "2026-12-22T12:01:45"
+  },
+  "S01368834/26": {
+    "solapa": "PUNTUALES",
+    "fila": 280,
+    "fecha": "2026-12-22T12:01:48"
+  },
+  "S01369300/26": {
+    "solapa": "INTERVENCION",
+    "fila": 296,
+    "fecha": "2026-12-22T12:01:52"
+  },
+  "S01371306/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 120,
+    "fecha": "2026-12-22T19:01:57"
+  },
+  "S01370473/26": {
+    "solapa": "PUNTUALES",
+    "fila": 281,
+    "fecha": "2026-12-22T19:01:59"
+  },
+  "S01370296/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 121,
+    "fecha": "2026-12-22T19:02:03"
+  },
+  "S01370289/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 122,
+    "fecha": "2026-12-22T19:02:05"
+  },
+  "S01370298/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 123,
+    "fecha": "2026-12-22T19:02:08"
+  },
+  "S01370456/26": {
+    "solapa": "PUNTUALES",
+    "fila": 282,
+    "fecha": "2026-12-22T19:02:10"
+  },
+  "S01370293/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 124,
+    "fecha": "2026-12-22T19:02:12"
+  },
+  "S01370291/26": {
+    "solapa": "EXTRACCIONES",
+    "fila": 125,
+    "fecha": "2026-12-22T19:02:15"
+  },
+  "S01369662/26": {
+    "solapa": "INTERVENCION",
+    "fila": 297,
+    "fecha": "2026-12-22T19:02:18"
+  },
+  "S01370169/26": {
+    "solapa": "INTERVENCION",
+    "fila": 298,
+    "fecha": "2026-12-22T19:02:21"
+  },
+  "S01370229/26": {
+    "solapa": "INTERVENCION",
+    "fila": 299,
+    "fecha": "2026-12-22T19:02:24"
+  },
+  "S01372530/26": {
+    "solapa": "PUNTUALES",
+    "fila": 291,
+    "fecha": "2026-12-23T09:32:37"
+  },
+  "S01372030/26": {
+    "solapa": "PUNTUALES",
+    "fila": 292,
+    "fecha": "2026-12-23T09:32:42"
+  },
+  "S01373079/26": {
+    "solapa": "PUNTUALES",
+    "fila": 416,
+    "fecha": "2026-12-23T12:01:05"
+  },
+  "S01372719/26": {
+    "solapa": "PUNTUALES",
+    "fila": 417,
+    "fecha": "2026-12-23T12:01:08"
+  },
+  "S01362947/26": {
+    "solapa": "CORTE DE RAIZ",
+    "fila": 367,
+    "fecha": "2026-12-23T12:01:11"
+  },
+  "S01373599/26": {
+    "solapa": "PUNTUALES",
+    "fila": 418,
+    "fecha": "2026-12-23T19:01:36"
+  },
+  "S01374231/26": {
+    "solapa": "PUNTUALES",
+    "fila": 419,
+    "fecha": "2026-12-23T19:01:39"
+  },
+  "S01373391/26": {
+    "solapa": "PUNTUALES",
+    "fila": 420,
+    "fecha": "2026-12-23T19:01:42"
+  },
+  "S01373584/26": {
+    "solapa": "PUNTUALES",
+    "fila": 421,
+    "fecha": "2026-12-23T19:01:44"
+  },
+  "S01374229/26": {
+    "solapa": "PUNTUALES",
+    "fila": 422,
+    "fecha": "2026-12-23T19:01:47"
+  },
+  "S01374201/26": {
+    "solapa": "INTERVENCION",
+    "fila": 300,
+    "fecha": "2026-12-23T19:01:50"
+  },
+  "S01375008/26": {
+    "solapa": "INTERVENCION",
+    "fila": 301,
+    "fecha": "2026-12-24T12:01:06"
+  },
+  "S01378269/26": {
+    "solapa": "PUNTUALES",
+    "fila": 423,
+    "fecha": "2026-12-28T09:02:02"
+  },
+  "S01377700/26": {
+    "solapa": "INTERVENCION",
+    "fila": 302,
+    "fecha": "2026-12-28T09:02:07"
+  },
+  "S01376806/26": {
+    "solapa": "PUNTUALES",
+    "fila": 424,
+    "fecha": "2026-12-28T09:02:10"
+  },
+  "S01379540/26": {
+    "solapa": "PLANTACIONES",
+    "fila": 757,
+    "fecha": "2026-12-28T09:02:13"
+  },
+  "S01380895/26": {
+    "solapa": "PUNTUALES",
+    "fila": 425,
+    "fecha": "2026-12-28T09:02:16"
+  },
+  "S01377695/26": {
+    "solapa": "INTERVENCION",
+    "fila": 303,
+    "fecha": "2026-12-28T09:02:20"
+  },
+  "S01377688/26": {
+    "solapa": "INTERVENCION",
+    "fila": 304,
+    "fecha": "2026-12-28T09:02:24"
+  },
+  "S01377699/26": {
+    "solapa": "INTERVENCION",
+    "fila": 305,
+    "fecha": "2026-12-28T09:02:28"
+  },
+  "S01379968/26": {
+    "solapa": "PUNTUALES",
+    "fila": 426,
+    "fecha": "2026-12-28T09:02:31"
   }
 }
