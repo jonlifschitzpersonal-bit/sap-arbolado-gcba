@@ -19,7 +19,7 @@ _fila,A,B,C,D,E,L,N,O,P,Q,Z,AF
 18,11 DE SEPTIEMBRE DE 1888 1006,S01032879/26,408374801,408374802,OPER,,Tipuana Tipu (Tipa blanca),55,22,Alto,SEPTIEMBRE,AR-EA11
 19,MIGUELETES 775,S01042540/26,408375561,408375562,REOK,Aceptado,Ficus benjamina (Ficus),35,12,Medio,SEPTIEMBRE,AR-EA10
 20,"NEWBERY, JORGE 1897",S01054067/26,,,INIC,REPOSICION para plantaciones,,,,,,AR-EA07
-21,"GARCIA, TEODORO 2377",S01051386/26,408385400,408385401,OPER,Cerrar plantera,Platanus x acerifolia (Platano),50,20,Medio,OCTUBRE,AR-EA11
+21,"GARCIA, TEODORO 2377",S01051386/26,408385400,408385401,REOK,Cerrar plantera,Platanus x acerifolia (Platano),50,20,Medio,OCTUBRE,AR-EA11
 22,GUATEMALA 5779 LA1,S01051381/26,408385402,408385403,OPER,,Platanus x acerifolia (Platano),60,21,Alto,OCTUBRE,AR-EA11
 23,GUATEMALA 5710,S01051382/26,408385405,408385406,OPER,,Platanus x acerifolia (Platano),80,20,Bajo,OCTUBRE,AR-EA12
 24,BERUTI 3837 LD1,,408377934,408377935,OPER,EXTRACCION ACEPTADA,PLATANO,55,21,Muy alto,OCTUBRE,AR-EA11
@@ -108,40 +108,40 @@ Ejemplar infectado con cochinilla, ver si se puede aplicar algún producto",,,,,
 90,Justo Juan Bautista Av. 671,S01316477/26,408404282,408404283,OPER,,Fraxinus sp. (Fresno),30,7,Medio,DICIEMBRE,AR-EA10
 91,Soldado de la Independencia 1057,S00969998/26,408408462,408408463,OPER,,Jacaranda mimosifolia (Jacaranda),30,12,Muy alto,DICIEMBRE,AR-EA10
 92,"GARCIA, TEODORO 2350",S01321533/26,,,INIC,"Ya está contemplada la poda para esa dirección mencionada, hay que hacer bajada de copa",,,,,,AR-EA07
-93,"GARCIA, TEODORO 2350",S01321533/26,,,INIC,"Ya está contemplada la poda para esa dirección mencionada, hay que hacer bajada de copa",,,,,,AR-EA07
-94,URIARTE 1866,S01322415/26,,,INIC,"Ahí hablé con la persona del reclamo y era por la emergencia que hubo ayer en esa cuadra en la vereda 1857. Me dijo árbol caído, pero eran unas ramas creo. Ya está todo ok ahí ",,,,,,AR-EA07
-95,SOLER 5057,S01321398/26,,,INIC,,,,,,,AR-EA07
-96,GORRITI 4247,S01324190/26,,,CANC,Denegado. No se observa ningun peligro ni razon para extraccion del arbol. Se encuentra en buen estado,,,,,,AR-EA07
-97,VILLANUEVA 1356,S01324956/26,,,CANC,"Denegado. Ejemplar de encuentra dentro de propiedad privada, responsabilidad del frentista",,,,,,AR-EA07
-98,CORDOBA AV. 5711,S01326020/26,,,INIC,,Parkinsonia aculeata (Cina cina),18,5,Bajo,,AR-EA09
-99,HUERGO 366,S01328072/26,,,INIC,,Elaeagnus angustifolia (Olivo de Bohemia),50,16,Medio,,AR-EA11
-100,3 DE FEBRERO 1318,S01336159/26,,,INIC,,Brachychiton sp. (Braquiquito),65,17,Alto,,AR-EA12
-101,ARAOZ 1337,S01328708/26,,,INIC,,NN,15,4,Medio,,AR-EA09
-102,CARCANO Y NOBLE,,,,INIC,,FICUS,80,8,Medio,,AR-EA12
-103,ARENALES 3853,S01338292/26,,,INIC,sosa,Ficus benjamina (Ficus),20,3,Medio,,AR-EA09
-104,"CABRERA, JOSE A. 4639",S01338283/26,,,INIC,sosa,Robinia pseudoacacia casque rouge (Falsa acacia),20,8,Extremo,,AR-EA09
-105,"CABRERA, JOSE A. 5495",S01338289/26,,,INIC,sosa,Fraxinus sp. (Fresno),30,4,Muy bajo,,AR-EA10
-106,"CHENAUT, INDALESIO, GRAL. AV. 1940",S01338274/26,,,INIC,sosa,Fraxinus sp. (Fresno),30,16,Alto,,AR-EA10
-107,GOROSTIAGA 2186,S01338269/26,,,INIC,sosa,Tipuana Tipu (Tipa blanca),85,7,Bajo,,AR-EA13
-108,TEODORO GARCIA 2303 EXACTA,,,,INIC,Extraccion de emergencia,Platano,80,25,Extremo,,AR-EA12
-109,SAN BENITO DE PALERMO 1623,,,,INIC,Extraccion de emergencia,,,,,,AR-EA07
-110,ARENALES 3583 EXACTA,,,,INIC,Extraccion de emergencia,Ficus benjamina (Ficus),20,3,Extremo,,AR-EA09
-111,LAS HERAS GENERAL AV. 4081,S01346497/26,,,INIC,,,,,,,AR-EA07
-112,URIARTE 1440,S01346939/26,,,CANC,denegado La plantera no obstruye la entrada/salida del garage,,,,,,AR-EA07
-113,"BORGES, JORGE LUIS 1745",S01003496/26,,,CANC,Denegado. No hay invasion a la propiedad ni conflicto con el arbolado,,,,,,AR-EA07
-114,MALABIA 2143,S01343490/26,,,INIC,,Melia azedarach (Paraiso),60,12,Medio,,AR-EA11
-115,BULNES 1849,S01348423/26,,,INIC,Extraccion denegada. A pesar de tener una inclinacion menor a 40 grados y una pequeña cavidad el ejemplar no presenta riesgo inminente para justificar la extraccion,,,,,,AR-EA07
-116,URIARTE 2251,S01348256/26,,,INIC,,NN,4,4,Muy bajo,,AR-EA07
-117,GUISE 1965,S01347912/26,,,CANC,Denegado. No se observan ramas tiradas en la vereda,,,,,,AR-EA07
-118,REPUBLICA DE ESLOVENIA 1780,S01362123/26,,,INIC,,,,,,,AR-EA07
-119,URIARTE 1440,S01359848/26,,,CANC,"Denegado. Ya fue relevado con N° 	
+93,URIARTE 1866,S01322415/26,,,INIC,"Ahí hablé con la persona del reclamo y era por la emergencia que hubo ayer en esa cuadra en la vereda 1857. Me dijo árbol caído, pero eran unas ramas creo. Ya está todo ok ahí ",,,,,,AR-EA07
+94,SOLER 5057,S01321398/26,,,INIC,,,,,,,AR-EA07
+95,GORRITI 4247,S01324190/26,,,CANC,Denegado. No se observa ningun peligro ni razon para extraccion del arbol. Se encuentra en buen estado,,,,,,AR-EA07
+96,VILLANUEVA 1356,S01324956/26,,,CANC,"Denegado. Ejemplar de encuentra dentro de propiedad privada, responsabilidad del frentista",,,,,,AR-EA07
+97,CORDOBA AV. 5711,S01326020/26,,,INIC,,Parkinsonia aculeata (Cina cina),18,5,Bajo,,AR-EA09
+98,HUERGO 366,S01328072/26,,,INIC,,Elaeagnus angustifolia (Olivo de Bohemia),50,16,Medio,,AR-EA11
+99,3 DE FEBRERO 1318,S01336159/26,,,INIC,,Brachychiton sp. (Braquiquito),65,17,Alto,,AR-EA12
+100,ARAOZ 1337,S01328708/26,,,INIC,,NN,15,4,Medio,,AR-EA09
+101,CARCANO Y NOBLE,,,,INIC,,FICUS,80,8,Medio,,AR-EA12
+102,ARENALES 3853,S01338292/26,,,INIC,sosa,Ficus benjamina (Ficus),20,3,Medio,,AR-EA09
+103,"CABRERA, JOSE A. 4639",S01338283/26,,,INIC,sosa,Robinia pseudoacacia casque rouge (Falsa acacia),20,8,Extremo,,AR-EA09
+104,"CABRERA, JOSE A. 5495",S01338289/26,,,INIC,sosa,Fraxinus sp. (Fresno),30,4,Muy bajo,,AR-EA10
+105,"CHENAUT, INDALESIO, GRAL. AV. 1940",S01338274/26,,,INIC,sosa,Fraxinus sp. (Fresno),30,16,Alto,,AR-EA10
+106,GOROSTIAGA 2186,S01338269/26,,,INIC,sosa,Tipuana Tipu (Tipa blanca),85,7,Bajo,,AR-EA13
+107,SAN BENITO DE PALERMO 1623,,,,INIC,Extraccion de emergencia,,,,,,AR-EA07
+108,ARENALES 3583 EXACTA,,,,INIC,Extraccion de emergencia,Ficus benjamina (Ficus),20,3,Extremo,,AR-EA09
+109,LAS HERAS GENERAL AV. 4081,S01346497/26,,,INIC,,,,,,,AR-EA07
+110,URIARTE 1440,S01346939/26,,,CANC,denegado La plantera no obstruye la entrada/salida del garage,,,,,,AR-EA07
+111,"BORGES, JORGE LUIS 1745",S01003496/26,,,CANC,Denegado. No hay invasion a la propiedad ni conflicto con el arbolado,,,,,,AR-EA07
+112,MALABIA 2143,S01343490/26,,,INIC,,Melia azedarach (Paraiso),60,12,Medio,,AR-EA11
+113,BULNES 1849,S01348423/26,,,INIC,Extraccion denegada. A pesar de tener una inclinacion menor a 40 grados y una pequeña cavidad el ejemplar no presenta riesgo inminente para justificar la extraccion,,,,,,AR-EA07
+114,URIARTE 2251,S01348256/26,,,INIC,,NN,4,4,Muy bajo,,AR-EA07
+115,GUISE 1965,S01347912/26,,,CANC,Denegado. No se observan ramas tiradas en la vereda,,,,,,AR-EA07
+116,REPUBLICA DE ESLOVENIA 1780,S01362123/26,,,INIC,,,,,,,AR-EA07
+117,URIARTE 1440,S01359848/26,,,CANC,"Denegado. Ya fue relevado con N° 	
 S01341983/26 S01346939/26",,,,,,AR-EA07
-120,AGUILAR 2047,S01371306/26,,,INIC,,,,,,,AR-EA07
-121,DORREGO AV. 3570,S01370296/26,,,INIC,,,,,,,AR-EA07
-122,"GARCIA, TEODORO 2303",S01370289/26,,,INIC,,,,,,,AR-EA07
-123,"GARCIA, TEODORO 2338",S01370298/26,,,INIC,,,,,,,AR-EA07
-124,HONDURAS 5625,S01370293/26,,,INIC,,,,,,,AR-EA07
-125,DEL LIBERTADOR AV. 3590,S01370291/26,,,INIC,,,,,,,AR-EA07
+118,AGUILAR 2047,S01371306/26,,,INIC,,,,,,,AR-EA07
+119,DORREGO AV. 3570,S01370296/26,,,INIC,,,,,,,AR-EA07
+120,"GARCIA, TEODORO 2303",S01370289/26,,,INIC,Extraccion de emergencia,Platano,80,25,Extremo,,AR-EA12
+121,"GARCIA, TEODORO 2338",S01370298/26,,,INIC,,,,,,,AR-EA07
+122,HONDURAS 5625,S01370293/26,,,INIC,,,,,,,AR-EA07
+123,DEL LIBERTADOR AV. 3590,S01370291/26,,,INIC,,,,,,,AR-EA07
+124,,,,,INIC,,,,,,,AR-EA07
+125,,,,,INIC,,,,,,,AR-EA07
 126,,,,,INIC,,,,,,,AR-EA07
 127,,,,,INIC,,,,,,,AR-EA07
 128,,,,,INIC,,,,,,,AR-EA07
@@ -544,5 +544,3 @@ S01341983/26 S01346939/26",,,,,,AR-EA07
 525,,,,,INIC,,,,,,,AR-EA07
 526,,,,,INIC,,,,,,,AR-EA07
 527,,,,,INIC,,,,,,,AR-EA07
-528,,,,,INIC,,,,,,,AR-EA07
-529,,,,,INIC,,,,,,,AR-EA07

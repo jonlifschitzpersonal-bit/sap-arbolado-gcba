@@ -272,13 +272,13 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 264,LAS HERAS GENERAL AV. 3744,S01360438/26,,,CANC,Denegado,No se observa invasion,,,,,AR-RP01
 265,REPUBLICA DE LA INDIA 2945,S01356907/26,408411832,408411833,PROG,Aceptado,,platano,25,,AR-PP01,AR-RP03
 266,AREVALO 2955,S01364573/26,,,INIC,,,,,,,AR-RP01
-267,TAGLE 2772 LA1,S01358278/26,,,INIC,Cambiar prestacion y aceptado,,fresno,15,,,AR-RP02
-268,TAGLE 2772 LD1,S01358278/26,,,INIC,segunda posicion,,fresno,12,,AR-PP02,AR-RP01
-269,TAGLE 2772 LD2,S01358278/26,,,INIC,tercer posicion,,fresno,12,,AR-PP02,AR-RP01
-270,TAGLE 2762 LA1,,,,INIC,Aceptado,,fresno,11,,AR-PP01,AR-RP01
-271,TAGLE 2762 LD1,,,,INIC,segunda posicion,,fresno,8,,AR-PP02,AR-RP01
-272,TAGLE 2762 LD2,,,,INIC,tercer posicion,,fresno,11,,AR-PP02,AR-RP01
-273,"ZAZPE, VICENTE FAUSTINO MONSEÑOR 3134",S01090735/26,,,INIC,Cambiar prestacion y aceptado,,tipa,25,,,AR-RP03
+267,TAGLE 2772 LA1,S01358278/26,408412869,408412871,REOK,Cambiar prestacion y aceptado,,fresno,15,diciembre,AR-PP01,AR-RP02
+268,TAGLE 2772 LD1,S01358278/26,,408412871,REOK,segunda posicion,,fresno,12,diciembre,AR-PP02,AR-RP01
+269,TAGLE 2772 LD2,S01358278/26,,408412871,REOK,tercer posicion,,fresno,12,diciembre,AR-PP02,AR-RP01
+270,TAGLE 2762 LA1,S01382222/26,408412875,408412877,REOK,Aceptado,,fresno,11,diciembre,AR-PP01,AR-RP01
+271,TAGLE 2762 LD1,S01382222/26,,408412877,REOK,segunda posicion,,fresno,8,diciembre,AR-PP02,AR-RP01
+272,TAGLE 2762 LD2,S01382222/26,,408412877,REOK,tercer posicion,,fresno,11,diciembre,AR-PP02,AR-RP01
+273,"ZAZPE, VICENTE FAUSTINO MONSEÑOR 3134",S01090735/26,408412878,408412879,REOK,Cambiar prestacion y aceptado,,tipa,25,diciembre,AR-PP01,AR-RP03
 274,GUATEMALA 4948,,,,INIC,Aceptado,,tipa,22,,AR-PP01,AR-RP03
 275,GUATEMALA 4967 LD1,,,,INIC,segunda posicion,,tipa,23,,AR-PP02,AR-RP03
 276,GODOY CRUZ 2073,S01366039/26,,,INIC,,,,,,,AR-RP01
@@ -293,7 +293,7 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 285,CABRERA 4758,S01372434/26,408412245,408412246,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
 286,CABRERA 4758,S01372434/26,408412245,408412246,REOK,segunda posicion,,Lagerstroemia indica (Crespon - Arbol de Jupiter),5,diciembre,AR-PP02,AR-RP01
 287,CABRERA 4758,S01372434/26,408412245,408412246,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),9,diciembre,AR-PP02,AR-RP01
-288,ANCON 5224,,,,,Aceptado,,Jacaranda mimosifolia (Jacaranda),7,,AR-PP01,AR-RP01
+288,ANCON 5224,,408412920,408412921,REOK,Aceptado,,Jacaranda mimosifolia (Jacaranda),7,diciembre,AR-PP01,AR-RP01
 289,URIARTE 1501,S01372461/26,408412247,408412248,REOK,Aceptado,,Platanus x acerifolia (Platano),22,diciembre,AR-PP01,AR-RP03
 290,ORTIZ DE OCAMPO 2592,S01372475/26,408412249,408412250,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),19,diciembre,AR-PP01,AR-RP02
 291,GUEMES 4027,S01372530/26,408412251,408412252,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
@@ -428,15 +428,15 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 420,SERRANO 1201,S01373391/26,,,INIC,,,,,,,AR-RP01
 421,SEVILLA 2940,S01373584/26,,,INIC,,,,,,,AR-RP01
 422,THAMES 1984,S01374229/26,,,INIC,,,,,,,AR-RP01
-423,,,,,,,,,,,,AR-RP01
-424,,,,,,,,,,,,AR-RP01
-425,,,,,,,,,,,,AR-RP01
-426,,,,,,,,,,,,AR-RP01
-427,,,,,,,,,,,,AR-RP01
-428,,,,,,,,,,,,AR-RP01
-429,,,,,,,,,,,,AR-RP01
-430,,,,,,,,,,,,AR-RP01
-431,,,,,,,,,,,,AR-RP01
+423,"CABRERA, JOSE A. 5742",S01378269/26,,,INIC,,,,,,,AR-RP01
+424,CONVENCION 1939,S01376806/26,,,INIC,,,,,,,AR-RP01
+425,GODOY CRUZ 1831,S01380895/26,,,INIC,,,,,,,AR-RP01
+426,URIARTE 1358,S01379968/26,,,INIC,,,,,,,AR-RP01
+427,CABELLO 3652,S01382860/26,,,INIC,,,,,,,AR-RP01
+428,CABELLO 3872,S01382836/26,,,INIC,,,,,,,AR-RP01
+429,COSTA RICA 4752,S01382875/26,,,INIC,,,,,,,AR-RP01
+430,HONDURAS AV. 3754,S01383116/26,,,INIC,,,,,,,AR-RP01
+431,11 DE SEPTIEMBRE DE 1888 1064,S01383002/26,,,INIC,,,,,,,AR-RP01
 432,,,,,,,,,,,,AR-RP01
 433,,,,,,,,,,,,AR-RP01
 434,,,,,,,,,,,,AR-RP01
