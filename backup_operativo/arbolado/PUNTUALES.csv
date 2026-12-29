@@ -207,7 +207,7 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 200,GUATEMALA 6094,S01333458/26,,,CANC,Denegado,,,,Cancelado,,AR-RP01
 201,HONDURAS 5120,S01332658/26,408407012,408407013,REOK,Aceptado,,fresno,13,diciembre,AR-PP01,AR-RP02
 202,"CABRERA, JOSE A. 4800",S01329507/26,408407457,408407459,REOK,Aceptado,,paraiso,12,diciembre,AR-PP01,AR-RP01
-203,"CABRERA, JOSE A. 6055",S01330031/26,408407017,408407018,PROG,Aceptado,,fresno,13,,AR-PP01,AR-RP02
+203,"CABRERA, JOSE A. 6055",S01330031/26,408407017,408407018,PROG,Aceptado,,fresno,13,Enero,AR-PP01,AR-RP02
 204,FITZ ROY 2464,S01328798/26,408407020,408407021,PROG,Aceptado,,platano,28,,AR-PP01,AR-RP03
 205,GORRITI 3689,S01329980/26,408407625,408407628,REOK,Aceptado,,Fraxinus sp. (Fresno),13,diciembre,AR-PP01,AR-RP02
 206,JUNCAL 3280,S01328833/26,408407022,408407023,REOK,Aceptado,,fresno,13,diciembre,AR-PP01,AR-RP02
@@ -220,7 +220,7 @@ Denegado. No se observa inconvenientes con el arbolado de la direccion mencionad
 213,EL SALVADOR 5670,S01337177/26,408408388,408408391,REOK,Aceptado,,fresno,11,diciembre,AR-PP01,AR-RP01
 214,GODOY CRUZ 3000,S01337476/26,,,CANC,Denegado, No se observan riesgos en el arbolado de la direccion mencionada,,,,,AR-RP01
 215,HONDURAS AV. 3846,S01337721/26,408408394,408408397,REOK,Aceptado,,ficus,9,diciembre,AR-PP01,AR-RP01
-216,,S01337721/26,,,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),21,diciembre,AR-PP02,AR-RP03
+216,,S01337721/26,,408408397,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),21,diciembre,AR-PP02,AR-RP03
 217,"JUSTO, JUAN B. AV. 663",S01338517/26,408408280,408408282,REOK,Aceptado,,platano,27,diciembre,AR-PP01,AR-RP03
 218,"JUSTO, JUAN B. AV. 663",S01338517/26,,408408282,REOK,segunda posicion,,platano,28,diciembre,AR-PP02,AR-RP03
 219,MALABIA 2090,S01336815/26,408407632,408407634,REOK,Aceptado,,Melia azedarach (Paraiso),10,diciembre,AR-PP01,AR-RP01
@@ -266,8 +266,8 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 258,URIARTE 1975 EX,S01351605/26,408412179,408412240,REOK,Aceptado,,fresno,10,diciembre,AR-PP01,AR-RP01
 259,URIARTE 1995 LD1,S01351605/26,408412179,408412240,REOK,segunda posicion,,fresno,9,diciembre,AR-PP02,AR-RP01
 260,URIARTE 1976 EX,S01351605/26,408412179,408412240,REOK,tercer posicion,,fresno,10,diciembre,AR-PP02,AR-RP01
-261,GODOY CRUZ 2499,S01355839/26,408411826,408411827,PROG,Aceptado,,fresno,8,,AR-PP01,AR-RP01
-262,"CHENAUT, INDALESIO, GRAL. AV. 1814",S01360143/26,408411828,408411829,PROG,Aceptado,,fresno,15,,AR-PP01,AR-RP02
+261,GODOY CRUZ 2499,S01355839/26,408411826,408411827,PROG,Aceptado,,fresno,8,Enero,AR-PP01,AR-RP01
+262,"CHENAUT, INDALESIO, GRAL. AV. 1814",S01360143/26,408411828,408411829,PROG,Aceptado,,fresno,15,Enero,AR-PP01,AR-RP02
 263,LAFINUR 2964,S01364170/26,408411830,408411831,PROG,Aceptado,,Platano,24,,AR-PP01,AR-RP03
 264,LAS HERAS GENERAL AV. 3744,S01360438/26,,,CANC,Denegado,No se observa invasion,,,,,AR-RP01
 265,REPUBLICA DE LA INDIA 2945,S01356907/26,408411832,408411833,PROG,Aceptado,,platano,25,,AR-PP01,AR-RP03
@@ -281,12 +281,15 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 273,"ZAZPE, VICENTE FAUSTINO MONSEÑOR 3134",S01090735/26,408412878,408412879,REOK,Cambiar prestacion y aceptado,,tipa,25,diciembre,AR-PP01,AR-RP03
 274,GUATEMALA 4948,,,,INIC,Aceptado,,tipa,22,,AR-PP01,AR-RP03
 275,GUATEMALA 4967 LD1,,,,INIC,segunda posicion,,tipa,23,,AR-PP02,AR-RP03
-276,GODOY CRUZ 2073,S01366039/26,,,INIC,,,,,,,AR-RP01
-277,11 DE SEPTIEMBRE DE 1888 830,S01365996/26,,,INIC,,,,,,,AR-RP01
-278,COSTA RICA 5851,S01369320/26,,,INIC,,,,,,,AR-RP01
-279,FITZ ROY 1513,S01368835/26,,,INIC,,,,,,,AR-RP01
-280,NICARAGUA 5127,S01368834/26,,,INIC,,,,,,,AR-RP01
-281,"DIAZ, CNEL. AV. 2680",S01370473/26,,,INIC,,,,,,,AR-RP01
+276,GODOY CRUZ 2073,S01366039/26,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),12,Enero,AR-PP01,AR-RP01
+277,11 DE SEPTIEMBRE DE 1888 830,S01365996/26,,,INIC,Aceptado,,Liquidambar styraciflua (Liquidambar),9,Enero,AR-PP01,AR-RP01
+278,COSTA RICA 5851,S01369320/26,,,CANC,Denegado,,,,,,AR-RP01
+279,FITZ ROY 1513,S01368835/26,,,INIC,Denegado,"	
+No se observan ramas bajas que entren en conflicto con los colectivos en la cuadra",,,,,AR-RP01
+280,NICARAGUA 5127,S01368834/26,,,INIC,Denegado,"Nicaragua 5127
+Restos de poda domiciliaria
+Denegado",,,,,AR-RP01
+281,"DIAZ, CNEL. AV. 2680",S01370473/26,,,INIC,Aceptado,,FRESNO,9,,AR-PP01,AR-RP01
 282,GUATEMALA 4691,S01370456/26,408412241,408412242,REOK,Aceptado,,Robinia sp. (Robinia),15,diciembre,AR-PP01,AR-RP02
 283,GUATEMALA 5128,S01372431/26,408412243,408412244,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
 284,GUATEMALA 5128,S01372431/26,408412243,408412244,REOK,segunda posicion,,Acer negundo (Arce negundo),5,diciembre,AR-PP02,AR-RP01
@@ -421,30 +424,31 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 413,Sinclair 3022 Exacta,,408412216,408412217,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),12,diciembre,AR-PP02,AR-RP01
 414,Sinclair 3148 Exacta,,408412218,408412219,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),26,diciembre,AR-PP01,AR-RP03
 415,Uriarte 1967 Exacta,,408412220,408412221,REOK,Aceptado,,Ficus benjamina (Ficus),15,diciembre,AR-PP01,AR-RP02
-416,CHARCAS 3379,S01373079/26,,,INIC,,,,,,,AR-RP01
-417,LAS HERAS GENERAL AV. 3655,S01372719/26,,,INIC,,,,,,,AR-RP01
-418,DEL LIBERTADOR AV. 4602,S01373599/26,,,INIC,,,,,,,AR-RP01
-419,MIGUELETES 1082,S01374231/26,,,INIC,,,,,,,AR-RP01
-420,SERRANO 1201,S01373391/26,,,INIC,,,,,,,AR-RP01
-421,SEVILLA 2940,S01373584/26,,,INIC,,,,,,,AR-RP01
-422,THAMES 1984,S01374229/26,,,INIC,,,,,,,AR-RP01
-423,"CABRERA, JOSE A. 5742",S01378269/26,,,INIC,,,,,,,AR-RP01
-424,CONVENCION 1939,S01376806/26,,,INIC,,,,,,,AR-RP01
-425,GODOY CRUZ 1831,S01380895/26,,,INIC,,,,,,,AR-RP01
-426,URIARTE 1358,S01379968/26,,,INIC,,,,,,,AR-RP01
-427,CABELLO 3652,S01382860/26,,,INIC,,,,,,,AR-RP01
-428,CABELLO 3872,S01382836/26,,,INIC,,,,,,,AR-RP01
-429,COSTA RICA 4752,S01382875/26,,,INIC,,,,,,,AR-RP01
-430,HONDURAS AV. 3754,S01383116/26,,,INIC,,,,,,,AR-RP01
-431,11 DE SEPTIEMBRE DE 1888 1064,S01383002/26,,,INIC,,,,,,,AR-RP01
-432,,,,,,,,,,,,AR-RP01
-433,,,,,,,,,,,,AR-RP01
-434,,,,,,,,,,,,AR-RP01
-435,,,,,,,,,,,,AR-RP01
-436,,,,,,,,,,,,AR-RP01
-437,,,,,,,,,,,,AR-RP01
-438,,,,,,,,,,,,AR-RP01
-439,,,,,,,,,,,,AR-RP01
+416,CHARCAS 3379,S01373079/26,,,INIC,Denegado,Hay tres fresnos en ese frente y no se observan ramas quebradas,,,,,AR-RP01
+417,LAS HERAS GENERAL AV. 3655,S01372719/26,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),9,Enero,AR-PP01,AR-RP01
+418,,S01372719/26,,,INIC,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),9,Enero,AR-PP02,AR-RP01
+419,,S01372719/26,,,INIC,tercer posicion,,Fraxinus sp. (Fresno),10,Enero,AR-PP02,AR-RP01
+420,DEL LIBERTADOR AV. 4602,S01373599/26,,,INIC,Denegado,Denegado. No sé observa interferencia hacia balcón.,,,,,AR-RP01
+421,MIGUELETES 1082,S01374231/26,,,INIC,Aceptado,,PINDO,12,,AR-PP01,AR-RP01
+422,SERRANO 1201,S01373391/26,,,INIC,Denegado,"	
+Denegado. No hay conflicto con semaforos",,,,,AR-RP01
+423,SEVILLA 2940,S01373584/26,,,INIC,Aceptado,,FRESNO,11,,,AR-RP01
+424,THAMES 1984,S01374229/26,,,INIC,Denegado,Denegado. No hay invasión ,,,,,AR-RP01
+425,"CABRERA, JOSE A. 5742",S01378269/26,,,INIC,Denegado,No hay restos de poda,,,,,AR-RP01
+426,CONVENCION 1939,S01376806/26,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),14,Enero,AR-PP01,AR-RP02
+427,GODOY CRUZ 1831,S01380895/26,,,INIC,Aceptado,,PLATANO,22,,AR-PP01,AR-RP03
+428,URIARTE 1358,S01379968/26,,,INIC,,,,,,,AR-RP01
+429,CABELLO 3652,S01382860/26,,,INIC,Aceptado,,fresno,7,,AR-PP01,AR-RP01
+430,CABELLO 3872,S01382836/26,,,INIC,Aceptado,,Fraxinus pennsylvanica (Fresno americano),16,Enero,AR-PP01,AR-RP02
+431,COSTA RICA 4752,S01382875/26,,,INIC,,,,,,,AR-RP01
+432,HONDURAS AV. 3754,S01383116/26,,,INIC,Aceptado,,tipa,22,,AR-PP01,AR-RP03
+433,11 DE SEPTIEMBRE DE 1888 1064,S01383002/26,,,INIC,Denegado,Denegado. En la direccion hay un liquidambar joven,,,,,AR-RP01
+434,"FIGUEROA ALCORTA, PRES. AV. 5061",S01385220/26,,,INIC,,,,,,,AR-RP01
+435,SOLDADO DE LA INDEPENDENCIA 755,S01386361/26,,,INIC,,,,,,,AR-RP01
+436,SINCLAIR 3033,S01369300/26,,,INIC,Cambiar prestacion y aceptado,,Platanus x acerifolia (Platano),28,Enero,AR-PP01,AR-RP03
+437,SINCLAIR 3045,S01369300/26,,,INIC,segunda posicion,,Platanus x acerifolia (Platano),28,Enero,AR-PP02,AR-RP03
+438,GASCON 1400,S01386969/26,,,INIC,,,,,,,AR-RP01
+439,UGARTECHE 2995,S01386799/26,,,INIC,,,,,,,AR-RP01
 440,,,,,,,,,,,,AR-RP01
 441,,,,,,,,,,,,AR-RP01
 442,,,,,,,,,,,,AR-RP01
@@ -661,3 +665,5 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 653,,,,,,,,,,,,AR-RP01
 654,,,,,,,,,,,,AR-RP01
 655,,,,,,,,,,,,AR-RP01
+656,,,,,,,,,,,,AR-RP01
+657,,,,,,,,,,,,AR-RP01
