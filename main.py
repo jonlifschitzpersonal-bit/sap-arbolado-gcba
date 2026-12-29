@@ -144,7 +144,8 @@ def main() -> None:
     errores = []
     exitosos = []
 
-    for aviso in avisos:
+    from pausa_entre_casos import entre_casos
+    for aviso in entre_casos(avisos):
         logger.info(f"--- Procesando aviso {aviso.numero} ({len(aviso.posiciones)} posición/es) ---")
         try:
             # ESTADO 'Cambiar prestacion y aceptado': primero a poda (Guido, 14/12/2026)

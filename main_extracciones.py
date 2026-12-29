@@ -213,7 +213,9 @@ def main() -> int:
     dry_run_drive = args.no_guardar_sap
 
     resultados = []
-    for f in filas:
+    from pausa_entre_casos import entre_casos
+    for f in entre_casos(filas):
+        session = get_session()  # SAP pudo haberse reabierto en la pausa
         log.info(f"--- Procesando fila {f.row_index}: aviso={f.aviso} clave={f.clave_modelo} ---")
         r = procesar_fila(session, f, guardar_sap=guardar_sap, dry_run_drive=dry_run_drive)
         resultados.append(r)

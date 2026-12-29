@@ -471,7 +471,9 @@ def main() -> None:
     exitosos = []
     errores = []
 
-    for aviso in avisos:
+    from pausa_entre_casos import entre_casos
+    for aviso in entre_casos(avisos):
+        session = _get_session()  # SAP pudo haberse reabierto en la pausa
         logger.info(f"--- Cancelando aviso {aviso.numero} ---")
         try:
             cancelar_aviso_sap(session, aviso.numero)

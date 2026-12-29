@@ -207,7 +207,8 @@ def main() -> None:
     )
 
     # 4. Procesar cluster por cluster
-    for key in orden_de_keys:
+    from pausa_entre_casos import entre_casos
+    for key in entre_casos(orden_de_keys):
         cluster = clusters[key]
         principal = cluster[0]
         caso = principal.caso()

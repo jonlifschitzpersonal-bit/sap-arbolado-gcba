@@ -202,7 +202,8 @@ def aceptar_existentes(args, inicio: datetime) -> int:
         return 0
 
     ok, errores = [], []
-    for o in ordenes:
+    from pausa_entre_casos import entre_casos
+    for o in entre_casos(ordenes):
         res = {"aviso": o.aviso.numero, "direccion": o.direccion, "orden": o.orden,
                "arme": o.arme, "posiciones": len(o.aviso.posiciones), "mes": o.mes,
                "ya_creada": True}
@@ -297,7 +298,8 @@ def crear_aceptadas(args, inicio: datetime) -> int:
     from sap_prestacion_puntual import PrestacionNoSeCambia
     sheet = get_sheet_instance()
     ok, errores = [], []
-    for a in avisos:
+    from pausa_entre_casos import entre_casos
+    for a in entre_casos(avisos):
         logger.info(f"--- {_describir(a)}")
         try:
             r = procesar_aviso(a, sheet)

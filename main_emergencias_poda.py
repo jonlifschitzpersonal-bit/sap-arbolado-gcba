@@ -378,7 +378,8 @@ def main() -> int:
 
     sheet = get_sheet()
     ok, errores = [], []
-    for f in filas:
+    from pausa_entre_casos import entre_casos
+    for f in entre_casos(filas):
         logger.info(f"--- {_describir(f)}")
         try:
             r = procesar_fila(f, sheet, registro)

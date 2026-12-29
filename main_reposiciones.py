@@ -218,7 +218,8 @@ def main() -> None:
         return False
 
     # 4. Procesar fila por fila (sin clustering: cada dirección es su propia orden)
-    for fila in filas:
+    from pausa_entre_casos import entre_casos
+    for fila in entre_casos(filas):
         logger.info(
             f"--- {fila.etiqueta()} | clave={fila.clave} | especie='{fila.especie}' ---"
         )

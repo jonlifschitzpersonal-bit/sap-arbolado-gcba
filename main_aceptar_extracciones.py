@@ -132,7 +132,8 @@ def main() -> int:
     import sap_aceptar_extracciones as sap
     sheet = get_sheet()
     ok, errores, no_aceptadas, ya_aceptadas = [], [], [], []
-    for f in filas:
+    from pausa_entre_casos import entre_casos
+    for f in entre_casos(filas):
         logger.info(f"--- {_describir(f)}")
         res = {"filas": [f.row_index], "direccion": f.direccion, "aviso": f.aviso, "arme": f.arme}
         try:

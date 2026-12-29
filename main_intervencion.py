@@ -177,7 +177,8 @@ def main() -> int:
 
     import sap_intervencion as sap
     ok, para_guido, errores = [], [], []
-    for c in casos:
+    from pausa_entre_casos import entre_casos
+    for c in entre_casos(casos):
         logger.info(f"--- {c.ident()} [{c.estado_raw}]")
         try:
             r = procesar(c, ss, ws)

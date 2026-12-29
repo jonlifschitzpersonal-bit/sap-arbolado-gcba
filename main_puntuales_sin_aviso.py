@@ -427,7 +427,8 @@ def main() -> int:
 
     sheet = get_sheet()
     ok, errores = [], []
-    for g in grupos:
+    from pausa_entre_casos import entre_casos
+    for g in entre_casos(grupos):
         logger.info(f"--- {_describir(g)}")
         try:
             r = procesar_grupo(g, sheet, registro)

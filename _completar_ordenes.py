@@ -485,7 +485,9 @@ def main():
 
     inicio = datetime.now()
     exitosos, errores, omitidos = [], [], []
-    for c in casos:
+    from pausa_entre_casos import entre_casos
+    for c in entre_casos(casos):
+        session = _get_session()  # SAP pudo haberse reabierto en la pausa
         try:
             logger.info(f"--- {c['aviso']}: orden {c['orden']} + "
                         f"{len(c['faltantes'])} posicion(es) faltante(s) ---")

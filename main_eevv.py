@@ -441,7 +441,8 @@ def main() -> int:
     errores: list[dict] = []
     sin_acceso: list[dict] = []
 
-    for key, grupo in clusters.items():
+    from pausa_entre_casos import entre_casos
+    for key, grupo in entre_casos(clusters.items()):
         rep = grupo[0]
         filas_g = [f.row_index for f in grupo]
         logger.info(

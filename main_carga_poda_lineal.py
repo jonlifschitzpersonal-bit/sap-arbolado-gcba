@@ -362,7 +362,8 @@ def main() -> int:
 
     sheet = get_sheet()
     ok, errores = [], []
-    for o in ordenes:
+    from pausa_entre_casos import entre_casos
+    for o in entre_casos(ordenes):
         logger.info(f"--- {_describir(o)}")
         try:
             r = procesar_orden(o, sheet, registro)

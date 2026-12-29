@@ -448,7 +448,8 @@ def aceptar_existentes(existentes: list[OrdenExistente], sheet, aceptadas: dict,
         from sap_poda_lineal_aceptar import NoSeAcepta as no_se_acepta
     marcar = marcar or marcar_aceptada
     ok, ya, errores = [], [], []
-    for o in existentes:
+    from pausa_entre_casos import entre_casos
+    for o in entre_casos(existentes):
         logger.info(f"--- {_describir_existente(o)}")
         dato = {"filas": [f.row_index for f in o.filas], "direccion": o.principal.ident(),
                 "arboles": len(o.filas), "posiciones": len(o.filas), "arre": o.arre,
@@ -615,7 +616,8 @@ def main() -> int:
 
     sheet = get_sheet()
     ok, errores, ya = [], [], []
-    for o in ordenes:
+    from pausa_entre_casos import entre_casos
+    for o in entre_casos(ordenes):
         logger.info(f"--- {_describir(o)}")
         try:
             r = procesar_orden(o, sheet, registro)
