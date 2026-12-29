@@ -6,7 +6,7 @@ Puntuales aceptados (14/12/2026): el reparto con puntuales y los mensajes.
 
 No toca SAP ni el Drive. Fija:
   - la regla de mes (Guido + Jonathan, 14/12/2026): todas las filas del reclamo
-    con el MISMO mes de liquidación, y ese mes el en curso o el anterior;
+    con el MISMO mes de liquidación, y ese mes el en curso, el anterior o el siguiente;
   - que el reparto entre `main.py` y `main_puntuales_aceptados.py` sea disjunto
     y completo (una fila no la toman los dos ni queda sin que la tome ninguno);
   - que con la col T fuera de lugar todo vuelva a `main.py`, como antes;
@@ -33,6 +33,7 @@ from drive_client import (                                             # noqa: E
     condicion_canonica, _normalizar, ESTADOS_VALIDOS,
     COL_A, COL_B, COL_E, COL_O, COL_Q, COL_R, COL_T, COL_U, COL_V,
 )
+import drive_client as dc                                              # noqa: E402
 from incidencias import extraer, filtrar_tecnicas, es_motivo_tecnico   # noqa: E402
 
 HOY = date(2026, 12, 14)
@@ -72,6 +73,22 @@ check("noviembre en diciembre (mes anterior) -> se acepta",
       aviso_se_acepta(un_aviso(fila("X 1", "S1/26", "INIC", "aceptado", "noviembre")), HOY), True)
 check("diciembre en enero (mes anterior, cambio de año) -> se acepta",
       aviso_se_acepta(un_aviso(fila("X 1", "S1/26", "INIC", "aceptado", "Diciembre ")), ENERO), True)
+# Alexis, 29/12/2026: el mes siguiente también se acepta.
+check("enero en diciembre (mes siguiente, cambio de año) -> se acepta",
+      aviso_se_acepta(un_aviso(fila("X 1", "S1/26", "INIC", "aceptado", "Enero")), HOY), True)
+check("febrero en enero (mes siguiente) -> se acepta",
+      aviso_se_acepta(un_aviso(fila("X 1", "S1/26", "INIC", "aceptado", "febrero")), ENERO), True)
+check("febrero en diciembre (dos meses después) -> no se acepta",
+      aviso_se_acepta(un_aviso(fila("X 1", "S1/26", "INIC", "aceptado", "febrero")), HOY), False)
+check("en diciembre, 'Enero' es el del año que viene",
+      dc.periodo_de_aceptacion("Enero", HOY), ("01.01.2027", "31.01.2027", "01/2027"))
+check("en enero, 'Enero' es el mismo", dc.periodo_de_aceptacion("Enero", ENERO)[2], "01/2027")
+check("en enero, 'diciembre' es el del año anterior",
+      dc.periodo_de_aceptacion("diciembre", ENERO)[2], "12/2026")
+check("en diciembre, noviembre y diciembre siguen igual",
+      [dc.periodo_de_aceptacion(m, HOY)[2] for m in ("noviembre", "Diciembre")], ["11/2026", "12/2026"])
+check("en noviembre, 'diciembre' es el de este año",
+      dc.periodo_de_aceptacion("diciembre", date(2026, 11, 30))[2], "12/2026")
 check("octubre en diciembre (viejo) -> no se acepta y no se avisa",
       clasificar_aceptacion(un_aviso(fila("X 1", "S1/26", "INIC", "aceptado", "octubre")), HOY),
       (False, ""))

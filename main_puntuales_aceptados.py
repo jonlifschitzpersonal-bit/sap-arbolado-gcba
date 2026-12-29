@@ -9,7 +9,7 @@ Crea en SAP la orden de los puntuales que tienen aviso y mes de liquidación
 
 Qué casos toma: los mismos que puntuales (`drive_client.leer_avisos_pendientes`:
 INIC + condición válida + las guardas de siempre) cuyas filas traen TODAS el
-mismo mes de liquidación, y ese mes es el en curso o el anterior. El reparto con
+mismo mes de liquidación, y ese mes es el en curso, el anterior o el siguiente. El reparto con
 `main.py` vive en `drive_client.aviso_se_acepta`, que usan los dos: una fila no
 la pueden tomar ambos ni quedar sin que la tome ninguno.
 
@@ -48,6 +48,7 @@ import _estructura
 from drive_client import (
     leer_avisos_pendientes, escribir_resultados, get_sheet_instance,
     verificar_estructura, col_t_es_mes_de_liquidacion, HEADER_COL_T, COL_T,
+    periodo_de_aceptacion,
 )
 
 LOG_FILE = "puntuales_aceptados.log"
@@ -118,14 +119,13 @@ def _guardar_historial(inicio: datetime, ok: list, errores: list) -> None:
 def procesar_aviso(aviso, sheet) -> dict:
     """Crea la orden aceptada de un aviso. Devuelve el resultado; levanta si falla."""
     import sap_puntuales_aceptados as sap
-    from puntuales_sin_aviso_client import periodo_de
 
     # ESTADO 'Cambiar prestacion y aceptado': primero a poda (Guido, 14/12/2026)
     if aviso.cambiar_prestacion:
         from sap_prestacion_puntual import cambiar_a_poda
         cambiar_a_poda(aviso)
 
-    periodo = periodo_de(_mes(aviso))          # el mes de la fila, no el de hoy
+    periodo = periodo_de_aceptacion(_mes(aviso))          # el mes de la fila, no el de hoy
     numero_orden, titulo = sap.crear_arre(aviso, periodo)
     if numero_orden == "MANUAL" or not numero_orden.strip():
         raise RuntimeError(f"{_ident(aviso)}: SAP no devolvió el nº de orden ('{numero_orden}') — "

@@ -56,6 +56,8 @@ check("INIC sin orden: es de la otra mitad del flujo",
       leer(fila("X 1", A, est="INIC", orden="", arme="")), ([], []))
 check("ya en REOK: nada", leer(fila("X 1", A, est="REOK")), ([], []))
 check("mes anterior: se acepta", len(leer(fila("X 1", A, mes="Noviembre"))[0]), 1)
+l, a = leer(fila("CABELLO 3872", A, mes="Enero"))
+check("mes siguiente (Alexis, 29/12/2026): se acepta", (len(l), a), (1, []))
 l, a = leer(fila("X 1", A, mes="octubre"))
 check("mes viejo: no se acepta y SE AVISA", (l, len(a), "octubre" in a[0]), ([], 1, True))
 l, a = leer(fila("X 1", A), fila("", A, cond="segunda posicion", mes=""))

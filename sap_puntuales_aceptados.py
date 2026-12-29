@@ -51,6 +51,6 @@ def crear_arre(aviso, periodo: tuple[str, str, str]) -> tuple[str, str]:
     """IW22 -> ARRE del aviso con el mes de la fila. (nº de orden, título con PPU).
 
     `periodo` = (fecha_ini 'DD.MM.AAAA', fecha_fin, 'MM/AAAA'), de
-    `puntuales_sin_aviso_client.periodo_de`.
+    `drive_client.periodo_de_aceptacion`.
     """
     return procesar_iw22(aviso, periodo_orden=periodo)

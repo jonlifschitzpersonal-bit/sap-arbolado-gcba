@@ -161,7 +161,7 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   orden** (Guido, 14/12/2026). `sap_prestacion_puntual.cambiar_a_poda`, en `main.py` y en aceptados; si no
   se puede pasar, no hay orden. `test_prestacion_puntual.py`.
 - **Puntuales vs. puntuales aceptados: el reparto es UNA función** (`drive_client.aviso_se_acepta`).
-  Todas las filas del reclamo con el mismo mes en la col T, en curso o anterior ⇒ aceptados (ARME en
+  Todas las filas del reclamo con el mismo mes en la col T, en curso, anterior o siguiente (Alexis, 29/12/2026) ⇒ aceptados (ARME en
   ACEP/AR3, `REOK`); si no, `main.py` (`PROG`). Col T mixta ⇒ `main.py` + PDF de Guido. `test_puntuales_aceptados.py`.
   Y aceptados **no crea** el caso si otra fila del reclamo sin orden todavía no está lista
   (`hermanas_sin_listo`): una orden ACEP no admite posiciones después. Espera y va al PDF.

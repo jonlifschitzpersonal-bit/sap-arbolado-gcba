@@ -16,6 +16,7 @@ quedan en esta carpeta.
 ## Índice
 
 ### Diciembre 2026
+- [Sesión 72 — 29/12](sesion-72_2026-12-29.md) — **puntuales aceptados toma también el mes de liquidación siguiente** (Alexis); 10 órdenes de enero aceptadas; en diciembre `Enero` es 01/2027
 - [Sesión 71 — 28/12](sesion-71_2026-12-28.md) — auditor de planillas, reglas del cliente en `docs\requisitos` y recuperación por duración real
 - [Sesión 70 — 23/12](sesion-70_2026-12-23.md) — poda lineal, respuestas de Alexis: disparador `INIC`, una sola orden por cuadra tenga o no el nº en el renglón, comparar claves de las ya aceptadas, sin ampliación. Las dos ramas nuevas esperan el OK para la primera orden real.
 - [Sesión 69 — 22/12](sesion-69_2026-12-22.md) — poda lineal en dos flujos: **Carga de órdenes · Poda lineal** (nuevo: ARRE + ARME en EJEC liberado, OPER; sin disparador todavía) y **Aceptación · Poda lineal** (ahora también acepta en IW32 el ARME que ya existe; sólo lee hasta el OK). Cl.actv.PM V27 ene–abr 2027. Plantaciones unificadas: sólo documentado, espera el Drive de Alexis. SAP sin tocar.

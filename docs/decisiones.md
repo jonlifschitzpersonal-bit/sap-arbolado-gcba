@@ -1356,3 +1356,21 @@ el reclamo según la prestación que tiene."*
 - La memoria guarda todas las solapas a las que se copió (`antes`).
 - Convive con intervención: al derivar copia al destino, y la bajada lo encuentra ahí. Lo que ellos derivan a mano
   en SAP sin copiarlo (ARCOS 1320, `DERIVADO` sin Estado) ahora también aparece en su solapa.
+
+## 29/12/2026 — Puntuales aceptados: también el mes de liquidación siguiente
+
+**Qué pasó.** El 29/12 cargaron `Enero` en puntuales hechos el 28 y el 29/12. La corrida de las 14:45 anduvo bien
+y no aceptó ninguno: el mes tenía que ser el en curso o el anterior, un límite que puso Jonathan el 14/12.
+
+**Regla (Alexis, 29/12/2026, por Jonathan):** mes en curso, anterior o próximo pasan a REOK. Vale para la orden ya
+creada y para la que se crea aceptada. Puntuales sin aviso (Niño) no cambió: no hablaron de él.
+
+- **El año.** `periodo_de` toma un mes posterior al de hoy como del año pasado: en diciembre, `Enero` daba
+  01/**2026**. `drive_client.periodo_de_aceptacion` lo fecha en 01/2027. El auditor (`auditor_sap._mes`) tenía el mismo error.
+- **SAP lo permite:** CABRERA 6055 (ARME `408407018`), aceptada el 29/12 con clasif. 01/2027 y releída en ACEP / AR3.
+- **Las órdenes nuevas con el mes siguiente** llevan también las fechas de ese mes (01 al 31/01/2027), por la regla
+  de que la orden lleva el mes de la fila (14/12). Falta ver la primera real.
+- **Sin tocar:** los `periodo_de` de poda lineal (lo usan emergencias, aceptación de extracciones y Rubro B arbolado) y
+  de aceptación de corte de raíz conservan el error del año, y esos flujos leen todos los meses.
+
+Test: `test_puntuales_aceptados.py`, `test_puntuales_existentes.py`.

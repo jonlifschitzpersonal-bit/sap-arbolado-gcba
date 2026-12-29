@@ -1034,7 +1034,7 @@ def agrupar_pendientes(
 # Guido, 14/12/2026: el puntual que entra a SAP con aviso y con mes de
 # liquidación en la col T se acepta en el mismo paso en que se crea la orden.
 # Jonathan, 14/12/2026: es un flujo PROPIO (`main_puntuales_aceptados.py`), y
-# cuenta el mes en curso o el anterior (como sin aviso).
+# cuenta el mes en curso, el anterior o el siguiente (Alexis, 29/12/2026).
 #
 # El reparto entre ese flujo y `main.py` vive en UNA sola función, que usan los
 # dos: así una fila no la pueden tomar ambos ni quedar sin que la tome ninguno.
@@ -1043,26 +1043,49 @@ def _mes_normalizado(texto: str) -> str:
     return _normalizar(texto)
 
 
+def _primero_del_mes_siguiente(hoy=None):
+    from datetime import date
+    hoy = hoy or date.today()
+    return date(hoy.year + hoy.month // 12, hoy.month % 12 + 1, 1)
+
+
+def meses_de_aceptacion(hoy=None) -> list[str]:
+    """[anterior, en curso, siguiente]: los meses de liquidación con los que un puntual
+    con aviso se acepta (Alexis, 29/12/2026: a fin de mes ya cargan el siguiente).
+    Sólo puntuales aceptados: sin aviso sigue con `meses_a_cargar`."""
+    from puntuales_sin_aviso_client import meses_a_cargar, MESES_ES
+    return meses_a_cargar(hoy) + [MESES_ES[_primero_del_mes_siguiente(hoy).month]]
+
+
+def periodo_de_aceptacion(mes: str, hoy=None) -> tuple[str, str, str]:
+    """`periodo_de`, con el mes siguiente bien fechado: en diciembre, 'Enero' es el del
+    año que viene (`periodo_de` lo toma como el enero que ya pasó)."""
+    from puntuales_sin_aviso_client import periodo_de
+    if _mes_normalizado(mes) == meses_de_aceptacion(hoy)[-1]:
+        return periodo_de(mes, _primero_del_mes_siguiente(hoy))
+    return periodo_de(mes, hoy)
+
+
 def clasificar_aceptacion(aviso: Aviso, hoy=None) -> tuple[bool, str]:
     """(se acepta, detalle si la col T es inconsistente — "" si no lo es).
 
     Se acepta si TODAS las posiciones traen en la col T el mismo mes y es el mes
-    en curso o el anterior. Si ninguna trae mes, no se acepta y no hay nada que
+    en curso, el anterior o el siguiente (`meses_de_aceptacion`). Si ninguna trae mes, no se acepta y no hay nada que
     avisar (es lo normal hasta que Ale lo completa). Si unas sí y otras no, o
     traen meses distintos, o algo que no es un mes, no se acepta y se devuelve
     el detalle para avisarlo: no se adivina cuál vale.
     """
     # Import diferido: puntuales_sin_aviso_client importa este módulo.
-    from puntuales_sin_aviso_client import meses_a_cargar, MESES_ES
+    from puntuales_sin_aviso_client import MESES_ES
 
     meses = [_mes_normalizado(p.mes_liquidacion) for p in aviso.posiciones]
     if not any(meses):
         return False, ""
     distintos = sorted(set(meses))
-    if len(distintos) == 1 and distintos[0] in meses_a_cargar(hoy):
+    if len(distintos) == 1 and distintos[0] in meses_de_aceptacion(hoy):
         return True, ""
     if len(distintos) == 1 and distintos[0] in MESES_ES[1:]:
-        # Un mes de liquidación viejo (ni el en curso ni el anterior): la orden
+        # Un mes de liquidación lejano (ni en curso, ni anterior, ni siguiente): la orden
         # se crea como siempre, en PROG. No es un dato mal cargado.
         return False, ""
     detalle = ", ".join(

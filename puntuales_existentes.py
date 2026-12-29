@@ -9,7 +9,7 @@ hay que pasarlo a REOK". O sea: lo normal es que el mes llegue DESPUÉS de la or
 con la fila ya en PROG. `main_puntuales_aceptados.py` sólo miraba filas en INIC.
 
 Toma los reclamos con orden y ARME, en PROG, con el mismo mes de liquidación en
-todas sus filas (en curso o anterior, como el resto del flujo). NO crea órdenes:
+todas sus filas (en curso, anterior o siguiente, como el resto del flujo). NO crea órdenes:
 
   1. IW33 sobre el ARME: tiene que ser ARME, estar en EJEC/TFIN y tener EXACTAMENTE
      las claves de la planilla. Hasta el 18/12/2026 la 2ª/3ª posición
@@ -120,8 +120,8 @@ def _motivo_no_se_acepta(o: OrdenExistente, con_orden, data, blancas, hoy) -> st
         return (f"el mes de liquidación no es el mismo en todas sus filas ({detalle}) — hay "
                 f"que poner el mismo mes en todas")
     if not se_acepta:
-        return (f"el mes de liquidación es '{o.mes}', que no es el mes en curso ni el "
-                f"anterior — hay que corregir el mes o aceptarla a mano")
+        return (f"el mes de liquidación es '{o.mes}', que no es el mes en curso, ni el "
+                f"anterior, ni el siguiente — hay que corregir el mes o aceptarla a mano")
     faltan = dc.hermanas_sin_listo(o.aviso, data, blancas)
     # Las 2ª/3ª que SÍ tienen ESTADO pero no entraron a la orden (ej. les falta una clave).
     if not faltan:
@@ -252,8 +252,7 @@ def _releer_aceptado(arme: str) -> dict:
 def aceptar(o: OrdenExistente) -> str:
     """Deja el ARME en ACEP. "aceptado" o "ya_aceptado"; levanta si no se puede."""
     import sap_aceptar_extracciones as s
-    from puntuales_sin_aviso_client import periodo_de
-    periodo = periodo_de(o.mes)[2]
+    periodo = dc.periodo_de_aceptacion(o.mes)[2]
 
     d = s.leer_arme(o.arme)                # IW33: no modifica nada
     logger.info(f"{o.ident()}: ARME {o.arme} antes: {d}")

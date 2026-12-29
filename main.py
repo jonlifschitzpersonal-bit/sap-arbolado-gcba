@@ -86,7 +86,7 @@ def main() -> None:
     logger.info("=" * 60)
 
     # 1. Leer avisos pendientes del Drive. Los que traen mes de liquidación (col T)
-    # en curso o el anterior NO son de este flujo: los crea ya aceptados
+    # en curso, el anterior o el siguiente NO son de este flujo: los crea ya aceptados
     # `main_puntuales_aceptados.py`, paso 3c de run_main.bat (Guido + Jonathan,
     # 14/12/2026). El reparto es `drive_client.aviso_se_acepta`.
     try:
