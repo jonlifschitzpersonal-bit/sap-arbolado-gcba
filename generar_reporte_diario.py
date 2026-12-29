@@ -55,9 +55,10 @@ OUT_DIR = BASE / "reportes"
 
 FLUJO_INTERVENCION = "Problemas de intervención"
 FLUJO_BAJADA = "Bajada de reclamos (de SAP al Drive)"
+FLUJO_BAJADA_RU = "Bajada de reclamos · Resoluciones Urbanas"
 # No cargan órdenes: van en el resumen y en el detalle, pero no suman al "Total del
 # día" (mismo criterio que el mensual, 15/12/2026).
-FLUJOS_SIN_ORDENES = (FLUJO_INTERVENCION, FLUJO_BAJADA)
+FLUJOS_SIN_ORDENES = (FLUJO_INTERVENCION, FLUJO_BAJADA, FLUJO_BAJADA_RU)
 
 # Flujos que dejan historial JSON estructurado: (nombre visible, prefijo de archivo)
 FLUJOS_JSON = [
@@ -94,6 +95,8 @@ FLUJOS_JSON = [
     # Bajada de reclamos (15/12/2026): 09:00, 12:00 y 19:00. Por eso el reporte
     # corre a las 19:30: tiene que incluir todas las corridas del día.
     (FLUJO_BAJADA, "bajada_reclamos_historial", OUT_DIR),
+    # Bajada de reclamos de RU (29/12/2026): 09:15, a Cuadrilla fachadas / veredas.
+    (FLUJO_BAJADA_RU, "bajada_ru_historial", OUT_DIR),
 ]
 
 
@@ -296,7 +299,7 @@ def _seccion_flujo(pdf: FPDF, nombre: str, data: dict) -> None:
         pdf.set_text_color(90, 90, 90)
         pdf.multi_cell(0, 5, _limpiar(data["nota"]))
         pdf.set_text_color(0, 0, 0)
-    if nombre == FLUJO_BAJADA and data.get("por_corrida"):
+    if nombre in (FLUJO_BAJADA, FLUJO_BAJADA_RU) and data.get("por_corrida"):
         # Corre tres veces por día: cada corrida con lo suyo, también las que no
         # encontraron nada (si no, "0 reclamos" no se distingue de "no corrió").
         pdf.set_text_color(90, 90, 90)
@@ -310,12 +313,12 @@ def _seccion_flujo(pdf: FPDF, nombre: str, data: dict) -> None:
         pdf.ln(1)
         pdf.set_font("Helvetica", "B", 10)
         pdf.set_text_color(0, 120, 0)
-        pdf.cell(0, 6, _limpiar(f"Copiados al Drive ({n_ok})" if nombre == FLUJO_BAJADA
+        pdf.cell(0, 6, _limpiar(f"Copiados al Drive ({n_ok})" if nombre in (FLUJO_BAJADA, FLUJO_BAJADA_RU)
                                  else f"Cargados correctamente ({n_ok})"), ln=True)
         pdf.set_text_color(0, 0, 0)
         pdf.set_font("Helvetica", "B", 9)
         pdf.set_fill_color(225, 225, 225)
-        if nombre == FLUJO_BAJADA:
+        if nombre in (FLUJO_BAJADA, FLUJO_BAJADA_RU):
             # No crea órdenes: el reclamo, a qué solapa del Drive fue y cuándo.
             pdf.cell(30, 6, "Aviso", border=1, fill=True)
             pdf.cell(80, 6, "Direccion", border=1, fill=True)

@@ -22,7 +22,8 @@ SLOT_MIN    = 15
 # La fuente de verdad de qué corre es el Task Scheduler.
 CORRIDAS = [
     ("09:00", "Bajada de reclamos (de SAP al Drive)",                  "arbolado todas las solapas"),
-    # Resoluciones Urbanas (22/12/2026).
+    # Resoluciones Urbanas (22/12/2026; la bajada, 29/12/2026).
+    ("09:15", "Bajada de reclamos · Resoluciones Urbanas",             "resoluciones urbanas cuadrillas"),
     ("09:30", "Carga de órdenes · Fachada",                            "resoluciones urbanas fachadas"),
     ("09:45", "Carga de órdenes · Vereda",                             "resoluciones urbanas veredas"),
     ("10:15", "Carga de órdenes · Extracciones",                       "arbolado extracciones"),

@@ -148,6 +148,7 @@ LBL_CANCELADOS = "Cancelar denegados (puntuales)"
 LBL_CANCELADOS_EXT = "Cancelar denegados (extracciones)"
 LBL_INTERVENCION = "Problemas de intervención de arbolado"
 LBL_BAJADA = "Bajada de reclamos (de SAP al Drive)"
+LBL_BAJADA_RU = "Bajada de reclamos · Resoluciones Urbanas"
 
 # Los flujos de CARGA, en el orden de la tabla de la pag. 3. La tabla los lista
 # siempre (con 0 si el mes no cargaron) y el KPI "Flujos automatizados" sale de
@@ -160,7 +161,7 @@ LBL_BAJADA = "Bajada de reclamos (de SAP al Drive)"
 # poda y aceptación de extracciones (videollamada con Alexis); 17 desde el 16/12, con
 # Rubro B arbolado y la aceptación de corte de raíz; 19 desde el 21/12, con Fachada
 # y Vereda (Resoluciones Urbanas); 20 desde el 22/12, con la carga de órdenes de
-# poda lineal.
+# poda lineal; 21 desde el 29/12, con la bajada de reclamos de RU.
 FLUJOS_DE_CARGA = (
     LBL_CORTE_RAIZ,
     LBL_EXTRACCIONES,
@@ -188,6 +189,7 @@ FLUJOS_DE_CARGA = (
 FLUJOS_SIN_ORDENES = (
     (LBL_INTERVENCION, OUT_DIR, "intervencion_historial_*.json", "reclamos gestionados"),
     (LBL_BAJADA,       OUT_DIR, "bajada_reclamos_historial_*.json", "reclamos bajados"),
+    (LBL_BAJADA_RU,    OUT_DIR, "bajada_ru_historial_*.json", "reclamos bajados"),
 )
 FLUJOS_AUTOMATIZADOS = len(FLUJOS_DE_CARGA) + len(FLUJOS_SIN_ORDENES)
 # Ambas categorias son cancelaciones, no cargas de ordenes: se excluyen del total
@@ -214,6 +216,7 @@ HORARIOS = {
     LBL_EEVV:                        "14:00",
     LBL_INTERVENCION:                "13:15 y 15:00",
     LBL_BAJADA:                      "09:00, 12:00 y 19:00",
+    LBL_BAJADA_RU:                   "09:15",
     LBL_RUBRO_B_ARBOLADO:            "10:45",
     LBL_ACEPTAR_CORTE_RAIZ:          "15:30",
     LBL_RU_FACHADAS:                 "09:30",
@@ -223,6 +226,7 @@ HORARIOS = {
 # Cronograma del cliente del 14/12/2026 (planilla de Jonathan).
 AGENDA = [
     ("09:00", "Bajada de reclamos (de SAP al Drive)"),
+    ("09:15", "Bajada de reclamos · Resoluciones Urbanas"),
     ("09:30", "Carga de órdenes · Fachada"),
     ("09:45", "Carga de órdenes · Vereda"),
     ("10:15", "Carga de órdenes · Extracciones + cancelar denegados"),
