@@ -1297,25 +1297,57 @@ def _completar_popup_crear_orden(session) -> None:
         ) from e
 
 
+ESPERA_CABECERA = 6   # intentos de encontrar la cabecera de la orden recién abierta
+
+
 def _completar_campos_orden(session, fecha_ini: str, fecha_fin: str) -> None:
-    """Completa Cl. actv. PM, fecha inicio y fin en la pantalla de la orden (pestaña Datos cab.)."""
+    """Completa Cl. actv. PM, fecha inicio y fin en la pantalla de la orden (pestaña Datos cab.).
+
+    Si no puede, corta SIN grabar. Hasta el 29/12/2026 avisaba y seguía: con SAP muy
+    lento la cabecera todavía no estaba, y la orden 408413896 (CONVENCION 1939) quedó
+    grabada sin PPU y con fechas 25/12 al 03/01, contada como OK.
+    """
     base = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1100"
             "/tabsTS_1100/tabpIHKZ/ssubSUB_AUFTRAG:SAPLCOIH:1120")
-    try:
-        # Cl. actv. PM (clase de actividad)
-        session.findById(f"{base}/subHEADER:SAPLCOIH:0154/ctxtCAUFVD-ILART").Text = CLASE_ACTIVIDAD_PM
-        _pausa(0.2)
-    except Exception as e:
-        logger.warning(f"No se pudo escribir Cl. actv. PM: {e}")
+    campos = (
+        ("clase de actividad", f"{base}/subHEADER:SAPLCOIH:0154/ctxtCAUFVD-ILART", CLASE_ACTIVIDAD_PM),
+        ("fecha de inicio", f"{base}/subTERM:SAPLCOIH:7300/ctxtCAUFVD-GSTRP", fecha_ini),
+        ("fecha de fin", f"{base}/subTERM:SAPLCOIH:7300/ctxtCAUFVD-GLTRP", fecha_fin),
+    )
 
-    try:
-        # Fecha inicio (Inic.extr.) y fecha fin (Fin extr.)
-        session.findById(f"{base}/subTERM:SAPLCOIH:7300/ctxtCAUFVD-GSTRP").Text = fecha_ini
-        _pausa(0.2)
-        session.findById(f"{base}/subTERM:SAPLCOIH:7300/ctxtCAUFVD-GLTRP").Text = fecha_fin
-        _pausa(0.2)
-    except Exception as e:
-        logger.warning(f"No se pudieron escribir fechas: {e}")
+    def distintos() -> list[str]:
+        leidos = [(n, session.findById(i).Text.strip(), v) for n, i, v in campos]
+        return [f"{n} '{leido}' en vez de '{v}'" for n, leido, v in leidos if leido != v]
+
+    def cortar(motivo: str) -> None:
+        logger.info(f"[diag] cabecera de la orden: {_diagnostico_pantalla(session)}")
+        _reset_a_menu_principal(session)
+        raise RuntimeError(f"no se pudo escribir la cabecera de la orden ({motivo}). "
+                           "No se grabó la orden; la toma la corrida siguiente")
+
+    motivo = ""
+    for intento in range(1, ESPERA_CABECERA + 1):
+        try:
+            for _, id_, valor in campos:
+                session.findById(id_).Text = valor
+                _pausa(0.2)
+            motivo = "; ".join(distintos())
+        except Exception as e:
+            logger.debug(f"Cabecera de la orden, intento {intento}: {e}")
+            motivo = "SAP no mostró los campos"
+        if not motivo:
+            break
+        logger.info(f"Cabecera de la orden sin completar, intento {intento}: {motivo}")
+        _pausa(PAUSA_L)
+        if intento >= 2:
+            # Esperar no alcanzó. El 29/12 la cabecera apareció después de un Enter.
+            try:
+                session.findById("wnd[0]").sendVKey(VKEY_ENTER)
+            except Exception as e:
+                logger.debug(f"Enter esperando la cabecera: {e}")
+            _pausa(PAUSA_L)
+    if motivo:
+        cortar(motivo)
 
     # Enter para que SAP valide los campos antes de navegar a otra pestaña
     session.findById("wnd[0]").sendVKey(VKEY_ENTER)
@@ -1325,6 +1357,16 @@ def _completar_campos_orden(session, fecha_ini: str, fecha_fin: str) -> None:
     _confirmar_advertencias(session)
     # Si apareció algún popup modal de validación, descartarlo también
     _descartar_popup_cambios(session)
+
+    # Releer: SAP pudo cambiar un valor al validar. Si la pantalla no se deja leer acá,
+    # no se frena: ya se releyó antes del Enter.
+    try:
+        motivo = "; ".join(distintos())
+    except Exception as e:
+        logger.info(f"Cabecera de la orden: no se pudo releer después de validar ({type(e).__name__})")
+        motivo = ""
+    if motivo:
+        cortar(motivo)
 
 
 # Pestaña Oper y tabla de operaciones (IDs reales calibrados)

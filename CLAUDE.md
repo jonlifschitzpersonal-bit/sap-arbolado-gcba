@@ -84,6 +84,8 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
 - **Puntuales: el Grabar del aviso se verifica por la barra** (19/10/2026, portado de extracciones):
   barra E/A ⇒ corta con el texto de SAP; sin popup y con barra E al crear la orden ⇒ corta con esa
   barra y la del Grabar, en vez de adivinar "ya existe una orden". `test_guarda_grabado_puntuales.py`.
+- **Puntuales y aceptados: sin clase de actividad (`PPU`) y fechas del mes no se graba la orden** (29/12/2026).
+  `_completar_campos_orden` espera la pantalla, relee y, si no puede, corta. `test_cabecera_orden_incompleta.py`.
 - **Extracciones: al crear la orden hay TRES caminos, no dos.** Popup esperado (`Abrir orden`) →
   sigue. **Otro** popup → cortar con lo que ese popup dice: `_texto_popup` baja al **contenido**,
   `_detalle_popup` aprieta *Info detallada* —donde SAP nombra el status que prohíbe la operación— y
