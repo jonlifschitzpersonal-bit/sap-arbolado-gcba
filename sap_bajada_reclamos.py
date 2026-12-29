@@ -9,10 +9,10 @@ Lee de SAP los reclamos abiertos de arbolado, como la bajada manual de Alexis
   IW67 "Visualizar medidas: Selección avisos" — la misma lista que Alexis saca
   con IW66 (Modificar), pero en modo visualizar: no puede tocar nada. DOS
   consultas cortas (`leer_recientes`), como Alexis mira "los que entraron hoy":
-    1. Fecha de aviso desde el inicio de la ventana: todo menos corte de raíz.
-    2. Fecha de aviso desde 01.01.2025 + "Modificado el" desde el inicio de la
-       ventana: corte de raíz, al que le derivan reclamos viejos y cuenta la
-       fecha de modificación. Hasta el 14/12 13:50 era UNA consulta desde 2025
+    1. Fecha de aviso desde el inicio de la ventana: los que entraron.
+    2. Fecha de aviso desde 01.01.2025 + "Modificado el" entre el inicio de la
+       ventana y hoy: los viejos a los que les cambiaron la prestación (en corte de
+       raíz es lo normal). Hasta el 14/12 13:50 era UNA consulta desde 2025
        que recorría ~7.700 medidas (1,5 min de scroll) para quedarse con ~20.
       Grupo planif.    AR*      ("AR teléfono" en el audio: es un comodín)
       Área de empresa  C14
@@ -195,7 +195,10 @@ def _leer_lista_una_vez(desde_aviso: date, modificado_desde: date | None,
         s.findById(ID_DESDE).Text = desde_aviso.strftime("%d.%m.%Y")
         s.findById(ID_MODIFICADO_DESDE).Text = (
             modificado_desde.strftime("%d.%m.%Y") if modificado_desde else "")
-        s.findById(ID_MODIFICADO_HASTA).Text = ""
+        # El "hasta" va SIEMPRE con el "desde": con el "hasta" vacío SAP busca sólo
+        # los modificados ESE día exacto (hasta el 29/12/2026 iba vacío).
+        s.findById(ID_MODIFICADO_HASTA).Text = (
+            (hasta or date.today()).strftime("%d.%m.%Y") if modificado_desde else "")
         s.findById(ID_HASTA).Text = (hasta or date.today()).strftime("%d.%m.%Y")
         s.findById(ID_GRUPO).Text = GRUPO
         s.findById(ID_AREA).Text = AREA

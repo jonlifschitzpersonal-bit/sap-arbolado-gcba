@@ -1316,3 +1316,43 @@ aquel relevamiento miraba 2ª/3ª.
 Test: `test_puntuales_existentes.py`. Entre las que siguen en PROG hay otra con claves de la IA distintas
 de la planilla: CARRANZA 2045 (S00921673/26, ARME 408365560). Además le falta la 3ª posición en el ARME,
 así que cuando le pongan el mes va a frenar.
+
+## 29/12/2026 — Bajada de reclamos: "Modificado el" buscaba un solo día
+
+Alexis (29/12, 11:54): los cortes de raíz modificados el 28 y el 29/12 no estaban en el Drive. La consulta
+de IW67 cargaba "Modificado el" desde (`AEDAT-LOW`) y dejaba vacío el hasta (`AEDAT-HIGH`): SAP lo toma
+como **fecha exacta**. Las corridas del 28/12 buscaron el 23/12 y el 27/12 (dos veces), la de las 09:00 del
+29/12 el 27/12, y recién la de las 12:00 el 28/12. El log lo mostraba desde el 15/12: "desde 13/12" sin
+resultados y, cinco minutos después, "desde 14/12" con 3.
+
+- Entraron tarde CABELLO 3331, DEMARIA 4550, HUMBOLDT 1591 (29/12 12:01) y MEDRANO 1429 (un día). Lo
+  modificado un viernes o antes de un feriado podía no entrar nunca.
+- Releído en SAP con el rango 11/12–29/12: de 19 cortes de raíz abiertos sólo falta 3 DE FEBRERO 1223, y es
+  por otra causa (ya estaba en PUNTUALES): ver el punto siguiente.
+- Ampliar hacia atrás con un solo resultado (16/12) tampoco servía con la fecha exacta: buscaba **otro** día.
+  Con el rango hace lo que dice.
+- La comparación del 14/12 entre la consulta vieja y la corta dio igual porque todo lo de corte de raíz de
+  esa ventana se había modificado el mismo 11/12.
+
+Test: `test_iw67_modificado_rango.py`. Consulta de control: `_diagnostico_sap_corte_raiz_modificado_2026-12-29.py`.
+
+## 29/12/2026 — Bajada de reclamos: cada reclamo en la solapa de su prestación
+
+3 DE FEBRERO 1223 (S01251978/26) estaba en PUNTUALES desde noviembre y el 29/12 pasó a corte de raíz (6.09). No
+se bajaba porque el anti-duplicado miraba **todo** el Sheet: lo habíamos decidido nosotros a partir de "que no
+estén repetidos" (Alexis, 14/12). Respuesta de Alexis a Jonathan (29/12): *"Si. En cada pestaña debería figurar
+el reclamo según la prestación que tiene."*
+
+- Repetido es estar en una solapa **de la misma prestación** (`destino_que_cubre`), con sus historiales.
+  RUBRO B comparte 6.10 con PLANTACIONES, y PODA / EMERGENCIAS PODA comparten 6.06 con PUNTUALES.
+- `SLA 18/12` contaba como "ya está en el Drive" y es un informe: ya no.
+- "Modificado el" cuenta en todas las prestaciones, no sólo en corte de raíz: un reclamo viejo que pasaba a otra
+  no entraba (CERVIÑO AV. 3301, S01336676/26: aviso 14/12, modificado 23/12). La fecha que se escribe sigue siendo
+  la de aviso, salvo en corte de raíz.
+- La fila de la solapa vieja no se toca. Alexis (29/12, 14:02): *"Está ok que quede en las dos pestañas yo lo corrijo
+  cuando lo veo"*. Jonathan (29/12): en `Observaciones` va anotado a dónde pasó, para todas las prestaciones. Se
+  agrega al final porque ahí está lo que escribió el inspector, y PUNTUALES la ignora: si no, cada reclamo
+  cambiado iba al PDF pidiendo un ESTADO que ya no corresponde.
+- La memoria guarda todas las solapas a las que se copió (`antes`).
+- Convive con intervención: al derivar copia al destino, y la bajada lo encuentra ahí. Lo que ellos derivan a mano
+  en SAP sin copiarlo (ARCOS 1320, `DERIVADO` sin Estado) ahora también aparece en su solapa.

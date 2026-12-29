@@ -102,6 +102,10 @@ def verificar_estructura(sheet) -> list[str]:
 # redacciones libres viejas ("cambiar prestacion") siguen yendo al PDF.
 CONDICION_PRIMERA_POSICION = "aceptado"
 CONDICION_CAMBIAR_PRESTACION = "cambiar prestacion y aceptado"
+# La bajada de reclamos anota esto en Observaciones cuando el reclamo pasó a otra
+# prestación (29/12/2026, `bajada_reclamos_drive.nota_cambio`): ya no es de puntuales,
+# así que no se le pide a Guido que complete ESTADO.
+MARCA_CAMBIO_PRESTACION = "cambiado de prestacion a"
 CONDICIONES_PRIMERA = {CONDICION_PRIMERA_POSICION, CONDICION_CAMBIAR_PRESTACION}
 ESTADOS_VALIDOS = CONDICIONES_PRIMERA | {
     "segunda posicion", "tercera posicion", "tercer posicion",
@@ -987,6 +991,7 @@ def agrupar_pendientes(
                 logger.warning(msg_condicion_no_reconocida(
                     f["row_index"], f["direccion"], f["aviso"], f["condicion_raw"]))
             elif (not f["condicion"] and f.get("observaciones")
+                  and MARCA_CAMBIO_PRESTACION not in _normalizar(f["observaciones"])
                   and _condicion_alertable(_normalizar(f["observaciones"]))):
                 logger.warning(msg_estado_vacio(
                     f["row_index"], f["direccion"], f["aviso"], f["observaciones"]))

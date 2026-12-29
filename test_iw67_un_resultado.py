@@ -95,7 +95,7 @@ vieja = s.Medida(aviso="S1/26", orden="", clase="SU", grupo="ARS", fecha_aviso=d
                  codigo="", texto_codigo=CDR, descripcion="CALLE 1", modificado=date(2026, 12, 14))
 nueva = s.Medida(aviso="S2/26", orden="", clase="SU", grupo="ARS", fecha_aviso=date(2026, 3, 1),
                  codigo="", texto_codigo=CDR, descripcion="CALLE 2", modificado=date(2026, 12, 15))
-sel = drv.seleccionar([vieja, nueva], date(2026, 12, 15), set())
+sel = drv.seleccionar([vieja, nueva], date(2026, 12, 15), {})
 check("lo traído de más por ampliar no se copia", [r.aviso for r in sel.nuevos], ["S2/26"])
 
 print(f"\n{_ok} OK, {_fail} MAL")

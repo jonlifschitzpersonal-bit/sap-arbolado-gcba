@@ -82,7 +82,7 @@ medidas = [
     med("S01400000/26", "CORDON: ROTO Y/O FALTANTE", date(2026, 12, 13)),        # sin solapa
     med("11135304", PODA, date(2026, 12, 12), clase="OF", desc="Honduras y J.Alvarez"),  # OF nuevo
 ]
-sel = d.seleccionar(medidas, desde, conocidos={"S01329318/26"})
+sel = d.seleccionar(medidas, desde, conocidos={"PUNTUALES": {"S01329318/26"}})
 check("nuevos (uno por aviso, en orden)",
       [(r.aviso, r.solapa) for r in sel.nuevos],
       [("S01335741/26", "PUNTUALES"), ("S01191005/26", "CORTE DE RAIZ"),
@@ -93,6 +93,137 @@ check("ya en el Drive", sel.ya_en_drive, 1)
 check("con orden", sel.con_orden, 1)
 check("anteriores a la ventana", sel.viejos, 2)
 check("sin solapa", sel.sin_solapa, {"CORDON: ROTO Y/O FALTANTE": 1})
+
+print("\n--- cada reclamo en la solapa de su prestación (Alexis, 29/12/2026) ---")
+for titulo, destino in [
+    ("PUNTUALES", "PUNTUALES"), ("HISTORIAL PUNTUALES 2026", "PUNTUALES"), ("PODA", "PUNTUALES"),
+    ("EMERGENCIAS PODA", "PUNTUALES"), ("CORTE DE RAIZ", "CORTE DE RAIZ"),
+    ("HISTORIAL CR 2026", "CORTE DE RAIZ"), ("CDR 2015-25", "CORTE DE RAIZ"),
+    ("PLANTACIONES", "PLANTACIONES"), ("RUBRO B", "PLANTACIONES"),
+    ("HISTRORIAL RUBRO B 2026", "PLANTACIONES"), ("EXTRACCIONES", "EXTRACCIONES"),
+    ("Problemas de intervención de ar", d.INTERVENCION),
+    ("HISTORIAL Problemas de intervención de ar", d.INTERVENCION),
+    ("SLA 18/12", None), ("RU", None), ("EEVV", None), ("Rubro A", None), ("RECLAMOS", None),
+]:
+    check(f"solapa {titulo} -> {destino}", d.destino_que_cubre(titulo), destino)
+INTERV, PLANT = "PROBLEMAS CON INTERVENCION DE ARBOLADO", "ARBOL: SOLICITUD DE PLANTACIONES"
+en_drive = {"PUNTUALES": {"S01251978/26"}, d.INTERVENCION: {"S01352665/26", "S01400001/26"},
+            "PLANTACIONES": {"S01352665/26"}, "CORTE DE RAIZ": {"S01370492/26"}}
+sel = d.seleccionar([
+    med("S01251978/26", CDR, date(2026, 11, 20), modificado=date(2026, 12, 29)),     # de PUNTUALES a CDR
+    med("S01370492/26", CDR, date(2026, 12, 22), modificado=date(2026, 12, 28)),     # ya en CDR
+    med("S01336676/26", INTERV, date(2026, 12, 14), modificado=date(2026, 12, 28)),  # viejo, modificado
+    med("S01352665/26", PLANT, date(2026, 12, 17), modificado=date(2026, 12, 28)),   # derivado y copiado
+    med("S01400001/26", PODA, date(2026, 12, 1), modificado=date(2026, 12, 29), orden="408412869"),
+    med("S01400002/26", PODA, date(2026, 12, 1), modificado=date(2026, 12, 10)),     # sin movimiento
+], date(2026, 12, 28), en_drive)
+check("entran el que cambió de prestación y el viejo modificado",
+      [(r.aviso, r.solapa) for r in sel.nuevos],
+      [("S01251978/26", "CORTE DE RAIZ"), ("S01336676/26", d.INTERVENCION)])
+check("dice en qué otra solapa ya figura", sel.nuevos[0].tambien_en, ["PUNTUALES"])
+check("corte de raíz lleva la fecha de modificación", sel.nuevos[0].fecha, date(2026, 12, 29))
+check("las demás llevan la fecha de aviso", sel.nuevos[1].fecha, date(2026, 12, 14))
+check("no se repite lo que ya está en su solapa", (sel.ya_en_drive, sel.con_orden, sel.viejos), (2, 1, 1))
+
+
+check("cambió de prestación: ya no tiene la de PUNTUALES", sel.nuevos[0].cambio_de, ["PUNTUALES"])
+dos = d.seleccionar([
+    med("S01251978/26", PODA, date(2026, 11, 20), modificado=date(2026, 12, 29)),
+    med("S01251978/26", CDR, date(2026, 11, 20), modificado=date(2026, 12, 29)),
+], date(2026, 12, 28), en_drive)
+check("con las dos prestaciones abiertas no cambió: se suma sin nota",
+      [(r.solapa, r.cambio_de) for r in dos.nuevos], [("CORTE DE RAIZ", [])])
+
+print("\n--- nota en la fila vieja (Jonathan, 29/12/2026) ---")
+
+
+class _Hoja:
+    def __init__(self, title, filas): self.title, self.filas, self.escrito = title, filas, []
+    def get_all_values(self): return [list(f) for f in self.filas]
+    def row_values(self, n): return self.filas[n - 1]
+    def batch_update(self, cambios, value_input_option):
+        for c in cambios:
+            letra, n = c["range"][0], int(c["range"][1:])
+            self.filas[n - 1][ord(letra) - 65] = c["values"][0][0]
+            self.escrito.append(c["range"])
+
+
+class _Libro:
+    def __init__(self, *hojas): self.h = {x.title: x for x in hojas}
+    def worksheets(self): return list(self.h.values())
+    def worksheet(self, t): return self.h[t]
+
+
+def libro():
+    return _Libro(
+        _Hoja("PUNTUALES", [[""] * 5, ["Direccion", "Aviso", "ESTADO", "Observaciones", "Observaciones"],
+                            ["OTRA", "S1/26", "", "", ""],
+                            ["3 DE FEBRERO 1223", "S01251978/26", "", "Visto 20/11/26.", ""],
+                            ["3 DE FEBRERO 1223", "S01251978/26", "segunda posicion", "", ""]]),
+        _Hoja("PODA", [["aviso", "Observaciones"], ["", ""]]),
+        _Hoja("EMERGENCIAS PODA", [["", "Observaciones"], ["", ""]]),
+        _Hoja("PLANTACIONES", [["Direccion", "Aviso", "Observaciones"],
+                               ["ARCOS 1320", "S01107718/26\nS01153617/26", ""],
+                               ["X", "S01400005/26", "REPOSICION REALIZADA"]]),
+        _Hoja("RUBRO B", [[" ", "Aviso", "Observaciones"], ["", "", ""]]))
+
+
+def rec(aviso, solapa, desde): return d.Reclamo(aviso, solapa, "D", None, "SU", cambio_de=[desde])
+
+
+L = libro()
+d.anotar_cambio(L, rec("S01251978/26", "CORTE DE RAIZ", "PUNTUALES"))
+P = L.h["PUNTUALES"]
+check("agrega la nota sin borrar lo que decía", P.filas[3][3],
+      "Visto 20/11/26. - Cambiado de prestación a CORTE DE RAIZ")
+check("sólo toca esa celda", P.escrito, ["D4"])
+d.anotar_cambio(L, rec("S01251978/26", "CORTE DE RAIZ", "PUNTUALES"))
+check("de nuevo no la repite", P.escrito, ["D4"])
+d.anotar_cambio(L, rec("S01153617/26", d.INTERVENCION, "PLANTACIONES"))
+check("con dos avisos en la celda dice cuál", L.h["PLANTACIONES"].filas[1][2],
+      "Cambiado de prestación a Problemas de intervención (S01153617/26)")
+d.anotar_cambio(L, rec("S01400005/26", "PUNTUALES", "PLANTACIONES"))
+check("REPOSICION REALIZADA no se toca (hace cargar la reposición)",
+      L.h["PLANTACIONES"].filas[2][2], "REPOSICION REALIZADA")
+check("si la fila vieja está en un historial, no anota nada",
+      d.anotar_cambio(libro(), rec("S01999999/26", "PUNTUALES", "PLANTACIONES")), [])
+import drive_client as dc  # noqa: E402
+check("puntuales reconoce la nota de cualquier destino",
+      [dc.MARCA_CAMBIO_PRESTACION in dc._normalizar("algo - " + d.nota_cambio(s)) for s in d.CAMPOS],
+      [True] * 5)
+pedidos = []
+_msg, dc.msg_estado_vacio = dc.msg_estado_vacio, lambda *a: pedidos.append(a[2]) or "x"
+def fila_puntual(aviso, obs):
+    f = [""] * 60
+    f[0], f[1], f[4], f[dc.COL_P] = "CALLE 123", aviso, "INIC", obs
+    return f
+_avisos = dc.agrupar_pendientes([fila_puntual("S01400006/26", "Visto. - " + d.nota_cambio("CORTE DE RAIZ")),
+                                 fila_puntual("S01400007/26", "Visto, falta relevar")])
+dc.msg_estado_vacio = _msg
+check("la fila anotada no se carga ni le pide el ESTADO a Guido; la otra sí se pide",
+      (len(_avisos), pedidos), (0, ["S01400007/26"]))
+check("la nota no parece un denegado ni un cancelado",
+      [x in d.norm(d.nota_cambio(s)) for s in d.CAMPOS for x in ("deneg", "cancel", "sos")], [False] * 15)
+
+
+class _SS:
+    class _W:
+        def __init__(self, t): self.title = t
+    datos = {"PUNTUALES": [["Direccion", "Aviso"], ["3 DE FEBRERO 1223", "S01251978/26"], ["X", "11135304"]],
+             "SLA 18/12": [["ID"], ["S01999999/26"]], "RUBRO B": [["", "Aviso"], ["Y", "S01352665/26"]]}
+    def worksheets(self): return [self._W(t) for t in self.datos]
+    def values_batch_get(self, rangos):
+        return {"valueRanges": [{"values": self.datos[r.strip("'")]} for r in rangos]}
+
+
+en = d.avisos_en_drive(_SS())
+check("avisos por prestación; SLA no cuenta", {k: v for k, v in en.items() if v},
+      {"PUNTUALES": {"S01251978/26", "11135304"}, "PLANTACIONES": {"S01352665/26"}})
+mem = {"S1/26": {"solapa": "INTERVENCION", "fila": 5, "fecha": "2026-12-15T09:00:00"}}
+d.recordar(mem, "S1/26", "PLANTACIONES", 9, datetime(2026, 12, 29, 19, 0))
+check("la memoria recuerda las dos solapas", d.solapas_en_memoria(mem["S1/26"]), ["INTERVENCION", "PLANTACIONES"])
+con = d.sumar_memoria({}, mem)
+check("lo copiado no vuelve a ninguna de las dos", con, {"INTERVENCION": {"S1/26"}, "PLANTACIONES": {"S1/26"}})
 
 print("\n--- avisos en una celda ---")
 check("S + numérico en la columna aviso",

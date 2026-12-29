@@ -11,10 +11,12 @@ Por reclamo nuevo: dirección, aviso, fecha, comentario del vecino y, donde Alex
 lo pone, Estado SAP = INIC. Reglas: `bajada_reclamos_drive.py`; SAP:
 `sap_bajada_reclamos.py`.
 
-Nuevo = su fecha (en corte de raíz, "Modificado el") cae desde la última bajada
-que terminó bien (menos un día de margen) Y el aviso no aparece en ninguna
-solapa del Sheet NI en la memoria propia (`bajada_reclamos_cargados.json`). Así
-correrla de más no duplica nada.
+Nuevo = su fecha de aviso o "Modificado el" cae desde la última bajada que terminó
+bien (menos un día de margen) Y el aviso no figura en ninguna solapa de SU
+prestación NI se copió ya a esa solapa (`bajada_reclamos_cargados.json`). Si está en
+otra prestación se agrega igual, y en Observaciones de la fila vieja se anota
+"Cambiado de prestación a …" (Alexis y Jonathan, 29/12/2026).
+Correrla de más no duplica nada.
 
 Uso:
     py main_bajada_reclamos.py --dry-run          # lista lo que copiaría; no escribe
@@ -94,11 +96,11 @@ def main() -> int:
             import _estructura
             _estructura.reportar_estructura(problemas, FLUJO, logger)
             return 2
-        conocidos = drive.avisos_en_drive(ss) | set(memoria)
+        conocidos = drive.sumar_memoria(drive.avisos_en_drive(ss), memoria)
     except Exception as e:
         logger.error(f"{FLUJO}: error leyendo el Drive: {e}", exc_info=True)
         return 1
-    logger.info(f"{FLUJO}: {len(conocidos)} avisos ya están en el Drive o en la memoria")
+    logger.info(f"{FLUJO}: {len(set().union(*conocidos.values()))} avisos ya están en el Drive o en la memoria")
 
     # 2. SAP: la lista de medidas abiertas (sólo lectura).
     import sap_bajada_reclamos as sap
@@ -144,7 +146,9 @@ def main() -> int:
     for r in nuevos:
         fecha = r.fecha.strftime("%d/%m/%Y") if r.fecha else "sin fecha"
         logger.info(f"  -> {r.solapa}: {r.aviso} | {r.direccion} | {fecha} | {r.clase} | "
-                    f"{(r.comentario or '')[:80]}")
+                    f"{(r.comentario or '')[:80]}"
+                    + (f" | cambió de prestación, ya figura en {', '.join(r.tambien_en)}"
+                       if r.tambien_en else ""))
 
     if args.dry_run:
         logger.info(f"{FLUJO}: fin (dry-run, no se escribió nada)")
@@ -154,11 +158,18 @@ def main() -> int:
     for r in nuevos:
         try:
             fila = drive.escribir_reclamo(ss, r)
-            memoria[r.aviso] = {"solapa": r.solapa, "fila": fila,
-                                "fecha": datetime.now().isoformat(timespec="seconds")}
+            drive.recordar(memoria, r.aviso, r.solapa, fila, datetime.now())
             drive.guardar_json(drive.MEMORIA, memoria)
             ok.append({"aviso": r.aviso, "direccion": r.direccion, "solapa": r.solapa, "fila": fila})
             logger.info(f"Aviso {r.aviso} ({r.direccion}): copiado a {r.solapa} fila {fila}")
+            if r.cambio_de:
+                try:
+                    for hecho in drive.anotar_cambio(ss, r) or ["la fila vieja está en un historial"]:
+                        logger.info(f"Aviso {r.aviso} ({r.direccion}): cambio de prestación — {hecho}")
+                except Exception as e:
+                    # El reclamo ya está copiado; lo que falta es sólo la nota.
+                    logger.error(f"Aviso {r.aviso} ({r.direccion}): copiado a {r.solapa}, pero no pude "
+                                 f"anotar '{drive.nota_cambio(r.solapa)}' en la fila vieja: {e}")
         except Exception as e:
             logger.error(f"Aviso {r.aviso} ({r.direccion}): no se pudo copiar a {r.solapa}: {e}",
                          exc_info=True)

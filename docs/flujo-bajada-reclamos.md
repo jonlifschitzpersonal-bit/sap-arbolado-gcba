@@ -13,7 +13,7 @@ En el Drive sólo **agrega** filas al final de cada solapa.
 | Memoria | `bajada_reclamos_cargados.json` (avisos ya copiados, en git) · `bajada_reclamos_estado.json` (última bajada OK) |
 | Log | `bajada_reclamos.log` · historial `..\reportes\bajada_reclamos_historial_AAAA-MM-DD.json` |
 | Horario | **09:00, 12:00 y 19:00 L-V** (`ArboladoGCBA_BajadaReclamos_Diaria` → `run_bajada_reclamos.bat`, log `scheduler_bajada_reclamos.log`) |
-| Tests | `test_bajada_reclamos.py` |
+| Tests | `test_bajada_reclamos.py` · `test_iw67_un_resultado.py` · `test_iw67_modificado_rango.py` |
 | Calibración (read-only) | `_calibrar_bajada.py seleccion` · `_calibrar_bajada.py aviso NRO` |
 
 Alertas: todo lo que falla va al **canal técnico** (Telegram), nunca al PDF de Guido
@@ -27,9 +27,10 @@ IW67 (*Visualizar medidas*), con los parámetros de Alexis: grupo `AR*`, área `
 `/MEO_AVI_66`, sólo medidas sin concluir. **Dos consultas cortas** (`leer_recientes`), como Alexis mira
 "los que entraron hoy":
 
-1. Fecha de aviso desde el inicio de la ventana: todo menos corte de raíz.
-2. Fecha de aviso desde 01/01/2025 + **"Modificado el"** desde el inicio de la ventana: corte de raíz,
-   al que le derivan reclamos viejos y donde cuenta la fecha de modificación.
+1. Fecha de aviso desde el inicio de la ventana: los que entraron.
+2. Fecha de aviso desde 01/01/2025 + **"Modificado el"** entre el inicio de la ventana y hoy: los
+   reclamos viejos a los que les cambiaron la prestación (en corte de raíz es lo normal). El "hasta" va
+   **siempre** cargado: vacío, SAP busca sólo ese día exacto (29/12/2026, `docs/decisiones.md`).
 
 Hasta el 14/12/2026 13:50 era una sola consulta desde 2025 que recorría ~7.700 medidas (97 s de
 scroll); las dos cortas traen ~60 en 16 s, con **los mismos** reclamos nuevos (comparado en SAP).
@@ -40,11 +41,28 @@ se copia **vacío**: no es una falla (Alexis, 14/12/2026: "van igual con todo va
 
 ## Qué es un reclamo nuevo
 
-- Su fecha (aviso; en corte de raíz, "Modificado el") cae desde la **última bajada OK menos un día**
-  (sin bajada previa: el último día hábil).
-- **Y** el aviso no aparece en ninguna solapa del Sheet (incluidos los `HISTORIAL`) ni en la memoria.
+Regla de Alexis (29/12/2026): *"En cada pestaña debería figurar el reclamo según la prestación que tiene."*
+
+- Su **fecha de aviso o "Modificado el"** (la más nueva) cae desde la **última bajada OK menos un día**
+  (sin bajada previa: el último día hábil). Vale para todas las prestaciones, no sólo corte de raíz.
+- **Y** no figura en ninguna solapa **de su prestación** (con sus `HISTORIAL`), ni la IA lo copió ya ahí.
 - **Y** no tiene orden.
-- Un aviso con varias medidas sale varias veces en IW67: se deduplica por aviso.
+- Un aviso con varias medidas sale varias veces en IW67: se deduplica por aviso y solapa.
+
+**Si ya figura en otra prestación, se agrega igual** a la que tiene ahora: se la cambiaron. La fila vieja
+**no se borra** (la corrige Alexis cuando la ve, 29/12/2026): se le agrega `Cambiado de prestación a <solapa>` al
+final de `Observaciones`, sin borrar lo que diga (Jonathan, 29/12/2026, para todas las prestaciones).
+
+- Sólo en las solapas vivas (las cinco más `RUBRO B`, `PODA`, `EMERGENCIAS PODA`), en la primera fila del aviso.
+  Los historiales no se tocan. Con varios avisos en la celda, la nota dice cuál.
+- Con las dos prestaciones **abiertas a la vez** en SAP no hubo cambio: se agrega en la otra, sin nota.
+- En PLANTACIONES, `REPOSICION REALIZADA` no se toca: ese texto exacto es lo que hace cargar la reposición.
+- PUNTUALES reconoce la nota (`drive_client.MARCA_CAMBIO_PRESTACION`) y no le pide el ESTADO a Guido.
+- Si la nota falla, el reclamo igual queda copiado y sale por Telegram.
+
+Qué solapa es de qué prestación: `bajada_reclamos_drive.destino_que_cubre`, por el nombre (así entran los
+historiales de los años que vienen). `RUBRO B` cuenta como plantaciones (6.10) y `PODA` / `EMERGENCIAS PODA`
+como puntuales (6.06): lo que está ahí no se duplica. `SLA`, `RU`, `EEVV` y `RECLAMOS` no son de ninguna.
 
 Así correrla de más no duplica nada. Una corrida **parcial** (`--aviso`, `--limit`, `--desde`) no
 mueve la "última bajada OK": lo que quedó afuera entra en la siguiente.
@@ -65,7 +83,8 @@ baja** y queda en el log como "sin solapa". No se adivina.
 ## Qué escribe
 
 Por header, en la primera fila libre al final (cuentan como usadas sólo dirección y aviso):
-dirección (la *Descripción* tal cual), aviso, fecha (`DD/MM/AAAA`, como fecha) y comentario.
+dirección (la *Descripción* tal cual), aviso, fecha (`DD/MM/AAAA`, como fecha) y comentario. La fecha es la
+de aviso; en corte de raíz, "Modificado el".
 `Estado SAP` = `INIC` donde Alexis lo pone; en intervención esa columna queda **vacía**, como la deja él.
 
 **Fecha límite**: es una fórmula. Si en la fila nueva ya está (PUNTUALES, intervención), no se toca.
@@ -94,6 +113,7 @@ py main_bajada_reclamos.py --desde 11/12/2026         # ventana a mano
 4. Programada desde el 15/12/2026.
 
 ## Pendiente con Alexis
+
 
 - Un 6.06 con grupo `AR1` (poda lineal), ¿va igual a PUNTUALES?
 - ¿Qué significa el sufijo ` C` en algunas descripciones?

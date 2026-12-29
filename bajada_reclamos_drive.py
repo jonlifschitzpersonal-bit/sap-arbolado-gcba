@@ -88,11 +88,40 @@ def solapa_de(texto_codigo: str) -> Optional[str]:
     return MAPEO.get(norm(texto_codigo))
 
 
+def destino_que_cubre(titulo: str) -> Optional[str]:
+    """La solapa destino cuya prestación tiene la solapa `titulo` (incluye historiales).
+
+    Regla de Alexis (29/12/2026): "en cada pestaña debería figurar el reclamo según la
+    prestación que tiene". Un aviso sólo está repetido si ya figura en una solapa de SU
+    prestación. RUBRO B es plantaciones (6.10) y PODA / EMERGENCIAS PODA son poda (6.06):
+    si está ahí, no se agrega a PLANTACIONES ni a PUNTUALES. None: la solapa no es de
+    ninguna prestación (SLA, RU, EEVV, RECLAMOS…) y no cuenta.
+    """
+    t = norm(titulo)
+    if "intervencion" in t:
+        return INTERVENCION
+    if "extraccion" in t:
+        return "EXTRACCIONES"
+    if "corte de raiz" in t or t.startswith(("historial cr", "cdr")):
+        return "CORTE DE RAIZ"
+    if "plantaciones" in t or "rubro b" in t:
+        return "PLANTACIONES"
+    if "puntuales" in t or "poda" in t:
+        return "PUNTUALES"
+    return None
+
+
 def fecha_de(medida, solapa: str) -> Optional[date]:
-    """La fecha del reclamo para esa solapa: decide si es nuevo y es la que se escribe."""
+    """La fecha que se escribe en esa solapa."""
     if solapa in SOLAPAS_POR_MODIFICADO and medida.modificado:
         return medida.modificado
     return medida.fecha_aviso
+
+
+def ultimo_movimiento(medida) -> Optional[date]:
+    """La más nueva entre la fecha de aviso y "Modificado el": decide si es nuevo. Un
+    reclamo viejo al que le cambian la prestación entra por la fecha de modificación."""
+    return max((f for f in (medida.fecha_aviso, medida.modificado) if f), default=None)
 
 
 def ultimo_dia_habil(hoy: date) -> date:
@@ -132,6 +161,8 @@ class Reclamo:
     fecha: Optional[date]
     clase: str
     comentario: str = ""
+    tambien_en: list[str] = field(default_factory=list)   # otras prestaciones donde ya figura
+    cambio_de: list[str] = field(default_factory=list)    # de ésas, las que ya no tiene en SAP
 
     def ident(self) -> str:
         return f"{self.aviso} ({self.direccion or 'sin direccion'})"
@@ -146,32 +177,42 @@ class Seleccion:
     sin_solapa: dict[str, int] = field(default_factory=dict)
 
 
-def seleccionar(medidas, desde: date, conocidos: set[str]) -> Seleccion:
-    """Los reclamos nuevos, uno por aviso, en el orden de la lista."""
+def seleccionar(medidas, desde: date, conocidos: dict[str, set[str]]) -> Seleccion:
+    """Los reclamos nuevos, uno por aviso y solapa, en el orden de la lista.
+    `conocidos`: por solapa destino, los avisos que ya figuran en su prestación."""
     sel = Seleccion()
-    vistos: set[str] = set()
+    vistos: set[tuple[str, str]] = set()
+    vigentes: dict[str, set[Optional[str]]] = {}
+    for m in medidas:
+        vigentes.setdefault(m.aviso.strip().upper(), set()).add(solapa_de(m.texto_codigo))
     for m in medidas:
         aviso = m.aviso.strip().upper()
-        if not aviso or aviso in vistos:
-            continue                  # un aviso con varias medidas sale varias veces
+        if not aviso:
+            continue
         solapa = solapa_de(m.texto_codigo)
+        if (aviso, solapa) in vistos:
+            continue                  # un aviso con varias medidas sale varias veces
         if solapa is None:
             sel.sin_solapa[m.texto_codigo or "(sin texto)"] = sel.sin_solapa.get(
                 m.texto_codigo or "(sin texto)", 0) + 1
             continue
-        f = fecha_de(m, solapa)
-        if f is None or f < desde:
+        movimiento = ultimo_movimiento(m)
+        if movimiento is None or movimiento < desde:
             sel.viejos += 1
             continue
-        vistos.add(aviso)
-        if aviso in conocidos:
+        vistos.add((aviso, solapa))
+        if aviso in conocidos.get(solapa, ()):
             sel.ya_en_drive += 1
             continue
         if m.orden:
             sel.con_orden += 1
             continue
+        tambien_en = [s for s, av in conocidos.items() if aviso in av]
         sel.nuevos.append(Reclamo(aviso=aviso, solapa=solapa, direccion=m.descripcion.strip(),
-                                  fecha=f, clase=m.clase))
+                                  fecha=fecha_de(m, solapa), clase=m.clase,
+                                  tambien_en=tambien_en,
+                                  # Con las dos prestaciones abiertas a la vez no cambió: se sumó.
+                                  cambio_de=[s for s in tambien_en if s not in vigentes[aviso]]))
     return sel
 
 
@@ -196,19 +237,21 @@ def titulo_real(ss, solapa: str) -> str:
     return hojas[0]
 
 
-def avisos_en_drive(ss) -> set[str]:
-    """Todos los avisos que aparecen en el Sheet, en cualquier solapa.
+def avisos_en_drive(ss) -> dict[str, set[str]]:
+    """Los avisos que ya figuran en el Sheet, por solapa destino (`destino_que_cubre`).
 
-    Anti-duplicado: si el aviso ya está en cualquier lado (la solapa activa, un
-    HISTORIAL, otra prestación porque se derivó), no se baja. Los `S…/26` se
-    buscan en cualquier celda; los numéricos (OF, RE) sólo en las columnas que
-    se llaman "aviso", porque en otras hay números de orden.
+    Anti-duplicado: si el aviso ya está en una solapa de su prestación (la activa o
+    un HISTORIAL), no se baja. En otra prestación no cuenta: si se la cambiaron, va
+    también a la nueva (Alexis, 29/12/2026). Los `S…/26` se buscan en cualquier
+    celda; los numéricos (OF, RE) sólo en las columnas que se llaman "aviso",
+    porque en otras hay números de orden.
     """
-    titulos = [w.title for w in ss.worksheets()]
+    avisos: dict[str, set[str]] = {solapa: set() for solapa in CAMPOS}
+    titulos = [w.title for w in ss.worksheets() if destino_que_cubre(w.title)]
     rangos = [f"'{t}'" for t in titulos]
     resp = ss.values_batch_get(rangos)
-    avisos: set[str] = set()
-    for vr in resp.get("valueRanges", []):
+    for titulo, vr in zip(titulos, resp.get("valueRanges", [])):
+        destino = avisos[destino_que_cubre(titulo)]
         filas = vr.get("values", [])
         cols_aviso = set()
         for fila in filas[:3]:
@@ -217,7 +260,7 @@ def avisos_en_drive(ss) -> set[str]:
                     cols_aviso.add(i)
         for fila in filas:
             for i, celda in enumerate(fila):
-                avisos |= avisos_de_texto(celda, numericos=(i in cols_aviso))
+                destino |= avisos_de_texto(celda, numericos=(i in cols_aviso))
     return avisos
 
 
@@ -370,6 +413,67 @@ def escribir_reclamo(ss, rec: Reclamo) -> int:
 
 
 # ---------------------------------------------------------------------------
+# La fila de la prestación anterior
+# ---------------------------------------------------------------------------
+
+# Las solapas vivas donde puede estar la fila vieja (los historiales no se tocan).
+SOLAPAS_ANOTABLES = (*CAMPOS, "RUBRO B", "PODA", "EMERGENCIAS PODA")
+# En PLANTACIONES este texto EXACTO es lo que hace cargar la reposición
+# (`reposiciones_client.OBSERVACION_REPOSICION`): agregarle algo la frenaría.
+OBSERVACION_INTOCABLE = "reposicion realizada"
+
+
+def nota_cambio(solapa: str) -> str:
+    """Lo que se anota en Observaciones de la fila vieja (Jonathan, 29/12/2026).
+    `drive_client.MARCA_CAMBIO_PRESTACION` la reconoce: no cambiar la redacción sola."""
+    destino = "Problemas de intervención" if solapa == INTERVENCION else solapa
+    return f"Cambiado de prestación a {destino}"
+
+
+def anotar_cambio(ss, rec: Reclamo) -> list[str]:
+    """Agrega `nota_cambio` al final de Observaciones en la fila del aviso de cada
+    prestación que dejó de tener. No borra lo que haya ni toca otra columna. Con varias
+    posiciones, sólo la primera fila. Devuelve qué hizo, para el log."""
+    from _estructura import col_letra
+    hecho = []
+    nota = nota_cambio(rec.solapa)
+    for solapa in SOLAPAS_ANOTABLES:
+        if (destino_que_cubre(solapa) or solapa) not in rec.cambio_de:
+            continue
+        ws = ss.worksheet(titulo_real(ss, solapa))
+        filas = ws.get_all_values()
+        fh = next((n for n in FILAS_HEADER_POSIBLES if n <= len(filas)
+                   and "observaciones" in [norm(h) for h in filas[n - 1]]), None)
+        if fh is None:
+            raise RuntimeError(f"{ws.title}: no encontré el header 'Observaciones' (filas 1 a 3)")
+        header = [norm(h) for h in filas[fh - 1]]
+        # Hay solapas con dos 'Observaciones': la del relevamiento es la primera.
+        col = header.index("observaciones")
+        cols_aviso = [i for i, h in enumerate(header) if h == "aviso"][:1]
+        for n, r in enumerate(filas[fh:], start=fh + 1):
+            celdas = [_celda(r, i) for i in cols_aviso] if cols_aviso else r
+            avisos = set().union(*(avisos_de_texto(c, numericos=bool(cols_aviso)) for c in celdas))
+            if rec.aviso not in avisos:
+                continue
+            actual = _celda(r, col)
+            if norm(nota) in norm(actual):
+                hecho.append(f"{ws.title} fila {n}: ya estaba anotado")
+            elif norm(actual) == OBSERVACION_INTOCABLE:
+                hecho.append(f"{ws.title} fila {n}: dice '{actual}', no se toca")
+            else:
+                texto = nota + (f" ({rec.aviso})" if len(avisos) > 1 else "")
+                nuevo = f"{actual} - {texto}" if actual else texto
+                ws.batch_update([{"range": f"{col_letra(col + 1)}{n}", "values": [[nuevo]]}],
+                                value_input_option="RAW")
+                releida = ws.row_values(n)
+                if norm(nota) not in norm(_celda(releida, col)) or rec.aviso not in " ".join(releida).upper():
+                    raise RuntimeError(f"{ws.title} fila {n}: escribí la nota y al releer no está")
+                hecho.append(f"{ws.title} fila {n}: '{texto}'")
+            break
+    return hecho
+
+
+# ---------------------------------------------------------------------------
 # Memoria y estado
 # ---------------------------------------------------------------------------
 
@@ -377,6 +481,26 @@ def leer_json(ruta: Path) -> dict:
     if not ruta.exists():
         return {}
     return json.loads(ruta.read_text(encoding="utf-8"))
+
+
+def solapas_en_memoria(registro: dict) -> list[str]:
+    """A qué solapas ya se copió ese aviso (`antes`: si cambió de prestación)."""
+    return registro.get("antes", []) + [registro["solapa"]]
+
+
+def sumar_memoria(conocidos: dict[str, set[str]], memoria: dict) -> dict[str, set[str]]:
+    """Lo ya copiado no se vuelve a copiar a esa solapa aunque hayan borrado la fila."""
+    for aviso, registro in memoria.items():
+        for solapa in solapas_en_memoria(registro):
+            conocidos.setdefault(solapa, set()).add(aviso)
+    return conocidos
+
+
+def recordar(memoria: dict, aviso: str, solapa: str, fila: int, ahora: datetime) -> None:
+    antes = [s for s in solapas_en_memoria(memoria[aviso]) if s != solapa] if aviso in memoria else []
+    memoria[aviso] = {"solapa": solapa, "fila": fila, "fecha": ahora.isoformat(timespec="seconds")}
+    if antes:
+        memoria[aviso]["antes"] = antes
 
 
 def guardar_json(ruta: Path, datos: dict) -> None:
