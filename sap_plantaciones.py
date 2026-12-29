@@ -44,6 +44,7 @@ from datetime import date
 # probados en producción para puntuales y no contienen lógica específica de
 # ese flujo — son utilitarios neutros.
 from sap_client import (
+    completar_cabecera,
     _get_session,
     _ir_a_transaccion,
     _reset_a_menu_principal,
@@ -169,42 +170,12 @@ def _escribir_titulo_orden(session, titulo: str) -> None:
 
 
 def _completar_cabecera_orden(session, fecha_ini: str, fecha_fin: str) -> None:
-    """
-    Cl.actv.PM = MT1, Grupo plan (INGPR) = AR1, Resp.pto.trab. (VAPLZ) = C14-0001,
-    Fecha de inicio / fin del mes. Solo aplica a la pantalla de la ORDEN ARRE.
-    """
-    try:
-        session.findById(f"{HEADER_BASE}/subHEADER:SAPLCOIH:0154/ctxtCAUFVD-ILART").Text = CL_ACTV_PM
-        _pausa(0.2)
-    except Exception as e:
-        logger.warning(f"No se pudo escribir Cl.actv.PM: {e}")
-
-    # Grupo planif. y responsable (mismos campos que en ARME — ver puntuales sesión 5)
-    try:
-        session.findById(f"{HEADER_BASE}/subHEADER:SAPLCOIH:0154/ctxtCAUFVD-INGPR").Text = GRUPO_PLAN_ARRE
-        _pausa(0.2)
-    except Exception as e:
-        logger.warning(f"No se pudo escribir Grupo plan (INGPR): {e}")
-
-    try:
-        session.findById(f"{HEADER_BASE}/subHEADER:SAPLCOIH:0154/ctxtCAUFVD-VAPLZ").Text = PUESTO_RESPONSABLE
-        _pausa(0.2)
-    except Exception as e:
-        logger.warning(f"No se pudo escribir Resp.pto.trab. (VAPLZ): {e}")
-
-    try:
-        session.findById(f"{HEADER_BASE}/subTERM:SAPLCOIH:7300/ctxtCAUFVD-GSTRP").Text = fecha_ini
-        _pausa(0.2)
-        session.findById(f"{HEADER_BASE}/subTERM:SAPLCOIH:7300/ctxtCAUFVD-GLTRP").Text = fecha_fin
-        _pausa(0.2)
-    except Exception as e:
-        logger.warning(f"No se pudieron escribir fechas: {e}")
-
-    # Validar con Enter (puede disparar warning "fecha en pasado") y confirmar
-    session.findById("wnd[0]").sendVKey(VKEY_ENTER)
-    _pausa(PAUSA_L)
-    _confirmar_advertencias(session)
-    _descartar_popup_cambios(session)
+    """Cabecera de la ARRE. Si no la puede escribir, corta sin grabar (`sap_client.completar_cabecera`)."""
+    completar_cabecera(session, fecha_ini, fecha_fin, (
+        ("clase de actividad", "ILART", CL_ACTV_PM),
+        ("grupo planificador", "INGPR", GRUPO_PLAN_ARRE),
+        ("puesto responsable", "VAPLZ", PUESTO_RESPONSABLE),
+    ))
 
 
 def _ir_a_pestana_oper(session) -> bool:

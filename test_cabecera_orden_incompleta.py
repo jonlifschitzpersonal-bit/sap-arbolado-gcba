@@ -1,5 +1,5 @@
 """
-Tests de la cabecera de la orden (clase de actividad y fechas) en puntuales.
+Tests de la cabecera de la orden en puntuales, agrandar plantera, plantaciones y reposiciones.
 
     py test_cabecera_orden_incompleta.py
 
@@ -114,6 +114,24 @@ check("corta", isinstance(exc, RuntimeError), True)
 print("6. Va a Jonathan (Telegram), no al PDF de Guido")
 incs = extraer(f"2026-12-29 13:36:11,424 [ERROR] Aviso S01376806/26: ERROR — {exc}")
 check("técnica", bool(incs) and len(filtrar_tecnicas(incs, "arbolado")) == len(incs), True)
+
+print("7. Agrandar plantera, plantaciones y reposiciones: lo mismo, con sus valores")
+import sap_aceptar_plantaciones as ap  # noqa: E402
+import sap_plantaciones as pl  # noqa: E402
+import sap_reposiciones as rp  # noqa: E402
+for mod, grupo in ((pl, "AR1"), (ap, "AR1"), (rp, "ARR")):
+    ses = Sesion()
+    mod._completar_cabecera_orden(ses, INI, FIN)
+    check(f"{mod.__name__}: campos", ses.valores,
+          {"ILART": "MT1", "INGPR": grupo, "VAPLZ": "C14-0001", "GSTRP": INI, "GLTRP": FIN})
+    for caso in ({"aparece_tras": None}, {"ignora": "INGPR"}, {"ignora": "VAPLZ"}, {"pisa": "GSTRP"}):
+        ses = Sesion(**caso)
+        try:
+            mod._completar_cabecera_orden(ses, INI, FIN)
+            corto = False
+        except RuntimeError:
+            corto = True
+        check(f"{mod.__name__}: {caso} no graba", (corto, ses.reset), (True, True))
 
 print(f"\n{'TODO OK' if not fallos else f'{len(fallos)} FALLO(S)'}")
 sys.exit(1 if fallos else 0)

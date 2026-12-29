@@ -1301,7 +1301,16 @@ ESPERA_CABECERA = 6   # intentos de encontrar la cabecera de la orden recién ab
 
 
 def _completar_campos_orden(session, fecha_ini: str, fecha_fin: str) -> None:
-    """Completa Cl. actv. PM, fecha inicio y fin en la pantalla de la orden (pestaña Datos cab.).
+    """Completa Cl. actv. PM, fecha inicio y fin en la pantalla de la orden (pestaña Datos cab.)."""
+    completar_cabecera(session, fecha_ini, fecha_fin, (
+        ("clase de actividad", "ILART", CLASE_ACTIVIDAD_PM),
+    ))
+
+
+def completar_cabecera(session, fecha_ini: str, fecha_fin: str, datos) -> None:
+    """Escribe la cabecera de la orden recién abierta: `datos` = (nombre, campo, valor) y las fechas.
+
+    La usan puntuales, agrandar plantera, plantaciones y reposiciones.
 
     Si no puede, corta SIN grabar. Hasta el 29/12/2026 avisaba y seguía: con SAP muy
     lento la cabecera todavía no estaba, y la orden 408413896 (CONVENCION 1939) quedó
@@ -1310,7 +1319,7 @@ def _completar_campos_orden(session, fecha_ini: str, fecha_fin: str) -> None:
     base = ("wnd[0]/usr/subSUB_ALL:SAPLCOIH:3001/ssubSUB_LEVEL:SAPLCOIH:1100"
             "/tabsTS_1100/tabpIHKZ/ssubSUB_AUFTRAG:SAPLCOIH:1120")
     campos = (
-        ("clase de actividad", f"{base}/subHEADER:SAPLCOIH:0154/ctxtCAUFVD-ILART", CLASE_ACTIVIDAD_PM),
+        *((n, f"{base}/subHEADER:SAPLCOIH:0154/ctxtCAUFVD-{campo}", v) for n, campo, v in datos),
         ("fecha de inicio", f"{base}/subTERM:SAPLCOIH:7300/ctxtCAUFVD-GSTRP", fecha_ini),
         ("fecha de fin", f"{base}/subTERM:SAPLCOIH:7300/ctxtCAUFVD-GLTRP", fecha_fin),
     )
