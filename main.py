@@ -29,6 +29,7 @@ def _cargar_skip() -> set[str]:
 
 from drive_client import leer_avisos_pendientes, escribir_resultados, get_sheet_instance, verificar_estructura
 import _estructura
+import completar_planilla
 from sap_client import (procesar_iw22, procesar_iw36, OrdenYaExiste,
                         AvisoCerradoEnSap, SapRechazaOrden, SapNoAbrioPantalla)
 from sap_prestacion_puntual import cambiar_a_poda, PrestacionNoSeCambia
@@ -90,6 +91,8 @@ def main() -> None:
     # `main_puntuales_aceptados.py`, paso 3c de run_main.bat (Guido + Jonathan,
     # 14/12/2026). El reparto es `drive_client.aviso_se_acepta`.
     try:
+        if not args.dry_run:
+            completar_planilla.completar(get_sheet_instance())
         avisos = leer_avisos_pendientes(dry_run=args.dry_run, aceptados=False)
     except Exception as e:
         logger.error(f"Error leyendo Drive: {e}")

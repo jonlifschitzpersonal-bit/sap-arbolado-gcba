@@ -711,9 +711,9 @@ def msg_posicion_sin_reclamo(
     )
 
 
-def detectar_posiciones_sin_reclamo(
+def posiciones_sin_reclamo(
     data_rows: list[list[str]], filas_blancas: set[int] | None = None
-) -> list[str]:
+) -> list[tuple[int, str, str, str, int, str]]:
     """
     Filas de 2ª/3ª posición sin nº de reclamo en la col B, debajo de un reclamo.
 
@@ -723,8 +723,12 @@ def detectar_posiciones_sin_reclamo(
     `puntuales_sin_aviso` (fenómeno del Niño) sólo arma grupos que arrancan en
     una fila `Aceptado` SIN aviso. Lo avisó el cliente al día siguiente.
 
-    Sólo se AVISA (Jonathan, 17/12/2026): no se adivina a qué reclamo va ni se
-    frena la orden del de arriba. Se informa la fila que:
+    Desde el 29/12/2026 (Jonathan) `completar_planilla.py` le copia el nº de arriba
+    antes de cargar; lo que él no completa se avisa (`detectar_posiciones_sin_reclamo`)
+    y no frena la orden del de arriba (Jonathan, 17/12/2026).
+
+    Devuelve (fila, dirección propia, dirección de arriba, reclamo de arriba — "" si la
+    dirección es otra —, fila de ese reclamo, ESTADO) de cada fila que:
       - dice 2ª/3ª posición en la col O, sin nada en B, C ni D;
       - sigue sin procesar (col E en INIC o vacía) y, si se pudo leer, en blanco;
       - tiene arriba —salteando otras 2ª/3ª sin reclamo— una fila CON reclamo.
@@ -739,7 +743,7 @@ def detectar_posiciones_sin_reclamo(
         return (not _parsear_avisos_col_b(col(row, COL_B))
                 and condicion_canonica(_normalizar(col(row, COL_O))) in CONDICIONES_SUMA)
 
-    mensajes: list[str] = []
+    halladas = []
     for i, row in enumerate(data_rows):
         fila_n = i + 2
         if not es_suma_sin_reclamo(row):
@@ -762,12 +766,19 @@ def detectar_posiciones_sin_reclamo(
         if propia and _direccion_base(propia) != _direccion_base(de_arriba):
             # Otra dirección: no es de ese reclamo (AGUADO 2871 debajo de
             # GASCON 1372, fila 32 al 17/12/2026). Se avisa sin sugerirlo.
-            mensajes.append(msg_posicion_sin_reclamo(
-                fila_n, propia, "", j + 2, col(row, COL_O)))
-            continue
-        mensajes.append(msg_posicion_sin_reclamo(
-            fila_n, propia or de_arriba, aviso, j + 2, col(row, COL_O)))
-    return mensajes
+            aviso = ""
+        halladas.append((fila_n, propia, de_arriba, aviso, j + 2, col(row, COL_O)))
+    return halladas
+
+
+def detectar_posiciones_sin_reclamo(
+    data_rows: list[list[str]], filas_blancas: set[int] | None = None
+) -> list[str]:
+    """Los mensajes para el PDF de Guido de `posiciones_sin_reclamo`."""
+    return [msg_posicion_sin_reclamo(fila, propia or (de_arriba if aviso else ""),
+                                     aviso, fila_reclamo, condicion)
+            for fila, propia, de_arriba, aviso, fila_reclamo, condicion
+            in posiciones_sin_reclamo(data_rows, filas_blancas)]
 
 
 def _direccion_base(direccion: str) -> str:

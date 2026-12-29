@@ -45,6 +45,7 @@ from datetime import datetime
 from pathlib import Path
 
 import _estructura
+import completar_planilla
 from drive_client import (
     leer_avisos_pendientes, escribir_resultados, get_sheet_instance,
     verificar_estructura, col_t_es_mes_de_liquidacion, HEADER_COL_T, COL_T,
@@ -259,6 +260,8 @@ def main() -> int:
 def crear_aceptadas(args, inicio: datetime) -> int:
     """Crea ya aceptadas las órdenes de los reclamos nuevos que traen el mes."""
     try:
+        if not args.dry_run:
+            completar_planilla.completar(get_sheet_instance())
         avisos = leer_avisos_pendientes(dry_run=False, aceptados=True)
     except Exception as e:
         logger.error(f"{FLUJO}: error leyendo el Drive: {e}", exc_info=True)

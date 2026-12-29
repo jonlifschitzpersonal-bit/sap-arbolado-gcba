@@ -166,7 +166,9 @@ Cada flujo tiene su `run_*.bat` (wrapper del Task Scheduler) y su `report_*_pdf.
   Y aceptados **no crea** el caso si otra fila del reclamo sin orden todavía no está lista
   (`hermanas_sin_listo`): una orden ACEP no admite posiciones después. Espera y va al PDF.
 - **Puntuales: el grupo planificador se fuerza a `ARP`** (SUACI a veces manda `ARS`). Confirmado con Guido.
-- **Puntuales: las claves U/V vacías NO se completan nunca, tampoco la U de la 1ª posición** (Alexis,
+- **Puntuales: al empezar la corrida se copian de la fila de arriba el nº de reclamo de la 2ª/3ª y la fórmula de
+  la Clave RP vacía** (Jonathan, 29/12/2026; `completar_planilla.py`). Sin altura o con otra dirección, no.
+- **Puntuales: la Clave Modelo vacía NO se completa nunca, tampoco la de la 1ª posición** (Alexis,
   18/12/2026; hasta ese día era `AR-PP01`): el caso entero espera y va al PDF de Guido
   (`drive_client.completar_claves`, también en `_completar_ordenes.py`). Sólo sin aviso (Niño) sigue
   completando la U de la 1ª, con `completar_primera=True`, hasta que lo definan. `..\_alertas\test_canal_claves_faltantes.py`.

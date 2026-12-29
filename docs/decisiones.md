@@ -1374,3 +1374,18 @@ creada y para la que se crea aceptada. Puntuales sin aviso (Niño) no cambió: n
   de aceptación de corte de raíz conservan el error del año, y esos flujos leen todos los meses.
 
 Test: `test_puntuales_aceptados.py`, `test_puntuales_existentes.py`.
+
+## 29/12/2026 — Puntuales: el nº de reclamo y la Clave RP se copian de la fila de arriba
+
+UGARTECHE 3306 (S01372030/26): la 2ª y la 3ª posición vinieron sin aviso y sin Clave RP, y con `Enero` la orden iba a
+salir ya aceptada con 1 de 3 posiciones, como HONDURAS 3846 el 16/12. **Jonathan (29/12):** usar el aviso de la primera
+posición en la 2ª y la 3ª; y *"cuando la clave rp está vacía copia la fórmula del de arriba"*.
+
+- `completar_planilla.py`, al empezar `main.py` y `main_puntuales_aceptados.py`. Escribe en la planilla y relee.
+- **Reemplaza** el "sólo avisar" del 17/12 (Jonathan) y, para la Clave RP, el "no se completa" del 18/12 (Alexis).
+  La Clave RP no se adivina: es la fórmula de la planilla, que la saca de la altura (458 de 458 filas la tienen).
+- **Sin altura no se copia:** la fórmula da `AR-RP01` con la celda vacía. **Con otra dirección tampoco se copia el
+  aviso** (AGUADO 2871 debajo de GASCON 1372): se sigue avisando.
+- La Clave Modelo sigue sin completarse. El fenómeno del Niño no cambió.
+
+Test: `test_completar_planilla.py`.
