@@ -268,12 +268,12 @@ Denegado, el reclamo no es evidente y no se pudo comunicar con el vecino para ma
 260,URIARTE 1976 EX,S01351605/26,408412179,408412240,REOK,tercer posicion,,fresno,10,diciembre,AR-PP02,AR-RP01
 261,GODOY CRUZ 2499,S01355839/26,408411826,408411827,REOK,Aceptado,,fresno,8,Enero,AR-PP01,AR-RP01
 262,"CHENAUT, INDALESIO, GRAL. AV. 1814",S01360143/26,408411828,408411829,REOK,Aceptado,,fresno,15,Enero,AR-PP01,AR-RP02
-263,LAFINUR 2964,S01364170/26,408411830,408411831,PROG,Aceptado,,Platano,24,Enero,AR-PP01,AR-RP03
+263,LAFINUR 2964,S01364170/26,408411830,408411831,REOK,Aceptado,,Platano,24,Enero,AR-PP01,AR-RP03
 264,LAS HERAS GENERAL AV. 3744,S01360438/26,,,CANC,Denegado,No se observa invasion,,,,,AR-RP01
 265,REPUBLICA DE LA INDIA 2945,S01356907/26,408411832,408411833,PROG,Aceptado,,platano,25,,AR-PP01,AR-RP03
-266,AREVALO 2955,S01364573/26,,,INIC,Aceptado,,TIlia x moltkei (Tilo),12,Enero,,AR-RP01
-267,,S01364573/26,,,,segunda posicion,,Morus sp. (Morus),10,Enero,,
-268,,S01364573/26,,,,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),12,Enero,,
+266,AREVALO 2955,S01364573/26,408414624,408414625,REOK,Aceptado,,TIlia x moltkei (Tilo),12,Enero,AR-PP01,AR-RP01
+267,,S01364573/26,408414624,408414625,REOK,segunda posicion,,Morus sp. (Morus),10,Enero,AR-PP02,AR-RP01
+268,,S01364573/26,408414624,408414625,REOK,tercer posicion,,Fraxinus pennsylvanica (Fresno americano),12,Enero,AR-PP02,AR-RP01
 269,TAGLE 2772 LA1,S01358278/26,408412869,408412871,REOK,Cambiar prestacion y aceptado,,fresno,15,diciembre,AR-PP01,AR-RP02
 270,TAGLE 2772 LD1,S01358278/26,,408412871,REOK,segunda posicion,,fresno,12,diciembre,AR-PP02,AR-RP01
 271,TAGLE 2772 LD2,S01358278/26,,408412871,REOK,tercer posicion,,fresno,12,diciembre,AR-PP02,AR-RP01
@@ -291,7 +291,7 @@ No se observan ramas bajas que entren en conflicto con los colectivos en la cuad
 282,NICARAGUA 5127,S01368834/26,,,CANC,Denegado,"Nicaragua 5127
 Restos de poda domiciliaria
 Denegado",,,,,AR-RP01
-283,"DIAZ, CNEL. AV. 2680",S01370473/26,408413887,408413888,PROG,Aceptado,,FRESNO,9,Enero,AR-PP01,AR-RP01
+283,"DIAZ, CNEL. AV. 2680",S01370473/26,408413887,408413888,REOK,Aceptado,,FRESNO,9,Enero,AR-PP01,AR-RP01
 284,GUATEMALA 4691,S01370456/26,408412241,408412242,REOK,Aceptado,,Robinia sp. (Robinia),15,diciembre,AR-PP01,AR-RP02
 285,GUATEMALA 5128,S01372431/26,408412243,408412244,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),10,diciembre,AR-PP01,AR-RP01
 286,GUATEMALA 5128,S01372431/26,408412243,408412244,REOK,segunda posicion,,Acer negundo (Arce negundo),5,diciembre,AR-PP02,AR-RP01
@@ -303,9 +303,9 @@ Denegado",,,,,AR-RP01
 292,ORTIZ DE OCAMPO 2592,S01372475/26,408412249,408412250,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),19,diciembre,AR-PP01,AR-RP02
 293,GUEMES 4027,S01372530/26,408412251,408412252,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),13,diciembre,AR-PP01,AR-RP02
 294,,S01372530/26,408412251,408412252,REOK,segunda posicion,,Fraxinus pennsylvanica (Fresno americano),6,diciembre,AR-PP02,AR-RP01
-295,UGARTECHE 3306,S01372030/26,,,INIC,Aceptado,,Tipuana Tipu (Tipa blanca),25,Enero,AR-PP01,AR-RP03
-296,,S01372030/26,,,,segunda posicion,,Tipuana Tipu (Tipa blanca),11,Enero,AR-PP02,AR-RP01
-297,,S01372030/26,,,,tercer posicion,,Tipuana Tipu (Tipa blanca),19,Enero,AR-PP02,AR-RP02
+295,UGARTECHE 3306,S01372030/26,408414627,408414628,REOK,Aceptado,,Tipuana Tipu (Tipa blanca),25,Enero,AR-PP01,AR-RP03
+296,,S01372030/26,408414627,408414628,REOK,segunda posicion,,Tipuana Tipu (Tipa blanca),11,Enero,AR-PP02,AR-RP01
+297,,S01372030/26,408414627,408414628,REOK,tercer posicion,,Tipuana Tipu (Tipa blanca),19,Enero,AR-PP02,AR-RP02
 298,EL SALVADOR 4890,S01307033/26,408412253,408412254,REOK,Cambiar prestacion y aceptado,,Nerium oleander (Laurel de jardin - Laurel de flor),5,diciembre,AR-PP01,AR-RP01
 299,LIBERTADOR 3590,S01372901/26,408412255,408412256,REOK,Aceptado,,TPA,18,diciembre,AR-PP01,AR-RP02
 300,EL SALVADOR 4573,S01372952/26,408412257,408412258,REOK,Aceptado,,Fraxinus sp. (Fresno),9,diciembre,AR-PP01,AR-RP01
@@ -436,29 +436,30 @@ Denegado",,,,,AR-RP01
 425,MIGUELETES 1082,S01374231/26,408413894,408413895,PROG,Aceptado,,PINDO,12,,AR-PP01,AR-RP01
 426,SERRANO 1201,S01373391/26,,,CANC,Denegado,"	
 Denegado. No hay conflicto con semaforos",,,,,AR-RP01
-427,SEVILLA 2940,S01373584/26,,,INIC,Aceptado,,FRESNO,11,Enero,AR-PP01,AR-RP01
+427,SEVILLA 2940,S01373584/26,408414629,408414630,REOK,Aceptado,,FRESNO,11,Enero,AR-PP01,AR-RP01
 428,THAMES 1984,S01374229/26,,,CANC,Denegado,Denegado. No hay invasión ,,,,,AR-RP01
 429,"CABRERA, JOSE A. 5742",S01378269/26,,,CANC,Denegado,No hay restos de poda,,,,,AR-RP01
 430,CONVENCION 1939,S01376806/26,408413896,408413897,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),14,Enero,AR-PP01,AR-RP02
 431,GODOY CRUZ 1831,S01380895/26,408413899,408413962,PROG,Aceptado,,PLATANO,22,,AR-PP01,AR-RP03
-432,URIARTE 1358,S01379968/26,,,INIC,,,,,,,AR-RP01
-433,CABELLO 3652,S01382860/26,408414004,408414005,PROG,Aceptado,,fresno,7,Enero,AR-PP01,AR-RP01
-434,CABELLO 3872,S01382836/26,408414006,408414007,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),16,Enero,AR-PP01,AR-RP02
-435,COSTA RICA 4752,S01382875/26,,,INIC,,,,,,,AR-RP01
-436,HONDURAS AV. 3754,S01383116/26,408414008,408414009,REOK,Aceptado,,tipa,22,Enero,AR-PP01,AR-RP03
-437,11 DE SEPTIEMBRE DE 1888 1064,S01383002/26,,,CANC,Denegado,Denegado. En la direccion hay un liquidambar joven,,,,,AR-RP01
-438,"FIGUEROA ALCORTA, PRES. AV. 5061",S01385220/26,,,INIC,,,,,,,AR-RP01
-439,SOLDADO DE LA INDEPENDENCIA 755,S01386361/26,,,INIC,,,,,,,AR-RP01
-440,SINCLAIR 3033,S01369300/26,408414010,408414011,REOK,Cambiar prestacion y aceptado,,Platanus x acerifolia (Platano),28,Enero,AR-PP01,AR-RP03
-441,SINCLAIR 3045,S01369300/26,408414010,408414011,REOK,segunda posicion,,Platanus x acerifolia (Platano),28,Enero,AR-PP02,AR-RP03
-442,GASCON 1400,S01386969/26,,,INIC,,,,,,,AR-RP01
-443,UGARTECHE 2995,S01386799/26,,,INIC,,,,,,,AR-RP01
-444,PAUNERO 2898,S01377688/26,,,INIC,Cambiar prestacion y aceptado,,Syagrus romanzoffiana (Pindo),8,Enero,AR-PP01,AR-RP01
-445,,S01377688/26,,,INIC,segunda posicion,,Syagrus romanzoffiana (Pindo),8,Enero,AR-PP02,AR-RP01
-446,"SALGUERO, JERONIMO 2689",S01377699/26,,,,Aceptado,,Syagrus romanzoffiana (Pindo),7,Enero,AR-PP01,AR-RP01
-447,SOLER 4981,S01383575/26,,,,Aceptado,,Acer pseudoplatanus (Arce blanco),8,Enero,AR-PP01,AR-RP01
-448,AMENABAR 30,S01388893/26,,,INIC,,,,,,,AR-RP01
-449,AREVALO 2921,S01390911/26,,,INIC,,,,,,,AR-RP01
+432,CABELLO 3652,S01382860/26,408414004,408414005,REOK,Aceptado,,fresno,7,Enero,AR-PP01,AR-RP01
+433,CABELLO 3872,S01382836/26,408414006,408414007,REOK,Aceptado,,Fraxinus pennsylvanica (Fresno americano),16,Enero,AR-PP01,AR-RP02
+434,COSTA RICA 4752,S01382875/26,,,INIC,Denegado,Denegada. No se observó inconveniente con el árbol ,,,,,AR-RP01
+435,HONDURAS AV. 3754,S01383116/26,408414008,408414009,REOK,Aceptado,,tipa,22,Enero,AR-PP01,AR-RP03
+436,11 DE SEPTIEMBRE DE 1888 1064,S01383002/26,,,CANC,Denegado,Denegado. En la direccion hay un liquidambar joven,,,,,AR-RP01
+437,"FIGUEROA ALCORTA, PRES. AV. 5061",S01385220/26,,,INIC,Denegado,"	
+Denegado. No se detalla y no se observa bien el motivo del reclamo.",,,,,AR-RP01
+438,SOLDADO DE LA INDEPENDENCIA 755,S01386361/26,,,INIC,Denegado,Denegado. No se detalla ni se observa bien el motivo del reclamo,,,,,AR-RP01
+439,SINCLAIR 3033,S01369300/26,408414010,408414011,REOK,Cambiar prestacion y aceptado,,Platanus x acerifolia (Platano),28,Enero,AR-PP01,AR-RP03
+440,SINCLAIR 3045,S01369300/26,408414010,408414011,REOK,segunda posicion,,Platanus x acerifolia (Platano),28,Enero,AR-PP02,AR-RP03
+441,GASCON 1400,S01386969/26,,,INIC,,,,,,,AR-RP01
+442,UGARTECHE 2995,S01386799/26,,,INIC,Denegado,"Denegado, no se observa inconveniente ",,,,,AR-RP01
+443,PAUNERO 2898,S01377688/26,408414631,408414632,REOK,Cambiar prestacion y aceptado,,Syagrus romanzoffiana (Pindo),8,Enero,AR-PP01,AR-RP01
+444,,S01377688/26,408414631,408414632,REOK,segunda posicion,,Syagrus romanzoffiana (Pindo),8,Enero,AR-PP02,AR-RP01
+445,"SALGUERO, JERONIMO 2689",S01377699/26,408414633,408414634,REOK,Aceptado,,Syagrus romanzoffiana (Pindo),7,Enero,AR-PP01,AR-RP01
+446,SOLER 4981,S01383575/26,408414635,408414636,REOK,Aceptado,,Acer pseudoplatanus (Arce blanco),8,Enero,AR-PP01,AR-RP01
+447,AMENABAR 30,S01388893/26,,,INIC,,,,,,,AR-RP01
+448,AREVALO 2921,S01390911/26,408414637,408414638,REOK,Aceptado,,TIlia x moltkei (Tilo),11,Enero,AR-PP01,AR-RP01
+449,,,,,,,,,,,,AR-RP01
 450,,,,,,,,,,,,AR-RP01
 451,,,,,,,,,,,,AR-RP01
 452,,,,,,,,,,,,AR-RP01
@@ -670,4 +671,3 @@ Denegado. No hay conflicto con semaforos",,,,,AR-RP01
 658,,,,,,,,,,,,AR-RP01
 659,,,,,,,,,,,,AR-RP01
 660,,,,,,,,,,,,AR-RP01
-661,,,,,,,,,,,,AR-RP01
